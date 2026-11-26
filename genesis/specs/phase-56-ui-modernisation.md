@@ -1,7 +1,9 @@
 # Phase 56 — UI modernisation and consistency fixes
 
 > **Status:** SPEC-DRAFTED 2026-11-25 (genesis-spec). Q&A complete: decisions D1–D15, defaults F1–F9
-> (`phase-56-ui-modernisation/56-01-findings.md` §4–§5).
+> (`phase-56-ui-modernisation/56-01-findings.md` §4–§5). **56-02 BUILT and the mockup gate passed 2026-11-26**:
+> D16–D25 record the verdict (Home A, Application page B, Memory graph A, indigo stays, the chart leaves Home, a real
+> Home range) and are folded into 56-03, 56-05..56-10.
 > Sub-specs: `phase-56-ui-modernisation/56-01..56-10`. ADR drafts: `phase-56-ui-modernisation/adr-drafts.md`.
 > Repo: **genesis** only (web + a few API changes); genesis-workflows and playwright-appian unchanged (F7).
 > Builds on genesis v0.84.0. Does not wait for the open Phase 51/53/54/55 live acceptance; Phase 52 stays deferred.
@@ -17,10 +19,10 @@ documents shown as source (56-01 §2).
 
 ## 2. Goal
 
-1. **Modern Home** with applications as the centre (D10–D12), refreshed navigation brand areas (D13), and an Appian
-   identity (D2, D15).
-2. **A scalable Application page** with grouped navigation (D9).
-3. **A modern Memory page:** graph, list and inspector (D14).
+1. **Modern Home** with applications as the centre (D10–D12, D16, D25), refreshed navigation brand areas (D13, D18),
+   and an Appian identity (D2; indigo stays, D23).
+2. **A scalable Application page** with grouped navigation (D9, D19).
+3. **A modern Memory page:** graph, list and inspector (D14, D20).
 4. **One family of Genesis controls:** DatePicker and TimePicker (D4), the custom Select everywhere (D3), the Genesis
    confirm dialog (F2), and one filter style (D8). A lint guard stops native controls from coming back.
 5. **Fixes:** Agents tab (F3), delete protection (D5), Runs column (F4), apwt as a CLI (D6), HTML preview (D7).
@@ -38,13 +40,23 @@ documents shown as source (56-01 §2).
 | D6 | `apwt` becomes a synthesized built-in CLI in Settings → CLI, with the runtime status in its detail. The separate card goes. Testing → Setup is unchanged. |
 | D7 | `.html` → `preview_kind: "html"`, rendered in a sandboxed iframe (no scripts). Raw view kept. |
 | D8 | `SegmentedControl` is the only filter style. Every `CategoryChips` use moves to it, and `CategoryChips` is deleted. |
+| D16 | Home = direction A: a taller hero with the whole "a" at its start; 3 apps per row at every width; the card as drawn. |
+| D17 | The full "Runs over time" chart leaves Home (supersedes D11). The rail keeps the sparkline. |
+| D18 | Nav as drawn; the footer is the Appian mark panel, collapsed to the info icon only. |
+| D19 | Application page = direction B: a one-row header with 4 stats, group tabs with counts, sub-tabs (hidden for one-tab groups). |
+| D20 | Memory graph = direction A (settle once, chips, arrows, legend filter, dots below 130 % zoom). The list and inspector are as drawn. |
+| D21 | The `TimePicker`'s clock icon goes inside the field. |
+| D22 | `SegmentedControl` stays on one line and scrolls sideways when narrow. |
+| D23 | Indigo stays (resolves D15). Add `--primary-subtle` to fix the `bg-primary/NN` classes; glyphs on `grad-brand` use `text-primary-fg`. |
+| D24 | F9 confirmed (ADR-091 + the ADR-027 amendment). |
+| D25 | `GET /home?days=1\|7\|30\|all`: the KPIs and the sparkline follow the Home range. |
 | D9 | Application page: mock both A (grouped left rail) and B (compact header + group tabs + sub-tabs). Groups: Understand · Build · Quality · Operate. Old `?tab=` links keep working. |
 | D10 | Home: mock both A (hero strip + app cards + "At a glance" rail) and B (KPIs in the hero + full-width app cards). Up to 10 apps. |
-| D11 | The "Runs over time" chart stays lower on Home. The user may drop it at the mockup review. |
+| D11 | *(Superseded by D17.)* The "Runs over time" chart stays lower on Home. The user may drop it at the mockup review. |
 | D12 | App cards show work signals (open features, stories in progress, regression badge, last activity). `GET /applications` computes them in one query. |
 | D13 | Nav top: refreshed mark + "for Appian" + a real dev-environment health dot. Nav bottom: a quiet footer (version, update pill, Kiro sign-in). |
 | D14 | Memory: mock both A (refined full graph, settle-once) and B (focus view). d3 kept. List → `DataTable` with sort, dates and Load more. Genesis confirm dialogs. |
-| D15 | Brand colour: the mockups toggle indigo vs Appian blue, and the user picks. If blue wins, only tokens change, with AA contrast checked. |
+| D15 | *(Resolved by D23: indigo stays.)* Brand colour: the mockups toggle indigo vs Appian blue, and the user picks. If blue wins, only tokens change, with AA contrast checked. |
 
 ## 4. Current state (code-grounded — full detail in `56-01-findings.md` §2)
 
@@ -64,18 +76,17 @@ documents shown as source (56-01 §2).
 | Mockups: Home A/B, nav brand areas, Application page A/B, Memory A/B, Date/TimePicker, colour toggle (gate) | 56-02 |
 | Shared controls: `AppianMark`, `DatePicker`, `TimePicker`, `Select` rollout, `ConfirmDialog` to shared, `SegmentedControl` rollout, ESLint guards | 56-03 |
 | Small fixes (web): Agents tab, delete protection UI, Runs column, apwt CLI entry UI, HTML preview | 56-04 |
-| HTTP API: system/source fields + 409s, apwt CLI entry, HTML preview typing, application card counts, memory list paging/sort | 56-05 |
-| Home page + navigation brand areas (+ colour tokens if D15 picks blue) | 56-06 |
-| Application page navigation | 56-07 |
-| Memory page | 56-08 |
+| HTTP API: system/source fields + 409s, apwt CLI entry, HTML preview typing, application card counts, Home range (`days`), memory list paging/sort | 56-05 |
+| Home page (direction A) + navigation brand areas + the `--primary-subtle` token | 56-06 |
+| Application page navigation (direction B) | 56-07 |
+| Memory page (graph direction A) | 56-08 |
 | Review, hardening, live acceptance | 56-09 |
 | Release + docs write-back | 56-10 |
 
 ## 6. Session plan
 
-S1 = 56-02 (**gate:** the user reviews `/dev/phase-56`; each requested change becomes a decision in 56-01 §5 and is
-folded into 56-06/56-07/56-08 by the spec agent before they start; F9 confirmed here) → S2 = 56-05 (API first, so
-56-04's UI has its fields) → S3 = 56-03 → S4 = 56-04 (S2–S4 may run while the user reviews S1, F5) → S5 = 56-06 → S6 =
+S1 = 56-02 (**done 2026-11-26:** the gate passed; the verdict is D16–D25, folded in) → S2 = 56-05 (API first, so
+56-04's and 56-06's UI have their fields) → S3 = 56-03 → S4 = 56-04 → S5 = 56-06 → S6 =
 56-07 → S7 = 56-08 → S8 = 56-09 (genesis-review) → S9 = 56-10 (genesis-release, then genesis-docs). One at a time:
 they share the genesis checkout. Every intermediate commit keeps the gates green.
 
@@ -83,12 +94,12 @@ they share the genesis checkout. Every intermediate commit keeps the gates green
 
 | Sub-phase | Repo | Content |
 |---|---|---|
-| 56-01 | project-tracker | Findings, research, decisions D1–D15, defaults F1–F9 |
-| 56-02 | genesis (`web/src/dev/`, `web/src/shared/ui/`) | `/dev/phase-56` mockups + `AppianMark`; user review gate |
+| 56-01 | project-tracker | Findings, research, decisions D1–D25, defaults F1–F9 |
+| 56-02 | genesis (`web/src/dev/`, `web/src/shared/ui/`) | `/dev/phase-56` mockups + `AppianMark`; user review gate — **BUILT** (genesis `14721760..94ed1174`, local; review SHIP at re-run 1; user verdict D16–D25) |
 | 56-03 | genesis (`web/src/shared/`, call sites, ESLint config) | DatePicker, TimePicker, Select rollout (7 sites), ConfirmDialog → shared, SegmentedControl rollout, guards |
 | 56-04 | genesis (`web/src/features/catalog/`, `runs/`, `settings/`, `documents/`, `run-detail/`) | Agents tab, delete hiding by the new fields, Runs column, apwt CLI detail, HTML preview |
 | 56-05 | genesis (`genesis/api/`, `genesis/dist/`, `genesis/agents/`, `web/src/types`, `web/src/lib/api`) | Contract table + fixtures for every API change |
-| 56-06 | genesis (`web/src/features/applications/`, `overview/`, `shared/layout/`, `styles/`) | Home + nav brand areas (+ D15 tokens) |
+| 56-06 | genesis (`web/src/features/applications/`, `overview/`, `shared/layout/`, `styles/`) | Home + nav brand areas + `--primary-subtle` (D23) |
 | 56-07 | genesis (`web/src/features/applications/`) | Application page grouped navigation |
 | 56-08 | genesis (`web/src/features/memory/`) | Memory graph, list, inspector |
 | 56-09 | genesis | Review + gates + live acceptance |
@@ -117,8 +128,11 @@ F1–F9 in `56-01-findings.md` §4.
 
 ## 11. Risks
 
-- **A token change (D15) touches every page.** Mitigation: tokens only, no class edits; a contrast check in both themes;
-  a width-and-theme probe of the main pages (56-09).
+- **The new `--primary-subtle` token (D23) changes active states that showed nothing before** (`bg-primary/NN` generated
+  no CSS, L-123). Mitigation: the dev lists every site, probes it before and after in both themes, and 56-09 A13 checks
+  it.
+- **The Home range (D25) changes `GET /home`.** Mitigation: with no `days`, the response is unchanged (tested against a
+  fixture).
 - **Removing `CategoryChips` and native controls reaches pages nobody listed** (L-094). Mitigation: the dev lists every
   site, and acceptance visits each one.
 - **A grouped Application page breaks deep links.** Mitigation: every `?tab=` id still resolves (tested).
@@ -128,10 +142,10 @@ F1–F9 in `56-01-findings.md` §4.
 - **Memory evidence may carry real memories** (L-129). Mitigation: mockups use stub data, and screenshots from a real
   store are redacted before commit.
 
-## 12. ADR summaries (drafts in `adr-drafts.md`, filed at 56-10)
+## 12. ADR summaries (confirmed, D24; texts in `adr-drafts.md`, filed at 56-10)
 
-- **ADR-091 (draft):** system items cannot be deleted; the backend refuses with 409; one list in code (D5).
-- **ADR-027 amendment (draft):** Genesis-owned controls only (no native select, date/time input or browser dialog);
+- **ADR-091:** system items cannot be deleted; the backend refuses with 409; one list in code (D5).
+- **ADR-027 amendment:** Genesis-owned controls only (no native select, date/time input or browser dialog);
   lint-guarded (D3, D4, F2).
 
 ## Context manifest

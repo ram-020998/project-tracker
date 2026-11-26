@@ -1,9 +1,8 @@
 # 56-07 — Application page: grouped navigation
 
-> **Status:** SPEC-DRAFTED 2026-11-25. Repo: genesis (`web/`). Parent: `specs/phase-56-ui-modernisation.md`. Built by
-> **genesis-dev** only after the user approves 56-02 (F5). **Before the build, the spec agent folds in the 56-02
-> verdict:** direction A (grouped left rail) or B (header with group tabs and sub-tabs) (D9), plus any changes. Until
-> then, §2 describes both.
+> **Status:** SPEC-DRAFTED 2026-11-25; the 56-02 verdict is folded in (2026-11-26: **direction B**, D19). Repo:
+> genesis (`web/`). Parent: `specs/phase-56-ui-modernisation.md`. Built by **genesis-dev** after 56-03 and 56-05. The
+> approved drawing is the reference: `web/src/dev/mockups/phase56/app-page.tsx` (direction B) at genesis `94ed1174`.
 
 ## 1. Navigation model (D9)
 
@@ -21,18 +20,26 @@
   - `…/wiki` still redirects.
   - Every sub-route outside the tabs is untouched (`app/router.tsx:~96-110`).
   - A test walks every id and every in-app link that builds `?tab=`. The dev lists those links (L-094).
-- The default section stays `business-map` unless the 56-02 verdict changes it.
+- The default section stays `business-map` (D19), so opening the page lands on Understand → Business Map.
 
-## 2. Layout
+## 2. Layout (direction B, D19)
 
-- **Direction A:** a slim rail inside the page, left of the content, with group headers and an icon and label per
-  section. The active section uses `*-subtle` tokens (L-123). The rail collapses to icons below about 1280 px of
-  content width, scrolls on its own, and is a `nav` landmark with `aria-current`.
-- **Direction B:** a compact header (name, release, regression badge, 3–4 key stats from the D12 fields, actions) over a
-  group tab row and a sub-tab row. Use Radix Tabs, as today, with roving focus inside each row. A group with one
-  section hides the sub-row.
-- **Header, both directions:** the name, badges and actions stay (Refresh, Full sync, Untrack). The two raw confirm
-  `Dialog`s at `:143-174` move to the shared `ConfirmDialog` (F2), with the same wording.
+- **Header, one row:**
+  - The name, release badge and regression badge (`RegressionBadge`, unchanged here).
+  - 4 key stats: **Objects**, **Open features**, **Stories in progress** and **Last sync**, read from
+    `GET /applications/{uuid}` (the 56-05 §4 fields, L-039).
+  - The actions on the right: Refresh, Full sync, Untrack. They stay on the same row at 1280 px; 56-02 found them
+    wrapping and fixed it.
+- **Group tabs:** Understand · Build · Quality · Operate, each with a count of its sections. Below them is a sub-tab
+  row of the selected group's sections.
+  - A group with one section hides the sub-tab row.
+  - Use Radix Tabs as today, with roving focus inside each row.
+  - Selecting a group opens its first section, or the section last used in that group in this session.
+  - The active state uses the `--primary-subtle` token from 56-06 §4 (L-123).
+  - With 15 sections (stubbed in a test), both rows still fit or scroll sideways without wrapping, like the
+    `SegmentedControl` rule in D22.
+- **Confirms:** the two raw confirm `Dialog`s at `ApplicationDetail.tsx:143-174` move to the shared `ConfirmDialog`
+  (F2), with the same wording.
 
 ## 3. Tests and gates
 
@@ -55,5 +62,5 @@ adrs     = ["ADR-027", "ADR-049", "ADR-055", "ADR-071"]
 lessons  = ["L-014", "L-069", "L-089", "L-090", "L-094", "L-123"]
 docs     = ["tracker:specs/phase-56-ui-modernisation/56-01-findings.md", "tracker:specs/phase-56-ui-modernisation/56-02-mockups.md"]
 code     = ["genesis/web/src/features/applications/ApplicationDetail.tsx", "genesis/web/src/features/applications/appSections.ts", "genesis/web/src/app/router.tsx"]
-upstream = ["56-02", "56-03", "56-05"]
+upstream = ["56-02", "56-03", "56-05", "56-06"]
 ```

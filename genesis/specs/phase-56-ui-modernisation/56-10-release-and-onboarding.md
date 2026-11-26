@@ -28,8 +28,8 @@
 - Check `/openapi.json` `info.version`. Open Home, an Application page and Memory on each instance.
 
 User checklist for the release notes:
-- Home now puts applications first. The KPIs moved to the side rail or the hero (whichever was chosen), and the chart
-  is lower down.
+- Home now puts applications first, 3 per row. The KPIs and a runs sparkline sit in an "At a glance" rail, and its
+  range (Today / 7 Days / 30 Days / All) now changes the KPIs too. The full "Runs over time" chart has left Home.
 - The Application page has grouped navigation. Old links still work.
 - Memory has a new graph, sortable dated lists and Load more.
 - Date and time fields use Genesis pickers. Dropdowns and confirmations are Genesis controls everywhere.
@@ -44,12 +44,13 @@ User checklist for the release notes:
   - the `apwt` CLI card and the reserved name
   - `preview_kind: "html"`
   - the `GET /applications` signals
+  - `GET /home?days=` (KPIs and trend for a window; no `days` keeps the old response)
   - `GET /memory` `offset`/`sort`/`order`/`total`
   - `GET /system/shell-status`, if it was added (56-05 §6)
 
 ## 3. Docs write-back (genesis-docs)
 
-- **ADRs** from `adr-drafts.md`, once F9 is confirmed. File ADR-091 with `genesis-ctx add adr --id ADR-091 --title "System items cannot be deleted" --areas config-secrets,distribution,workflows-library,web-shell,security --rule … --status accepted --phase 56 --body-file …`. File the ADR-027 amendment the house way, as a new ADR that amends ADR-027 or an amendment section, whichever `genesis-ctx add adr --amends ADR-027` gives. Bring both drafts up to date with what was built first.
+- **ADRs** from `adr-drafts.md` (F9 confirmed, D24). File ADR-091 with `genesis-ctx add adr --id ADR-091 --title "System items cannot be deleted" --areas config-secrets,distribution,workflows-library,web-shell,security --rule … --status accepted --phase 56 --body-file …`. File the ADR-027 amendment the house way, as a new ADR that amends ADR-027 or an amendment section, whichever `genesis-ctx add adr --amends ADR-027` gives. Bring both drafts up to date with what was built first.
 - **Lessons** from the As built sections.
 - **Areas:** add the new paths (`web/src/shared/ui/date-picker.tsx`, `time-picker.tsx`, `confirm-dialog.tsx`,
   `appian-mark.tsx`, `genesis/dist/system_items.py`, `features/applications/appSections.ts`, `web/src/dev/mockups/phase56/**`)

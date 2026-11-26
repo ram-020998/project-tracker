@@ -38,8 +38,8 @@ Use the release candidate on its own port against a copy of the user's Genesis h
 
 | # | Check | Pass |
 |---|---|---|
-| A1 | **Mockup sign-off carried through:** Home, nav brand areas, Application page and Memory match the approved 56-02 directions and the D15 colour | user confirms |
-| A2 | **Home with real data:** the user's real applications (and a copy with 10) show the D12 signals, matching each app's own pages; KPIs and the chart (if kept) match `GET /home` | as stated |
+| A1 | **Mockup sign-off carried through:** Home (direction A, D16), the nav (mark-panel footer, collapsed to the info icon, D18), the Application page (direction B, D19) and Memory (graph A, D20) match the approved mockups at genesis `94ed1174` and the 56-02 screenshots | user confirms |
+| A2 | **Home with real data:** the user's real applications (and a copy with 10) show the D12/D16 signals, matching each app's own pages, 3 per row; the range control's Today / 7 Days / 30 Days / All each change the KPIs and the sparkline, matching a hand count of runs in that window (D25); no full "Runs over time" chart (D17) | as stated |
 | A3 | **Nav:** health dot correct with Dev reachable, with Dev unreachable (stop network or point at a bad URL on the copy) and with no dev env; update pill and Kiro status; collapse persists over reload | as stated |
 | A4 | **Application page:** every section reachable; old links from Features, Stories, Wiki, Testing and the ⌘K palette land on the right section | as stated |
 | A5 | **Memory:** graph on the real store settles without jank; legend filter; focus; list sort, paging and dates; delete and re-scope through Genesis dialogs; "As of" date via the picker | as stated (screenshots redacted, L-129) |
@@ -50,7 +50,7 @@ Use the release candidate on its own port against a copy of the user's Genesis h
 | A10 | **HTML preview:** a real run's `.html` document renders in Run Detail → Documents and in a chat session's outputs; Raw shows source; no script runs (a test file with a `<script>` that would change the title) | as stated |
 | A11 | **Filters:** Feature Activity and every former `CategoryChips` page use `SegmentedControl` | as stated |
 | A12 | **Width and theme probe (L-090):** Home, Application page (all sections' headers), Memory list and graph, Runs grid, Catalog → Agents, Settings → CLI at 1280 / 1440 / 1920 px, light and dark, in a real browser | no overflow or clipping |
-| A13 | **Colour (D15, if changed):** contrast ratios recorded in 56-06 checked on the live pages in both themes | AA |
+| A13 | **Tokens (D23):** `--primary-subtle` renders on the active nav row, `Badge tone="primary"` and the application page's active tab in both themes (previously no CSS, L-123); glyphs on `grad-brand` meet 3:1 in dark; the 4.45:1 `text-primary` on `grad-brand-soft` pairing carries no body text on Home or the nav | as stated |
 
 ## As built
 

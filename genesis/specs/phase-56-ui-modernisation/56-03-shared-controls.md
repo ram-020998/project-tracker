@@ -1,8 +1,7 @@
 # 56-03 — Shared controls: date and time pickers, Select, confirm dialog, one filter style, guards
 
-> **Status:** SPEC-DRAFTED 2026-11-25. Repo: genesis (`web/`). Parent: `specs/phase-56-ui-modernisation.md`. Built by
-> **genesis-dev**. It does not depend on the 56-02 review (F5), but if the user changes a control's look there, the
-> spec agent folds that change in first.
+> **Status:** SPEC-DRAFTED 2026-11-25; 56-02 verdict folded in 2026-11-26 (D21, D22). Repo: genesis (`web/`). Parent:
+> `specs/phase-56-ui-modernisation.md`. Built by **genesis-dev**.
 
 ## 1. DatePicker (D4, F1)
 
@@ -17,6 +16,9 @@
   to the trigger; the trigger's name comes from `ariaLabel`.
 - Value contract: the components that call it keep their ISO strings (`at` for `/memory/graph`, `once_date`,
   `policy.end_date`), so no API changes.
+- The `DatePicker` matches the approved look in `web/src/dev/mockups/phase56/pickers.tsx` (56-02: today ringed with
+  `aria-current="date"`, the selection filled, a Today button), built for real on `react-day-picker` (the mockup drew
+  it by hand).
 - Replace `memory/MemoryWorkspace.tsx:65`, `schedules/ScheduleWizardPage.tsx:465` (min = today in the schedule's zone)
   and `:531` (min = the start or once date).
 
@@ -24,8 +26,10 @@
 
 - `web/src/shared/ui/time-picker.tsx` `TimePicker {value: "HH:MM", onChange, ariaLabel, step? (minutes, default 5),
   disabled?}`. The field is today's `TimeInput` behaviour (two 24-hour spinbuttons, arrow-key wrap, no AM/PM;
-  `shared/ui/time-input.tsx`). A clock button opens a `Popover` with an hour column (00–23) and a minute column (by
-  `step`, plus the current value if it falls off the step), each a listbox; picking both closes it.
+  `shared/ui/time-input.tsx`). A clock button **inside the field's border, at its right edge** (D21, as on the
+  `DatePicker`) opens a `Popover` with an hour column (00–23) and a minute column (by `step`, plus the current value if
+  it falls off the step), each a listbox that opens scrolled to the current value; picking both closes it. Match the
+  approved look in `web/src/dev/mockups/phase56/pickers.tsx` (56-02).
 - Replace every `TimeInput` use (`ScheduleWizardPage.tsx:417,457,458,466`) and any others the dev finds (L-094: list
   them in As built). `TimeInput` either stays as the picker's internal field (not exported) or is deleted.
 
@@ -55,8 +59,9 @@
 
 - Move every `CategoryChips` use (`shared/ui/chip.tsx:32-60`) to `SegmentedControl` (`shared/ui/segmented.tsx`),
   starting with `features/ActivityFeed.tsx:53`. List each site in As built.
-- `SegmentedControl` must handle 6+ options at 1280 px: wrap or horizontal scroll with no clipping; decide from a
-  real-browser probe (L-090) and record it.
+- `SegmentedControl` must handle 6+ options in a narrow container (D22): it **stays on one line** (`w-max`) inside a
+  sideways scroller and never squeezes or wraps its labels. Today it wraps "All / stages" at 560 px (56-02 As built,
+  surface 11). Prove this with a real-browser probe at 560 px and 1280 px (L-090).
 - Delete `CategoryChips` from `chip.tsx` and the barrel. `FilterChip`, `ToolChipRow` and `AutoRefreshChip` stay.
 
 ## 6. Guards (F2)

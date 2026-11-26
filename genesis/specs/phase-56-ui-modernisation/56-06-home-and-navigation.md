@@ -1,76 +1,99 @@
 # 56-06 — Home page and navigation brand areas
 
-> **Status:** SPEC-DRAFTED 2026-11-25. Repo: genesis (`web/`). Parent: `specs/phase-56-ui-modernisation.md`. Built by
-> **genesis-dev** only after the user approves 56-02 (F5). **Before the build, the spec agent folds in the 56-02
-> verdict:** the chosen Home direction (A or B, D10), whether the full chart stays (D11), the primary colour (D15) and
-> any changes, all recorded as decisions in 56-01 §5. Until then, §2 describes both directions.
+> **Status:** SPEC-DRAFTED 2026-11-25; the 56-02 verdict is folded in (2026-11-26: D16, D17, D18, D23, D25). Repo:
+> genesis (`web/`). Parent: `specs/phase-56-ui-modernisation.md`. Built by **genesis-dev** after 56-03 and 56-05. The
+> approved drawing is the reference: `web/src/dev/mockups/phase56/home.tsx` (Home A and the card) and `nav.tsx` (the
+> mark-panel footer) at genesis `94ed1174`. 56-02 As built lists the screenshots.
 
 ## 1. Data (from 56-05)
 
-- `GET /home`: KPIs and trend, unchanged.
-- `GET /applications`: the D12 fields.
+- `GET /home?days=<1|7|30|all>` (D25): the KPIs and the trend for the chosen range.
+- `GET /applications`: the D12/D16 fields.
 - The nav footer and health data from 56-05 §6.
 
-No new client polling beyond today's 15 s Home refresh. The health dot uses the cache in 56-05 §6.
+No new polling beyond today's 15 s Home refresh. The health dot uses the 56-05 §6 cache.
 
-## 2. Home (`web/src/features/applications/ApplicationsPage.tsx`, `features/overview/`)
+## 2. Home, direction A (`web/src/features/applications/ApplicationsPage.tsx`, `features/overview/`)
 
-- **Applications first.** They are the largest block above the fold at 1280 px. There is a grid/list switch, stored in
-  local storage. The grid is about 3 per row at 1440 px. The list view shows 10 apps without scrolling at 1080 px of
-  height.
-- Cards (D12) carry these fields:
-  - name
-  - release badge
-  - regression badge
-  - last sync status and time
-  - open features
-  - stories in progress
-  - last activity
-  - the UUID in a tooltip
-  - the KB counts on a secondary line
-  
-  The whole card is a link and keyboard focusable.
+- **Hero strip (D16):**
+  - About 188 px high (`min-h-[188px]`, `py-8`).
+  - It holds the greeting, "N applications · M need attention" and **Add application**.
+  - The whole `AppianMark` (140 px, −12°) sits at the strip's start, behind the greeting and fully inside the strip. It
+    is `aria-hidden`, `text-primary` at low opacity on `grad-brand-soft`, and has no animation under
+    `prefers-reduced-motion`.
+  - Text never sits on the mark at under AA contrast. Keep the probe check from 56-02 that the mark's rotated box lies
+    inside the strip.
+- **Applications:**
+  - The left column takes most of the page. The grid is **3 cards per row at every width** (`grid-cols-3`).
+  - A grid/list switch is stored in local storage. The list view shows all 10 apps without scrolling at a viewport
+    1080 px high.
+  - The card is as drawn and shows only 56-05 §4's fields. The name is the card's link and has the header row to itself
+    (two lines, then clipped).
+  - Next come release and regression on a wrapping row. Regression shows every status: passed, failed, error, blocked,
+    running. Either extend `RegressionBadge` with an opt-in prop or use a card-local badge; don't change the
+    Application page's badge behaviour by accident.
+  - Then: open features, stories in progress, "Last activity <time>", and the last sync status and time.
+  - The KB counts sit on a secondary line, with the UUID copy button and the UUID in its tooltip.
+  - Card states: at rest, hover, keyboard focus, sync failed, syncing, never synced.
+- **"At a glance" rail:**
+  - The range `SegmentedControl` (Today / 7 Days / 30 Days / All, default 7 Days) drives `GET /home?days=` (D25).
+  - The 4 KPI tiles follow the range, and their labels name the window. Credits carry provenance (ADR-032).
+  - The runs sparkline follows the range too, with hourly, daily or weekly buckets as the API returns them.
+  - `AutoRefreshChip` stays.
+- **The full "Runs over time" chart leaves Home (D17).** Remove `TrendSection` and anything else only Home used for it.
+  Remove the old `WelcomeHero` / `OverviewSection` layout code that is no longer used, so no dead component stays
+  imported. If `TrendChart` has no other user, keep it in `shared/ui` but drop its lazy import from Home (L-015).
 - Empty, loading and error states keep `EmptyState` and its siblings.
-- **Hero:** direction A is a short strip; direction B holds the KPIs. Both carry the greeting, "Add application" and the
-  `AppianMark` backdrop, tilted and faint. The mark is `aria-hidden`, tinted from a token at low strength, never over
-  text contrast below AA, and drawn without animation when `prefers-reduced-motion` is set.
-- **KPIs:** the same 4 metrics with provenance on credits (ADR-032). The range `SegmentedControl` and `AutoRefreshChip`
-  move to the rail (A) or the hero (B).
-- **Runs over time** sits lower on the page (D11), unless the 56-02 verdict removed it.
-- Remove the old `WelcomeHero` and `OverviewSection` layout code that is no longer used. No dead component may stay
-  imported.
 
-## 3. Navigation brand areas (`web/src/shared/layout/Sidebar.tsx`, `AppShell.tsx`)
+## 3. Navigation brand areas (`web/src/shared/layout/Sidebar.tsx`, `AppShell.tsx`) (D13, D18)
 
-- **Top:** the refreshed Genesis mark and wordmark plus "for Appian".
-  - **Wire the health dot:** pass the dev environment and its reachability from `AppShell`. Link it to Settings →
-    Environments.
-  - Show three states: reachable, unreachable, and no dev environment, which shows "No dev environment" and links to
-    add one.
-- **Bottom:** a quiet footer with the version (`web/src/version.ts`), an "Update available" pill when there is one
-  (linking to the existing update flow), and Kiro sign-in status. When collapsed, show one icon with a tooltip that
-  holds all three.
-- Fix the `bg-primary/10` uses in `Sidebar.tsx` and `NavRow` with `*-subtle` tokens (L-123). Probe the old page first,
-  then the new one.
+- **Top:**
+  - The Genesis "G" drawn on the token gradient (`grad-brand`, so it follows the tokens), with the glyph in
+    `text-primary-fg` (D23), and the wordmark "Genesis for [a] Appian".
+  - **Wire the health dot.** `AppShell` passes the dev environment and its reachability. The line has three states:
+    reachable (green dot + name), unreachable (triangle + name in danger) and none ("+ Set up a dev environment"). It
+    links to Settings → Environments.
+  - The collapsed badge uses the same shapes, so state is never shown by colour alone.
+  - `GenesisLogo` (`shared/ui/logo.tsx`) and the favicon (`index.html:9-17`) keep their indigo gradient; indigo stays
+    (D23).
+- **Footer, the Appian mark panel:**
+  - A `--primary-subtle` panel with a `grad-brand` top line and a faint tilted "a" in the right gutter (`pr-16`), so no
+    text sits on the mark.
+  - It shows the version (`web/src/version.ts`), an "Update · vX" pill when there is one (linking to the existing
+    update flow), and the Kiro line ("Kiro · <account>" or "Kiro signed out · Sign in").
+  - **Collapsed:** one button showing **only the info icon**, not the "a". Its tooltip and accessible name carry all
+    three facts, with a dot when something needs the user.
+  - Measure the muted text contrast on the panel in both themes (the 56-02 probe values: 6.87 light / 6.08 dark).
 - Persist the collapse state in local storage. Today it is lost on reload.
 
-## 4. Brand colour (D15, only if the 56-02 verdict picks Appian blue)
+## 4. Tokens (D23; indigo stays)
 
-- Change only `styles/tokens.css`: `--brand`, `--primary`, `--primary-fg` if needed, the `-subtle` variants, the dark
-  theme values and `--grad-brand*`. Use the values recorded in 56-02 As built.
-- `GenesisLogo` (`shared/ui/logo.tsx`) and the favicon (`index.html:9-17`) use hard-coded gradients. Point them at the
-  new colours.
-- Contrast: text on `--primary`, `--primary` on `--bg`, and focus rings must meet WCAG AA in both themes. Record the
-  ratios.
-- Probe the main pages (Home, Runs, Run Detail, Catalog, Settings, Chat) in both themes after the change (L-090).
+- No brand-colour change.
+- Add **`--primary-subtle`** to `styles/tokens.css` (10 % primary in light, 18 % in dark, as in the mockup's
+  `brand.css`) and a Tailwind colour for it. Use it to replace the `bg-primary/NN` classes that generate no CSS (L-123):
+  the Sidebar's active row, `NavRow`, `Badge tone="primary"` (`bg-primary/15`), and every other `bg-primary/NN` the dev
+  finds (L-094; list them).
+- Probe each page with those components before and after the change.
+- Glyphs on `grad-brand` use `text-primary-fg`, not white: the nav mark, the application tile and any other site the
+  dev finds. This closes the dark-mode 2.9:1 gap.
+- Dark `text-primary` on `grad-brand-soft` is 4.45:1, under 4.5. Don't put body text in that pairing on Home or in the
+  nav. List every remaining site in As built for the backlog.
 
 ## 5. Tests and gates
 
-- Vitest + jest-axe: Home with 0, 1 and 10 apps, both view modes; card fields from the 56-05 fixture (L-011); the nav
-  in all three health states and both footer states, expanded and collapsed.
+- Vitest + jest-axe:
+  - Home with 0, 1, 4 and 10 apps, both view modes, 3 per row (class test).
+  - Card fields and every regression status from the 56-05 fixture (L-011).
+  - The range control calls `GET /home` with each `days` value, and the KPI labels change.
+  - No "Runs over time" chart on Home.
+  - The nav in all three health states and both footer states, expanded and collapsed; the collapsed button has only
+    the info icon.
+  - Collapse persists.
 - `npm run lint && npm run typecheck && npm test`, then `npm run build` and commit `web/static/` as separate steps
   (L-089).
-- Real-browser screenshots at 1280 / 1440 / 1920 px, light and dark, attached to As built.
+- Real-browser screenshots at 1280 / 1440 / 1920 px, light and dark, against the 56-02 shots of the same surfaces,
+  attached to As built. Reuse `scripts/probes/phase56-mockups.mjs` checks where they apply: the mark inside the strip,
+  cards in the first row, footer geometry and contrast.
 
 ## As built
 
@@ -81,8 +104,8 @@ _(genesis-dev fills in.)_
 ```toml
 areas    = ["web-shell", "observability-credits"]
 adrs     = ["ADR-027", "ADR-032", "ADR-049", "ADR-055"]
-lessons  = ["L-011", "L-014", "L-015", "L-039", "L-069", "L-089", "L-090", "L-123"]
+lessons  = ["L-011", "L-014", "L-015", "L-039", "L-069", "L-089", "L-090", "L-094", "L-123"]
 docs     = ["tracker:specs/phase-56-ui-modernisation/56-01-findings.md", "tracker:specs/phase-56-ui-modernisation/56-02-mockups.md"]
-code     = ["genesis/web/src/features/applications/ApplicationsPage.tsx", "genesis/web/src/features/overview/**", "genesis/web/src/shared/layout/**", "genesis/web/src/shared/ui/logo.tsx", "genesis/web/src/shared/ui/appian-mark.tsx", "genesis/web/src/styles/**", "genesis/web/index.html"]
+code     = ["genesis/web/src/features/applications/ApplicationsPage.tsx", "genesis/web/src/features/overview/**", "genesis/web/src/shared/layout/**", "genesis/web/src/shared/ui/logo.tsx", "genesis/web/src/shared/ui/appian-mark.tsx", "genesis/web/src/styles/**"]
 upstream = ["56-02", "56-03", "56-05"]
 ```

@@ -1,8 +1,9 @@
 # 56-08 — Memory page: graph, list and inspector
 
-> **Status:** SPEC-DRAFTED 2026-11-25. Repo: genesis (`web/`). Parent: `specs/phase-56-ui-modernisation.md`. Built by
-> **genesis-dev** only after the user approves 56-02 (F5). **Before the build, the spec agent folds in the 56-02
-> verdict:** graph direction A (refined full graph) or B (focus view) (D14), plus any changes.
+> **Status:** SPEC-DRAFTED 2026-11-25; the 56-02 verdict is folded in (2026-11-26: **graph direction A**, D20). Repo:
+> genesis (`web/`). Parent: `specs/phase-56-ui-modernisation.md`. Built by **genesis-dev** after 56-03 and 56-05. The
+> approved drawing is the reference: `web/src/dev/mockups/phase56/memory-graph.tsx` (direction A) and
+> `memory-list.tsx` at genesis `94ed1174`.
 
 ## 1. Graph (`web/src/features/memory/MemoryGraph.tsx`, `graph.ts`)
 
@@ -20,11 +21,12 @@
   - Controls use shared primitives: zoom in, zoom out, reset, a focus button, and a legend that doubles as a type
     filter. Today these are inline-styled.
   - Neither theme uses raw colours (ADR-027).
-- **Direction A:** the full graph with level-of-detail. Labels hide below a zoom threshold, and neighbours are lit on
-  hover (L-034). Above a node cap (start at 300, record the final value), only the top-degree nodes show, with a notice
-  and "Show all".
-- **Direction B:** the focus view. The selected entity is centred, with 1- and 2-hop rings and a depth switch. A side
-  list of entities (searchable) moves the focus. The data is `GET /memory/graph?entity_ref=…&depth=…`, which exists.
+- **Direction A (chosen, D20):** the full graph with level-of-detail. Lay it out once (about 300 synchronous ticks, as
+  in the mockup, or a time cap for large graphs) before the first paint. Neighbours are lit on hover. Low-degree
+  entities draw as **dots below 130 % zoom**, as the 56-02 300-entity case showed (L-034). Above a node cap (start at
+  300 and record the final value), show only the top-degree nodes, with a notice and "Show all". Clicking an entity
+  still opens its list (today's behaviour), and "focus selected" centres it. The focus view (direction B) is not
+  built.
 - **Toolbar:** "Find node…" search, the "As of" `DatePicker` (56-03), and "Show invalidated".
 - **Keyboard:** nodes stay focusable buttons (Enter or Space opens the list for the entity, as today), and arrow keys
   move between neighbours.
@@ -33,8 +35,8 @@
 
 - The shared `DataTable` replaces the hand-rolled table. It has sortable Text, Type, Scope, Importance, Created and
   Updated columns, using 56-05 §5's `sort` and `order`.
-- "Load more" pages with `offset` or `cursor`, replacing the fixed `page_size` 100, and shows the count shown out of
-  the total.
+- "Load more" pages with `offset` or `cursor`, **25 at a time** as drawn, replacing the fixed `page_size` 100, and
+  shows the count shown out of the total.
 - Scope and type filters are `SegmentedControl`s (D8). Search and the bulk actions (Pin, Verify, Archive) stay, and
   the flags show as badges.
 - Set column widths from a real-browser probe (L-090).
@@ -54,8 +56,8 @@ Personal memories never appear in shared evidence.
 - Vitest + jest-axe:
   - the layout function is pure and settles within the budget
   - no per-tick render (count renders)
-  - the legend filter works
-  - focus view depth
+  - the legend filter works (with counts)
+  - dots below 130 % zoom at 300 entities
   - list sort, paging and filters against the 56-05 fixtures (L-011)
   - the inspector confirms
 - `npm run lint && npm run typecheck && npm test`, then `npm run build` and commit `web/static/` as separate steps
@@ -74,5 +76,5 @@ adrs     = ["ADR-027", "ADR-053", "ADR-054", "ADR-055"]
 lessons  = ["L-011", "L-014", "L-034", "L-066", "L-069", "L-089", "L-090", "L-123", "L-129"]
 docs     = ["tracker:specs/phase-56-ui-modernisation/56-01-findings.md", "tracker:specs/phase-56-ui-modernisation/56-02-mockups.md"]
 code     = ["genesis/web/src/features/memory/**"]
-upstream = ["56-02", "56-03", "56-05"]
+upstream = ["56-02", "56-03", "56-05", "56-06"]
 ```

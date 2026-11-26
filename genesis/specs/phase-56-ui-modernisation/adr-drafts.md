@@ -1,8 +1,7 @@
 # Phase 56 — ADR drafts
 
-> **Status:** DRAFT 2026-11-25 (genesis-spec). Both drafts are F9 (`56-01-findings.md` §4), which the user confirms at
-> the 56-02 review. genesis-dev keeps them in line with what is built. genesis-docs files them at 56-10 with
-> `genesis-ctx add adr`.
+> **Status:** CONFIRMED 2026-11-26 (D24, at the 56-02 review). genesis-dev keeps them in line with what is built.
+> genesis-docs files them at 56-10 with `genesis-ctx add adr`.
 
 ## ADR-091 — System items cannot be deleted
 
