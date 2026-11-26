@@ -1,7 +1,7 @@
 # 56-02 — Mockups: the redesigns and new controls, approved before the build
 
-> **Status:** BUILT 2026-11-26; **the user's verdict is recorded in As built** (Home A, Application page B, Memory
-> graph A; the colour, the chart and F9 still to confirm). SPEC-DRAFTED 2026-11-25. Repo: genesis (`web/src/dev/`, `web/src/shared/ui/`). Parent:
+> **Status:** DONE 2026-11-26; **the user's verdict is complete and recorded in As built** (Home A, Application page B,
+> Memory graph A; indigo stays; the full chart goes; F9 confirmed). SPEC-DRAFTED 2026-11-25. Repo: genesis (`web/src/dev/`, `web/src/shared/ui/`). Parent:
 > `specs/phase-56-ui-modernisation.md`. Built by **genesis-dev**. **Gate (D1, F5):** the user reviews `/dev/phase-56`
 > in the browser. 56-06, 56-07 and 56-08 do not start until the user approves. Each change the user asks for is
 > recorded as a decision in `56-01-findings.md` §5 and folded into the downstream sub-spec by the spec agent before that
@@ -102,9 +102,10 @@ checking the bundle commit in its own call afterwards (L-089).
 
 ## As built
 
-**Status:** built and reviewed (SHIP at re-run 1), 2026-11-26. **The user gave the per-surface verdict on 2026-11-26**
-(below), and the mockup now shows it. Still open: the primary colour (D15), whether the full chart stays (D11), and F9.
-The spec agent records the verdict in 56-01 §5 and folds it into 56-06, 56-07 and 56-08 before they start.
+**Status:** built and reviewed (SHIP at re-run 1), 2026-11-26. **The user's verdict is complete** (2026-11-26, below):
+every surface, D15 (indigo stays), D11 (the full chart goes) and F9 (confirmed). The mockup shows the verdict. The spec
+agent records it in 56-01 §5 and folds it into 56-03, 56-06, 56-07 and 56-08 before they start; the D1/F5 gate is
+passed.
 
 ### Commits (genesis, local, not pushed or tagged; base `14721760`)
 
@@ -120,6 +121,8 @@ The spec agent records the verdict in 56-01 §5 and folds it into 56-06, 56-07 a
 | `df7937a2` | web/static rebuilt for that change (72 files) |
 | `ce210ab5` | the user's verdict applied: Home A hero, the mark-panel footer collapsed to the info icon, the TimePicker's clock inside the field |
 | `4c84a84f` | web/static rebuilt for the verdict (70 files) |
+| `474ddf76` | D11: the full "Runs over time" chart removed from Home |
+| `94ed1174` | web/static rebuilt for that (69 files) |
 
 Each bundle commit was checked in its own call with `git show --stat <sha> -- web/static`, then a rebuild and, in a
 later call, `git status --short --untracked-files=all` empty (L-089). The reviewer's out-of-tree build is identical.
@@ -276,7 +279,7 @@ second row; day offsets passed in ms ("985 years ago").
 
 Folder `specs/phase-56-ui-modernisation/evidence/56-02/` (24 MB, JPEG q70, plus `result.json`, `colours.json`,
 `probe.log`, `appian-mark-compare.png`, `appian-trace.json`, `mask-diff.png`). The folder now holds the run at
-`4c84a84f`'s source: **217 entries, all clean**, Home A's hero 188 px high with its "a" whole inside it in all 28 shots. Names are
+`94ed1174`'s source: **217 entries, all clean**, Home A's hero 188 px high with its "a" whole inside it in all 28 shots. Names are
 `<name>-<width>-<theme>-<colour>.jpg`:
 
 | surface | names |
@@ -310,8 +313,8 @@ The screenshots render fixture data only.
 - **Re-run 1: SHIP.** New optional n6 (the light end stop unmeasured) left as noted above.
 - The user's changes (`193a479a`/`278ea1f2`, `181f52dd`/`df7937a2`, `ce210ab5`/`4c84a84f`) came after the SHIP and
   have not been reviewed: they touch only the mockup card and grid, the filter section, the nav footer, the Home A
-  hero, the TimePicker look and the probe. Gates at `ce210ab5`: lint 0 errors / 20 warnings, typecheck clean,
-  `npm test` 88 files / 1070 passed.
+  hero, the TimePicker look, the Home chart and the probe. Gates at `474ddf76`: lint 0 errors / 20 warnings,
+  typecheck clean, `npm test` 88 files / 1070 passed.
 
 ### Decisions / deviations
 
@@ -399,16 +402,22 @@ No ADR deviation (the reviewer agrees). Choices the spec did not fix; each is th
 Earlier requests in the same review, already in the mockup: 3 applications per row in the grid (Changes made at the
 user's request, 1) and an effect on the nav footer (2, which this verdict settles as the mark panel).
 
-**Still to confirm (not in the verdict):**
-- **D15, the primary colour:** indigo `#4f46e5` or Appian blue `#2322F0`.
-- **D11, the full "Runs over time" chart:** it stays lower on Home unless the user drops it. The verdict approves Home A
-  as drawn, chart included.
-- **F9:** the two ADR drafts (ADR-091, the ADR-027 amendment).
+**The three open points, answered 2026-11-26:**
+- **D15, the primary colour: indigo stays** (`#4f46e5`). No token change in 56-06; the Appian-blue values above stay
+  as a record only. The known indigo gap remains: dark `text-primary` on `grad-brand-soft` 4.45:1 (under 4.5), and a
+  white glyph on `grad-brand` in dark 2.90:1 (under 3:1), which the mockup avoids with `text-primary-fg`.
+- **D11, the full "Runs over time" chart: removed from Home** (in both directions, `474ddf76`). Home A keeps the runs
+  sparkline in the "At a glance" rail, and the range control now filters only the sparkline (the KPIs are all-time).
+  A test pins the chart's absence.
+- **F9: confirmed.** ADR-091 (system items cannot be deleted; the backend refuses with 409; one list in code) and the
+  ADR-027 amendment (Genesis-owned controls only, lint-guarded) are filed at the release (56-10), from `adr-drafts.md`.
 
 **For the spec agent (to fold in before each sub-spec starts):**
 - 56-06: Home direction A, with the taller hero and the whole "a" at its start; 3 applications per row; the card as
-  drawn (only 56-05 §4's fields); the nav top as drawn; the nav footer as the Appian mark panel, collapsed to the info
-  icon. If Appian blue is picked: the D15 values in "Primary colour" above.
+  drawn (only 56-05 §4's fields); no full "Runs over time" chart (the sparkline stays in the rail, and whatever renders
+  only on Home for the chart, `TrendSection` in `OverviewSection`, leaves Home); the nav top as drawn; the nav footer
+  as the Appian mark panel, collapsed to the info icon. Indigo stays: no brand-token change. The proposed
+  `--primary-subtle` (Decisions 3) is still worth adopting to fix the `bg-primary/NN` uses.
 - 56-07: direction B (one-row header with 4 stats; group tabs with counts; a sub-tab row, hidden for a one-tab group;
   Business Map stays the default).
 - 56-08: direction A (settle-once layout, chips, arrows, hover labels, legend filter, the dot level of detail for large
