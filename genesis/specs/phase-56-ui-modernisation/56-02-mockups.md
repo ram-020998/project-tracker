@@ -114,6 +114,8 @@ checking the bundle commit in its own call afterwards (L-089).
 | `d31bd505` | web/static rebuilt after round 1 (70 files) |
 | `193a479a` | the user's change: 3 applications per row; the card reworked for narrow columns; two new probe checks; the filter section corrected |
 | `278ea1f2` | web/static rebuilt for that change (70 files) |
+| `181f52dd` | the user's change: four nav footer looks with an effect; a footer geometry check and footer contrast in the probe |
+| `df7937a2` | web/static rebuilt for that change (72 files) |
 
 Each bundle commit was checked in its own call with `git show --stat <sha> -- web/static`, then a rebuild and, in a
 later call, `git status --short --untracked-files=all` empty (L-089). The reviewer's out-of-tree build is identical.
@@ -152,8 +154,14 @@ later call, `git status --short --untracked-files=all` empty (L-089). The review
    hard-codes indigo), "Genesis for [a] Appian", the dev environment line linking to Settings → Environments
    (reachable: green dot + name; unreachable: triangle + name in danger; none: "+ Set up a dev environment"; the
    collapsed badge has the same shapes). Footer: version, "Update · v0.85.0" pill, "Kiro · <email>" or "Kiro signed
-   out · Sign in"; collapsed to one ⓘ button whose tooltip and name carry the same facts, with a dot when something
-   needs you. Every state is drawn at once, expanded and collapsed.
+   out · Sign in"; collapsed to one button whose tooltip and name carry the same facts, with a dot when something
+   needs you. Every state is drawn at once, expanded and collapsed. **The footer has four looks to pick from** (the
+   user's request, below): **Appian icon** (default; the white "a" on `grad-brand` in a rounded tile, like the logo,
+   with a slow diagonal sheen; the collapsed button is the tile), **Appian mark panel** (a `--primary-subtle` panel
+   with a `grad-brand` top line and a faint tilted "a" floating at its right edge, beside the text), **Glow** (soft
+   primary and secondary light drifting above the footer, into the empty nav, with a thin gradient line on the
+   footer's edge) and **Quiet** (no effect). A "Footer look" picker drives the sidebar, and a frame shows all four side
+   by side.
 5. **Application page A:** a grouped rail (Understand · Build · Quality · Operate) inside the page, the header with
    name, badges, Refresh, Full sync, Untrack. 9 tabs (today's `?tab=` ids, tested) and 15 (six "future" tabs).
    Opens on Business Map.
@@ -263,7 +271,8 @@ inline calendar overflowing a 1280 px column; the hour list not opening on its v
 second row; day offsets passed in ms ("985 years ago").
 
 Folder `specs/phase-56-ui-modernisation/evidence/56-02/` (24 MB, JPEG q70, plus `result.json`, `colours.json`,
-`probe.log`, `appian-mark-compare.png`, `appian-trace.json`, `mask-diff.png`). Names are
+`probe.log`, `appian-mark-compare.png`, `appian-trace.json`, `mask-diff.png`). The folder now holds the run at
+`df7937a2`'s source: **217 entries, all clean**. Names are
 `<name>-<width>-<theme>-<colour>.jpg`:
 
 | surface | names |
@@ -271,7 +280,7 @@ Folder `specs/phase-56-ui-modernisation/evidence/56-02/` (24 MB, JPEG q70, plus 
 | 1 Home A | `home-a` (10 apps, grid); at 1440: `home-a-1app`, `-4apps`, `-empty`, `-list` |
 | 2 Home B | `home-b`; at 1440: `home-b-1app`, `-4apps`, `-empty`, `-list` |
 | 3 Card | `app-card`; at 1440: `portal-uuid-tooltip` |
-| 4 Nav | `nav-brand` (reachable, update, signed in, plus every state drawn); at 1440: `nav-brand-unreachable-signed-out`, `nav-brand-no-dev-env` |
+| 4 Nav | `nav-brand` (reachable, update, signed in, the Appian icon footer, all four looks side by side, every state); at 1440: `nav-brand-unreachable-signed-out`, `nav-brand-no-dev-env`, `nav-brand-footer-mark`, `nav-brand-footer-glow`, `nav-brand-footer-quiet` |
 | 5 App page A | `app-page-a` (15 tabs); at 1440: `app-page-a-9tabs` |
 | 6 App page B | `app-page-b` (three, one and four sub-tabs) |
 | 7 Graph A | `memory-graph-a` (40); at 1440: `memory-graph-a-300`, `memory-graph-a-edge-hover`, `portal-asof-datepicker` |
@@ -295,9 +304,9 @@ The screenshots render fixture data only.
   collapsed health by colour only; n1–n5.
 - Fixed in `62d29429` / `d31bd505`.
 - **Re-run 1: SHIP.** New optional n6 (the light end stop unmeasured) left as noted above.
-- The user's 3-per-row change (`193a479a`/`278ea1f2`) came after the SHIP and has not been reviewed: it touches only
-  the mockup card and grid, the filter section and the probe. Gates at `193a479a`: lint 0 errors / 20 warnings,
-  typecheck clean, `npm test` 88 files / 1070 passed.
+- The user's two changes (`193a479a`/`278ea1f2`, `181f52dd`/`df7937a2`) came after the SHIP and have not been
+  reviewed: they touch only the mockup card and grid, the filter section, the nav footer and the probe. Gates at
+  `181f52dd`: lint 0 errors / 20 warnings, typecheck clean, `npm test` 88 files / 1070 passed.
 
 ### Decisions / deviations
 
@@ -359,6 +368,15 @@ No ADR deviation (the reviewer agrees). Choices the spec did not fix; each is th
    3-column grid at every width (`grid-cols-3`; a class test pins it, the probe measures it). At a 1280 px window Home
    A's cards are about 200 px wide, so the card was reworked to hold there (above). For the spec agent: record this as a
    decision in 56-01 §5 and fold it into 56-06.
+
+2. 2026-11-26: "Add some effect to the bottom part of the left navigation pane. Use the Appian icon gradient or add
+   something different there." Four looks, picked in the mockup (surface 4): Appian icon (the default), Appian mark
+   panel, Glow, Quiet. No text sits on an effect: the mark stays in the panel's right gutter (`pr-16`) and the glow
+   ends at the footer's top edge; the probe checks that geometry on every shot and measures the footer text on its
+   own backdrop (`colours.json`): muted text on the mark panel 6.87 / 6.66 light, 6.08 / 6.02 dark (indigo / Appian);
+   on the plain footer 7.98 / 7.99; on the icon card 7.05 / 7.38. The sheen is white at 38 % over the gradient
+   (`brand.css`, like the shipped `bg-white/10` on gradients) and stops under reduced motion. The tile's "a" uses
+   `text-primary-fg` (Decisions 4). For the spec agent: record the user's pick as a decision and fold it into 56-06.
 
 ### The user's verdict per surface
 

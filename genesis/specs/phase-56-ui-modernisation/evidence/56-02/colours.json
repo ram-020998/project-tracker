@@ -3,6 +3,7 @@
   "grad_soft_start": "color(srgb 0.309804 0.27451 0.898039 / 0.14)",
   "grad_start": "color(srgb 0.223059 0.197647 0.646588)",
   "primary": "rgb(79, 70, 229)",
+  "fg_muted": "rgb(72, 80, 106)",
   "primary_fg": "rgb(255, 255, 255)",
   "primary_subtle": "color(srgb 0.309804 0.27451 0.898039 / 0.1)",
   "bg": "rgb(244, 246, 250)",
@@ -18,13 +19,18 @@
    "primary_on_grad_brand_soft": 5.09,
    "white_on_grad_brand_mid": 6.29,
    "white_on_grad_brand_start": 9.64,
-   "primary_fg_on_grad_brand_start": 9.64
+   "primary_fg_on_grad_brand_start": 9.64,
+   "footer_mark_fg_muted": 6.87,
+   "footer_plain_fg_muted": 7.98,
+   "footer_plain_primary": 6.29,
+   "footer_icon_fg_muted": 7.05
   }
  },
  "light-appian": {
   "grad_soft_start": "color(srgb 0.137255 0.133333 0.941176 / 0.14)",
   "grad_start": "color(srgb 0.0988235 0.096 0.677647)",
   "primary": "rgb(35, 34, 240)",
+  "fg_muted": "rgb(72, 80, 106)",
   "primary_fg": "rgb(255, 255, 255)",
   "primary_subtle": "color(srgb 0.137255 0.133333 0.941176 / 0.1)",
   "bg": "rgb(244, 246, 250)",
@@ -40,13 +46,18 @@
    "primary_on_grad_brand_soft": 6.36,
    "white_on_grad_brand_mid": 8.21,
    "white_on_grad_brand_start": 11.81,
-   "primary_fg_on_grad_brand_start": 11.81
+   "primary_fg_on_grad_brand_start": 11.81,
+   "footer_mark_fg_muted": 6.66,
+   "footer_plain_fg_muted": 7.98,
+   "footer_plain_primary": 8.21,
+   "footer_icon_fg_muted": 7.05
   }
  },
  "dark-indigo": {
   "grad_soft_start": "color(srgb 0.572078 0.550196 0.936784 / 0.22)",
   "grad_start": "color(srgb 0.446221 0.429153 0.730692)",
   "primary": "color(srgb 0.572078 0.550196 0.936784)",
+  "fg_muted": "rgb(162, 172, 190)",
   "primary_fg": "rgb(11, 13, 18)",
   "primary_subtle": "color(srgb 0.572078 0.550196 0.936784 / 0.18)",
   "bg": "rgb(11, 13, 18)",
@@ -62,13 +73,18 @@
    "primary_on_grad_brand_soft": 4.45,
    "white_on_grad_brand_mid": 2.9,
    "white_on_grad_brand_start": 4.54,
-   "primary_fg_on_grad_brand_start": 4.29
+   "primary_fg_on_grad_brand_start": 4.29,
+   "footer_mark_fg_muted": 6.08,
+   "footer_plain_fg_muted": 7.99,
+   "footer_plain_primary": 6.29,
+   "footer_icon_fg_muted": 7.38
   }
  },
  "dark-appian": {
   "grad_soft_start": "color(srgb 0.568627 0.566667 0.970588 / 0.22)",
   "grad_start": "color(srgb 0.443529 0.442 0.757059)",
   "primary": "color(srgb 0.568627 0.566667 0.970588)",
+  "fg_muted": "rgb(162, 172, 190)",
   "primary_fg": "rgb(11, 13, 18)",
   "primary_subtle": "color(srgb 0.568627 0.566667 0.970588 / 0.18)",
   "bg": "rgb(11, 13, 18)",
@@ -84,7 +100,11 @@
    "primary_on_grad_brand_soft": 4.6,
    "white_on_grad_brand_mid": 2.77,
    "white_on_grad_brand_start": 4.35,
-   "primary_fg_on_grad_brand_start": 4.46
+   "primary_fg_on_grad_brand_start": 4.46,
+   "footer_mark_fg_muted": 6.02,
+   "footer_plain_fg_muted": 7.99,
+   "footer_plain_primary": 6.59,
+   "footer_icon_fg_muted": 7.38
   }
  }
 }
