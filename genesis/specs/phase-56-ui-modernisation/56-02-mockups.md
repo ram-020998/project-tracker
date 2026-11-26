@@ -112,6 +112,8 @@ checking the bundle commit in its own call afterwards (L-089).
 | `4ee98c6d` | web/static rebuilt (73 files; the new lazy chunk `Phase56Mockups-*.js` + `.css`) |
 | `62d29429` | review round 1 fixes (M1, M2, m1–m6, n1, n2, n5) |
 | `d31bd505` | web/static rebuilt after round 1 (70 files) |
+| `193a479a` | the user's change: 3 applications per row; the card reworked for narrow columns; two new probe checks; the filter section corrected |
+| `278ea1f2` | web/static rebuilt for that change (70 files) |
 
 Each bundle commit was checked in its own call with `git show --stat <sha> -- web/static`, then a rebuild and, in a
 later call, `git status --short --untracked-files=all` empty (L-089). The reviewer's out-of-tree build is identical.
@@ -135,13 +137,15 @@ later call, `git status --short --untracked-files=all` empty (L-089). The review
 1. **Home A:** a short hero strip (greeting, "N applications · M need attention", Add application, the faint
    −12° `AppianMark` clipped at the strip's edge, `text-primary` at 9 % / 16 % opacity on `grad-brand-soft`); cards
    in the left column with a grid/list switch; an "At a glance" rail (range, 4 KPI tiles, a 14-day sparkline); the
-   full "Runs over time" chart below. 1 / 4 / 10 apps and empty. Cards per row: 2 at 1280, **3 at 1440**, 4 at 1920.
+   full "Runs over time" chart below. 1 / 4 / 10 apps and empty. **3 cards per row at every width** (the user's change;
+   about 200 px wide at a 1280 px window).
 2. **Home B:** a hero with the greeting and the "a" on the left and the 4 KPIs as 2×2 chips with the range on the
-   right; cards full width (3 at 1280 and 1440, 4 at 1920); the chart below. The same counts.
+   right; cards full width, **3 per row**; the chart below. The same counts.
    In both, the range filters only the sparkline and chart: `GET /home` returns all-time KPIs and 14 trend days.
-3. **Card:** the name is the card's link (two lines, then clipped), release, the newest regression's status, open
-   features, stories in progress, "Last activity <time>", last sync status and time, the UUID in a tooltip on a copy
-   button, the KB counts on a secondary line. It draws **only the 56-05 §4 fields** (`regression {status, at}` with
+3. **Card:** the name is the card's link and has the header row to itself (two lines, then clipped); release and the
+   newest regression's status on a wrapping row; open features, stories in progress; "Last activity <time>"; the last
+   sync status and time (wrapping); the KB counts on a wrapping secondary line with the UUID copy button (UUID in its
+   tooltip) beside it. It draws **only the 56-05 §4 fields** (`regression {status, at}` with
    passed / failed / error / blocked / running, `last_activity_at`). Frames: at rest, hover, keyboard focus, last
    sync failed, the real app (regression error), regression blocked, syncing, quiet, never synced.
 4. **Nav brand areas:** the Genesis "G" on the token gradient (so it follows the colour; the shipped `GenesisLogo`
@@ -174,8 +178,11 @@ later call, `git status --short --untracked-files=all` empty (L-089). The review
     (Frequency) and end date (Policy, Advanced), and in the Memory toolbar. Drawn by hand with date-fns for the look
     only; 56-03 builds them on react-day-picker 10.0.2 (F1).
 11. **Filter style:** today's `CategoryChips` beside the `SegmentedControl` with the 6 options (All stages + the
-    `STAGE_DEFS` names). At the Activity card's width for a 1280 px window (952 px) it fits on one line; at 560 px it
-    scrolls sideways (it never wraps).
+    `STAGE_DEFS` names). At the Activity card's width for a 1280 px window (952 px) it fits on one line. At 560 px
+    **today's shared control squeezes its segments and wraps their labels** ("All / stages", "Technical / Design"); a
+    second frame shows the proposal for 56-03, the control kept on one line (`w-max`) inside a sideways scroller.
+    (The first version of this As built said it scrolls and never wraps; that was wrong, and the probe missed it,
+    see Screenshots.)
 
 ### Primary colour (D15): the values chosen
 
@@ -243,8 +250,13 @@ Pixel diff (white = both, red = PNG only, green = trace only): `evidence/56-02/m
 `node scripts/probes/phase56-mockups.mjs --out <dir> --logo <png>` starts Vite from `web/` (cwd `web/`), checks that
 the frames' `border-dashed` resolves, clicks the colour toggle and checks the `<html>` class, then shoots every section
 at 1280 / 1440 / 1920 px × light / dark × indigo / Appian blue; the variants and portals at 1440 in all four theme ×
-colour pairs. Final run at `d31bd505`'s source: **205 entries, all clean** (no page sideways scroll, no overflow, no
-wrapped badge or button, every portal in the viewport). Earlier runs found, and the source fixed: list-view regression
+colour pairs. Run at `d31bd505`'s source: 205 entries, all clean (no
+page sideways scroll, no overflow, no wrapped badge or button, every portal in the viewport). The run at `278ea1f2`'s source (after the
+user's 3-per-row change) is the one in the folder: **205 entries, all clean**, and every grid with 3 or more apps has 3
+cards in its first row at 1280, 1440 and 1920. That change added two probe checks: anything that spills out of an
+application card (unless clipped inside it), and wrapped labels in segmented tabs, which the first check skipped because
+flex items read `display: block`. The second check found the narrow Activity filter wrapping (surface 11). Earlier
+runs found, and the source fixed: list-view regression
 badges wrapping; Home A at 2 cards per row at 1440; the Home B KPIs falling under the greeting; the Update pill
 wrapping; the dev environment name cut off by "unreachable"; the end-date calendar not showing the disabled past; the
 inline calendar overflowing a 1280 px column; the hour list not opening on its value; Application page B's actions on a
@@ -283,6 +295,9 @@ The screenshots render fixture data only.
   collapsed health by colour only; n1–n5.
 - Fixed in `62d29429` / `d31bd505`.
 - **Re-run 1: SHIP.** New optional n6 (the light end stop unmeasured) left as noted above.
+- The user's 3-per-row change (`193a479a`/`278ea1f2`) came after the SHIP and has not been reviewed: it touches only
+  the mockup card and grid, the filter section and the probe. Gates at `193a479a`: lint 0 errors / 20 warnings,
+  typecheck clean, `npm test` 88 files / 1070 passed.
 
 ### Decisions / deviations
 
@@ -337,6 +352,13 @@ No ADR deviation (the reviewer agrees). Choices the spec did not fix; each is th
 - `web/src/dev/mockups/phase56/` + the lazy `/dev/phase-56` route: the Phase 56 mockups.
 - `scripts/probes/phase56-mockups.mjs` (screenshots, geometry, colour contrast, the mark comparison) and
   `scripts/probes/phase56-appian-trace.py` (the trace).
+
+### Changes made at the user's request
+
+1. 2026-11-26: "In the application grid view, just have 3 applications in a row." Both Home directions now use a fixed
+   3-column grid at every width (`grid-cols-3`; a class test pins it, the probe measures it). At a 1280 px window Home
+   A's cards are about 200 px wide, so the card was reworked to hold there (above). For the spec agent: record this as a
+   decision in 56-01 §5 and fold it into 56-06.
 
 ### The user's verdict per surface
 
