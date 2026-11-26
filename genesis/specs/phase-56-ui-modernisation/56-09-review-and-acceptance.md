@@ -1,0 +1,67 @@
+# 56-09 — Review, hardening and live acceptance
+
+> **Status:** SPEC-DRAFTED 2026-11-25. Repo: genesis. Parent: `specs/phase-56-ui-modernisation.md`. Run by
+> **genesis-review** (read-only on code) after 56-02..56-08 are BUILT. The report goes in
+> `specs/phase-56-ui-modernisation/reviews/56-09-review.md` with SHIP / NEEDS_CHANGES. genesis-dev fixes findings
+> before the release, and each fix gets a regression test. The release waits for §3 (L-111).
+
+## 1. Independent review
+
+Give file:line evidence for each point, plus `genesis-ctx check --since <phase base>`.
+
+1. **Delete protection (D5):** every delete or uninstall route refuses each system item with 409 `system_item`. No other
+   removal path exists (bulk, ⌘K, chat). `system_workflow_ids()` reads its sources and holds no copied list (L-109).
+   The UI hides Delete at every row of 56-04 §2.
+2. **Agent HTML (D7):** the new `html` preview is `sandbox=""` with no `allow-scripts`. Every raw-file route for an
+   agent-authored document has CSP `script-src 'none'` and `nosniff` (the 54-10 9b rule).
+3. **No native controls:** the ESLint guards exist and fail on their negative fixtures (L-088). A search of
+   `web/src` (outside `shared/ui` and `dev`) finds no `<select`, native date/time `<input>`, `window.confirm`, `alert(`
+   or `prompt(`. `CategoryChips` is gone.
+4. **Contracts (56-05):** fixtures come from real responses (L-011). `GET /applications` signals are computed in a fixed
+   number of queries, and the single get matches the list (L-039). Memory paging defaults keep old callers working.
+5. **Web rules:** tokens only, no `bg-*/NN` on var colours (L-123), no `Button asChild` (L-069), jest-axe on every new
+   or changed view (L-014), `react-day-picker` pinned exactly, and lazy mockup chunks (L-015).
+6. **Deep links (D9):** every old `?tab=` id and in-app link resolves.
+7. **Memory privacy (L-129):** no real memory text in fixtures, screenshots or the review report.
+8. **ADR drafts** match what was built (`adr-drafts.md`).
+
+## 2. Gates
+
+- genesis: `pytest`, `ruff`
+- web: `npm run lint && npm run typecheck && npm test`, then `npm run build` and commit `web/static/`
+- one CI run, or a run in the CI image, before the release commit (L-112)
+
+## 3. Live acceptance
+
+Use the release candidate on its own port against a copy of the user's Genesis home, made with SQLite's online backup
+(L-125). The fleet is not restarted.
+
+| # | Check | Pass |
+|---|---|---|
+| A1 | **Mockup sign-off carried through:** Home, nav brand areas, Application page and Memory match the approved 56-02 directions and the D15 colour | user confirms |
+| A2 | **Home with real data:** the user's real applications (and a copy with 10) show the D12 signals, matching each app's own pages; KPIs and the chart (if kept) match `GET /home` | as stated |
+| A3 | **Nav:** health dot correct with Dev reachable, with Dev unreachable (stop network or point at a bad URL on the copy) and with no dev env; update pill and Kiro status; collapse persists over reload | as stated |
+| A4 | **Application page:** every section reachable; old links from Features, Stories, Wiki, Testing and the ⌘K palette land on the right section | as stated |
+| A5 | **Memory:** graph on the real store settles without jank; legend filter; focus; list sort, paging and dates; delete and re-scope through Genesis dialogs; "As of" date via the picker | as stated (screenshots redacted, L-129) |
+| A6 | **Pickers:** Schedules once-date, end-date and times by mouse and by keyboard only, with min dates enforced; saved values are the same as before (compare the stored schedule) | as stated |
+| A7 | **Selects:** all 7 replaced sites work, the chat model change applies to the next turn, and the launch form's environment and enum values reach the run | as stated |
+| A8 | **Delete protection:** for each entity type a system item shows no Delete and a direct API call answers 409; a user item deletes | as stated |
+| A9 | **apwt CLI:** listed as Built-in; detail shows runtime rows; Install/Reinstall Chromium works; no separate card; Testing → Setup unchanged | as stated |
+| A10 | **HTML preview:** a real run's `.html` document renders in Run Detail → Documents and in a chat session's outputs; Raw shows source; no script runs (a test file with a `<script>` that would change the title) | as stated |
+| A11 | **Filters:** Feature Activity and every former `CategoryChips` page use `SegmentedControl` | as stated |
+| A12 | **Width and theme probe (L-090):** Home, Application page (all sections' headers), Memory list and graph, Runs grid, Catalog → Agents, Settings → CLI at 1280 / 1440 / 1920 px, light and dark, in a real browser | no overflow or clipping |
+| A13 | **Colour (D15, if changed):** contrast ratios recorded in 56-06 checked on the live pages in both themes | AA |
+
+## As built
+
+_(genesis-review / genesis-dev fill in: review rounds, fixes with commits, live rows with evidence.)_
+
+## Context manifest
+
+```toml
+areas    = ["web-shell", "api"]
+adrs     = ["ADR-006", "ADR-027", "ADR-055"]
+lessons  = ["L-011", "L-014", "L-015", "L-039", "L-069", "L-088", "L-089", "L-090", "L-094", "L-109", "L-110", "L-111", "L-112", "L-123", "L-125", "L-129"]
+docs     = ["tracker:specs/phase-56-ui-modernisation.md", "tracker:specs/phase-56-ui-modernisation/56-01-findings.md", "tracker:specs/phase-56-ui-modernisation/adr-drafts.md"]
+upstream = ["56-02", "56-03", "56-04", "56-05", "56-06", "56-07", "56-08"]
+```

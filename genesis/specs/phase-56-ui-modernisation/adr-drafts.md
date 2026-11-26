@@ -1,0 +1,30 @@
+# Phase 56 — ADR drafts
+
+> **Status:** DRAFT 2026-11-25 (genesis-spec). Both drafts are F9 (`56-01-findings.md` §4), which the user confirms at
+> the 56-02 review. genesis-dev keeps them in line with what is built. genesis-docs files them at 56-10 with
+> `genesis-ctx add adr`.
+
+## ADR-091 — System items cannot be deleted
+
+- **Status:** proposed (Phase 56).
+- **Areas:** config-secrets, distribution, workflows-library, web-shell, security.
+- **Rule (one line):** System items (curated MCP/CLI, built-in CLIs, library skills, platform-launched workflows,
+  library agents) cannot be deleted: the UI offers no Delete and the backend refuses with 409, reading one list in code.
+- **Context:** Before Phase 56 only the web hid Delete, and only for curated MCP/CLI (by `tier`). The backend accepted
+  every delete. Uninstalling `sync-application` or `memory-consolidation` silently broke a system schedule (56-01 §2.6).
+- **Decision:** (D5) "System" is one definition per entity: MCP/CLI `tier == "curated"` or `built-in`; skill
+  `source == "library"`; workflow on the platform list (system-schedule targets, `agent-prompt`, every workflow a
+  feature stage or Workbench lane launches), exposed as `system: true`; agent `source == "library"`. Every delete route
+  answers 409 `{detail, code: "system_item"}` for a system item. Library workflows not on the list stay uninstallable
+  (ADR-006).
+- **Relates to:** ADR-006, ADR-029, ADR-034, ADR-087 (system schedules are already editable but not deletable).
+
+## ADR-027 amendment — Genesis-owned controls only
+
+- **Amends:** ADR-027.
+- **Rule (one line):** Use only Genesis controls from `shared/ui` — never a native `<select>`, date/time `<input>` or
+  `window.confirm/alert/prompt`; an ESLint guard enforces it outside `shared/ui`.
+- **Context:** Native controls look different in each browser and from the rest of the app. Ten remained at the end of
+  Phase 55, plus two `window.confirm` calls (56-01 §2.4).
+- **Decision:** (D3, D4, F2) `Select`, `DatePicker` (`react-day-picker` 10.0.2, pinned), `TimePicker`, `ConfirmDialog`
+  and `SegmentedControl` (the one filter style, D8) are the controls. The guard lives in the web ESLint config.
