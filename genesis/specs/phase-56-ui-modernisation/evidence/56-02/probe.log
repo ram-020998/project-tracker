@@ -1,5 +1,5 @@
 MARK  {"path_length":960,"offset":[142.37,80.89]}
-OK    home-a-1280-light-indigo (cards in the first row: 3)
+OK    home-a-1280-light-indigo (cards in the first row: 3) (hero 188px)
 OK    home-b-1280-light-indigo (cards in the first row: 3)
 OK    app-card-1280-light-indigo
 OK    nav-brand-1280-light-indigo
@@ -10,7 +10,7 @@ OK    memory-graph-b-1280-light-indigo
 OK    memory-list-1280-light-indigo
 OK    pickers-1280-light-indigo
 OK    filter-style-1280-light-indigo
-OK    home-a-1440-light-indigo (cards in the first row: 3)
+OK    home-a-1440-light-indigo (cards in the first row: 3) (hero 188px)
 OK    home-b-1440-light-indigo (cards in the first row: 3)
 OK    app-card-1440-light-indigo
 OK    nav-brand-1440-light-indigo
@@ -21,10 +21,10 @@ OK    memory-graph-b-1440-light-indigo
 OK    memory-list-1440-light-indigo
 OK    pickers-1440-light-indigo
 OK    filter-style-1440-light-indigo
-OK    home-a-1app-1440-light-indigo (cards in the first row: 1)
-OK    home-a-4apps-1440-light-indigo (cards in the first row: 3)
-OK    home-a-empty-1440-light-indigo
-OK    home-a-list-1440-light-indigo
+OK    home-a-1app-1440-light-indigo (cards in the first row: 1) (hero 188px)
+OK    home-a-4apps-1440-light-indigo (cards in the first row: 3) (hero 188px)
+OK    home-a-empty-1440-light-indigo (hero 188px)
+OK    home-a-list-1440-light-indigo (hero 188px)
 OK    home-b-1app-1440-light-indigo (cards in the first row: 1)
 OK    home-b-4apps-1440-light-indigo (cards in the first row: 3)
 OK    home-b-empty-1440-light-indigo
@@ -34,7 +34,7 @@ OK    memory-graph-a-300-1440-light-indigo
 OK    memory-graph-b-300-1440-light-indigo
 OK    nav-brand-unreachable-signed-out-1440-light-indigo
 OK    nav-brand-no-dev-env-1440-light-indigo
-OK    nav-brand-footer-mark-1440-light-indigo
+OK    nav-brand-footer-icon-1440-light-indigo
 OK    nav-brand-footer-glow-1440-light-indigo
 OK    nav-brand-footer-quiet-1440-light-indigo
 OK    portal-datepicker-1440-light-indigo
@@ -42,7 +42,7 @@ OK    portal-timepicker-1440-light-indigo
 OK    portal-memory-delete-1440-light-indigo
 OK    portal-asof-datepicker-1440-light-indigo
 OK    memory-graph-a-edge-hover-1440-light-indigo
-OK    home-a-1920-light-indigo (cards in the first row: 3)
+OK    home-a-1920-light-indigo (cards in the first row: 3) (hero 188px)
 OK    home-b-1920-light-indigo (cards in the first row: 3)
 OK    app-card-1920-light-indigo
 OK    nav-brand-1920-light-indigo
@@ -53,7 +53,7 @@ OK    memory-graph-b-1920-light-indigo
 OK    memory-list-1920-light-indigo
 OK    pickers-1920-light-indigo
 OK    filter-style-1920-light-indigo
-OK    home-a-1280-light-appian (cards in the first row: 3)
+OK    home-a-1280-light-appian (cards in the first row: 3) (hero 188px)
 OK    home-b-1280-light-appian (cards in the first row: 3)
 OK    app-card-1280-light-appian
 OK    nav-brand-1280-light-appian
@@ -64,7 +64,7 @@ OK    memory-graph-b-1280-light-appian
 OK    memory-list-1280-light-appian
 OK    pickers-1280-light-appian
 OK    filter-style-1280-light-appian
-OK    home-a-1440-light-appian (cards in the first row: 3)
+OK    home-a-1440-light-appian (cards in the first row: 3) (hero 188px)
 OK    home-b-1440-light-appian (cards in the first row: 3)
 OK    app-card-1440-light-appian
 OK    nav-brand-1440-light-appian
@@ -75,10 +75,10 @@ OK    memory-graph-b-1440-light-appian
 OK    memory-list-1440-light-appian
 OK    pickers-1440-light-appian
 OK    filter-style-1440-light-appian
-OK    home-a-1app-1440-light-appian (cards in the first row: 1)
-OK    home-a-4apps-1440-light-appian (cards in the first row: 3)
-OK    home-a-empty-1440-light-appian
-OK    home-a-list-1440-light-appian
+OK    home-a-1app-1440-light-appian (cards in the first row: 1) (hero 188px)
+OK    home-a-4apps-1440-light-appian (cards in the first row: 3) (hero 188px)
+OK    home-a-empty-1440-light-appian (hero 188px)
+OK    home-a-list-1440-light-appian (hero 188px)
 OK    home-b-1app-1440-light-appian (cards in the first row: 1)
 OK    home-b-4apps-1440-light-appian (cards in the first row: 3)
 OK    home-b-empty-1440-light-appian
@@ -88,7 +88,7 @@ OK    memory-graph-a-300-1440-light-appian
 OK    memory-graph-b-300-1440-light-appian
 OK    nav-brand-unreachable-signed-out-1440-light-appian
 OK    nav-brand-no-dev-env-1440-light-appian
-OK    nav-brand-footer-mark-1440-light-appian
+OK    nav-brand-footer-icon-1440-light-appian
 OK    nav-brand-footer-glow-1440-light-appian
 OK    nav-brand-footer-quiet-1440-light-appian
 OK    portal-datepicker-1440-light-appian
@@ -96,7 +96,7 @@ OK    portal-timepicker-1440-light-appian
 OK    portal-memory-delete-1440-light-appian
 OK    portal-asof-datepicker-1440-light-appian
 OK    memory-graph-a-edge-hover-1440-light-appian
-OK    home-a-1920-light-appian (cards in the first row: 3)
+OK    home-a-1920-light-appian (cards in the first row: 3) (hero 188px)
 OK    home-b-1920-light-appian (cards in the first row: 3)
 OK    app-card-1920-light-appian
 OK    nav-brand-1920-light-appian
@@ -107,7 +107,7 @@ OK    memory-graph-b-1920-light-appian
 OK    memory-list-1920-light-appian
 OK    pickers-1920-light-appian
 OK    filter-style-1920-light-appian
-OK    home-a-1280-dark-indigo (cards in the first row: 3)
+OK    home-a-1280-dark-indigo (cards in the first row: 3) (hero 188px)
 OK    home-b-1280-dark-indigo (cards in the first row: 3)
 OK    app-card-1280-dark-indigo
 OK    nav-brand-1280-dark-indigo
@@ -118,7 +118,7 @@ OK    memory-graph-b-1280-dark-indigo
 OK    memory-list-1280-dark-indigo
 OK    pickers-1280-dark-indigo
 OK    filter-style-1280-dark-indigo
-OK    home-a-1440-dark-indigo (cards in the first row: 3)
+OK    home-a-1440-dark-indigo (cards in the first row: 3) (hero 188px)
 OK    home-b-1440-dark-indigo (cards in the first row: 3)
 OK    app-card-1440-dark-indigo
 OK    nav-brand-1440-dark-indigo
@@ -129,10 +129,10 @@ OK    memory-graph-b-1440-dark-indigo
 OK    memory-list-1440-dark-indigo
 OK    pickers-1440-dark-indigo
 OK    filter-style-1440-dark-indigo
-OK    home-a-1app-1440-dark-indigo (cards in the first row: 1)
-OK    home-a-4apps-1440-dark-indigo (cards in the first row: 3)
-OK    home-a-empty-1440-dark-indigo
-OK    home-a-list-1440-dark-indigo
+OK    home-a-1app-1440-dark-indigo (cards in the first row: 1) (hero 188px)
+OK    home-a-4apps-1440-dark-indigo (cards in the first row: 3) (hero 188px)
+OK    home-a-empty-1440-dark-indigo (hero 188px)
+OK    home-a-list-1440-dark-indigo (hero 188px)
 OK    home-b-1app-1440-dark-indigo (cards in the first row: 1)
 OK    home-b-4apps-1440-dark-indigo (cards in the first row: 3)
 OK    home-b-empty-1440-dark-indigo
@@ -142,7 +142,7 @@ OK    memory-graph-a-300-1440-dark-indigo
 OK    memory-graph-b-300-1440-dark-indigo
 OK    nav-brand-unreachable-signed-out-1440-dark-indigo
 OK    nav-brand-no-dev-env-1440-dark-indigo
-OK    nav-brand-footer-mark-1440-dark-indigo
+OK    nav-brand-footer-icon-1440-dark-indigo
 OK    nav-brand-footer-glow-1440-dark-indigo
 OK    nav-brand-footer-quiet-1440-dark-indigo
 OK    portal-datepicker-1440-dark-indigo
@@ -150,7 +150,7 @@ OK    portal-timepicker-1440-dark-indigo
 OK    portal-memory-delete-1440-dark-indigo
 OK    portal-asof-datepicker-1440-dark-indigo
 OK    memory-graph-a-edge-hover-1440-dark-indigo
-OK    home-a-1920-dark-indigo (cards in the first row: 3)
+OK    home-a-1920-dark-indigo (cards in the first row: 3) (hero 188px)
 OK    home-b-1920-dark-indigo (cards in the first row: 3)
 OK    app-card-1920-dark-indigo
 OK    nav-brand-1920-dark-indigo
@@ -161,7 +161,7 @@ OK    memory-graph-b-1920-dark-indigo
 OK    memory-list-1920-dark-indigo
 OK    pickers-1920-dark-indigo
 OK    filter-style-1920-dark-indigo
-OK    home-a-1280-dark-appian (cards in the first row: 3)
+OK    home-a-1280-dark-appian (cards in the first row: 3) (hero 188px)
 OK    home-b-1280-dark-appian (cards in the first row: 3)
 OK    app-card-1280-dark-appian
 OK    nav-brand-1280-dark-appian
@@ -172,7 +172,7 @@ OK    memory-graph-b-1280-dark-appian
 OK    memory-list-1280-dark-appian
 OK    pickers-1280-dark-appian
 OK    filter-style-1280-dark-appian
-OK    home-a-1440-dark-appian (cards in the first row: 3)
+OK    home-a-1440-dark-appian (cards in the first row: 3) (hero 188px)
 OK    home-b-1440-dark-appian (cards in the first row: 3)
 OK    app-card-1440-dark-appian
 OK    nav-brand-1440-dark-appian
@@ -183,10 +183,10 @@ OK    memory-graph-b-1440-dark-appian
 OK    memory-list-1440-dark-appian
 OK    pickers-1440-dark-appian
 OK    filter-style-1440-dark-appian
-OK    home-a-1app-1440-dark-appian (cards in the first row: 1)
-OK    home-a-4apps-1440-dark-appian (cards in the first row: 3)
-OK    home-a-empty-1440-dark-appian
-OK    home-a-list-1440-dark-appian
+OK    home-a-1app-1440-dark-appian (cards in the first row: 1) (hero 188px)
+OK    home-a-4apps-1440-dark-appian (cards in the first row: 3) (hero 188px)
+OK    home-a-empty-1440-dark-appian (hero 188px)
+OK    home-a-list-1440-dark-appian (hero 188px)
 OK    home-b-1app-1440-dark-appian (cards in the first row: 1)
 OK    home-b-4apps-1440-dark-appian (cards in the first row: 3)
 OK    home-b-empty-1440-dark-appian
@@ -196,7 +196,7 @@ OK    memory-graph-a-300-1440-dark-appian
 OK    memory-graph-b-300-1440-dark-appian
 OK    nav-brand-unreachable-signed-out-1440-dark-appian
 OK    nav-brand-no-dev-env-1440-dark-appian
-OK    nav-brand-footer-mark-1440-dark-appian
+OK    nav-brand-footer-icon-1440-dark-appian
 OK    nav-brand-footer-glow-1440-dark-appian
 OK    nav-brand-footer-quiet-1440-dark-appian
 OK    portal-datepicker-1440-dark-appian
@@ -204,7 +204,7 @@ OK    portal-timepicker-1440-dark-appian
 OK    portal-memory-delete-1440-dark-appian
 OK    portal-asof-datepicker-1440-dark-appian
 OK    memory-graph-a-edge-hover-1440-dark-appian
-OK    home-a-1920-dark-appian (cards in the first row: 3)
+OK    home-a-1920-dark-appian (cards in the first row: 3) (hero 188px)
 OK    home-b-1920-dark-appian (cards in the first row: 3)
 OK    app-card-1920-dark-appian
 OK    nav-brand-1920-dark-appian

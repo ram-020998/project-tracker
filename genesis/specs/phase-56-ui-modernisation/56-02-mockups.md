@@ -1,6 +1,7 @@
 # 56-02 — Mockups: the redesigns and new controls, approved before the build
 
-> **Status:** SPEC-DRAFTED 2026-11-25. Repo: genesis (`web/src/dev/`, `web/src/shared/ui/`). Parent:
+> **Status:** BUILT 2026-11-26; **the user's verdict is recorded in As built** (Home A, Application page B, Memory
+> graph A; the colour, the chart and F9 still to confirm). SPEC-DRAFTED 2026-11-25. Repo: genesis (`web/src/dev/`, `web/src/shared/ui/`). Parent:
 > `specs/phase-56-ui-modernisation.md`. Built by **genesis-dev**. **Gate (D1, F5):** the user reviews `/dev/phase-56`
 > in the browser. 56-06, 56-07 and 56-08 do not start until the user approves. Each change the user asks for is
 > recorded as a decision in `56-01-findings.md` §5 and folded into the downstream sub-spec by the spec agent before that
@@ -101,8 +102,9 @@ checking the bundle commit in its own call afterwards (L-089).
 
 ## As built
 
-**Status:** built and reviewed (SHIP at re-run 1), 2026-11-26. **The user's live review of `/dev/phase-56` is open**
-(the D1/F5 gate, and F9). 56-06, 56-07 and 56-08 wait for it.
+**Status:** built and reviewed (SHIP at re-run 1), 2026-11-26. **The user gave the per-surface verdict on 2026-11-26**
+(below), and the mockup now shows it. Still open: the primary colour (D15), whether the full chart stays (D11), and F9.
+The spec agent records the verdict in 56-01 §5 and folds it into 56-06, 56-07 and 56-08 before they start.
 
 ### Commits (genesis, local, not pushed or tagged; base `14721760`)
 
@@ -116,6 +118,8 @@ checking the bundle commit in its own call afterwards (L-089).
 | `278ea1f2` | web/static rebuilt for that change (70 files) |
 | `181f52dd` | the user's change: four nav footer looks with an effect; a footer geometry check and footer contrast in the probe |
 | `df7937a2` | web/static rebuilt for that change (72 files) |
+| `ce210ab5` | the user's verdict applied: Home A hero, the mark-panel footer collapsed to the info icon, the TimePicker's clock inside the field |
+| `4c84a84f` | web/static rebuilt for the verdict (70 files) |
 
 Each bundle commit was checked in its own call with `git show --stat <sha> -- web/static`, then a rebuild and, in a
 later call, `git status --short --untracked-files=all` empty (L-089). The reviewer's out-of-tree build is identical.
@@ -272,7 +276,7 @@ second row; day offsets passed in ms ("985 years ago").
 
 Folder `specs/phase-56-ui-modernisation/evidence/56-02/` (24 MB, JPEG q70, plus `result.json`, `colours.json`,
 `probe.log`, `appian-mark-compare.png`, `appian-trace.json`, `mask-diff.png`). The folder now holds the run at
-`df7937a2`'s source: **217 entries, all clean**. Names are
+`4c84a84f`'s source: **217 entries, all clean**, Home A's hero 188 px high with its "a" whole inside it in all 28 shots. Names are
 `<name>-<width>-<theme>-<colour>.jpg`:
 
 | surface | names |
@@ -280,7 +284,7 @@ Folder `specs/phase-56-ui-modernisation/evidence/56-02/` (24 MB, JPEG q70, plus 
 | 1 Home A | `home-a` (10 apps, grid); at 1440: `home-a-1app`, `-4apps`, `-empty`, `-list` |
 | 2 Home B | `home-b`; at 1440: `home-b-1app`, `-4apps`, `-empty`, `-list` |
 | 3 Card | `app-card`; at 1440: `portal-uuid-tooltip` |
-| 4 Nav | `nav-brand` (reachable, update, signed in, the Appian icon footer, all four looks side by side, every state); at 1440: `nav-brand-unreachable-signed-out`, `nav-brand-no-dev-env`, `nav-brand-footer-mark`, `nav-brand-footer-glow`, `nav-brand-footer-quiet` |
+| 4 Nav | `nav-brand` (reachable, update, signed in, the Appian icon footer, all four looks side by side, every state); at 1440: `nav-brand-unreachable-signed-out`, `nav-brand-no-dev-env`, `nav-brand-footer-icon`, `nav-brand-footer-glow`, `nav-brand-footer-quiet` (`nav-brand` itself now shows the chosen mark panel) |
 | 5 App page A | `app-page-a` (15 tabs); at 1440: `app-page-a-9tabs` |
 | 6 App page B | `app-page-b` (three, one and four sub-tabs) |
 | 7 Graph A | `memory-graph-a` (40); at 1440: `memory-graph-a-300`, `memory-graph-a-edge-hover`, `portal-asof-datepicker` |
@@ -304,9 +308,10 @@ The screenshots render fixture data only.
   collapsed health by colour only; n1–n5.
 - Fixed in `62d29429` / `d31bd505`.
 - **Re-run 1: SHIP.** New optional n6 (the light end stop unmeasured) left as noted above.
-- The user's two changes (`193a479a`/`278ea1f2`, `181f52dd`/`df7937a2`) came after the SHIP and have not been
-  reviewed: they touch only the mockup card and grid, the filter section, the nav footer and the probe. Gates at
-  `181f52dd`: lint 0 errors / 20 warnings, typecheck clean, `npm test` 88 files / 1070 passed.
+- The user's changes (`193a479a`/`278ea1f2`, `181f52dd`/`df7937a2`, `ce210ab5`/`4c84a84f`) came after the SHIP and
+  have not been reviewed: they touch only the mockup card and grid, the filter section, the nav footer, the Home A
+  hero, the TimePicker look and the probe. Gates at `ce210ab5`: lint 0 errors / 20 warnings, typecheck clean,
+  `npm test` 88 files / 1070 passed.
 
 ### Decisions / deviations
 
@@ -378,10 +383,38 @@ No ADR deviation (the reviewer agrees). Choices the spec did not fix; each is th
    (`brand.css`, like the shipped `bg-white/10` on gradients) and stops under reduced motion. The tile's "a" uses
    `text-primary-fg` (Decisions 4). For the spec agent: record the user's pick as a decision and fold it into 56-06.
 
-### The user's verdict per surface
+### The user's verdict per surface (2026-11-26)
 
-_(left for the user: for Home, the Application page and the Memory graph, direction A or B; the primary colour (D15);
-whether the full chart stays (D11); changes to make; F9.)_
+| # | surface | verdict | changes asked for | applied in the mockup (`ce210ab5`) |
+|---|---|---|---|---|
+| 1–2 | Home | **Direction A** | (a) a slightly taller hero banner; (b) move the Appian "a" to the start and keep the whole icon visible behind the text | the strip is `min-h-[188px]` with `py-8` (it was about 130 px); the "a" (140 px, −12°) sits at the start (`left-5`, centred), whole inside the strip, behind the greeting; the probe checks its rotated box lies inside the strip in every shot |
+| 3 | Application card | **Approved** as drawn | none | — |
+| 4 | Navigation brand areas | **The Appian mark panel** footer | collapsed, show only the info icon, not the Appian icon | the mark panel is the default look; collapsed, its button shows only the info icon (tested: one svg, not the "a") |
+| 5–6 | Application page | **Direction B** (compact header + group tabs + sub-tabs) | none | — |
+| 7–8 | Memory graph | **Direction A** (the refined full graph) | none | — |
+| 9 | Memory list and inspector | **Approved** | none | — |
+| 10 | DatePicker / TimePicker | **Approved**, one change | the TimePicker's clock icon goes inside the field, as on the DatePicker | the clock is inside the field's border at its right edge (tested) |
+| 11 | Filter style | **Approved** | none | — |
+
+Earlier requests in the same review, already in the mockup: 3 applications per row in the grid (Changes made at the
+user's request, 1) and an effect on the nav footer (2, which this verdict settles as the mark panel).
+
+**Still to confirm (not in the verdict):**
+- **D15, the primary colour:** indigo `#4f46e5` or Appian blue `#2322F0`.
+- **D11, the full "Runs over time" chart:** it stays lower on Home unless the user drops it. The verdict approves Home A
+  as drawn, chart included.
+- **F9:** the two ADR drafts (ADR-091, the ADR-027 amendment).
+
+**For the spec agent (to fold in before each sub-spec starts):**
+- 56-06: Home direction A, with the taller hero and the whole "a" at its start; 3 applications per row; the card as
+  drawn (only 56-05 §4's fields); the nav top as drawn; the nav footer as the Appian mark panel, collapsed to the info
+  icon. If Appian blue is picked: the D15 values in "Primary colour" above.
+- 56-07: direction B (one-row header with 4 stats; group tabs with counts; a sub-tab row, hidden for a one-tab group;
+  Business Map stays the default).
+- 56-08: direction A (settle-once layout, chips, arrows, hover labels, legend filter, the dot level of detail for large
+  graphs); the list and inspector as drawn.
+- 56-03: the TimePicker with its clock inside the field; and the SegmentedControl should keep one line and scroll in a
+  narrow container (surface 11).
 
 ## Context manifest
 

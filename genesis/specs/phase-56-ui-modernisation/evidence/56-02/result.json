@@ -12,6 +12,7 @@
   "html_class": "theme-light p56-brand-indigo",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 3
  },
  "home-b-1280-light-indigo": {
@@ -91,6 +92,7 @@
   "html_class": "theme-light p56-brand-indigo",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 3
  },
  "home-b-1440-light-indigo": {
@@ -170,6 +172,7 @@
   "html_class": "theme-light p56-brand-indigo",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 1
  },
  "home-a-4apps-1440-light-indigo": {
@@ -178,6 +181,7 @@
   "html_class": "theme-light p56-brand-indigo",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 3
  },
  "home-a-empty-1440-light-indigo": {
@@ -185,14 +189,16 @@
   "tailwind_ok": true,
   "html_class": "theme-light p56-brand-indigo",
   "overflow": [],
-  "clipped_text": []
+  "clipped_text": [],
+  "hero_height": 188
  },
  "home-a-list-1440-light-indigo": {
   "page_hscroll": false,
   "tailwind_ok": true,
   "html_class": "theme-light p56-brand-indigo",
   "overflow": [],
-  "clipped_text": []
+  "clipped_text": [],
+  "hero_height": 188
  },
  "home-b-1app-1440-light-indigo": {
   "page_hscroll": false,
@@ -259,7 +265,7 @@
   "overflow": [],
   "clipped_text": []
  },
- "nav-brand-footer-mark-1440-light-indigo": {
+ "nav-brand-footer-icon-1440-light-indigo": {
   "page_hscroll": false,
   "tailwind_ok": true,
   "html_class": "theme-light p56-brand-indigo",
@@ -302,8 +308,8 @@
   "html_class": "theme-light p56-brand-indigo",
   "portal_in_viewport": true,
   "portal_box": [
-   137,
-   648,
+   115,
+   649,
    162,
    266
   ]
@@ -349,6 +355,7 @@
   "html_class": "theme-light p56-brand-indigo",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 3
  },
  "home-b-1920-light-indigo": {
@@ -428,6 +435,7 @@
   "html_class": "theme-light p56-brand-appian",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 3
  },
  "home-b-1280-light-appian": {
@@ -507,6 +515,7 @@
   "html_class": "theme-light p56-brand-appian",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 3
  },
  "home-b-1440-light-appian": {
@@ -586,6 +595,7 @@
   "html_class": "theme-light p56-brand-appian",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 1
  },
  "home-a-4apps-1440-light-appian": {
@@ -594,6 +604,7 @@
   "html_class": "theme-light p56-brand-appian",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 3
  },
  "home-a-empty-1440-light-appian": {
@@ -601,14 +612,16 @@
   "tailwind_ok": true,
   "html_class": "theme-light p56-brand-appian",
   "overflow": [],
-  "clipped_text": []
+  "clipped_text": [],
+  "hero_height": 188
  },
  "home-a-list-1440-light-appian": {
   "page_hscroll": false,
   "tailwind_ok": true,
   "html_class": "theme-light p56-brand-appian",
   "overflow": [],
-  "clipped_text": []
+  "clipped_text": [],
+  "hero_height": 188
  },
  "home-b-1app-1440-light-appian": {
   "page_hscroll": false,
@@ -675,7 +688,7 @@
   "overflow": [],
   "clipped_text": []
  },
- "nav-brand-footer-mark-1440-light-appian": {
+ "nav-brand-footer-icon-1440-light-appian": {
   "page_hscroll": false,
   "tailwind_ok": true,
   "html_class": "theme-light p56-brand-appian",
@@ -718,8 +731,8 @@
   "html_class": "theme-light p56-brand-appian",
   "portal_in_viewport": true,
   "portal_box": [
-   137,
-   648,
+   115,
+   649,
    162,
    266
   ]
@@ -765,6 +778,7 @@
   "html_class": "theme-light p56-brand-appian",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 3
  },
  "home-b-1920-light-appian": {
@@ -844,6 +858,7 @@
   "html_class": "theme-dark p56-brand-indigo",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 3
  },
  "home-b-1280-dark-indigo": {
@@ -923,6 +938,7 @@
   "html_class": "theme-dark p56-brand-indigo",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 3
  },
  "home-b-1440-dark-indigo": {
@@ -1002,6 +1018,7 @@
   "html_class": "theme-dark p56-brand-indigo",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 1
  },
  "home-a-4apps-1440-dark-indigo": {
@@ -1010,6 +1027,7 @@
   "html_class": "theme-dark p56-brand-indigo",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 3
  },
  "home-a-empty-1440-dark-indigo": {
@@ -1017,14 +1035,16 @@
   "tailwind_ok": true,
   "html_class": "theme-dark p56-brand-indigo",
   "overflow": [],
-  "clipped_text": []
+  "clipped_text": [],
+  "hero_height": 188
  },
  "home-a-list-1440-dark-indigo": {
   "page_hscroll": false,
   "tailwind_ok": true,
   "html_class": "theme-dark p56-brand-indigo",
   "overflow": [],
-  "clipped_text": []
+  "clipped_text": [],
+  "hero_height": 188
  },
  "home-b-1app-1440-dark-indigo": {
   "page_hscroll": false,
@@ -1091,7 +1111,7 @@
   "overflow": [],
   "clipped_text": []
  },
- "nav-brand-footer-mark-1440-dark-indigo": {
+ "nav-brand-footer-icon-1440-dark-indigo": {
   "page_hscroll": false,
   "tailwind_ok": true,
   "html_class": "theme-dark p56-brand-indigo",
@@ -1134,8 +1154,8 @@
   "html_class": "theme-dark p56-brand-indigo",
   "portal_in_viewport": true,
   "portal_box": [
-   137,
-   648,
+   115,
+   649,
    162,
    266
   ]
@@ -1181,6 +1201,7 @@
   "html_class": "theme-dark p56-brand-indigo",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 3
  },
  "home-b-1920-dark-indigo": {
@@ -1260,6 +1281,7 @@
   "html_class": "theme-dark p56-brand-appian",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 3
  },
  "home-b-1280-dark-appian": {
@@ -1339,6 +1361,7 @@
   "html_class": "theme-dark p56-brand-appian",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 3
  },
  "home-b-1440-dark-appian": {
@@ -1418,6 +1441,7 @@
   "html_class": "theme-dark p56-brand-appian",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 1
  },
  "home-a-4apps-1440-dark-appian": {
@@ -1426,6 +1450,7 @@
   "html_class": "theme-dark p56-brand-appian",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 3
  },
  "home-a-empty-1440-dark-appian": {
@@ -1433,14 +1458,16 @@
   "tailwind_ok": true,
   "html_class": "theme-dark p56-brand-appian",
   "overflow": [],
-  "clipped_text": []
+  "clipped_text": [],
+  "hero_height": 188
  },
  "home-a-list-1440-dark-appian": {
   "page_hscroll": false,
   "tailwind_ok": true,
   "html_class": "theme-dark p56-brand-appian",
   "overflow": [],
-  "clipped_text": []
+  "clipped_text": [],
+  "hero_height": 188
  },
  "home-b-1app-1440-dark-appian": {
   "page_hscroll": false,
@@ -1507,7 +1534,7 @@
   "overflow": [],
   "clipped_text": []
  },
- "nav-brand-footer-mark-1440-dark-appian": {
+ "nav-brand-footer-icon-1440-dark-appian": {
   "page_hscroll": false,
   "tailwind_ok": true,
   "html_class": "theme-dark p56-brand-appian",
@@ -1550,8 +1577,8 @@
   "html_class": "theme-dark p56-brand-appian",
   "portal_in_viewport": true,
   "portal_box": [
-   137,
-   648,
+   115,
+   649,
    162,
    266
   ]
@@ -1597,6 +1624,7 @@
   "html_class": "theme-dark p56-brand-appian",
   "overflow": [],
   "clipped_text": [],
+  "hero_height": 188,
   "cards_first_row": 3
  },
  "home-b-1920-dark-appian": {
