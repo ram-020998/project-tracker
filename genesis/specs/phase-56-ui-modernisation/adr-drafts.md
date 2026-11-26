@@ -11,11 +11,14 @@
   library agents) cannot be deleted: the UI offers no Delete and the backend refuses with 409, reading one list in code.
 - **Context:** Before Phase 56 only the web hid Delete, and only for curated MCP/CLI (by `tier`). The backend accepted
   every delete. Uninstalling `sync-application` or `memory-consolidation` silently broke a system schedule (56-01 §2.6).
-- **Decision:** (D5) "System" is one definition per entity: MCP/CLI `tier == "curated"` or `built-in`; skill
-  `source == "library"`; workflow on the platform list (system-schedule targets, `agent-prompt`, every workflow a
-  feature stage or Workbench lane launches), exposed as `system: true`; agent `source == "library"`. Every delete route
-  answers 409 `{detail, code: "system_item"}` for a system item. Library workflows not on the list stay uninstallable
-  (ADR-006).
+- **Decision:** (D5) "System" is one definition per entity: MCP/CLI `tier == "curated"` (a curated name with no custom
+  entry) or `built-in` (`apwt`, synthesized, its name reserved: a custom CLI named `apwt` answers 409
+  `name_reserved`); skill `source == "library"`; workflow on the platform list (`genesis/dist/system_items.py`
+  `system_workflow_ids()`: system-schedule targets, `agent-prompt`, every workflow a feature stage or Workbench lane
+  launches, and the Testing and Business Map workflows the platform starts; a source-scan test fails when a launch is
+  missing), exposed as `system: true`; agent `source == "library"`. Every delete route answers 409 `{detail, code:
+  "system_item"}` for a system item. Library workflows not on the list stay uninstallable (ADR-006). Deleting a custom
+  override of a curated MCP/CLI name stays allowed (it reverts to curated).
 - **Relates to:** ADR-006, ADR-029, ADR-034, ADR-087 (system schedules are already editable but not deletable).
 
 ## ADR-027 amendment — Genesis-owned controls only
