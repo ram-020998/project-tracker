@@ -1,0 +1,1410 @@
+{
+ "memory-graph-40@1280/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 5.87,
+   "status_line": 5.87,
+   "chip_text": 17.88,
+   "icon_application": 3.74,
+   "icon_feature": 5.7,
+   "icon_record-type": 5.02,
+   "icon_concept": 4.7,
+   "icon_default": 4.76,
+   "edge_on_canvas": 1.4
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1032,
+   726
+  ],
+  "scale": 0.829,
+  "label_px": 9.1,
+  "dot_px": 7.5,
+  "nodes": 40,
+  "chips": 40,
+  "dots": 0,
+  "zoom": "100%",
+  "chip_overlaps": 0,
+  "outside_canvas": 0,
+  "legend_rows": 1,
+  "label_px_readable_from": 9.1
+ },
+ "memory-graph-300@1280/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 5.87,
+   "status_line": 5.87,
+   "chip_text": 17.88,
+   "icon_application": 3.74,
+   "icon_feature": 5.7,
+   "icon_record-type": 5.02,
+   "icon_concept": 4.7,
+   "icon_default": 4.76,
+   "edge_on_canvas": 1.4
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1032,
+   726
+  ],
+  "scale": 0.722,
+  "label_px": 7.9,
+  "dot_px": 6.5,
+  "nodes": 300,
+  "chips": 127,
+  "dots": 173,
+  "zoom": "100%",
+  "chip_overlaps": 151,
+  "outside_canvas": 0,
+  "legend_rows": 1,
+  "label_px_readable_from": 10.3
+ },
+ "memory-list@1280/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {},
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "table": {
+   "width": 732,
+   "wrapper": 634,
+   "hscroll": true
+  },
+  "cols": {
+   "check": {
+    "width": 40,
+    "content": 16,
+    "header_min": 0
+   },
+   "text": {
+    "width": 184,
+    "content": 160,
+    "header_min": 43
+   },
+   "type": {
+    "width": 100,
+    "content": 76,
+    "header_min": 43
+   },
+   "scope": {
+    "width": 104,
+    "content": 80,
+    "header_min": 54
+   },
+   "importance": {
+    "width": 116,
+    "content": 92,
+    "header_min": 91
+   },
+   "created": {
+    "width": 94,
+    "content": 70,
+    "header_min": 67
+   },
+   "updated": {
+    "width": 94,
+    "content": 70,
+    "header_min": 68
+   }
+  },
+  "spill": [],
+  "inspector": {
+   "width": 368,
+   "hscroll": false
+  }
+ },
+ "memory-graph-40@1440/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 5.87,
+   "status_line": 5.87,
+   "chip_text": 17.88,
+   "icon_application": 3.74,
+   "icon_feature": 5.7,
+   "icon_record-type": 5.02,
+   "icon_concept": 4.7,
+   "icon_default": 4.76,
+   "edge_on_canvas": 1.4
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1192,
+   726
+  ],
+  "scale": 0.872,
+  "label_px": 9.6,
+  "dot_px": 7.8,
+  "nodes": 40,
+  "chips": 40,
+  "dots": 0,
+  "zoom": "100%",
+  "chip_overlaps": 0,
+  "outside_canvas": 0,
+  "legend_rows": 1,
+  "label_px_readable_from": 9.6
+ },
+ "memory-graph-300@1440/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 5.87,
+   "status_line": 5.87,
+   "chip_text": 17.88,
+   "icon_application": 3.74,
+   "icon_feature": 5.7,
+   "icon_record-type": 5.02,
+   "icon_concept": 4.7,
+   "icon_default": 4.76,
+   "edge_on_canvas": 1.4
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1192,
+   726
+  ],
+  "scale": 0.731,
+  "label_px": 8,
+  "dot_px": 6.6,
+  "nodes": 300,
+  "chips": 127,
+  "dots": 173,
+  "zoom": "100%",
+  "chip_overlaps": 151,
+  "outside_canvas": 0,
+  "legend_rows": 1,
+  "label_px_readable_from": 10.4
+ },
+ "memory-list@1440/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {},
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "table": {
+   "width": 737,
+   "wrapper": 737,
+   "hscroll": false
+  },
+  "cols": {
+   "check": {
+    "width": 40,
+    "content": 16,
+    "header_min": 0
+   },
+   "text": {
+    "width": 189,
+    "content": 165,
+    "header_min": 43
+   },
+   "type": {
+    "width": 100,
+    "content": 76,
+    "header_min": 43
+   },
+   "scope": {
+    "width": 104,
+    "content": 80,
+    "header_min": 54
+   },
+   "importance": {
+    "width": 116,
+    "content": 92,
+    "header_min": 91
+   },
+   "created": {
+    "width": 94,
+    "content": 70,
+    "header_min": 67
+   },
+   "updated": {
+    "width": 94,
+    "content": 70,
+    "header_min": 68
+   }
+  },
+  "spill": [],
+  "inspector": {
+   "width": 425,
+   "hscroll": false
+  }
+ },
+ "memory-graph-40@1920/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 5.87,
+   "status_line": 5.87,
+   "chip_text": 17.88,
+   "icon_application": 3.74,
+   "icon_feature": 5.7,
+   "icon_record-type": 5.02,
+   "icon_concept": 4.7,
+   "icon_default": 4.76,
+   "edge_on_canvas": 1.4
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1672,
+   726
+  ],
+  "scale": 0.872,
+  "label_px": 9.6,
+  "dot_px": 7.8,
+  "nodes": 40,
+  "chips": 40,
+  "dots": 0,
+  "zoom": "100%",
+  "chip_overlaps": 0,
+  "outside_canvas": 0,
+  "legend_rows": 1,
+  "label_px_readable_from": 9.6
+ },
+ "memory-graph-300@1920/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 5.87,
+   "status_line": 5.87,
+   "chip_text": 17.88,
+   "icon_application": 3.74,
+   "icon_feature": 5.7,
+   "icon_record-type": 5.02,
+   "icon_concept": 4.7,
+   "icon_default": 4.76,
+   "edge_on_canvas": 1.4
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1672,
+   726
+  ],
+  "scale": 0.731,
+  "label_px": 8,
+  "dot_px": 6.6,
+  "nodes": 300,
+  "chips": 127,
+  "dots": 173,
+  "zoom": "100%",
+  "chip_overlaps": 151,
+  "outside_canvas": 0,
+  "legend_rows": 1,
+  "label_px_readable_from": 10.4
+ },
+ "memory-list@1920/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {},
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "table": {
+   "width": 1044,
+   "wrapper": 1044,
+   "hscroll": false
+  },
+  "cols": {
+   "check": {
+    "width": 40,
+    "content": 16,
+    "header_min": 0
+   },
+   "text": {
+    "width": 496,
+    "content": 472,
+    "header_min": 43
+   },
+   "type": {
+    "width": 100,
+    "content": 76,
+    "header_min": 43
+   },
+   "scope": {
+    "width": 104,
+    "content": 80,
+    "header_min": 54
+   },
+   "importance": {
+    "width": 116,
+    "content": 92,
+    "header_min": 91
+   },
+   "created": {
+    "width": 94,
+    "content": 70,
+    "header_min": 67
+   },
+   "updated": {
+    "width": 94,
+    "content": 70,
+    "header_min": 68
+   }
+  },
+  "spill": [],
+  "inspector": {
+   "width": 598,
+   "hscroll": false
+  }
+ },
+ "memory-graph-300-zoomed@1440/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 5.87,
+   "status_line": 5.87,
+   "chip_text": 17.88,
+   "icon_application": 3.74,
+   "icon_feature": 5.7,
+   "icon_record-type": 5.02,
+   "icon_concept": 4.7,
+   "icon_default": 4.76,
+   "edge_on_canvas": 1.4
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1192,
+   726
+  ],
+  "scale": 1.142,
+  "label_px": 12.6,
+  "dot_px": 10.3,
+  "nodes": 300,
+  "chips": 300,
+  "dots": 0,
+  "zoom": "156%",
+  "chip_overlaps": 704,
+  "outside_canvas": 34,
+  "legend_rows": 1,
+  "label_px_readable_from": 12.6
+ },
+ "memory-graph-420-capped@1440/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 5.87,
+   "status_line": 5.87,
+   "chip_text": 17.88,
+   "icon_application": 3.74,
+   "icon_feature": 5.7,
+   "icon_record-type": 5.02,
+   "icon_concept": 4.7,
+   "icon_default": 4.76,
+   "edge_on_canvas": 1.4
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1192,
+   724
+  ],
+  "scale": 0.716,
+  "label_px": 7.9,
+  "dot_px": 6.4,
+  "nodes": 300,
+  "chips": 159,
+  "dots": 141,
+  "zoom": "100%",
+  "chip_overlaps": 222,
+  "outside_canvas": 0,
+  "legend_rows": 1,
+  "label_px_readable_from": 10.3
+ },
+ "memory-graph-40-hover@1440/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 5.87,
+   "status_line": 5.87,
+   "chip_text": 17.88,
+   "icon_application": 3.74,
+   "icon_feature": 5.7,
+   "icon_record-type": 5.02,
+   "icon_concept": 4.7,
+   "icon_default": 4.76,
+   "edge_on_canvas": 1.4
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1192,
+   726
+  ],
+  "scale": 0.872,
+  "label_px": 9.6,
+  "dot_px": 7.8,
+  "nodes": 40,
+  "chips": 40,
+  "dots": 0,
+  "zoom": "100%",
+  "chip_overlaps": 0,
+  "outside_canvas": 0,
+  "legend_rows": 1,
+  "label_px_readable_from": 9.6
+ },
+ "memory-graph-40-asof@1440/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 5.87,
+   "status_line": 5.87,
+   "chip_text": 17.88,
+   "icon_application": 3.74,
+   "icon_feature": 5.7,
+   "icon_record-type": 5.02,
+   "icon_concept": 4.7,
+   "icon_default": 4.76,
+   "edge_on_canvas": 1.4
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1192,
+   726
+  ],
+  "scale": 0.872,
+  "label_px": 9.6,
+  "dot_px": 7.8,
+  "nodes": 40,
+  "chips": 40,
+  "dots": 0,
+  "zoom": "100%",
+  "chip_overlaps": 0,
+  "outside_canvas": 0,
+  "legend_rows": 1,
+  "label_px_readable_from": 9.6
+ },
+ "memory-list-loaded-more@1440/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {},
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "table": {
+   "width": 1166,
+   "wrapper": 1166,
+   "hscroll": false
+  },
+  "cols": {
+   "check": {
+    "width": 40,
+    "content": 16,
+    "header_min": 0
+   },
+   "text": {
+    "width": 618,
+    "content": 594,
+    "header_min": 43
+   },
+   "type": {
+    "width": 100,
+    "content": 76,
+    "header_min": 43
+   },
+   "scope": {
+    "width": 104,
+    "content": 80,
+    "header_min": 54
+   },
+   "importance": {
+    "width": 116,
+    "content": 92,
+    "header_min": 91
+   },
+   "created": {
+    "width": 94,
+    "content": 70,
+    "header_min": 67
+   },
+   "updated": {
+    "width": 94,
+    "content": 70,
+    "header_min": 68
+   }
+  },
+  "spill": []
+ },
+ "memory-list-delete@1440/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {},
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "table": {
+   "width": 737,
+   "wrapper": 737,
+   "hscroll": false
+  },
+  "cols": {
+   "check": {
+    "width": 40,
+    "content": 16,
+    "header_min": 0
+   },
+   "text": {
+    "width": 189,
+    "content": 165,
+    "header_min": 43
+   },
+   "type": {
+    "width": 100,
+    "content": 76,
+    "header_min": 43
+   },
+   "scope": {
+    "width": 104,
+    "content": 80,
+    "header_min": 54
+   },
+   "importance": {
+    "width": 116,
+    "content": 92,
+    "header_min": 91
+   },
+   "created": {
+    "width": 94,
+    "content": 70,
+    "header_min": 67
+   },
+   "updated": {
+    "width": 94,
+    "content": 70,
+    "header_min": 68
+   }
+  },
+  "spill": [],
+  "inspector": {
+   "width": 425,
+   "hscroll": false
+  }
+ },
+ "memory-list-narrow@1024/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {},
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "table": {
+   "width": 732,
+   "wrapper": 471,
+   "hscroll": true
+  },
+  "cols": {
+   "check": {
+    "width": 40,
+    "content": 16,
+    "header_min": 0
+   },
+   "text": {
+    "width": 184,
+    "content": 160,
+    "header_min": 43
+   },
+   "type": {
+    "width": 100,
+    "content": 76,
+    "header_min": 43
+   },
+   "scope": {
+    "width": 104,
+    "content": 80,
+    "header_min": 54
+   },
+   "importance": {
+    "width": 116,
+    "content": 92,
+    "header_min": 91
+   },
+   "created": {
+    "width": 94,
+    "content": 70,
+    "header_min": 67
+   },
+   "updated": {
+    "width": 94,
+    "content": 70,
+    "header_min": 68
+   }
+  },
+  "spill": [],
+  "inspector": {
+   "width": 275,
+   "hscroll": false
+  }
+ },
+ "memory-graph-40@1280/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 4.99,
+   "status_line": 4.99,
+   "chip_text": 16.14,
+   "icon_application": 12.12,
+   "icon_feature": 6.46,
+   "icon_record-type": 9.38,
+   "icon_concept": 6.45,
+   "icon_default": 7.12,
+   "edge_on_canvas": 1.43
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1032,
+   726
+  ],
+  "scale": 0.829,
+  "label_px": 9.1,
+  "dot_px": 7.5,
+  "nodes": 40,
+  "chips": 40,
+  "dots": 0,
+  "zoom": "100%",
+  "chip_overlaps": 0,
+  "outside_canvas": 0,
+  "legend_rows": 1,
+  "label_px_readable_from": 9.1
+ },
+ "memory-graph-300@1280/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 4.99,
+   "status_line": 4.99,
+   "chip_text": 16.14,
+   "icon_application": 12.12,
+   "icon_feature": 6.46,
+   "icon_record-type": 9.38,
+   "icon_concept": 6.45,
+   "icon_default": 7.12,
+   "edge_on_canvas": 1.43
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1032,
+   726
+  ],
+  "scale": 0.722,
+  "label_px": 7.9,
+  "dot_px": 6.5,
+  "nodes": 300,
+  "chips": 127,
+  "dots": 173,
+  "zoom": "100%",
+  "chip_overlaps": 151,
+  "outside_canvas": 0,
+  "legend_rows": 1,
+  "label_px_readable_from": 10.3
+ },
+ "memory-list@1280/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {},
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "table": {
+   "width": 732,
+   "wrapper": 634,
+   "hscroll": true
+  },
+  "cols": {
+   "check": {
+    "width": 40,
+    "content": 16,
+    "header_min": 0
+   },
+   "text": {
+    "width": 184,
+    "content": 160,
+    "header_min": 43
+   },
+   "type": {
+    "width": 100,
+    "content": 76,
+    "header_min": 43
+   },
+   "scope": {
+    "width": 104,
+    "content": 80,
+    "header_min": 54
+   },
+   "importance": {
+    "width": 116,
+    "content": 92,
+    "header_min": 91
+   },
+   "created": {
+    "width": 94,
+    "content": 70,
+    "header_min": 67
+   },
+   "updated": {
+    "width": 94,
+    "content": 70,
+    "header_min": 68
+   }
+  },
+  "spill": [],
+  "inspector": {
+   "width": 368,
+   "hscroll": false
+  }
+ },
+ "memory-graph-40@1440/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 4.99,
+   "status_line": 4.99,
+   "chip_text": 16.14,
+   "icon_application": 12.12,
+   "icon_feature": 6.46,
+   "icon_record-type": 9.38,
+   "icon_concept": 6.45,
+   "icon_default": 7.12,
+   "edge_on_canvas": 1.43
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1192,
+   726
+  ],
+  "scale": 0.872,
+  "label_px": 9.6,
+  "dot_px": 7.8,
+  "nodes": 40,
+  "chips": 40,
+  "dots": 0,
+  "zoom": "100%",
+  "chip_overlaps": 0,
+  "outside_canvas": 0,
+  "legend_rows": 1,
+  "label_px_readable_from": 9.6
+ },
+ "memory-graph-300@1440/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 4.99,
+   "status_line": 4.99,
+   "chip_text": 16.14,
+   "icon_application": 12.12,
+   "icon_feature": 6.46,
+   "icon_record-type": 9.38,
+   "icon_concept": 6.45,
+   "icon_default": 7.12,
+   "edge_on_canvas": 1.43
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1192,
+   726
+  ],
+  "scale": 0.731,
+  "label_px": 8,
+  "dot_px": 6.6,
+  "nodes": 300,
+  "chips": 127,
+  "dots": 173,
+  "zoom": "100%",
+  "chip_overlaps": 151,
+  "outside_canvas": 0,
+  "legend_rows": 1,
+  "label_px_readable_from": 10.4
+ },
+ "memory-list@1440/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {},
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "table": {
+   "width": 737,
+   "wrapper": 737,
+   "hscroll": false
+  },
+  "cols": {
+   "check": {
+    "width": 40,
+    "content": 16,
+    "header_min": 0
+   },
+   "text": {
+    "width": 189,
+    "content": 165,
+    "header_min": 43
+   },
+   "type": {
+    "width": 100,
+    "content": 76,
+    "header_min": 43
+   },
+   "scope": {
+    "width": 104,
+    "content": 80,
+    "header_min": 54
+   },
+   "importance": {
+    "width": 116,
+    "content": 92,
+    "header_min": 91
+   },
+   "created": {
+    "width": 94,
+    "content": 70,
+    "header_min": 67
+   },
+   "updated": {
+    "width": 94,
+    "content": 70,
+    "header_min": 68
+   }
+  },
+  "spill": [],
+  "inspector": {
+   "width": 425,
+   "hscroll": false
+  }
+ },
+ "memory-graph-40@1920/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 4.99,
+   "status_line": 4.99,
+   "chip_text": 16.14,
+   "icon_application": 12.12,
+   "icon_feature": 6.46,
+   "icon_record-type": 9.38,
+   "icon_concept": 6.45,
+   "icon_default": 7.12,
+   "edge_on_canvas": 1.43
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1672,
+   726
+  ],
+  "scale": 0.872,
+  "label_px": 9.6,
+  "dot_px": 7.8,
+  "nodes": 40,
+  "chips": 40,
+  "dots": 0,
+  "zoom": "100%",
+  "chip_overlaps": 0,
+  "outside_canvas": 0,
+  "legend_rows": 1,
+  "label_px_readable_from": 9.6
+ },
+ "memory-graph-300@1920/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 4.99,
+   "status_line": 4.99,
+   "chip_text": 16.14,
+   "icon_application": 12.12,
+   "icon_feature": 6.46,
+   "icon_record-type": 9.38,
+   "icon_concept": 6.45,
+   "icon_default": 7.12,
+   "edge_on_canvas": 1.43
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1672,
+   726
+  ],
+  "scale": 0.731,
+  "label_px": 8,
+  "dot_px": 6.6,
+  "nodes": 300,
+  "chips": 127,
+  "dots": 173,
+  "zoom": "100%",
+  "chip_overlaps": 151,
+  "outside_canvas": 0,
+  "legend_rows": 1,
+  "label_px_readable_from": 10.4
+ },
+ "memory-list@1920/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {},
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "table": {
+   "width": 1044,
+   "wrapper": 1044,
+   "hscroll": false
+  },
+  "cols": {
+   "check": {
+    "width": 40,
+    "content": 16,
+    "header_min": 0
+   },
+   "text": {
+    "width": 496,
+    "content": 472,
+    "header_min": 43
+   },
+   "type": {
+    "width": 100,
+    "content": 76,
+    "header_min": 43
+   },
+   "scope": {
+    "width": 104,
+    "content": 80,
+    "header_min": 54
+   },
+   "importance": {
+    "width": 116,
+    "content": 92,
+    "header_min": 91
+   },
+   "created": {
+    "width": 94,
+    "content": 70,
+    "header_min": 67
+   },
+   "updated": {
+    "width": 94,
+    "content": 70,
+    "header_min": 68
+   }
+  },
+  "spill": [],
+  "inspector": {
+   "width": 598,
+   "hscroll": false
+  }
+ },
+ "memory-graph-300-zoomed@1440/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 4.99,
+   "status_line": 4.99,
+   "chip_text": 16.14,
+   "icon_application": 12.12,
+   "icon_feature": 6.46,
+   "icon_record-type": 9.38,
+   "icon_concept": 6.45,
+   "icon_default": 7.12,
+   "edge_on_canvas": 1.43
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1192,
+   726
+  ],
+  "scale": 1.142,
+  "label_px": 12.6,
+  "dot_px": 10.3,
+  "nodes": 300,
+  "chips": 300,
+  "dots": 0,
+  "zoom": "156%",
+  "chip_overlaps": 704,
+  "outside_canvas": 34,
+  "legend_rows": 1,
+  "label_px_readable_from": 12.6
+ },
+ "memory-graph-420-capped@1440/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 4.99,
+   "status_line": 4.99,
+   "chip_text": 16.14,
+   "icon_application": 12.12,
+   "icon_feature": 6.46,
+   "icon_record-type": 9.38,
+   "icon_concept": 6.45,
+   "icon_default": 7.12,
+   "edge_on_canvas": 1.43
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1192,
+   724
+  ],
+  "scale": 0.716,
+  "label_px": 7.9,
+  "dot_px": 6.4,
+  "nodes": 300,
+  "chips": 159,
+  "dots": 141,
+  "zoom": "100%",
+  "chip_overlaps": 222,
+  "outside_canvas": 0,
+  "legend_rows": 1,
+  "label_px_readable_from": 10.3
+ },
+ "memory-graph-40-hover@1440/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 4.99,
+   "status_line": 4.99,
+   "chip_text": 16.14,
+   "icon_application": 12.12,
+   "icon_feature": 6.46,
+   "icon_record-type": 9.38,
+   "icon_concept": 6.45,
+   "icon_default": 7.12,
+   "edge_on_canvas": 1.43
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1192,
+   726
+  ],
+  "scale": 0.872,
+  "label_px": 9.6,
+  "dot_px": 7.8,
+  "nodes": 40,
+  "chips": 40,
+  "dots": 0,
+  "zoom": "100%",
+  "chip_overlaps": 0,
+  "outside_canvas": 0,
+  "legend_rows": 1,
+  "label_px_readable_from": 9.6
+ },
+ "memory-graph-40-asof@1440/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "legend_count": 4.99,
+   "status_line": 4.99,
+   "chip_text": 16.14,
+   "icon_application": 12.12,
+   "icon_feature": 6.46,
+   "icon_record-type": 9.38,
+   "icon_concept": 6.45,
+   "icon_default": 7.12,
+   "edge_on_canvas": 1.43
+  },
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "canvas": [
+   1192,
+   726
+  ],
+  "scale": 0.872,
+  "label_px": 9.6,
+  "dot_px": 7.8,
+  "nodes": 40,
+  "chips": 40,
+  "dots": 0,
+  "zoom": "100%",
+  "chip_overlaps": 0,
+  "outside_canvas": 0,
+  "legend_rows": 1,
+  "label_px_readable_from": 9.6
+ },
+ "memory-list-loaded-more@1440/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {},
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "table": {
+   "width": 1166,
+   "wrapper": 1166,
+   "hscroll": false
+  },
+  "cols": {
+   "check": {
+    "width": 40,
+    "content": 16,
+    "header_min": 0
+   },
+   "text": {
+    "width": 618,
+    "content": 594,
+    "header_min": 43
+   },
+   "type": {
+    "width": 100,
+    "content": 76,
+    "header_min": 43
+   },
+   "scope": {
+    "width": 104,
+    "content": 80,
+    "header_min": 54
+   },
+   "importance": {
+    "width": 116,
+    "content": 92,
+    "header_min": 91
+   },
+   "created": {
+    "width": 94,
+    "content": 70,
+    "header_min": 67
+   },
+   "updated": {
+    "width": 94,
+    "content": 70,
+    "header_min": 68
+   }
+  },
+  "spill": []
+ },
+ "memory-list-delete@1440/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {},
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "table": {
+   "width": 737,
+   "wrapper": 737,
+   "hscroll": false
+  },
+  "cols": {
+   "check": {
+    "width": 40,
+    "content": 16,
+    "header_min": 0
+   },
+   "text": {
+    "width": 189,
+    "content": 165,
+    "header_min": 43
+   },
+   "type": {
+    "width": 100,
+    "content": 76,
+    "header_min": 43
+   },
+   "scope": {
+    "width": 104,
+    "content": 80,
+    "header_min": 54
+   },
+   "importance": {
+    "width": 116,
+    "content": 92,
+    "header_min": 91
+   },
+   "created": {
+    "width": 94,
+    "content": 70,
+    "header_min": 67
+   },
+   "updated": {
+    "width": 94,
+    "content": 70,
+    "header_min": 68
+   }
+  },
+  "spill": [],
+  "inspector": {
+   "width": 425,
+   "hscroll": false
+  }
+ },
+ "memory-list-narrow@1024/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {},
+  "tailwind_ok": true,
+  "toolbar": {
+   "rows": 1,
+   "height": 67
+  },
+  "table": {
+   "width": 732,
+   "wrapper": 471,
+   "hscroll": true
+  },
+  "cols": {
+   "check": {
+    "width": 40,
+    "content": 16,
+    "header_min": 0
+   },
+   "text": {
+    "width": 184,
+    "content": 160,
+    "header_min": 43
+   },
+   "type": {
+    "width": 100,
+    "content": 76,
+    "header_min": 43
+   },
+   "scope": {
+    "width": 104,
+    "content": 80,
+    "header_min": 54
+   },
+   "importance": {
+    "width": 116,
+    "content": 92,
+    "header_min": 91
+   },
+   "created": {
+    "width": 94,
+    "content": 70,
+    "header_min": 67
+   },
+   "updated": {
+    "width": 94,
+    "content": 70,
+    "header_min": 68
+   }
+  },
+  "spill": [],
+  "inspector": {
+   "width": 275,
+   "hscroll": false
+  }
+ }
+}
