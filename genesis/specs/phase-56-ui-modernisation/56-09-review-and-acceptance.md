@@ -43,7 +43,7 @@ Use the release candidate on its own port against a copy of the user's Genesis h
 
 | # | Check | Pass |
 |---|---|---|
-| A1 | **Mockup sign-off carried through:** Home (direction A, D16), the nav (mark-panel footer, collapsed to the info icon, D18), the Application page (direction B, D19) and Memory (graph A, D20) match the approved mockups at genesis `94ed1174` and the 56-02 screenshots | user confirms |
+| A1 | **Mockup sign-off carried through:** Home (direction A, D16), the nav (mark-panel footer, collapsed to the info icon, D18), the Application page (direction B, D19) and Memory (graph A, D20) match the approved mockups at genesis `94ed1174` and the 56-02 screenshots, apart from the three probe-driven changes in D38 (dark hero "a" at 12 %, "need attention" with a warning triangle, auto-refresh chip at the rail's bottom), which the user confirms here | user confirms |
 | A2 | **Home with real data:** the user's real applications (and a copy with 10) show the D12/D16 signals, matching each app's own pages, 3 per row; the range control's Today / 7 Days / 30 Days / All each change the KPIs and the sparkline, matching a hand count of runs in that window (D25); no full "Runs over time" chart (D17) | as stated |
 | A3 | **Nav:** health dot correct with Dev reachable, with Dev unreachable (stop network or point at a bad URL on the copy) and with no dev env; update pill and Kiro status; collapse persists over reload | as stated |
 | A4 | **Application page:** every section reachable; old links from Features, Stories, Wiki, Testing and the ⌘K palette land on the right section | as stated |
