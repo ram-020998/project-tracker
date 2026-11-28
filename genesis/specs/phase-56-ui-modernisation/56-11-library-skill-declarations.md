@@ -1,8 +1,9 @@
 # 56-11 — Library: declare each workflow's skills
 
 > **Status:** SPEC-DRAFTED 2026-11-26 (D33). Repo: **genesis-workflows**. Parent: `specs/phase-56-ui-modernisation.md`.
-> Built by **genesis-dev** after 56-04 (which adds the `skills` key to the contract and the declaration-vs-graph check
-> in genesis). Read 56-04's As built first. Ships as genesis-workflows **v0.29.0** after genesis v0.85.0 (56-10).
+> Built by **genesis-dev** after 56-04 (BUILT, SHIP), which adds the `skills` key to the contract and exports the
+> declaration-vs-graph check as `genesis.lint.check_declared_skills`. Read 56-04's As built first. Ships as
+> genesis-workflows **v0.29.0** after genesis v0.85.0 (56-10).
 
 ## 1. What to change
 
@@ -21,7 +22,7 @@
 
 ## 2. CI
 
-- `ci/validate_library.py` calls 56-04's declaration-vs-graph check for every workflow. It fails if:
+- `ci/validate_library.py` calls `genesis.lint.check_declared_skills` (56-04) for every workflow. It fails if:
   - `skills` is missing;
   - it isn't a sorted list of strings;
   - it differs from the compiled agent nodes' literal skills.

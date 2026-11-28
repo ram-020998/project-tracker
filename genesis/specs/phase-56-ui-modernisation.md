@@ -59,6 +59,9 @@ documents shown as source (56-01 §2).
 | D31 | Known guard gaps (`type={CONST}`, `createElement("select")`) go to the backlog; 56-09 searches for them. |
 | D32 | 56-10 checks the lockfile's registry hosts and gets a clean `npm ci` in the CI image before the release. |
 | D33 | Workflows declare their skills in `META`/`workflow.yaml` (`skills`, required, `[]` if none), lint-checked against the compiled graph. D27 reads the declaration. A missing key means "unknown": protect every library skill. A genesis-workflows release (v0.29.0, 56-11) follows genesis v0.85.0 (amends F7). |
+| D34 | The workflow detail page's Remove button is covered too; ⌘K has no removal action. |
+| D35 | Runs grid: the Scheduled badge on its own line, long schedule names ellipsised, no sideways scroll at 1280 px. |
+| D36 | `GET /skills/{id}` gains the protection fields (L-039); fixed in 56-06 §0. |
 | D9 | Application page: mock both A (grouped left rail) and B (compact header + group tabs + sub-tabs). Groups: Understand · Build · Quality · Operate. Old `?tab=` links keep working. |
 | D10 | Home: mock both A (hero strip + app cards + "At a glance" rail) and B (KPIs in the hero + full-width app cards). Up to 10 apps. |
 | D11 | *(Superseded by D17.)* The "Runs over time" chart stays lower on Home. The user may drop it at the mockup review. |
@@ -96,8 +99,8 @@ documents shown as source (56-01 §2).
 ## 6. Session plan
 
 S1 = 56-02 (**done 2026-11-26:** the gate passed; the verdict is D16–D25, folded in) → S2 = 56-05 (API first, so
-56-04's and 56-06's UI have their fields; **done 2026-11-26**, D26–D28) → S3 = 56-03 (**done**) → S4 = 56-04 → S4b =
-56-11 (genesis-workflows, after 56-04's contract) → S5 = 56-06 → S6 =
+56-04's and 56-06's UI have their fields; **done 2026-11-26**, D26–D28) → S3 = 56-03 (**done**) → S4 = 56-04 (**done**,
+D33–D36) → S4b = 56-11 (genesis-workflows, after 56-04's contract) → S5 = 56-06 → S6 =
 56-07 → S7 = 56-08 → S8 = 56-09 (genesis-review) → S9 = 56-10 (genesis-release, then genesis-docs). One at a time:
 they share the genesis checkout. Every intermediate commit keeps the gates green.
 
@@ -105,12 +108,12 @@ they share the genesis checkout. Every intermediate commit keeps the gates green
 
 | Sub-phase | Repo | Content |
 |---|---|---|
-| 56-01 | project-tracker | Findings, research, decisions D1–D28, defaults F1–F9 |
+| 56-01 | project-tracker | Findings, research, decisions D1–D36, defaults F1–F9 |
 | 56-02 | genesis (`web/src/dev/`, `web/src/shared/ui/`) | `/dev/phase-56` mockups + `AppianMark`; user review gate — **BUILT** (genesis `14721760..94ed1174`, local; review SHIP at re-run 1; user verdict D16–D25) |
 | 56-03 | genesis (`web/src/shared/`, call sites, ESLint config) | DatePicker, TimePicker, Select rollout (7 sites), ConfirmDialog → shared, SegmentedControl rollout, guards — **BUILT** (genesis `f447c21c..6c1715d7`, local; review SHIP; minor fixes not re-reviewed, 56-09 §1.3b; D29–D32) |
-| 56-04 | genesis (`web/src/features/catalog/`, `runs/`, `settings/`, `documents/`, `run-detail/`; `api/skills.py`, `dist/system_items.py` for §0) | Skill protection narrowed (D27, backend), Agents tab, delete hiding by the new fields, Runs column, apwt CLI detail, HTML preview |
+| 56-04 | genesis (`web/src/features/catalog/`, `runs/`, `settings/`, `documents/`, `run-detail/`; `api/skills.py`, `dist/system_items.py` for §0) | Skill protection narrowed (D27, D33: the `skills` contract, reader and fail-closed), Agents tab, delete hiding by the new fields, Runs column, apwt CLI detail, HTML preview — **BUILT** (genesis `6c1715d7..3280a6da`, local; review SHIP; D34–D36) |
 | 56-05 | genesis (`genesis/api/`, `genesis/dist/`, `genesis/agents/`, `web/src/types`, `web/src/lib/api`) | Contract table + fixtures for every API change — **BUILT** (genesis `bba95926`, `c63a6ae7`, `00147344`, local; review SHIP; D26, D28) |
-| 56-06 | genesis (`web/src/features/applications/`, `overview/`, `shared/layout/`, `styles/`) | Home + nav brand areas + `--primary-subtle` (D23) |
+| 56-06 | genesis (`web/src/features/applications/`, `overview/`, `shared/layout/`, `styles/`; `api/skills.py` for §0) | §0 `GET /skills/{id}` protection fields (D36); Home + nav brand areas + `--primary-subtle` (D23) |
 | 56-07 | genesis (`web/src/features/applications/`) | Application page grouped navigation |
 | 56-08 | genesis (`web/src/features/memory/`) | Memory graph, list, inspector |
 | 56-09 | genesis | Review + gates + live acceptance |

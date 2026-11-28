@@ -105,7 +105,8 @@ paths    = ["playwright-appian/src/**", "playwright-appian/skills/**", "playwrig
             "genesis/web/src/features/testing/**", "genesis/web/src/lib/api/testing.ts",
             "genesis/web/src/types/testing.ts", "genesis/web/src/features/workbench/Verification*.tsx",
             "genesis/web/src/features/workbench/QueuedVerificationDialog.tsx",
-            "genesis/web/src/features/settings/components/cli/TestingRuntimeCard.tsx", "genesis/scripts/probes/**",
+            # Phase 56 (D6): the apwt runtime status now lives in the built-in apwt CLI detail (TestingRuntimeCard deleted)
+            "genesis/web/src/features/settings/components/cli/CliDetail.tsx", "genesis/scripts/probes/**",
             "genesis-workflows/workflows/test-execution/**", "genesis-workflows/workflows/action-capture/**",
             "genesis-workflows/workflows/story-verification/**", "genesis-workflows/workflows/setup-composer/**",
             "genesis-workflows/skills/genesis-test-authoring/**"]
