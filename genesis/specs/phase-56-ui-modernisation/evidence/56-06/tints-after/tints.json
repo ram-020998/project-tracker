@@ -1,0 +1,270 @@
+{
+ "light": {
+  "sites": [
+   {
+    "site": "Sidebar NavRow active",
+    "class": "bg-primary-subtle text-primary",
+    "background": "color(srgb 0.309804 0.27451 0.898039 / 0.1)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 5.41
+   },
+   {
+    "site": "Sidebar Workbench active",
+    "class": "bg-primary-subtle text-primary",
+    "background": "color(srgb 0.309804 0.27451 0.898039 / 0.1)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 5.41
+   },
+   {
+    "site": "Sidebar board sub-tab active",
+    "class": "bg-primary-subtle font-medium text-primary",
+    "background": "color(srgb 0.309804 0.27451 0.898039 / 0.1)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 5.41
+   },
+   {
+    "site": "Badge tone=primary",
+    "class": "bg-primary-subtle text-primary",
+    "background": "color(srgb 0.309804 0.27451 0.898039 / 0.1)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 5.41
+   },
+   {
+    "site": "CommandPalette active item",
+    "class": "bg-primary-subtle text-primary",
+    "background": "color(srgb 0.309804 0.27451 0.898039 / 0.1)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 5.41
+   },
+   {
+    "site": "ResourceManager custom tier",
+    "class": "bg-primary-subtle text-primary",
+    "background": "color(srgb 0.309804 0.27451 0.898039 / 0.1)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 5.41
+   },
+   {
+    "site": "NodeListView current",
+    "class": "bg-primary-subtle text-primary",
+    "background": "color(srgb 0.309804 0.27451 0.898039 / 0.1)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 5.41
+   },
+   {
+    "site": "NodeIterationsDialog selected",
+    "class": "bg-primary-subtle text-fg ring-1 ring-primary/40",
+    "background": "color(srgb 0.309804 0.27451 0.898039 / 0.1)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 15.4
+   },
+   {
+    "site": "TestImpactTab object chip",
+    "class": "bg-primary-subtle text-primary",
+    "background": "color(srgb 0.309804 0.27451 0.898039 / 0.1)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 5.41
+   },
+   {
+    "site": "TestCasePage story chip",
+    "class": "bg-primary-subtle text-primary",
+    "background": "color(srgb 0.309804 0.27451 0.898039 / 0.1)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 5.41
+   },
+   {
+    "site": "StageBuilder icon tile",
+    "class": "bg-primary-subtle text-primary",
+    "background": "color(srgb 0.309804 0.27451 0.898039 / 0.1)",
+    "opacity": "1",
+    "renders": true
+   },
+   {
+    "site": "StageBuilder drop zone (dragging)",
+    "class": "border-primary bg-primary-subtle",
+    "background": "color(srgb 0.309804 0.27451 0.898039 / 0.1)",
+    "opacity": "1",
+    "renders": true
+   },
+   {
+    "site": "BoardColumn drop target (isOver)",
+    "class": "bg-primary-subtle ring-2 ring-inset ring-primary/40",
+    "background": "color(srgb 0.309804 0.27451 0.898039 / 0.1)",
+    "opacity": "1",
+    "renders": true
+   },
+   {
+    "site": "business-map start node",
+    "class": "border-primary/60 bg-primary-subtle",
+    "background": "color(srgb 0.309804 0.27451 0.898039 / 0.1)",
+    "opacity": "1",
+    "renders": true
+   },
+   {
+    "site": "business-map capability node",
+    "class": "border border-primary/50 bg-primary-subtle",
+    "background": "color(srgb 0.309804 0.27451 0.898039 / 0.1)",
+    "opacity": "1",
+    "renders": true
+   },
+   {
+    "site": "Composer context bar fill",
+    "class": "bg-primary opacity-60",
+    "background": "rgb(79, 70, 229)",
+    "opacity": "0.6",
+    "renders": true
+   },
+   {
+    "site": "ApplicationDetail sync progress fill",
+    "class": "bg-primary opacity-60",
+    "background": "rgb(79, 70, 229)",
+    "opacity": "0.6",
+    "renders": true
+   }
+  ],
+  "running_pill_bg": "color(srgb 0.309804 0.27451 0.898039 / 0.1)"
+ },
+ "dark": {
+  "sites": [
+   {
+    "site": "Sidebar NavRow active",
+    "class": "bg-primary-subtle text-primary",
+    "background": "color(srgb 0.572078 0.550196 0.936784 / 0.18)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 4.79
+   },
+   {
+    "site": "Sidebar Workbench active",
+    "class": "bg-primary-subtle text-primary",
+    "background": "color(srgb 0.572078 0.550196 0.936784 / 0.18)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 4.79
+   },
+   {
+    "site": "Sidebar board sub-tab active",
+    "class": "bg-primary-subtle font-medium text-primary",
+    "background": "color(srgb 0.572078 0.550196 0.936784 / 0.18)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 4.79
+   },
+   {
+    "site": "Badge tone=primary",
+    "class": "bg-primary-subtle text-primary",
+    "background": "color(srgb 0.572078 0.550196 0.936784 / 0.18)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 4.79
+   },
+   {
+    "site": "CommandPalette active item",
+    "class": "bg-primary-subtle text-primary",
+    "background": "color(srgb 0.572078 0.550196 0.936784 / 0.18)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 4.79
+   },
+   {
+    "site": "ResourceManager custom tier",
+    "class": "bg-primary-subtle text-primary",
+    "background": "color(srgb 0.572078 0.550196 0.936784 / 0.18)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 4.79
+   },
+   {
+    "site": "NodeListView current",
+    "class": "bg-primary-subtle text-primary",
+    "background": "color(srgb 0.572078 0.550196 0.936784 / 0.18)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 4.79
+   },
+   {
+    "site": "NodeIterationsDialog selected",
+    "class": "bg-primary-subtle text-fg ring-1 ring-primary/40",
+    "background": "color(srgb 0.572078 0.550196 0.936784 / 0.18)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 12.28
+   },
+   {
+    "site": "TestImpactTab object chip",
+    "class": "bg-primary-subtle text-primary",
+    "background": "color(srgb 0.572078 0.550196 0.936784 / 0.18)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 4.79
+   },
+   {
+    "site": "TestCasePage story chip",
+    "class": "bg-primary-subtle text-primary",
+    "background": "color(srgb 0.572078 0.550196 0.936784 / 0.18)",
+    "opacity": "1",
+    "renders": true,
+    "text_contrast": 4.79
+   },
+   {
+    "site": "StageBuilder icon tile",
+    "class": "bg-primary-subtle text-primary",
+    "background": "color(srgb 0.572078 0.550196 0.936784 / 0.18)",
+    "opacity": "1",
+    "renders": true
+   },
+   {
+    "site": "StageBuilder drop zone (dragging)",
+    "class": "border-primary bg-primary-subtle",
+    "background": "color(srgb 0.572078 0.550196 0.936784 / 0.18)",
+    "opacity": "1",
+    "renders": true
+   },
+   {
+    "site": "BoardColumn drop target (isOver)",
+    "class": "bg-primary-subtle ring-2 ring-inset ring-primary/40",
+    "background": "color(srgb 0.572078 0.550196 0.936784 / 0.18)",
+    "opacity": "1",
+    "renders": true
+   },
+   {
+    "site": "business-map start node",
+    "class": "border-primary/60 bg-primary-subtle",
+    "background": "color(srgb 0.572078 0.550196 0.936784 / 0.18)",
+    "opacity": "1",
+    "renders": true
+   },
+   {
+    "site": "business-map capability node",
+    "class": "border border-primary/50 bg-primary-subtle",
+    "background": "color(srgb 0.572078 0.550196 0.936784 / 0.18)",
+    "opacity": "1",
+    "renders": true
+   },
+   {
+    "site": "Composer context bar fill",
+    "class": "bg-primary opacity-60",
+    "background": "color(srgb 0.572078 0.550196 0.936784)",
+    "opacity": "0.6",
+    "renders": true
+   },
+   {
+    "site": "ApplicationDetail sync progress fill",
+    "class": "bg-primary opacity-60",
+    "background": "color(srgb 0.572078 0.550196 0.936784)",
+    "opacity": "0.6",
+    "renders": true
+   }
+  ],
+  "running_pill_bg": "color(srgb 0.572078 0.550196 0.936784 / 0.18)"
+ }
+}

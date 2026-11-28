@@ -1,0 +1,24 @@
+{
+ "before-home@1440x900/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "rail_text_on_surface2": 5.18
+  },
+  "tailwind_ok": true,
+  "active_row_bg": "rgba(0, 0, 0, 0)",
+  "release_badge_bg": null
+ },
+ "before-home@1440x900/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "rail_text_on_surface2": 4.61
+  },
+  "tailwind_ok": true,
+  "active_row_bg": "rgba(0, 0, 0, 0)",
+  "release_badge_bg": null
+ }
+}

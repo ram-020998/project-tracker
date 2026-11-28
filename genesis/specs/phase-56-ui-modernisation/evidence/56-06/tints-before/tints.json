@@ -1,0 +1,250 @@
+{
+ "light": {
+  "sites": [
+   {
+    "site": "Sidebar NavRow active",
+    "class": "bg-primary/10 text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "Sidebar Workbench active",
+    "class": "bg-primary/10 text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "Sidebar board sub-tab active",
+    "class": "bg-primary/10 font-medium text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "Badge tone=primary",
+    "class": "bg-primary/15 text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "CommandPalette active item",
+    "class": "bg-primary/10 text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "ResourceManager custom tier",
+    "class": "bg-primary/15 text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "NodeListView current",
+    "class": "bg-primary/15 text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "NodeIterationsDialog selected",
+    "class": "bg-primary/10 text-fg ring-1 ring-primary/40",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "TestImpactTab object chip",
+    "class": "bg-primary/15 text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "TestCasePage story chip",
+    "class": "bg-primary/15 text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "StageBuilder icon tile",
+    "class": "bg-primary/10 text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "StageBuilder drop zone (dragging)",
+    "class": "border-primary bg-primary/5",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "BoardColumn drop target (isOver)",
+    "class": "bg-primary/5 ring-2 ring-inset ring-primary/40",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "business-map start node",
+    "class": "border-primary/60 bg-primary/10",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "business-map capability node",
+    "class": "border border-primary/50 bg-primary/10",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "Composer context bar fill",
+    "class": "bg-primary/60",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "ApplicationDetail sync progress fill",
+    "class": "bg-primary/60",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   }
+  ],
+  "running_pill_bg": "rgba(0, 0, 0, 0)"
+ },
+ "dark": {
+  "sites": [
+   {
+    "site": "Sidebar NavRow active",
+    "class": "bg-primary/10 text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "Sidebar Workbench active",
+    "class": "bg-primary/10 text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "Sidebar board sub-tab active",
+    "class": "bg-primary/10 font-medium text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "Badge tone=primary",
+    "class": "bg-primary/15 text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "CommandPalette active item",
+    "class": "bg-primary/10 text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "ResourceManager custom tier",
+    "class": "bg-primary/15 text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "NodeListView current",
+    "class": "bg-primary/15 text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "NodeIterationsDialog selected",
+    "class": "bg-primary/10 text-fg ring-1 ring-primary/40",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "TestImpactTab object chip",
+    "class": "bg-primary/15 text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "TestCasePage story chip",
+    "class": "bg-primary/15 text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "StageBuilder icon tile",
+    "class": "bg-primary/10 text-primary",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "StageBuilder drop zone (dragging)",
+    "class": "border-primary bg-primary/5",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "BoardColumn drop target (isOver)",
+    "class": "bg-primary/5 ring-2 ring-inset ring-primary/40",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "business-map start node",
+    "class": "border-primary/60 bg-primary/10",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "business-map capability node",
+    "class": "border border-primary/50 bg-primary/10",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "Composer context bar fill",
+    "class": "bg-primary/60",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   },
+   {
+    "site": "ApplicationDetail sync progress fill",
+    "class": "bg-primary/60",
+    "background": "rgba(0, 0, 0, 0)",
+    "opacity": "1",
+    "renders": false
+   }
+  ],
+  "running_pill_bg": "rgba(0, 0, 0, 0)"
+ }
+}
