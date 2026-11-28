@@ -18,8 +18,8 @@ Give file:line evidence for each point, plus `genesis-ctx check --since <phase b
    `web/src` (outside `shared/ui` and `dev`) finds no `<select`, native date/time `<input>`, `window.confirm`, `alert(`
    or `prompt(`. It also checks the two cases the guards can't see (D31): `type={<constant>}` on an `input`, and
    `createElement("select")`. `CategoryChips` is gone.
-3b. **56-03's post-review fixes** (m1 TimePicker Alt+ArrowDown state reset, m2 the template-literal date guard, m3 the
-   re-pick test) were not re-reviewed: review them here.
+3b. **Post-review fixes not re-reviewed:** 56-03's (m1 TimePicker Alt+ArrowDown state reset, m2 the template-literal
+   date guard, m3 the re-pick test) and 56-07's (the extra Tab stop between the two tab rows). Review them here.
 4. **Contracts (56-05):** fixtures come from real responses (L-011). `GET /applications` signals are computed in a fixed
    number of queries, and the single get matches the list (L-039). Memory paging defaults keep old callers working.
 5. **Web rules:** tokens only, no `bg-*/NN` on var colours (L-123), no `Button asChild` (L-069), jest-axe on every new
@@ -46,7 +46,7 @@ Use the release candidate on its own port against a copy of the user's Genesis h
 | A1 | **Mockup sign-off carried through:** Home (direction A, D16), the nav (mark-panel footer, collapsed to the info icon, D18), the Application page (direction B, D19) and Memory (graph A, D20) match the approved mockups at genesis `94ed1174` and the 56-02 screenshots, apart from the three probe-driven changes in D38 (dark hero "a" at 12 %, "need attention" with a warning triangle, auto-refresh chip at the rail's bottom), which the user confirms here | user confirms |
 | A2 | **Home with real data:** the user's real applications (and a copy with 10) show the D12/D16 signals, matching each app's own pages, 3 per row; the range control's Today / 7 Days / 30 Days / All each change the KPIs and the sparkline, matching a hand count of runs in that window (D25); no full "Runs over time" chart (D17) | as stated |
 | A3 | **Nav:** health dot correct with Dev reachable, with Dev unreachable (stop network or point at a bad URL on the copy) and with no dev env; update pill and Kiro status; collapse persists over reload | as stated |
-| A4 | **Application page:** every section reachable; old links from Features, Stories, Wiki, Testing and the ⌘K palette land on the right section | as stated |
+| A4 | **Application page:** every section reachable by mouse and by keyboard (one Tab stop per row); old links from Features, Stories, Wiki, Testing, the breadcrumbs and the ⌘K palette land on the right section. The user confirms D40's choices: the UUID only in the name's tooltip (not visible or copyable on the page), and a group's last-used section shared across applications | as stated |
 | A5 | **Memory:** graph on the real store settles without jank; legend filter; focus; list sort, paging and dates; delete and re-scope through Genesis dialogs; "As of" date via the picker | as stated (screenshots redacted, L-129) |
 | A6 | **Pickers:** Schedules once-date, end-date and times, and Memory "As of", by mouse and by keyboard only, with min dates enforced; saved values are the same as before (compare the stored schedule); the DatePicker and TimePicker popovers in both themes; a screen-reader pass (VoiceOver) on the calendar grid and the time lists (56-03 could not verify either) | as stated |
 | A7 | **Selects:** all 7 replaced sites work, the chat model change applies to the next turn, and the launch form's environment and enum values reach the run | as stated |
