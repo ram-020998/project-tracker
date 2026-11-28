@@ -59,7 +59,52 @@ Use the release candidate on its own port against a copy of the user's Genesis h
 
 ## As built
 
-_(genesis-review / genesis-dev fill in: review rounds, fixes with commits, live rows with evidence.)_
+**Status:** round 1 done 2026-11-28 → **NEEDS_CHANGES** (`reviews/56-09-review.md`). No code was changed here
+(this sub-spec reviews; genesis-dev fixes in a follow-up pass). Nothing pushed or tagged.
+
+### Round 1
+
+- **§1 review** (genesis-review sub-agent, genesis `14721760..0ccfac00`, genesis-workflows `2017afb..b4990ba`, both
+  `genesis-ctx check` runs): every §1 point answered with file:line evidence, including §1.3b (56-03 `02eed57c` m1–m3 and
+  56-07 `90cfd65d` are correct). Findings: **M1** (a protected library skill can be replaced via `POST /skills
+  {replace: true}` as a local skill and then deleted), m1 (`specs/backlog/phase-56-follow-ups.md` missing), m2 (no
+  jest-axe on ForkDialog and the launch form after the Select swap), n1–n3.
+- **§2 gates:** all green on macOS (genesis 2461 + 3 skipped, core 174, sdk 302, parser 53 + 1 skipped, ruff clean; web
+  lint 0 errors / 20 warnings, typecheck clean, 94 files / 1244 tests, a fresh build identical to `web/static`;
+  genesis-workflows validate_library 19, validate_skills 5, pytest 678). CI image `python:3.13`: library all green; genesis
+  3 failures (`test_sail_cli` ×2, parser `test_parse_returns_populated_result`), identical at 55-12's image run of the
+  green v0.84.0 and in files the phase does not touch.
+- **§3 live:** on an online-backup copy of `~/.genesis` with the candidate on :8795 (fleet untouched). genesis-dev
+  checked A2's numbers by hand, A8 by API and UI (56-11's workflows installed from the local checkout, plus a scratch
+  `probe-gam` workflow for the "after uninstall" half; M1 reproduced live), A9, A10 (a script probe stays inert; both raw
+  routes send CSP + nosniff) and A12 (90 entries, 0 flagged). **The user then ran A1–A13 and accepted them all**
+  (2026-11-28), including D38, D40 and D41's choices. New live finding: **m3**, the skill refusal tells the user to
+  uninstall workflows that are system workflows and can't be uninstalled.
+- **Evidence:** `evidence/56-09/` (API logs, UI results, non-memory screenshots, the probe scripts, the CI-image logs).
+  The redacted Memory screenshots were not copied into the tracker (L-129). The store copy `/tmp/gr-56-09/` and the image
+  staging `/tmp/colima/gr-56-09/` were deleted at the end.
+
+### For the fix pass (genesis-dev)
+
+1. M1: refuse `POST /skills` with `replace: true` with 409 `system_item` when the existing skill is protected (take
+   `refusal_detail` under `library_lock`), with a regression test both ways; the author dialog shows the System reason.
+   Decide with the user what an authored skill under a declared id means (the real home's `appian-object-generation`
+   is `source: local` while story-implementation declares it).
+2. m3: a refusal for a skill declared only by system workflows must not say "uninstall it first".
+3. m2: jest-axe on ForkDialog and the launch form.
+4. Re-review the fix commit; re-run A8's skill-delete rows only.
+
+### Lesson candidates
+
+- A protection rule on delete must cover every write that can change what is being protected: an overwrite that
+  changes an item's source is a removal path (M1). List the writers, not only the delete routes (L-094).
+- A refusal's advice must be possible: when the blocker is itself protected, say so instead of "remove it first" (m3).
+- The CI image on colima fails three tests that pass in GitLab CI (sail binary for host, a parser bundle count); record
+  them as a known image-only baseline so an image run can be read at a glance.
+
+### Code-map changes
+
+None (no code changed).
 
 ## Context manifest
 

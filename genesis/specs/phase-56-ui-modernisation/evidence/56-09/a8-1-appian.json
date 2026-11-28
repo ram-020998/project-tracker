@@ -1,0 +1,10 @@
+[
+ {
+  "call": "DELETE /skills/appian",
+  "status": 409,
+  "body": {
+   "detail": "'appian' can't be deleted. Used by story-implementation; uninstall it first.",
+   "code": "system_item"
+  }
+ }
+]

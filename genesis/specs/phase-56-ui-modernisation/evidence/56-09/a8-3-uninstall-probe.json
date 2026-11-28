@@ -1,0 +1,10 @@
+[
+ {
+  "call": "DELETE /library/probe-gam",
+  "status": 200,
+  "body": {
+   "ok": true,
+   "removed": "probe-gam"
+  }
+ }
+]

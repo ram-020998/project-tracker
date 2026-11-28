@@ -1,0 +1,902 @@
+[
+ {
+  "name": "home",
+  "width": 1280,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-overview",
+  "width": 1280,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-business-map",
+  "width": 1280,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-object-wiki",
+  "width": 1280,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-features",
+  "width": 1280,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-business-artifacts",
+  "width": 1280,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-testing",
+  "width": 1280,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-test-impact",
+  "width": 1280,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-syncs",
+  "width": 1280,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-releases",
+  "width": 1280,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "memory-graph",
+  "width": 1280,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "memory-list",
+  "width": 1280,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "runs",
+  "width": 1280,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "catalog-agents",
+  "width": 1280,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "settings-cli",
+  "width": 1280,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "home",
+  "width": 1440,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-overview",
+  "width": 1440,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-business-map",
+  "width": 1440,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-object-wiki",
+  "width": 1440,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-features",
+  "width": 1440,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-business-artifacts",
+  "width": 1440,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-testing",
+  "width": 1440,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-test-impact",
+  "width": 1440,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-syncs",
+  "width": 1440,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-releases",
+  "width": 1440,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "memory-graph",
+  "width": 1440,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "memory-list",
+  "width": 1440,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "runs",
+  "width": 1440,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "catalog-agents",
+  "width": 1440,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "settings-cli",
+  "width": 1440,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "home",
+  "width": 1920,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-overview",
+  "width": 1920,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-business-map",
+  "width": 1920,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-object-wiki",
+  "width": 1920,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-features",
+  "width": 1920,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-business-artifacts",
+  "width": 1920,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-testing",
+  "width": 1920,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-test-impact",
+  "width": 1920,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-syncs",
+  "width": 1920,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-releases",
+  "width": 1920,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "memory-graph",
+  "width": 1920,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "memory-list",
+  "width": 1920,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "runs",
+  "width": 1920,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "catalog-agents",
+  "width": 1920,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "settings-cli",
+  "width": 1920,
+  "theme": "light",
+  "htmlClass": "theme-light",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "home",
+  "width": 1280,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-overview",
+  "width": 1280,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-business-map",
+  "width": 1280,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-object-wiki",
+  "width": 1280,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-features",
+  "width": 1280,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-business-artifacts",
+  "width": 1280,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-testing",
+  "width": 1280,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-test-impact",
+  "width": 1280,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-syncs",
+  "width": 1280,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-releases",
+  "width": 1280,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "memory-graph",
+  "width": 1280,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "memory-list",
+  "width": 1280,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "runs",
+  "width": 1280,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "catalog-agents",
+  "width": 1280,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "settings-cli",
+  "width": 1280,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1280,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "home",
+  "width": 1440,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-overview",
+  "width": 1440,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-business-map",
+  "width": 1440,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-object-wiki",
+  "width": 1440,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-features",
+  "width": 1440,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-business-artifacts",
+  "width": 1440,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-testing",
+  "width": 1440,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-test-impact",
+  "width": 1440,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-syncs",
+  "width": 1440,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-releases",
+  "width": 1440,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "memory-graph",
+  "width": 1440,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "memory-list",
+  "width": 1440,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "runs",
+  "width": 1440,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "catalog-agents",
+  "width": 1440,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "settings-cli",
+  "width": 1440,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1440,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "home",
+  "width": 1920,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-overview",
+  "width": 1920,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-business-map",
+  "width": 1920,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-object-wiki",
+  "width": 1920,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-features",
+  "width": 1920,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-business-artifacts",
+  "width": 1920,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-testing",
+  "width": 1920,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-test-impact",
+  "width": 1920,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-syncs",
+  "width": 1920,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "app-releases",
+  "width": 1920,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "memory-graph",
+  "width": 1920,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "memory-list",
+  "width": 1920,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "runs",
+  "width": 1920,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "catalog-agents",
+  "width": 1920,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ },
+ {
+  "name": "settings-cli",
+  "width": 1920,
+  "theme": "dark",
+  "htmlClass": "theme-dark",
+  "scrollWidth": 1920,
+  "sideScroll": false,
+  "spill": [],
+  "errors": []
+ }
+]

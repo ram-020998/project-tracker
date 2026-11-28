@@ -1,0 +1,142 @@
+[
+ {
+  "call": "DELETE /skills/gam",
+  "status": 409,
+  "body": {
+   "detail": "'gam' can't be deleted. Update these workflows so Genesis can tell which skills they use: action-capture, agent-prompt, code-review, erd-generation, feature-breakdown-analysis, generate-business-map, hello-appian, memory-consolidation, memory-maintenance, setup-composer, story-design-analysis, story-implementation, story-verification, sync-application, sync-documents, technical-design-analysis, test-design-analysis, test-execution, ux-design-analysis.",
+   "code": "system_item"
+  }
+ },
+ {
+  "call": "DELETE /skills/genesis-test-authoring",
+  "status": 409,
+  "body": {
+   "detail": "'genesis-test-authoring' can't be deleted. Update these workflows so Genesis can tell which skills they use: action-capture, agent-prompt, code-review, erd-generation, feature-breakdown-analysis, generate-business-map, hello-appian, memory-consolidation, memory-maintenance, setup-composer, story-design-analysis, story-implementation, story-verification, sync-application, sync-documents, technical-design-analysis, test-design-analysis, test-execution, ux-design-analysis.",
+   "code": "system_item"
+  }
+ },
+ {
+  "call": "DELETE /library/sync-application",
+  "status": 409,
+  "body": {
+   "detail": "'sync-application' is a system workflow: Genesis launches it, so it can't be uninstalled.",
+   "code": "system_item"
+  }
+ },
+ {
+  "call": "DELETE /library/story-verification",
+  "status": 409,
+  "body": {
+   "detail": "'story-verification' is a system workflow: Genesis launches it, so it can't be uninstalled.",
+   "code": "system_item"
+  }
+ },
+ {
+  "call": "DELETE /library/code-review",
+  "status": 200,
+  "body": {
+   "ok": true,
+   "removed": "code-review"
+  }
+ },
+ {
+  "call": "GET /config/mcp-cards",
+  "status": 200,
+  "body": "\u2026"
+ },
+ {
+  "call": "POST /config/mcp-servers",
+  "status": 200,
+  "body": {
+   "name": "acc-56-09-mcp",
+   "spec": {
+    "command": "true",
+    "source": "custom"
+   }
+  }
+ },
+ {
+  "call": "DELETE /config/mcp-servers/acc-56-09-mcp",
+  "status": 200,
+  "body": {
+   "ok": true
+  }
+ },
+ {
+  "call": "DELETE /config/clis/apwt",
+  "status": 409,
+  "body": {
+   "detail": "'apwt' is built into Genesis (Playwright Appian), so it can't be deleted.",
+   "code": "system_item"
+  }
+ },
+ {
+  "call": "DELETE /config/clis/erd-gen",
+  "status": 409,
+  "body": {
+   "detail": "'erd-gen' is a curated CLI from the workflow library, so it can't be deleted.",
+   "code": "system_item"
+  }
+ },
+ {
+  "call": "POST /config/clis",
+  "status": 409,
+  "body": {
+   "detail": "'apwt' is the name of a CLI built into Genesis; choose another name.",
+   "code": "name_reserved"
+  }
+ },
+ {
+  "call": "PUT /config/clis/apwt",
+  "status": 409,
+  "body": {
+   "detail": "'apwt' is the name of a CLI built into Genesis; choose another name.",
+   "code": "name_reserved"
+  }
+ },
+ {
+  "call": "POST /config/clis",
+  "status": 200,
+  "body": {
+   "name": "acc-56-09-cli",
+   "spec": {
+    "binary": "true",
+    "source": "custom"
+   }
+  }
+ },
+ {
+  "call": "DELETE /config/clis/acc-56-09-cli",
+  "status": 200,
+  "body": {
+   "ok": true
+  }
+ },
+ {
+  "call": "GET /custom-agents",
+  "status": 200,
+  "body": "\u2026"
+ },
+ {
+  "call": "POST /custom-agents",
+  "status": 200,
+  "body": {
+   "id": 2,
+   "name": "Acceptance 56-09",
+   "description": "",
+   "instructions": "Answer.",
+   "skills": [],
+   "mcp_servers": [],
+   "model": null,
+   "created_at": "2026-11-28T16:24:06.227000+00:00",
+   "updated_at": "2026-11-28T16:24:06.227000+00:00",
+   "source": "custom",
+   "used_by": []
+  }
+ },
+ {
+  "call": "DELETE /custom-agents/2",
+  "status": 204,
+  "body": null
+ }
+]

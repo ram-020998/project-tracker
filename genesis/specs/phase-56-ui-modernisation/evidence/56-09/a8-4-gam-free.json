@@ -1,0 +1,9 @@
+[
+ {
+  "call": "DELETE /skills/gam",
+  "status": 200,
+  "body": {
+   "ok": true
+  }
+ }
+]

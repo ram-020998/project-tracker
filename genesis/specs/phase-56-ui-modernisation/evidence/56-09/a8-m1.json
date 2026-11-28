@@ -1,0 +1,40 @@
+[
+ {
+  "call": "DELETE /skills/genesis-test-authoring",
+  "status": 409,
+  "body": {
+   "detail": "'genesis-test-authoring' can't be deleted. Used by action-capture, setup-composer, story-verification; uninstall them first.",
+   "code": "system_item"
+  }
+ },
+ {
+  "call": "POST /skills",
+  "status": 200,
+  "body": {
+   "id": "genesis-test-authoring",
+   "name": "genesis-test-authoring",
+   "description": "Acceptance 56-09 replacement probe.",
+   "source": "local",
+   "has_scripts": false,
+   "has_references": false,
+   "has_assets": false,
+   "bytes": 139,
+   "system": false,
+   "required_by": [],
+   "protected_reason": null,
+   "unknown_workflows": []
+  }
+ },
+ {
+  "call": "GET /skills",
+  "status": 200,
+  "body": "\u2026"
+ },
+ {
+  "call": "DELETE /skills/genesis-test-authoring",
+  "status": 200,
+  "body": {
+   "ok": true
+  }
+ }
+]

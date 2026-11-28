@@ -1,0 +1,10 @@
+[
+ {
+  "call": "DELETE /skills/gam",
+  "status": 409,
+  "body": {
+   "detail": "'gam' can't be deleted. Used by probe-gam; uninstall it first.",
+   "code": "system_item"
+  }
+ }
+]

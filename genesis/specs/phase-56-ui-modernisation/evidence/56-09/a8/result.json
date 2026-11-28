@@ -1,0 +1,46 @@
+{
+ "catalogRemove": {
+  "sync-application": 0,
+  "story-implementation": 0,
+  "agent-prompt": 0,
+  "hello-appian": 1,
+  "code-review": 1,
+  "probe-gam": 1
+ },
+ "systemBadgesOnCatalog": 1,
+ "detail-sync-application": [],
+ "detail-hello-appian": [
+  "Remove"
+ ],
+ "skillRemove": {
+  "appian": 0,
+  "gam": 0,
+  "genesis-test-authoring": 0,
+  "appian-object-generation": 1
+ },
+ "skillTooltips": [],
+ "mcp-appian-dev": {
+  "buttons": [],
+  "text": "Settings\n\nIntegrations, environments, and storage.\n\nGeneral\nMCP\nCLI\nGitLab\nEnvironments\nCollaboration\n9 total\nAdd\nappian-data-generator\nCURATED\nappian-atlas\nCURATED\nappian-dev\nCURATED\nappian-dev-packages\nCURATED\nappian-dev-write\nCURATED\nappian-devops\nCURATED\ngenesis-kb\nCURATED\njarvis\nCURATED\njira\nCURATED\nappian-dev\nUnknown\nCURATED\nSystem\n: Genesis needs this; it can't be removed.\nTest\nCredentials for this MCP are configured per-environment in Settings → Environments (on the dev-tagged environment), not here.\nCurated integration — installed from the workflow library. Edit it via a merge request (ADR-005). Secrets below are still yours to set.\nManaged native bundle\n\nA vendored, versioned local server — installed with uv and launched from its own venv. Drop in a newer bundle to update; the prior version is kept for rollback. No auto-fetch.\n\nv0.1.0+665da294\npython -m lcp_mcp_server · 4 versions installed\n\nCould not compare with the site plugin: Could not reach the Appian plugin: [Errno 8] nodename nor servname provided, or not known\n\nBundle path\nInstall / replace\nRollback\nOverview\nMode\nread-only\nSource\nCurated\nNote\nDev MCP (lcp-mcp-server) as a MANAGED NATIVE server (ADR-038): installed + versioned under ~/.genesis/mcp-servers/ and launched from its per-server venv; the 'managed' key is resolved to the venv launch spec by McpRegistry via NativeMcpInstaller.active_launch_spec (Phase 16-08). Phase 41 (Dev MCP 26.6.90): the bundle's default auth method flipped to browser, so we pin "
+ },
+ "cli-erd-gen": {
+  "buttons": [],
+  "text": "Settings\n\nIntegrations, environments, and storage.\n\nGeneral\nMCP\nCLI\nGitLab\nEnvironments\nCollaboration\n4 total\nAdd\napwt\nBUILT-IN\nerd-gen\nCURATED\ngws\nCURATED\nsail\nCURATED\nerd-gen\nReachable\nCURATED\nSystem\n: Genesis needs this; it can't be removed.\nCurated CLI — declared by the workflow library. Edit it via a merge request (ADR-005).\nOverview\nBinary\nerd-gen\nStatus\nAvailable\nNote\nGenerate + publish ERDs to Lucidchart (Phase 6).\nVersion check\nerd-gen--version"
+ },
+ "cli-apwt": {
+  "buttons": [
+   "Reinstall Chromium"
+  ],
+  "text": "Settings\n\nIntegrations, environments, and storage.\n\nGeneral\nMCP\nCLI\nGitLab\nEnvironments\nCollaboration\n4 total\nAdd\napwt\nBUILT-IN\nerd-gen\nCURATED\ngws\nCURATED\nsail\nCURATED\napwt\nPlaywright Appian\nReachable\nBUILT-IN\nSystem\n: Genesis needs this; it can't be removed.\nBundled with Genesis (version 0.3.1).\nTesting runtime\nReady\nNode\nv20.20.2 (needs ≥ 20)\nnpm\n10.8.2\ngit\n2.49.0\nChromium\ninstalled (revision 1217)\nplaywright-appian (vendored)\n0.3.1\nReinstall Chromium"
+ },
+ "agents": [
+  "New agent",
+  "Delete GAM Agent"
+ ],
+ "errors": [
+  "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+  "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+  "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+  "Failed to load resource: the server responded with a status of 502 (Bad Gateway)"
+ ]
+}

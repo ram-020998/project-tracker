@@ -1,0 +1,7 @@
+[
+ {
+  "call": "GET /skills",
+  "status": 200,
+  "body": "\u2026"
+ }
+]

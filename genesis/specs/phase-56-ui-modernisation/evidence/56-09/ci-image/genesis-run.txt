@@ -1,0 +1,41 @@
+== install 2026-11-28T16:07:28Z
+install exit=0
+imports ok
+== genesis app 2026-11-28T16:08:11Z
+All checks passed!
+ruff genesis exit=0
+pytest genesis exit=1
+SKIPPED [1] tests/test_testexec_library.py:769: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_testexec_library.py:792: sibling genesis-workflows checkout not present
+SKIPPED [1] tests/test_testexec_recording.py:474: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_testexec_recording.py:500: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_testexec_recording.py:518: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_testexec_recording.py:853: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_testexec_recording.py:860: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_testexec_recording.py:885: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_testexec_recording.py:897: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_testexec_roles.py:158: node + npm (and the npm cache) are needed for the real scanner
+SKIPPED [1] tests/test_testexec_roles.py:210: node + npm (and the npm cache) are needed for the real scanner
+SKIPPED [1] tests/test_testexec_roles.py:225: node + npm (and the npm cache) are needed for the real scanner
+FAILED tests/test_sail_cli.py::test_extract_sail_binary_for_host - assert (No...
+FAILED tests/test_sail_cli.py::test_install_appian_dev_bundle_installs_both
+2 failed, 2390 passed, 72 skipped in 635.44s (0:10:35)
+== genesis-core 2026-11-28T16:18:48Z
+All checks passed!
+core exit=0
+........................................................................ [ 82%]
+..............................                                           [100%]
+174 passed in 10.33s
+== kiro-agent-sdk 2026-11-28T16:18:59Z
+All checks passed!
+sdk exit=0
+........................................................................ [ 95%]
+..............                                                           [100%]
+302 passed in 6.72s
+== genesis-appian-parser 2026-11-28T16:19:07Z
+All checks passed!
+parser exit=1
+tests/test_parse.py:52: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_parse.py::test_parse_returns_populated_result - AssertionEr...
+== done 2026-11-28T16:19:34Z
