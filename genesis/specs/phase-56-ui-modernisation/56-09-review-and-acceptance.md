@@ -31,6 +31,8 @@ Give file:line evidence for each point, plus `genesis-ctx check --since <phase b
 ## 2. Gates
 
 - genesis: `pytest`, `ruff`
+- genesis-workflows (56-11): `ci/validate_library.py` (including the `skills` check) and `pytest`, against the genesis
+  release candidate
 - web: `npm run lint && npm run typecheck && npm test`, then `npm run build` and commit `web/static/`
 - one CI run, or a run in the CI image, before the release commit (L-112)
 
@@ -48,7 +50,7 @@ Use the release candidate on its own port against a copy of the user's Genesis h
 | A5 | **Memory:** graph on the real store settles without jank; legend filter; focus; list sort, paging and dates; delete and re-scope through Genesis dialogs; "As of" date via the picker | as stated (screenshots redacted, L-129) |
 | A6 | **Pickers:** Schedules once-date, end-date and times, and Memory "As of", by mouse and by keyboard only, with min dates enforced; saved values are the same as before (compare the stored schedule); the DatePicker and TimePicker popovers in both themes; a screen-reader pass (VoiceOver) on the calendar grid and the time lists (56-03 could not verify either) | as stated |
 | A7 | **Selects:** all 7 replaced sites work, the chat model change applies to the next turn, and the launch form's environment and enum values reach the run | as stated |
-| A8 | **Delete protection:** for each entity type a system item shows no Delete and a direct API call answers 409; a user item deletes. For skills (D27): a library skill an installed workflow declares answers 409 naming the workflow; after that workflow is uninstalled, the skill deletes; a library skill nobody declares deletes | as stated |
+| A8 | **Delete protection:** for each entity type a system item shows no Delete and a direct API call answers 409; a user item deletes. For skills (D27, D33), with 56-11's workflows installed: a library skill an installed workflow declares answers 409 naming the workflow; after that workflow is uninstalled, the skill deletes; a library skill nobody declares deletes. With one v0.28.0 workflow (no `skills` key) installed, every library skill is protected and the message names it | as stated |
 | A9 | **apwt CLI:** listed as Built-in; detail shows runtime rows; Install/Reinstall Chromium works; no separate card; Testing → Setup unchanged | as stated |
 | A10 | **HTML preview:** a real run's `.html` document renders in Run Detail → Documents and in a chat session's outputs; Raw shows source; no script runs (a test file with a `<script>` that would change the title) | as stated |
 | A11 | **Filters:** Feature Activity and every former `CategoryChips` page use `SegmentedControl` | as stated |
@@ -66,5 +68,5 @@ areas    = ["web-shell", "api"]
 adrs     = ["ADR-006", "ADR-027", "ADR-055"]
 lessons  = ["L-011", "L-014", "L-015", "L-039", "L-069", "L-088", "L-089", "L-090", "L-094", "L-109", "L-110", "L-111", "L-112", "L-123", "L-125", "L-129"]
 docs     = ["tracker:specs/phase-56-ui-modernisation.md", "tracker:specs/phase-56-ui-modernisation/56-01-findings.md", "tracker:specs/phase-56-ui-modernisation/adr-drafts.md"]
-upstream = ["56-02", "56-03", "56-04", "56-05", "56-06", "56-07", "56-08"]
+upstream = ["56-02", "56-03", "56-04", "56-05", "56-06", "56-07", "56-08", "56-11"]
 ```

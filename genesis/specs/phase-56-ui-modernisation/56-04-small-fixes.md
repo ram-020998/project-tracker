@@ -1,26 +1,47 @@
 # 56-04 — Small fixes: Agents tab, delete protection, Runs column, apwt CLI, HTML preview
 
-> **Status:** SPEC-DRAFTED 2026-11-25; D27 folded in 2026-11-26 (§0, a small backend change). Repo: genesis (`web/`, and
-> `genesis/api/skills.py` + `genesis/dist/system_items.py` for §0). Parent: `specs/phase-56-ui-modernisation.md`. Built
+> **Status:** SPEC-DRAFTED 2026-11-25; D27 folded in 2026-11-26 and reworked by D33 (§0 reads a `skills` declaration
+> in `META`/`workflow.yaml`; the library side is 56-11). Repo: genesis (`web/`; `genesis/api/skills.py`,
+> `genesis/dist/system_items.py` and `packages/genesis-core` for §0). Parent: `specs/phase-56-ui-modernisation.md`. Built
 > by **genesis-dev** after 56-05 (built, SHIP), which adds the API fields this sub-spec reads, and after 56-03, which
 > adds the shared controls it uses. Read 56-05's As built first.
 
-## 0. Skill protection narrowed (D27, backend)
+## 0. Skill protection narrowed (D27, D33; genesis side)
 
-56-05 as built protects every library skill. Narrow the rule:
-- In `genesis/dist/system_items.py`, add `system_skill_requirements() -> dict[skill_id, list[workflow_id]]`. It is
-  built from the **installed** workflows' declared agent-node skills (`kiro_node(skills=[...])`, ADR-069), read from
-  the same source the run-time provisioning uses, not a copied list (L-109). The dev names that source with file:line.
-- Skill items (`GET /skills`) gain `system: bool` and `required_by: [workflow ids]`.
-  `system = source == "library" and required_by != []`.
-- `DELETE /skills/{id}` (`api/skills.py:187`) answers 409 `system_item` only for a system skill. The message names
-  the requiring workflows ("Used by story-design-analysis, technical-design-analysis; uninstall them first"). Every
-  other library skill, and every authored skill, deletes as before 56-05.
-- The rule follows installs: uninstalling the last workflow that declares a skill makes that skill deletable, and
-  installing one makes it protected. Test both directions.
+56-05 as built protects every library skill. Narrow the rule using the workflow's own declaration (D33). Don't import
+`graph.py` (ADR-012) and don't parse it.
+- **Contract (genesis-core, additive; `CORE_MAJOR` stays 1):**
+  - `META` and `workflow.yaml` gain an optional `skills: [skill ids]`, the workflow-level union of its agent nodes'
+    `kiro_node(skills=[...])`.
+  - The META↔yaml parity lint accepts it.
+  - `kiro_node` records its skills on the node function (for example `_genesis_skills`, like `_genesis_mcp`), so a lint
+    can compare the declaration with the compiled graph (the 55-10 `required_mcp` pattern; the dev names it with
+    file:line).
+  - Ship the comparison as a reusable check that genesis-workflows CI calls in 56-11.
+- **Reader:** in `genesis/dist/system_items.py`, add `system_skill_requirements()`. It reads each **installed**
+  workflow's `skills` from the data the app already loads (`workflow.yaml` / the loader's meta; L-109: one declaration,
+  one reader). It returns `{skill_id: [workflow ids]}` plus the set of installed workflows that have **no** `skills`
+  key ("unknown").
+- **Rule:**
+  - A skill item (`GET /skills`) is `system: true` when `source == "library"` and either some installed workflow
+    declares it (`required_by` = those ids) or some installed workflow is unknown (`required_by` = [], and a new
+    `protected_reason: "declared" | "unknown_workflows"` with `unknown_workflows: [ids]`).
+  - `DELETE /skills/{id}` (`api/skills.py:187`) answers 409 `system_item` for a system skill. The message names the
+    declaring workflows ("Used by story-implementation; uninstall it first"), or the unknown ones ("Update these
+    workflows so Genesis can tell which skills they use: …").
+  - Every other library skill, and every authored skill, deletes as before 56-05.
+- **Tests:**
+  - Both directions: uninstalling the last declaring workflow frees the skill, and installing one protects it.
+  - An installed workflow without the key protects every library skill.
+  - A workflow with `skills: []` protects nothing.
+  - The declaration-vs-graph check passes on a fixture workflow and fails on a mismatched one, with a positive and a
+    negative case (L-088).
+- Until 56-11's library release is installed, today's installed workflows (v0.28.0) have no key. So every library skill
+  stays protected on a real install, which is 56-05's behaviour. That is expected; 56-09 checks the narrowed rule with
+  56-11's workflows.
 - Update the 56-05 contract table row and the golden skill fixture (L-011). `adr-drafts.md` ADR-091 already carries
   the narrowed clause; check it matches what you build.
-- Gates: pytest + ruff.
+- Gates: pytest + ruff for genesis and genesis-core.
 
 ## 1. Catalog → Agents tab (F3)
 
@@ -50,7 +71,8 @@ Hide Delete or Uninstall wherever the API marks an item as system (56-05 §1). E
 | Agent | `catalog/agents/AgentsTab.tsx:63` | `source === "library"` |
 
 - A system item shows a small "System" badge with a tooltip: "Genesis needs this; it can't be removed." For a skill,
-  the tooltip names the workflows in `required_by`.
+  the tooltip names the workflows in `required_by`, or, when `protected_reason` is `unknown_workflows`, says which
+  installed workflows need an update before Genesis can tell (D33).
 - If a delete still answers 409 `system_item` (for example, from a stale tab), show the server's message in a toast and
   refresh the list.
 - The dev also checks for any other delete or uninstall entry point, such as a row menu or the ⌘K palette, and lists
@@ -113,9 +135,9 @@ _(genesis-dev fills in.)_
 
 ```toml
 areas    = ["web-shell", "config-secrets"]
-adrs     = ["ADR-006", "ADR-027", "ADR-055", "ADR-069"]
+adrs     = ["ADR-006", "ADR-012", "ADR-019", "ADR-027", "ADR-055", "ADR-069"]
 lessons  = ["L-011", "L-012", "L-014", "L-069", "L-089", "L-090", "L-094", "L-109", "L-123"]
 docs     = ["tracker:specs/phase-56-ui-modernisation/56-01-findings.md", "tracker:specs/phase-56-ui-modernisation/adr-drafts.md"]
-code     = ["genesis/genesis/api/skills.py", "genesis/genesis/dist/system_items.py", "genesis/web/src/features/catalog/**", "genesis/web/src/features/runs/components/RunsTable.tsx", "genesis/web/src/features/settings/components/cli/**", "genesis/web/src/features/documents/DocumentPreview.tsx"]
+code     = ["genesis/genesis/api/skills.py", "genesis/genesis/dist/system_items.py", "genesis/packages/genesis-core/genesis_core/nodes/agent.py", "genesis/genesis/lint/**", "genesis/web/src/features/catalog/**", "genesis/web/src/features/runs/components/RunsTable.tsx", "genesis/web/src/features/settings/components/cli/**", "genesis/web/src/features/documents/DocumentPreview.tsx"]
 upstream = ["56-03", "56-05"]
 ```

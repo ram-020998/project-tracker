@@ -1,10 +1,10 @@
 # 56-10 — Release and onboarding
 
-> **Status:** SPEC-DRAFTED 2026-11-25. Repos: genesis, project-tracker. Parent: `specs/phase-56-ui-modernisation.md`.
+> **Status:** SPEC-DRAFTED 2026-11-25; two releases since D33. Repos: genesis, genesis-workflows, project-tracker. Parent: `specs/phase-56-ui-modernisation.md`.
 > Starts after 56-09 = SHIP **and its live acceptance has passed**. **genesis-release** asks before every tag and push;
 > then **genesis-docs** does the write-back.
 
-## 1. Release (one release, F7)
+## 1. Release (two releases, D33)
 
 1. **genesis v0.85.0**, assuming no v0.84.x patch moves the minor; otherwise use the next minor.
    - Bump the version in the `pyproject.toml` files of the app and the three packages (one shared version, ADR-080),
@@ -19,15 +19,19 @@
    - Do one CI run before the release commit (L-112).
    - Tag, then push on the user's go-ahead. CI must go green: packages, genesis, frontend, clean-install. If a
      follow-up tag touches no web file, force the frontend job with a real `web/**` touch (L-030).
-2. **genesis-workflows** stays v0.28.0, so it has no pin move. Check that its CI still passes against `genesis.git@v0.84.0`
-   and needs nothing from v0.85.0.
+2. **genesis-workflows v0.29.0** (56-11, D33): every workflow declares `skills`, and each changed workflow gets a patch
+   bump. The pins **and** `registry.json` `genesis_core_version` move to `genesis.git@v0.85.0` together
+   (`#subdirectory=packages/<name>`, L-057). Give it a CI-image run before the release commit (L-112), then tag and
+   push on the user's go-ahead, with CI green. Release note: the `skills` key takes effect on genesis ≥ 0.85.0. Update
+   the workflows from the Catalog (L-033); until then, every library skill stays protected.
 3. Never read CI variables through the API (L-100).
 4. Name every 56-09 §3 row that could not run in the release notes, README row and state (L-111).
 
 ## 2. Deploy
 
 - Never restart while a run is active.
-- On the fleet, run `gsm provision --all --no-mcp --no-env --force`, then `gsm restart --all`.
+- On the fleet, run `gsm provision --all --no-mcp --no-env --force`, then `gsm restart --all`. After the library
+  release, update the workflows from the Catalog on each instance (L-033).
 - Check `/openapi.json` `info.version`. Open Home, an Application page and Memory on each instance.
 
 User checklist for the release notes:
@@ -37,7 +41,8 @@ User checklist for the release notes:
 - Memory has a new graph, sortable dated lists and Load more.
 - Date and time fields use Genesis pickers. Dropdowns and confirmations are Genesis controls everywhere.
 - System workflows, curated MCP servers and CLIs, the built-in `apwt`, and library skills that an installed workflow
-  uses can't be deleted. The API answers 409, and for a skill the message names the workflows to uninstall first.
+  uses can't be deleted. The API answers 409, and for a skill the message names the workflows to uninstall first. Until
+  you update your workflows to genesis-workflows v0.29.0, every library skill stays protected.
 - Settings → CLI lists Playwright Appian (`apwt`) as a built-in CLI. The separate testing card is gone.
 - HTML documents render in Run Detail and chat outputs.
 - API changes for anyone scripting:
@@ -54,7 +59,7 @@ User checklist for the release notes:
 
 ## 3. Docs write-back (genesis-docs)
 
-- **ADRs** from `adr-drafts.md` (F9 confirmed, D24). File ADR-091 with `genesis-ctx add adr --id ADR-091 --title "System items cannot be deleted" --areas config-secrets,distribution,workflows-library,web-shell,security --rule … --status accepted --phase 56 --body-file …`. File the ADR-027 amendment the house way, as a new ADR that amends ADR-027 or an amendment section, whichever `genesis-ctx add adr --amends ADR-027` gives. Bring both drafts up to date with what was built first.
+- **ADRs** from `adr-drafts.md` (F9 confirmed, D24). File ADR-091 with `genesis-ctx add adr --id ADR-091 --title "System items cannot be deleted" --areas config-secrets,distribution,workflows-library,web-shell,security --rule … --status accepted --phase 56 --body-file …`. File the ADR-027 amendment the house way, as a new ADR that amends ADR-027 or an amendment section, whichever `genesis-ctx add adr --amends ADR-027` gives. Bring both drafts up to date with what was built first. File the ADR-069 amendment (D33) the same way, with `--amends ADR-069`.
 - **Lessons** from the As built sections.
 - **Areas:** add the new paths (`web/src/shared/ui/date-picker.tsx`, `time-picker.tsx`, `confirm-dialog.tsx`,
   `appian-mark.tsx`, `genesis/dist/system_items.py`, `features/applications/appSections.ts`, `web/src/dev/mockups/phase56/**`)
@@ -74,7 +79,7 @@ _(genesis-release / genesis-docs fill in.)_
 ```toml
 areas    = ["release-ci", "distribution", "web-shell"]
 adrs     = ["ADR-019", "ADR-046", "ADR-080"]
-lessons  = ["L-030", "L-056", "L-057", "L-089", "L-100", "L-111", "L-112"]
+lessons  = ["L-030", "L-033", "L-056", "L-057", "L-089", "L-100", "L-111", "L-112"]
 docs     = ["tracker:specs/phase-56-ui-modernisation.md", "tracker:specs/phase-56-ui-modernisation/adr-drafts.md"]
 upstream = ["56-09"]
 ```

@@ -5,7 +5,8 @@
 > D16–D25 record the verdict (Home A, Application page B, Memory graph A, indigo stays, the chart leaves Home, a real
 > Home range) and are folded into 56-03, 56-05..56-10.
 > Sub-specs: `phase-56-ui-modernisation/56-01..56-10`. ADR drafts: `phase-56-ui-modernisation/adr-drafts.md`.
-> Repo: **genesis** only (web + a few API changes); genesis-workflows and playwright-appian unchanged (F7).
+> Repo: **genesis** (web + a few API changes) and **genesis-workflows** (the `skills` declaration, 56-11, D33);
+> playwright-appian unchanged.
 > Builds on genesis v0.84.0. Does not wait for the open Phase 51/53/54/55 live acceptance; Phase 52 stays deferred.
 
 ## 1. Why this phase exists
@@ -57,6 +58,7 @@ documents shown as source (56-01 §2).
 | D30 | The testing feature's `ConfirmDialog` copy is replaced by the shared one. |
 | D31 | Known guard gaps (`type={CONST}`, `createElement("select")`) go to the backlog; 56-09 searches for them. |
 | D32 | 56-10 checks the lockfile's registry hosts and gets a clean `npm ci` in the CI image before the release. |
+| D33 | Workflows declare their skills in `META`/`workflow.yaml` (`skills`, required, `[]` if none), lint-checked against the compiled graph. D27 reads the declaration. A missing key means "unknown": protect every library skill. A genesis-workflows release (v0.29.0, 56-11) follows genesis v0.85.0 (amends F7). |
 | D9 | Application page: mock both A (grouped left rail) and B (compact header + group tabs + sub-tabs). Groups: Understand · Build · Quality · Operate. Old `?tab=` links keep working. |
 | D10 | Home: mock both A (hero strip + app cards + "At a glance" rail) and B (KPIs in the hero + full-width app cards). Up to 10 apps. |
 | D11 | *(Superseded by D17.)* The "Runs over time" chart stays lower on Home. The user may drop it at the mockup review. |
@@ -82,7 +84,8 @@ documents shown as source (56-01 §2).
 | Findings, research, decisions | 56-01 |
 | Mockups: Home A/B, nav brand areas, Application page A/B, Memory A/B, Date/TimePicker, colour toggle (gate) | 56-02 |
 | Shared controls: `AppianMark`, `DatePicker`, `TimePicker`, `Select` rollout, `ConfirmDialog` to shared, `SegmentedControl` rollout, ESLint guards | 56-03 |
-| Small fixes (web): Agents tab, delete protection UI, Runs column, apwt CLI entry UI, HTML preview | 56-04 |
+| Small fixes (web): Agents tab, delete protection UI, Runs column, apwt CLI entry UI, HTML preview; §0 the `skills` contract + reader (D33) | 56-04 |
+| Library: every workflow declares `skills` + the CI check (D33) | 56-11 |
 | HTTP API: system/source fields + 409s, apwt CLI entry, HTML preview typing, application card counts, Home range (`days`), memory list paging/sort | 56-05 |
 | Home page (direction A) + navigation brand areas + the `--primary-subtle` token | 56-06 |
 | Application page navigation (direction B) | 56-07 |
@@ -93,7 +96,8 @@ documents shown as source (56-01 §2).
 ## 6. Session plan
 
 S1 = 56-02 (**done 2026-11-26:** the gate passed; the verdict is D16–D25, folded in) → S2 = 56-05 (API first, so
-56-04's and 56-06's UI have their fields; **done 2026-11-26**, D26–D28) → S3 = 56-03 → S4 = 56-04 → S5 = 56-06 → S6 =
+56-04's and 56-06's UI have their fields; **done 2026-11-26**, D26–D28) → S3 = 56-03 (**done**) → S4 = 56-04 → S4b =
+56-11 (genesis-workflows, after 56-04's contract) → S5 = 56-06 → S6 =
 56-07 → S7 = 56-08 → S8 = 56-09 (genesis-review) → S9 = 56-10 (genesis-release, then genesis-docs). One at a time:
 they share the genesis checkout. Every intermediate commit keeps the gates green.
 
@@ -110,16 +114,19 @@ they share the genesis checkout. Every intermediate commit keeps the gates green
 | 56-07 | genesis (`web/src/features/applications/`) | Application page grouped navigation |
 | 56-08 | genesis (`web/src/features/memory/`) | Memory graph, list, inspector |
 | 56-09 | genesis | Review + gates + live acceptance |
-| 56-10 | genesis, project-tracker | Release v0.85.0 + docs write-back |
+| 56-10 | genesis, genesis-workflows, project-tracker | Release genesis v0.85.0 → genesis-workflows v0.29.0 + docs write-back |
+| 56-11 | genesis-workflows (`workflows/**`, `ci/`, `registry.json`) | Every workflow declares `skills`; CI compares with the compiled graph; pins → `genesis.git@v0.85.0` (D33) |
 
 API sub-spec: **56-05**.
 
 ## 8. Release plan
 
-One release (F7), after 56-09 = SHIP with its live acceptance done: **genesis v0.85.0** (app + three packages at one
-shared version, ADR-080; no migration, DB stays v30, F6; no genesis-core change expected). New web dependency
-`react-day-picker@10.0.2` (+ `@date-fns/tz`), pinned exactly (F1). genesis-workflows stays v0.28.0 (it pins
-`genesis.git@v0.84.0`; no library change needed, F7).
+Two releases, after 56-09 = SHIP with its live acceptance done: **genesis v0.85.0** (app + three packages at one
+shared version, ADR-080; no migration, DB stays v30, F6; genesis-core gains the additive `skills` contract, `CORE_MAJOR`
+stays 1), then **genesis-workflows v0.29.0** (every workflow declares `skills`; pins and `genesis_core_version` move to
+`genesis.git@v0.85.0` together, L-057; D33 amends F7). New web dependency `react-day-picker@10.0.2` (+ `@date-fns/tz`),
+pinned exactly (F1). Users update their workflows from the Catalog after the library release (L-033). Until they do,
+every library skill stays protected (D33 fail-closed).
 
 ## 9. Scope
 
@@ -150,6 +157,9 @@ F1–F9 in `56-01-findings.md` §4.
   store are redacted before commit.
 
 ## 12. ADR summaries (confirmed, D24; texts in `adr-drafts.md`, filed at 56-10)
+
+- **ADR-069 amendment (D33):** workflows declare their skills in `META`/`workflow.yaml`, lint-checked against the
+  graph; the app reads only the declaration.
 
 - **ADR-091:** system items cannot be deleted; the backend refuses with 409; one list in code (D5).
 - **ADR-027 amendment:** Genesis-owned controls only (no native select, date/time input or browser dialog);

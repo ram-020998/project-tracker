@@ -1,7 +1,7 @@
 # 56-01 — Findings: UI modernisation and consistency fixes
 
 > **Status:** SPEC-DRAFTED 2026-11-25 — Q&A complete: decisions D1–D15 (§5), defaults F1–F9 (§4, all confirmed);
-> D16–D25 from the 56-02 mockup review (2026-11-26); D26–D28 after 56-05; D29–D32 after 56-03 (2026-11-26). Parent: `specs/phase-56-ui-modernisation.md`.
+> D16–D25 from the 56-02 mockup review (2026-11-26); D26–D28 after 56-05; D29–D32 after 56-03; D33 during 56-04 (2026-11-26). Parent: `specs/phase-56-ui-modernisation.md`.
 >
 > What was researched and decided before the spec set is written: the request as the user stated it, the code as it is
 > today, the external research, the proposed design, the open questions, and every decision.
@@ -173,7 +173,7 @@ remove, bulk.
 | F4 | Runs grid: "Current node" column removed; the remaining widths set from a real-browser probe at several widths (L-090). |
 | F5 | Mockup gate (56-02): lazy `/dev/phase-56`, stub data with real value shapes (L-083), the D15 colour toggle, light + dark at 1280/1440/1920. 56-06..56-08 start only after the user approves; each requested change becomes a decision here and is folded into those sub-specs first. 56-03/56-04/56-05 do not depend on the mockups and may be built during the review. |
 | F6 | No DB migration: the D12 counts are computed on read; the D5 agent `source` is `custom` for every stored row. |
-| F7 | One release: genesis **v0.85.0**; genesis-workflows and playwright-appian unchanged (the system-workflow list is in genesis). |
+| F7 | One release: genesis **v0.85.0**; genesis-workflows and playwright-appian unchanged (the system-workflow list is in genesis). **Amended by D33:** genesis-workflows **v0.29.0** follows, adding the `skills` key; playwright-appian is still unchanged. |
 | F8 | Sub-specs: 56-01 findings · 56-02 mockups · 56-03 shared controls · 56-04 small fixes · 56-05 HTTP API · 56-06 home + navigation · 56-07 application page · 56-08 memory · 56-09 review & acceptance · 56-10 release & onboarding. |
 | F9 | Two ADR texts in `adr-drafts.md`, filed at the release: **ADR-091** (system items cannot be deleted; backend refuses 409; one list in code) and an **ADR-027 amendment** (Genesis-owned controls only: no native select, date/time input or browser dialog; lint-guarded). Confirmed at the 56-02 review (D24). |
 
@@ -213,6 +213,7 @@ remove, bulk.
 | D30 | **The testing feature's own `ConfirmDialog` copy is replaced by the shared one**, so its Cancel button is now outlined instead of plain (one dialog, L-109). | 56-03 As built. |
 | D31 | **Known guard gaps are accepted:** the date guard cannot see `type={T}` when `T` is a constant, and the select guard cannot see `React.createElement("select")`. Both need type-aware linting. They are listed for the backlog (`phase-56-follow-ups.md`), and 56-09 §1.3's text search covers them for this phase. | 56-03 As built and review. |
 | D32 | **The web lockfile's registry hosts are checked before the release.** 56-03 installed `react-day-picker` from npmjs.org because the configured Artifactory registry was unreachable, and the lockfile already mixed both hosts. 56-10 checks every `resolved` host in `web/package-lock.json` against what CI uses, and gets a clean `npm ci` in the CI image before the release commit (L-112). | 56-03 As built ("not verified: CI against the lockfile"). |
+| D33 | **Workflows declare their skills in `META` and `workflow.yaml` (`skills: [ids]`), and D27 reads that declaration.** Option (b) of the 56-04 question. ADR-012 keeps the app from importing `graph.py`, and no static declaration existed, so there was nothing the app could read (56-04 build question).<br>- `skills` lists the workflow-level union of every agent node's `kiro_node(skills=[...])` literal. `workflow.yaml` mirrors `META` (the existing parity lint). A library CI lint compiles each graph and fails if the declared list differs from the compiled agent nodes' skills, reusing the 55-10 pattern for `required_mcp`. genesis-core marks `kiro_node`'s skills on the node, additively (`CORE_MAJOR` stays 1).<br>- **Every library workflow carries the key**, with `skills: []` when it has no agent skills. A workflow whose per-run skills come from the user (`agent-prompt`) also declares `[]`, because user-picked skills are outside D27.<br>- **Fail-closed:** an installed workflow with no `skills` key (any version from before the library release) counts as "unknown", and while one is installed every library skill stays protected, which is 56-05's current behaviour. The 409 message says so and names the workflow to update.<br>- **This replaces F7's "genesis-workflows unchanged":** a genesis-workflows release (v0.29.0) follows genesis v0.85.0 (sub-spec 56-11). | User chose option (b) over the static-read option (a), 2026-11-26: the declaration becomes part of the workflow contract that the app already reads, with no code parsing. Every workflow needs the key so that a missing key can safely mean "unknown" (L-081: old installs keep the safe behaviour). |
 
 ## Context manifest
 
