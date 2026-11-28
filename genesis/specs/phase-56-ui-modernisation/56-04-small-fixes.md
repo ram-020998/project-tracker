@@ -1,8 +1,26 @@
 # 56-04 — Small fixes: Agents tab, delete protection, Runs column, apwt CLI, HTML preview
 
-> **Status:** SPEC-DRAFTED 2026-11-25. Repo: genesis (`web/`). Parent: `specs/phase-56-ui-modernisation.md`. Built by
-> **genesis-dev** after 56-05, which adds the API fields this sub-spec reads, and after 56-03, which adds the shared
-> controls it uses. Independent of the 56-02 review (F5).
+> **Status:** SPEC-DRAFTED 2026-11-25; D27 folded in 2026-11-26 (§0, a small backend change). Repo: genesis (`web/`, and
+> `genesis/api/skills.py` + `genesis/dist/system_items.py` for §0). Parent: `specs/phase-56-ui-modernisation.md`. Built
+> by **genesis-dev** after 56-05 (built, SHIP), which adds the API fields this sub-spec reads, and after 56-03, which
+> adds the shared controls it uses. Read 56-05's As built first.
+
+## 0. Skill protection narrowed (D27, backend)
+
+56-05 as built protects every library skill. Narrow the rule:
+- In `genesis/dist/system_items.py`, add `system_skill_requirements() -> dict[skill_id, list[workflow_id]]`. It is
+  built from the **installed** workflows' declared agent-node skills (`kiro_node(skills=[...])`, ADR-069), read from
+  the same source the run-time provisioning uses, not a copied list (L-109). The dev names that source with file:line.
+- Skill items (`GET /skills`) gain `system: bool` and `required_by: [workflow ids]`.
+  `system = source == "library" and required_by != []`.
+- `DELETE /skills/{id}` (`api/skills.py:187`) answers 409 `system_item` only for a system skill. The message names
+  the requiring workflows ("Used by story-design-analysis, technical-design-analysis; uninstall them first"). Every
+  other library skill, and every authored skill, deletes as before 56-05.
+- The rule follows installs: uninstalling the last workflow that declares a skill makes that skill deletable, and
+  installing one makes it protected. Test both directions.
+- Update the 56-05 contract table row and the golden skill fixture (L-011). `adr-drafts.md` ADR-091 already carries
+  the narrowed clause; check it matches what you build.
+- Gates: pytest + ruff.
 
 ## 1. Catalog → Agents tab (F3)
 
@@ -26,12 +44,13 @@ Hide Delete or Uninstall wherever the API marks an item as system (56-05 §1). E
 | Entity | Site | Hide when |
 |---|---|---|
 | Workflow | `catalog/WorkflowCard.tsx:85` (+ the dialog at `WorkflowsTab.tsx:122-142`) | `system === true` |
-| Skill | `catalog/skills/SkillCard.tsx:88` (+ `SkillsTab.tsx:111`) | `source === "library"` |
+| Skill | `catalog/skills/SkillCard.tsx:88` (+ `SkillsTab.tsx:111`) | `system === true` (D27: a library skill an installed workflow declares) |
 | MCP server | `settings/components/mcp/McpDetail.tsx:94` | not `tier === "custom"` (today's rule; keep it) |
 | CLI | `settings/components/cli/CliDetail.tsx:32-41` | not `tier === "custom"` (covers `built-in`, D6) |
 | Agent | `catalog/agents/AgentsTab.tsx:63` | `source === "library"` |
 
-- A system item shows a small "System" badge with a tooltip: "Genesis needs this; it can't be removed."
+- A system item shows a small "System" badge with a tooltip: "Genesis needs this; it can't be removed." For a skill,
+  the tooltip names the workflows in `required_by`.
 - If a delete still answers 409 `system_item` (for example, from a stale tab), show the server's message in a toast and
   refresh the list.
 - The dev also checks for any other delete or uninstall entry point, such as a row menu or the ⌘K palette, and lists
@@ -49,7 +68,8 @@ Hide Delete or Uninstall wherever the API marks an item as system (56-05 §1). E
 - `settings/components/cli/CliTab.tsx:46`: delete `<TestingRuntimeCard />`. Delete `TestingRuntimeCard.tsx` if
   nothing else imports it.
 - The `apwt` entry arrives in the CLI list from 56-05 §2 with tier `built-in`. Show it in the merged list with a
-  "Built-in" badge.
+  "Built-in" badge. Until this lands, Settings → CLI shows `apwt` twice, as the new card and the old runtime card, with
+  a "curated" label (56-05 As built). Check both are fixed: one entry, labelled Built-in.
 - `CliDetail.tsx`: for `apwt`, render the body of `testing/setup/RuntimeStatus.tsx`. That is the Ready / Needs
   attention badge, rows for Node, npm, git, Chromium (installed + revision) and the vendored apwt version, the problem
   list, and Install/Reinstall Chromium, all from `GET /config/testing/runtime`. Reuse the component; don't copy it
@@ -93,9 +113,9 @@ _(genesis-dev fills in.)_
 
 ```toml
 areas    = ["web-shell", "config-secrets"]
-adrs     = ["ADR-006", "ADR-027", "ADR-055"]
+adrs     = ["ADR-006", "ADR-027", "ADR-055", "ADR-069"]
 lessons  = ["L-011", "L-012", "L-014", "L-069", "L-089", "L-090", "L-094", "L-109", "L-123"]
 docs     = ["tracker:specs/phase-56-ui-modernisation/56-01-findings.md", "tracker:specs/phase-56-ui-modernisation/adr-drafts.md"]
-code     = ["genesis/web/src/features/catalog/**", "genesis/web/src/features/runs/components/RunsTable.tsx", "genesis/web/src/features/settings/components/cli/**", "genesis/web/src/features/documents/DocumentPreview.tsx"]
+code     = ["genesis/genesis/api/skills.py", "genesis/genesis/dist/system_items.py", "genesis/web/src/features/catalog/**", "genesis/web/src/features/runs/components/RunsTable.tsx", "genesis/web/src/features/settings/components/cli/**", "genesis/web/src/features/documents/DocumentPreview.tsx"]
 upstream = ["56-03", "56-05"]
 ```

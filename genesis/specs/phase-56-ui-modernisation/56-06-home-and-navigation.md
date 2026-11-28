@@ -9,7 +9,8 @@
 
 - `GET /home?days=<1|7|30|all>` (D25): the KPIs and the trend for the chosen range.
 - `GET /applications`: the D12/D16 fields.
-- The nav footer and health data from 56-05 §6.
+- The nav footer and health data from `GET /system/shell-status` (D28; `{dev_env, update, kiro: {signed_in, email}}`,
+  cached 60 s on the server).
 
 No new polling beyond today's 15 s Home refresh. The health dot uses the 56-05 §6 cache.
 

@@ -36,7 +36,7 @@ documents shown as source (56-01 §2).
 | D2 | The Appian "a" is traced from the user's PNG into an inline `AppianMark` SVG (`currentColor`). The PNG is not shipped. |
 | D3 | All 7 native `<select>`s → the Runs-style `Select`; fix the `aria-label`/`ariaLabel` mismatch; lint guard. |
 | D4 | New `DatePicker` (calendar popover) and `TimePicker` (typed HH:MM + popover list) for the 3 native date inputs and every `TimeInput`. |
-| D5 | System items cannot be deleted: hidden in the UI, 409 from the backend. System = curated MCP/CLI, library skills, the platform-launched workflows (one list), library agents (new `source`). |
+| D5 | System items cannot be deleted: hidden in the UI, 409 from the backend. System = curated MCP/CLI, library skills (narrowed by D27), the platform-launched workflows (one list), library agents (new `source`). |
 | D6 | `apwt` becomes a synthesized built-in CLI in Settings → CLI, with the runtime status in its detail. The separate card goes. Testing → Setup is unchanged. |
 | D7 | `.html` → `preview_kind: "html"`, rendered in a sandboxed iframe (no scripts). Raw view kept. |
 | D8 | `SegmentedControl` is the only filter style. Every `CategoryChips` use moves to it, and `CategoryChips` is deleted. |
@@ -50,6 +50,9 @@ documents shown as source (56-01 §2).
 | D23 | Indigo stays (resolves D15). Add `--primary-subtle` to fix the `bg-primary/NN` classes; glyphs on `grad-brand` use `text-primary-fg`. |
 | D24 | F9 confirmed (ADR-091 + the ADR-027 amendment). |
 | D25 | `GET /home?days=1\|7\|30\|all`: the KPIs and the sparkline follow the Home range. |
+| D26 | The system-workflow list covers every workflow Genesis launches (adds `test-execution`, `setup-composer`, `action-capture`, `generate-business-map`), enforced by a source-scan test. |
+| D27 | D5 narrowed for skills: a library skill is protected only while an installed workflow declares it (`system`, `required_by`); built in 56-04 §0. |
+| D28 | The nav footer reads a new `GET /system/shell-status` (cached 60 s, includes `kiro.email`). |
 | D9 | Application page: mock both A (grouped left rail) and B (compact header + group tabs + sub-tabs). Groups: Understand · Build · Quality · Operate. Old `?tab=` links keep working. |
 | D10 | Home: mock both A (hero strip + app cards + "At a glance" rail) and B (KPIs in the hero + full-width app cards). Up to 10 apps. |
 | D11 | *(Superseded by D17.)* The "Runs over time" chart stays lower on Home. The user may drop it at the mockup review. |
@@ -86,7 +89,7 @@ documents shown as source (56-01 §2).
 ## 6. Session plan
 
 S1 = 56-02 (**done 2026-11-26:** the gate passed; the verdict is D16–D25, folded in) → S2 = 56-05 (API first, so
-56-04's and 56-06's UI have their fields) → S3 = 56-03 → S4 = 56-04 → S5 = 56-06 → S6 =
+56-04's and 56-06's UI have their fields; **done 2026-11-26**, D26–D28) → S3 = 56-03 → S4 = 56-04 → S5 = 56-06 → S6 =
 56-07 → S7 = 56-08 → S8 = 56-09 (genesis-review) → S9 = 56-10 (genesis-release, then genesis-docs). One at a time:
 they share the genesis checkout. Every intermediate commit keeps the gates green.
 
@@ -94,11 +97,11 @@ they share the genesis checkout. Every intermediate commit keeps the gates green
 
 | Sub-phase | Repo | Content |
 |---|---|---|
-| 56-01 | project-tracker | Findings, research, decisions D1–D25, defaults F1–F9 |
+| 56-01 | project-tracker | Findings, research, decisions D1–D28, defaults F1–F9 |
 | 56-02 | genesis (`web/src/dev/`, `web/src/shared/ui/`) | `/dev/phase-56` mockups + `AppianMark`; user review gate — **BUILT** (genesis `14721760..94ed1174`, local; review SHIP at re-run 1; user verdict D16–D25) |
 | 56-03 | genesis (`web/src/shared/`, call sites, ESLint config) | DatePicker, TimePicker, Select rollout (7 sites), ConfirmDialog → shared, SegmentedControl rollout, guards |
-| 56-04 | genesis (`web/src/features/catalog/`, `runs/`, `settings/`, `documents/`, `run-detail/`) | Agents tab, delete hiding by the new fields, Runs column, apwt CLI detail, HTML preview |
-| 56-05 | genesis (`genesis/api/`, `genesis/dist/`, `genesis/agents/`, `web/src/types`, `web/src/lib/api`) | Contract table + fixtures for every API change |
+| 56-04 | genesis (`web/src/features/catalog/`, `runs/`, `settings/`, `documents/`, `run-detail/`; `api/skills.py`, `dist/system_items.py` for §0) | Skill protection narrowed (D27, backend), Agents tab, delete hiding by the new fields, Runs column, apwt CLI detail, HTML preview |
+| 56-05 | genesis (`genesis/api/`, `genesis/dist/`, `genesis/agents/`, `web/src/types`, `web/src/lib/api`) | Contract table + fixtures for every API change — **BUILT** (genesis `bba95926`, `c63a6ae7`, `00147344`, local; review SHIP; D26, D28) |
 | 56-06 | genesis (`web/src/features/applications/`, `overview/`, `shared/layout/`, `styles/`) | Home + nav brand areas + `--primary-subtle` (D23) |
 | 56-07 | genesis (`web/src/features/applications/`) | Application page grouped navigation |
 | 56-08 | genesis (`web/src/features/memory/`) | Memory graph, list, inspector |

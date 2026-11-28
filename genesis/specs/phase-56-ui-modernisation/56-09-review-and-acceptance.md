@@ -45,7 +45,7 @@ Use the release candidate on its own port against a copy of the user's Genesis h
 | A5 | **Memory:** graph on the real store settles without jank; legend filter; focus; list sort, paging and dates; delete and re-scope through Genesis dialogs; "As of" date via the picker | as stated (screenshots redacted, L-129) |
 | A6 | **Pickers:** Schedules once-date, end-date and times by mouse and by keyboard only, with min dates enforced; saved values are the same as before (compare the stored schedule) | as stated |
 | A7 | **Selects:** all 7 replaced sites work, the chat model change applies to the next turn, and the launch form's environment and enum values reach the run | as stated |
-| A8 | **Delete protection:** for each entity type a system item shows no Delete and a direct API call answers 409; a user item deletes | as stated |
+| A8 | **Delete protection:** for each entity type a system item shows no Delete and a direct API call answers 409; a user item deletes. For skills (D27): a library skill an installed workflow declares answers 409 naming the workflow; after that workflow is uninstalled, the skill deletes; a library skill nobody declares deletes | as stated |
 | A9 | **apwt CLI:** listed as Built-in; detail shows runtime rows; Install/Reinstall Chromium works; no separate card; Testing → Setup unchanged | as stated |
 | A10 | **HTML preview:** a real run's `.html` document renders in Run Detail → Documents and in a chat session's outputs; Raw shows source; no script runs (a test file with a `<script>` that would change the title) | as stated |
 | A11 | **Filters:** Feature Activity and every former `CategoryChips` page use `SegmentedControl` | as stated |

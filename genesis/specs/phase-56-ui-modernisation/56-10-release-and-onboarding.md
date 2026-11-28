@@ -33,8 +33,8 @@ User checklist for the release notes:
 - The Application page has grouped navigation. Old links still work.
 - Memory has a new graph, sortable dated lists and Load more.
 - Date and time fields use Genesis pickers. Dropdowns and confirmations are Genesis controls everywhere.
-- System workflows, library skills, curated MCP servers and CLIs, and the built-in `apwt` can't be deleted. The API
-  answers 409.
+- System workflows, curated MCP servers and CLIs, the built-in `apwt`, and library skills that an installed workflow
+  uses can't be deleted. The API answers 409, and for a skill the message names the workflows to uninstall first.
 - Settings → CLI lists Playwright Appian (`apwt`) as a built-in CLI. The separate testing card is gone.
 - HTML documents render in Run Detail and chat outputs.
 - API changes for anyone scripting:
@@ -46,7 +46,8 @@ User checklist for the release notes:
   - the `GET /applications` signals
   - `GET /home?days=` (KPIs and trend for a window; no `days` keeps the old response)
   - `GET /memory` `offset`/`sort`/`order`/`total`
-  - `GET /system/shell-status`, if it was added (56-05 §6)
+  - `GET /system/shell-status` (new, D28)
+  - `system` and `required_by` on skill items (D27)
 
 ## 3. Docs write-back (genesis-docs)
 
