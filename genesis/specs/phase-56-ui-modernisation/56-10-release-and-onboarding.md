@@ -19,11 +19,13 @@
    - Do one CI run before the release commit (L-112).
    - Tag, then push on the user's go-ahead. CI must go green: packages, genesis, frontend, clean-install. If a
      follow-up tag touches no web file, force the frontend job with a real `web/**` touch (L-030).
-2. **genesis-workflows v0.29.0** (56-11, D33): every workflow declares `skills`, and each changed workflow gets a patch
-   bump. The pins **and** `registry.json` `genesis_core_version` move to `genesis.git@v0.85.0` together
-   (`#subdirectory=packages/<name>`, L-057). Give it a CI-image run before the release commit (L-112), then tag and
-   push on the user's go-ahead, with CI green. Release note: the `skills` key takes effect on genesis ≥ 0.85.0. Update
-   the workflows from the Catalog (L-033); until then, every library skill stays protected.
+2. **genesis-workflows v0.29.0** (56-11, D33; built at `b4990ba`): **don't push genesis-workflows master before genesis
+   v0.85.0 is tagged**, because its pins already name that tag and CI would fail to resolve them. Every workflow
+   declares `skills`, and each catalog workflow is already patch-bumped. Bump the library version to v0.29.0. The pins
+   **and** `registry.json` `genesis_core_version` are already on `genesis.git@v0.85.0` (L-057). Give it a run in the
+   `python:3.13` CI image against the genesis release candidate before the release commit (L-112), then tag and push on
+   the user's go-ahead, with CI green. Release note: the `skills` key takes effect on genesis ≥ 0.85.0. Update the
+   workflows from the Catalog (L-033); until then, every library skill stays protected.
 3. Never read CI variables through the API (L-100).
 4. Name every 56-09 §3 row that could not run in the release notes, README row and state (L-111).
 

@@ -1,7 +1,7 @@
 # 56-01 — Findings: UI modernisation and consistency fixes
 
 > **Status:** SPEC-DRAFTED 2026-11-25 — Q&A complete: decisions D1–D15 (§5), defaults F1–F9 (§4, all confirmed);
-> D16–D25 from the 56-02 mockup review (2026-11-26); D26–D28 after 56-05; D29–D32 after 56-03; D33 during 56-04; D34–D36 after 56-04 (2026-11-26). Parent: `specs/phase-56-ui-modernisation.md`.
+> D16–D25 from the 56-02 mockup review (2026-11-26); D26–D28 after 56-05; D29–D32 after 56-03; D33 during 56-04; D34–D36 after 56-04; D37 after 56-11 (2026-11-26). Parent: `specs/phase-56-ui-modernisation.md`.
 >
 > What was researched and decided before the spec set is written: the request as the user stated it, the code as it is
 > today, the external research, the proposed design, the open questions, and every decision.
@@ -217,6 +217,7 @@ remove, bulk.
 | D34 | **The workflow detail page's own Remove button is covered like the card** (a 56-04 build ruling: the §2 table missed it; L-094). The ⌘K palette has no removal action. | 56-04 As built. |
 | D35 | **Runs grid at 1280 px:** the Scheduled badge sits on its own line and long schedule names are cut with an ellipsis, with the full name on hover, so the table never scrolls sideways. The probed widths are in 56-04 As built (Workflow takes the rest: 271 / 431 / 639 px at 1280 / 1440 / 1920). | 56-04 As built (L-090 probe). |
 | D36 | **`GET /skills/{id}` must carry the same protection fields as the list** (`system`, `required_by`, `protected_reason`, `unknown_workflows`; L-039). It is a carry-over from 56-04's review nit, fixed as 56-06 §0 before the release. Nothing reads it today, but a single get that promises less than the list is the L-039 trap. | 56-04 review nit, raised to must-fix by the spec agent (L-039). |
+| D37 | **56-11 build rulings:**<br>- `_template` declares `skills: []`, so a workflow copied from it passes CI (it isn't a catalog entry, so it isn't bumped).<br>- The library schema (`schemas/workflow.schema.json`) and steering 07 describe the key.<br>- The **sorted-list rule moves into genesis's `check_declared_skills`** (56-06 §0), so that `genesis test-workflow` enforces it too: one home for the rule (L-109). Library CI keeps calling the check, and its own sort check becomes redundant; it goes to the backlog, not a release-time code change. | 56-11 As built and its review nit. |
 
 ## Context manifest
 

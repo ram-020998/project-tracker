@@ -5,12 +5,17 @@
 > approved drawing is the reference: `web/src/dev/mockups/phase56/home.tsx` (Home A and the card) and `nav.tsx` (the
 > mark-panel footer) at genesis `94ed1174`. 56-02 As built lists the screenshots.
 
-## 0. Carry-over from 56-04 (D36, backend)
+## 0. Carry-overs (backend)
 
-`GET /skills/{id}` (`genesis/api/skills.py`) returns the same protection fields as the list items (`system`,
-`required_by`, `protected_reason`, `unknown_workflows`), computed by the same `system_skill_requirements()` reader
-(L-039, L-109). Add a test that the single get equals the matching list item for a declared skill, a free skill and an
-unknown-workflow case. Update the contract row and fixture (L-011). Gates: pytest + ruff.
+1. **D36:** `GET /skills/{id}` (`genesis/api/skills.py`) returns the same protection fields as the list items (`system`,
+   `required_by`, `protected_reason`, `unknown_workflows`), computed by the same `system_skill_requirements()` reader
+   (L-039, L-109). Add a test that the single get equals the matching list item for a declared skill, a free skill and
+   an unknown-workflow case. Update the contract row and fixture (L-011).
+2. **D37:** `genesis.lint.check_declared_skills` also requires the `skills` list to be sorted, with no duplicates, so
+   that `genesis test-workflow` and library CI apply one rule. Add a positive and a negative case (L-088). Check that the
+   56-11 library (genesis-workflows `b4990ba`) still passes `ci/validate_library.py` against this genesis checkout.
+
+Gates: pytest + ruff.
 
 ## 1. Data (from 56-05)
 
@@ -114,6 +119,6 @@ areas    = ["web-shell", "observability-credits"]
 adrs     = ["ADR-027", "ADR-032", "ADR-049", "ADR-055"]
 lessons  = ["L-011", "L-014", "L-015", "L-039", "L-069", "L-089", "L-090", "L-094", "L-123"]
 docs     = ["tracker:specs/phase-56-ui-modernisation/56-01-findings.md", "tracker:specs/phase-56-ui-modernisation/56-02-mockups.md"]
-code     = ["genesis/genesis/api/skills.py", "genesis/web/src/features/applications/ApplicationsPage.tsx", "genesis/web/src/features/overview/**", "genesis/web/src/shared/layout/**", "genesis/web/src/shared/ui/logo.tsx", "genesis/web/src/shared/ui/appian-mark.tsx", "genesis/web/src/styles/**"]
+code     = ["genesis/genesis/api/skills.py", "genesis/genesis/lint/**", "genesis/web/src/features/applications/ApplicationsPage.tsx", "genesis/web/src/features/overview/**", "genesis/web/src/shared/layout/**", "genesis/web/src/shared/ui/logo.tsx", "genesis/web/src/shared/ui/appian-mark.tsx", "genesis/web/src/styles/**"]
 upstream = ["56-02", "56-03", "56-04", "56-05"]
 ```

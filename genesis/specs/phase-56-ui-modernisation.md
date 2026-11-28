@@ -62,6 +62,7 @@ documents shown as source (56-01 §2).
 | D34 | The workflow detail page's Remove button is covered too; ⌘K has no removal action. |
 | D35 | Runs grid: the Scheduled badge on its own line, long schedule names ellipsised, no sideways scroll at 1280 px. |
 | D36 | `GET /skills/{id}` gains the protection fields (L-039); fixed in 56-06 §0. |
+| D37 | 56-11 rulings: `_template` declares `[]`; schema and steering describe the key; the sort rule moves into genesis's `check_declared_skills` (56-06 §0). |
 | D9 | Application page: mock both A (grouped left rail) and B (compact header + group tabs + sub-tabs). Groups: Understand · Build · Quality · Operate. Old `?tab=` links keep working. |
 | D10 | Home: mock both A (hero strip + app cards + "At a glance" rail) and B (KPIs in the hero + full-width app cards). Up to 10 apps. |
 | D11 | *(Superseded by D17.)* The "Runs over time" chart stays lower on Home. The user may drop it at the mockup review. |
@@ -118,7 +119,7 @@ they share the genesis checkout. Every intermediate commit keeps the gates green
 | 56-08 | genesis (`web/src/features/memory/`) | Memory graph, list, inspector |
 | 56-09 | genesis | Review + gates + live acceptance |
 | 56-10 | genesis, genesis-workflows, project-tracker | Release genesis v0.85.0 → genesis-workflows v0.29.0 + docs write-back |
-| 56-11 | genesis-workflows (`workflows/**`, `ci/`, `registry.json`) | Every workflow declares `skills`; CI compares with the compiled graph; pins → `genesis.git@v0.85.0` (D33) |
+| 56-11 | genesis-workflows (`workflows/**`, `ci/`, `registry.json`) | Every workflow declares `skills`; CI compares with the compiled graph; pins → `genesis.git@v0.85.0` (D33) — **BUILT** (genesis-workflows `2017afb..b4990ba`, local; review SHIP; D37; don't push before genesis v0.85.0 is tagged) |
 
 API sub-spec: **56-05**.
 
