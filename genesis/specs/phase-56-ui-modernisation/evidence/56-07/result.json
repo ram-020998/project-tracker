@@ -1,0 +1,1314 @@
+{
+ "app-page@1280/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 5.41,
+   "inactive_subtab": 7.98,
+   "group_count": 5.87,
+   "stat_label": 5.87
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     264,
+     77
+    ],
+    [
+     577,
+     125,
+     411,
+     37
+    ],
+    [
+     1008,
+     127,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 2,
+   "name": {
+    "width": 216,
+    "truncated": false
+   },
+   "header_height": 77,
+   "groups": {
+    "tabs": 4,
+    "list_width": 383,
+    "scroller_width": 982,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 3,
+    "list_width": 343,
+    "scroller_width": 942,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.309804 0.27451 0.898039 / 0.1)"
+ },
+ "app-page-15@1280/light": {
+  "sections": 15,
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 5.41,
+   "inactive_subtab": 7.98,
+   "group_count": 5.87,
+   "stat_label": 5.87
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     264,
+     77
+    ],
+    [
+     577,
+     125,
+     411,
+     37
+    ],
+    [
+     1008,
+     127,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 2,
+   "name": {
+    "width": 216,
+    "truncated": false
+   },
+   "header_height": 77,
+   "groups": {
+    "tabs": 4,
+    "list_width": 385,
+    "scroller_width": 982,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 4,
+    "list_width": 529,
+    "scroller_width": 942,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.309804 0.27451 0.898039 / 0.1)"
+ },
+ "app-page@1440/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 5.41,
+   "inactive_subtab": 7.98,
+   "group_count": 5.87,
+   "stat_label": 5.87
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     424,
+     51
+    ],
+    [
+     737,
+     112,
+     411,
+     37
+    ],
+    [
+     1168,
+     114,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 1,
+   "name": {
+    "width": 362,
+    "truncated": false
+   },
+   "header_height": 51,
+   "groups": {
+    "tabs": 4,
+    "list_width": 383,
+    "scroller_width": 1142,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 3,
+    "list_width": 343,
+    "scroller_width": 1102,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.309804 0.27451 0.898039 / 0.1)"
+ },
+ "app-page-15@1440/light": {
+  "sections": 15,
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 5.41,
+   "inactive_subtab": 7.98,
+   "group_count": 5.87,
+   "stat_label": 5.87
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     424,
+     51
+    ],
+    [
+     737,
+     112,
+     411,
+     37
+    ],
+    [
+     1168,
+     114,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 1,
+   "name": {
+    "width": 362,
+    "truncated": false
+   },
+   "header_height": 51,
+   "groups": {
+    "tabs": 4,
+    "list_width": 385,
+    "scroller_width": 1142,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 4,
+    "list_width": 529,
+    "scroller_width": 1102,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.309804 0.27451 0.898039 / 0.1)"
+ },
+ "app-page@1920/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 5.41,
+   "inactive_subtab": 7.98,
+   "group_count": 5.87,
+   "stat_label": 5.87
+  },
+  "rows": {
+   "header_parts": [
+    [
+     429,
+     105,
+     632,
+     51
+    ],
+    [
+     1081,
+     112,
+     411,
+     37
+    ],
+    [
+     1512,
+     114,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 1,
+   "name": {
+    "width": 362,
+    "truncated": false
+   },
+   "header_height": 51,
+   "groups": {
+    "tabs": 4,
+    "list_width": 383,
+    "scroller_width": 1350,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 3,
+    "list_width": 343,
+    "scroller_width": 1310,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.309804 0.27451 0.898039 / 0.1)"
+ },
+ "app-page-15@1920/light": {
+  "sections": 15,
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 5.41,
+   "inactive_subtab": 7.98,
+   "group_count": 5.87,
+   "stat_label": 5.87
+  },
+  "rows": {
+   "header_parts": [
+    [
+     429,
+     105,
+     632,
+     51
+    ],
+    [
+     1081,
+     112,
+     411,
+     37
+    ],
+    [
+     1512,
+     114,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 1,
+   "name": {
+    "width": 362,
+    "truncated": false
+   },
+   "header_height": 51,
+   "groups": {
+    "tabs": 4,
+    "list_width": 385,
+    "scroller_width": 1350,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 4,
+    "list_width": 529,
+    "scroller_width": 1310,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.309804 0.27451 0.898039 / 0.1)"
+ },
+ "app-page-build@1440/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 5.41,
+   "inactive_subtab": 7.98,
+   "group_count": 5.87,
+   "stat_label": 5.87
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     424,
+     51
+    ],
+    [
+     737,
+     112,
+     411,
+     37
+    ],
+    [
+     1168,
+     114,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 1,
+   "name": {
+    "width": 362,
+    "truncated": false
+   },
+   "header_height": 51,
+   "groups": {
+    "tabs": 4,
+    "list_width": 383,
+    "scroller_width": 1142,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 2,
+    "list_width": 251,
+    "scroller_width": 1102,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.309804 0.27451 0.898039 / 0.1)"
+ },
+ "app-page-operate@1440/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 5.41,
+   "inactive_subtab": 7.98,
+   "group_count": 5.87,
+   "stat_label": 5.87
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     424,
+     51
+    ],
+    [
+     737,
+     112,
+     411,
+     37
+    ],
+    [
+     1168,
+     114,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 1,
+   "name": {
+    "width": 362,
+    "truncated": false
+   },
+   "header_height": 51,
+   "groups": {
+    "tabs": 4,
+    "list_width": 383,
+    "scroller_width": 1142,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 2,
+    "list_width": 182,
+    "scroller_width": 1102,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.309804 0.27451 0.898039 / 0.1)"
+ },
+ "app-page-one-section@1440/light": {
+  "sections": 8,
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "group_count": 5.87,
+   "stat_label": 5.87
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     424,
+     51
+    ],
+    [
+     737,
+     112,
+     411,
+     37
+    ],
+    [
+     1168,
+     114,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 1,
+   "name": {
+    "width": 362,
+    "truncated": false
+   },
+   "header_height": 51,
+   "groups": {
+    "tabs": 4,
+    "list_width": 371,
+    "scroller_width": 1142,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": null
+  },
+  "tailwind_ok": true
+ },
+ "app-page-15-understand@1280/light": {
+  "sections": 15,
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 5.41,
+   "inactive_subtab": 7.98,
+   "group_count": 5.87,
+   "stat_label": 5.87
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     264,
+     77
+    ],
+    [
+     577,
+     125,
+     411,
+     37
+    ],
+    [
+     1008,
+     127,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 2,
+   "name": {
+    "width": 216,
+    "truncated": false
+   },
+   "header_height": 77,
+   "groups": {
+    "tabs": 4,
+    "list_width": 385,
+    "scroller_width": 982,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 5,
+    "list_width": 573,
+    "scroller_width": 942,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.309804 0.27451 0.898039 / 0.1)"
+ },
+ "app-page-quiet@1280/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 5.41,
+   "inactive_subtab": 7.98,
+   "group_count": 5.87,
+   "stat_label": 5.87
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     264,
+     47
+    ],
+    [
+     577,
+     110,
+     411,
+     37
+    ],
+    [
+     1008,
+     112,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 1,
+   "name": {
+    "width": 202,
+    "truncated": false
+   },
+   "header_height": 47,
+   "groups": {
+    "tabs": 4,
+    "list_width": 383,
+    "scroller_width": 982,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 3,
+    "list_width": 343,
+    "scroller_width": 942,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.309804 0.27451 0.898039 / 0.1)"
+ },
+ "app-page-quiet@1440/light": {
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 5.41,
+   "inactive_subtab": 7.98,
+   "group_count": 5.87,
+   "stat_label": 5.87
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     424,
+     47
+    ],
+    [
+     737,
+     110,
+     411,
+     37
+    ],
+    [
+     1168,
+     112,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 1,
+   "name": {
+    "width": 202,
+    "truncated": false
+   },
+   "header_height": 47,
+   "groups": {
+    "tabs": 4,
+    "list_width": 383,
+    "scroller_width": 1142,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 3,
+    "list_width": 343,
+    "scroller_width": 1102,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.309804 0.27451 0.898039 / 0.1)"
+ },
+ "app-page@1280/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 4.79,
+   "inactive_subtab": 7.99,
+   "group_count": 4.99,
+   "stat_label": 4.99
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     264,
+     77
+    ],
+    [
+     577,
+     125,
+     411,
+     37
+    ],
+    [
+     1008,
+     127,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 2,
+   "name": {
+    "width": 216,
+    "truncated": false
+   },
+   "header_height": 77,
+   "groups": {
+    "tabs": 4,
+    "list_width": 383,
+    "scroller_width": 982,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 3,
+    "list_width": 343,
+    "scroller_width": 942,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.572078 0.550196 0.936784 / 0.18)"
+ },
+ "app-page-15@1280/dark": {
+  "sections": 15,
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 4.79,
+   "inactive_subtab": 7.99,
+   "group_count": 4.99,
+   "stat_label": 4.99
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     264,
+     77
+    ],
+    [
+     577,
+     125,
+     411,
+     37
+    ],
+    [
+     1008,
+     127,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 2,
+   "name": {
+    "width": 216,
+    "truncated": false
+   },
+   "header_height": 77,
+   "groups": {
+    "tabs": 4,
+    "list_width": 385,
+    "scroller_width": 982,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 4,
+    "list_width": 529,
+    "scroller_width": 942,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.572078 0.550196 0.936784 / 0.18)"
+ },
+ "app-page@1440/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 4.79,
+   "inactive_subtab": 7.99,
+   "group_count": 4.99,
+   "stat_label": 4.99
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     424,
+     51
+    ],
+    [
+     737,
+     112,
+     411,
+     37
+    ],
+    [
+     1168,
+     114,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 1,
+   "name": {
+    "width": 362,
+    "truncated": false
+   },
+   "header_height": 51,
+   "groups": {
+    "tabs": 4,
+    "list_width": 383,
+    "scroller_width": 1142,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 3,
+    "list_width": 343,
+    "scroller_width": 1102,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.572078 0.550196 0.936784 / 0.18)"
+ },
+ "app-page-15@1440/dark": {
+  "sections": 15,
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 4.79,
+   "inactive_subtab": 7.99,
+   "group_count": 4.99,
+   "stat_label": 4.99
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     424,
+     51
+    ],
+    [
+     737,
+     112,
+     411,
+     37
+    ],
+    [
+     1168,
+     114,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 1,
+   "name": {
+    "width": 362,
+    "truncated": false
+   },
+   "header_height": 51,
+   "groups": {
+    "tabs": 4,
+    "list_width": 385,
+    "scroller_width": 1142,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 4,
+    "list_width": 529,
+    "scroller_width": 1102,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.572078 0.550196 0.936784 / 0.18)"
+ },
+ "app-page@1920/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 4.79,
+   "inactive_subtab": 7.99,
+   "group_count": 4.99,
+   "stat_label": 4.99
+  },
+  "rows": {
+   "header_parts": [
+    [
+     429,
+     105,
+     632,
+     51
+    ],
+    [
+     1081,
+     112,
+     411,
+     37
+    ],
+    [
+     1512,
+     114,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 1,
+   "name": {
+    "width": 362,
+    "truncated": false
+   },
+   "header_height": 51,
+   "groups": {
+    "tabs": 4,
+    "list_width": 383,
+    "scroller_width": 1350,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 3,
+    "list_width": 343,
+    "scroller_width": 1310,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.572078 0.550196 0.936784 / 0.18)"
+ },
+ "app-page-15@1920/dark": {
+  "sections": 15,
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 4.79,
+   "inactive_subtab": 7.99,
+   "group_count": 4.99,
+   "stat_label": 4.99
+  },
+  "rows": {
+   "header_parts": [
+    [
+     429,
+     105,
+     632,
+     51
+    ],
+    [
+     1081,
+     112,
+     411,
+     37
+    ],
+    [
+     1512,
+     114,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 1,
+   "name": {
+    "width": 362,
+    "truncated": false
+   },
+   "header_height": 51,
+   "groups": {
+    "tabs": 4,
+    "list_width": 385,
+    "scroller_width": 1350,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 4,
+    "list_width": 529,
+    "scroller_width": 1310,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.572078 0.550196 0.936784 / 0.18)"
+ },
+ "app-page-build@1440/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 4.79,
+   "inactive_subtab": 7.99,
+   "group_count": 4.99,
+   "stat_label": 4.99
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     424,
+     51
+    ],
+    [
+     737,
+     112,
+     411,
+     37
+    ],
+    [
+     1168,
+     114,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 1,
+   "name": {
+    "width": 362,
+    "truncated": false
+   },
+   "header_height": 51,
+   "groups": {
+    "tabs": 4,
+    "list_width": 383,
+    "scroller_width": 1142,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 2,
+    "list_width": 251,
+    "scroller_width": 1102,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.572078 0.550196 0.936784 / 0.18)"
+ },
+ "app-page-operate@1440/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 4.79,
+   "inactive_subtab": 7.99,
+   "group_count": 4.99,
+   "stat_label": 4.99
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     424,
+     51
+    ],
+    [
+     737,
+     112,
+     411,
+     37
+    ],
+    [
+     1168,
+     114,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 1,
+   "name": {
+    "width": 362,
+    "truncated": false
+   },
+   "header_height": 51,
+   "groups": {
+    "tabs": 4,
+    "list_width": 383,
+    "scroller_width": 1142,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 2,
+    "list_width": 182,
+    "scroller_width": 1102,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.572078 0.550196 0.936784 / 0.18)"
+ },
+ "app-page-one-section@1440/dark": {
+  "sections": 8,
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "group_count": 4.99,
+   "stat_label": 4.99
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     424,
+     51
+    ],
+    [
+     737,
+     112,
+     411,
+     37
+    ],
+    [
+     1168,
+     114,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 1,
+   "name": {
+    "width": 362,
+    "truncated": false
+   },
+   "header_height": 51,
+   "groups": {
+    "tabs": 4,
+    "list_width": 371,
+    "scroller_width": 1142,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": null
+  },
+  "tailwind_ok": true
+ },
+ "app-page-15-understand@1280/dark": {
+  "sections": 15,
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 4.79,
+   "inactive_subtab": 7.99,
+   "group_count": 4.99,
+   "stat_label": 4.99
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     264,
+     77
+    ],
+    [
+     577,
+     125,
+     411,
+     37
+    ],
+    [
+     1008,
+     127,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 2,
+   "name": {
+    "width": 216,
+    "truncated": false
+   },
+   "header_height": 77,
+   "groups": {
+    "tabs": 4,
+    "list_width": 385,
+    "scroller_width": 982,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 5,
+    "list_width": 573,
+    "scroller_width": 942,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.572078 0.550196 0.936784 / 0.18)"
+ },
+ "app-page-quiet@1280/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 4.79,
+   "inactive_subtab": 7.99,
+   "group_count": 4.99,
+   "stat_label": 4.99
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     264,
+     47
+    ],
+    [
+     577,
+     110,
+     411,
+     37
+    ],
+    [
+     1008,
+     112,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 1,
+   "name": {
+    "width": 202,
+    "truncated": false
+   },
+   "header_height": 47,
+   "groups": {
+    "tabs": 4,
+    "list_width": 383,
+    "scroller_width": 982,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 3,
+    "list_width": 343,
+    "scroller_width": 942,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.572078 0.550196 0.936784 / 0.18)"
+ },
+ "app-page-quiet@1440/dark": {
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "issues": [],
+  "contrast": {
+   "active_subtab": 4.79,
+   "inactive_subtab": 7.99,
+   "group_count": 4.99,
+   "stat_label": 4.99
+  },
+  "rows": {
+   "header_parts": [
+    [
+     293,
+     105,
+     424,
+     47
+    ],
+    [
+     737,
+     110,
+     411,
+     37
+    ],
+    [
+     1168,
+     112,
+     227,
+     32
+    ]
+   ],
+   "badge_lines": 1,
+   "name": {
+    "width": 202,
+    "truncated": false
+   },
+   "header_height": 47,
+   "groups": {
+    "tabs": 4,
+    "list_width": 383,
+    "scroller_width": 1142,
+    "scrolls": false,
+    "overflow_x": "auto"
+   },
+   "subtabs": {
+    "tabs": 3,
+    "list_width": 343,
+    "scroller_width": 1102,
+    "scrolls": false,
+    "overflow_x": "auto"
+   }
+  },
+  "tailwind_ok": true,
+  "active_subtab_bg": "color(srgb 0.572078 0.550196 0.936784 / 0.18)"
+ }
+}
