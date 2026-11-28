@@ -27,6 +27,11 @@
    the user's go-ahead, with CI green. Release note: the `skills` key takes effect on genesis ≥ 0.85.0. Update the
    workflows from the Catalog (L-033); until then, every library skill stays protected.
 3. Never read CI variables through the API (L-100).
+3b. **Known CI risks at the tag (56-09):** in the `python:3.13` image, genesis shows 3 failures:
+   `test_sail_cli.py::test_extract_sail_binary_for_host`, `::test_install_appian_dev_bundle_installs_both`, and the
+   parser's `test_parse_returns_populated_result`. The same three failed in 55-12's image run of v0.84.0, whose real CI
+   pipeline was green, and Phase 56 doesn't touch those files. If any goes red in the real pipeline at the tag, stop and
+   ask the user. Don't re-tag or skip the test on your own.
 4. Name every 56-09 §3 row that could not run in the release notes, README row and state (L-111).
 
 ## 2. Deploy
@@ -42,8 +47,9 @@ User checklist for the release notes:
 - The Application page has grouped navigation. Old links still work.
 - Memory has a new graph, sortable dated lists and Load more.
 - Date and time fields use Genesis pickers. Dropdowns and confirmations are Genesis controls everywhere.
-- System workflows, curated MCP servers and CLIs, the built-in `apwt`, and library skills that an installed workflow
-  uses can't be deleted. The API answers 409, and for a skill the message names the workflows to uninstall first. Until
+- System workflows, curated MCP servers and CLIs, the built-in `apwt`, and skills that an installed workflow uses
+  can't be deleted or replaced. The API answers 409, and for a skill the message names the workflows that need it. A
+  protected skill whose local copy differs from the library can be put back with **Restore library version**. Until
   you update your workflows to genesis-workflows v0.29.0, every library skill stays protected.
 - Settings → CLI lists Playwright Appian (`apwt`) as a built-in CLI. The separate testing card is gone.
 - HTML documents render in Run Detail and chat outputs.
@@ -58,6 +64,7 @@ User checklist for the release notes:
   - `GET /memory` `offset`/`sort`/`order`/`total`
   - `GET /system/shell-status` (new, D28)
   - `system` and `required_by` on skill items (D27)
+  - `library_differs` on skill items, `POST /skills/{id}/restore-library`, and the 409 on `POST /skills {replace: true}` for a protected skill (D43, D44)
 
 ## 3. Docs write-back (genesis-docs)
 
@@ -69,8 +76,10 @@ User checklist for the release notes:
 - **Architecture docs** (`genesis/docs/architecture/`): the web design system (controls, tokens, the colour if it
   changed), the application page navigation, delete protection, and the API changes.
 - Also update: `context/state/current.md` (versions, test counts, what works), the code map,
-  `progress/phase-56-ui-modernisation.md`, `changelog.md`, README row 56 → SHIPPED, tracker §6, and
-  `specs/backlog/phase-56-follow-ups.md`. Run `genesis-ctx index && lint` and get it green.
+  `progress/phase-56-ui-modernisation.md`, `changelog.md`, README row 56 → SHIPPED, tracker §6, and **create**
+  `specs/backlog/phase-56-follow-ups.md` (56-09 m1). It holds D31 (the guard gaps), D39 (the 91 opacity classes, the
+  `SessionList.tsx:49` contrast, and the library's redundant sort check at `ci/validate_library.py:103-105`), and D42
+  (memory edge contrast, overlapping hub chips, a layout worker). Run `genesis-ctx index && lint` and get it green.
 
 ## As run / As built
 

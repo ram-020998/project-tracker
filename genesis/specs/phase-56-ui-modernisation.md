@@ -68,6 +68,10 @@ documents shown as source (56-01 §2).
 | D40 | 56-07 rulings: badges under the name; Radix sub-tabs styled as segmented; icons in sub-tabs; a group's last-used section shared across apps; the UUID only in a tooltip; the typed `appSectionPath` builder. |
 | D41 | 56-08 rulings: Type/Scope sort on the server; the inspector only while a memory is open; the list scrolls sideways at 1280 px with the inspector open; layout once before first paint (cap 300). |
 | D42 | To the backlog: memory edge contrast 1.4:1, overlapping hub chips, layout in a worker. |
+| D43 | Skill protection keys on the declared id, whatever the source: no delete, no replace (amends D27; fixes 56-09 M1). The 409 for system-only users says so. |
+| D44 | "Restore library version" for a protected skill whose copy differs from the library (after a confirm). |
+| D45 | The user's acceptance covers A1 (with D38), A4 (D40) and A5 (D41). |
+| D46 | 56-09's round-1 findings go to the fix pass 56-12, then a scoped re-review (A8 skill rows + A14). |
 | D9 | Application page: mock both A (grouped left rail) and B (compact header + group tabs + sub-tabs). Groups: Understand · Build · Quality · Operate. Old `?tab=` links keep working. |
 | D10 | Home: mock both A (hero strip + app cards + "At a glance" rail) and B (KPIs in the hero + full-width app cards). Up to 10 apps. |
 | D11 | *(Superseded by D17.)* The "Runs over time" chart stays lower on Home. The user may drop it at the mockup review. |
@@ -100,6 +104,7 @@ documents shown as source (56-01 §2).
 | Application page navigation (direction B) | 56-07 |
 | Memory page (graph direction A) | 56-08 |
 | Review, hardening, live acceptance | 56-09 |
+| Fix pass after 56-09 round 1 | 56-12 |
 | Release + docs write-back | 56-10 |
 
 ## 6. Session plan
@@ -107,14 +112,16 @@ documents shown as source (56-01 §2).
 S1 = 56-02 (**done 2026-11-26:** the gate passed; the verdict is D16–D25, folded in) → S2 = 56-05 (API first, so
 56-04's and 56-06's UI have their fields; **done 2026-11-26**, D26–D28) → S3 = 56-03 (**done**) → S4 = 56-04 (**done**,
 D33–D36) → S4b = 56-11 (genesis-workflows, after 56-04's contract; **done**, D37) → S5 = 56-06 (**done**, D38–D39) → S6 =
-56-07 (**done**, D40) → S7 = 56-08 (**done**, D41–D42) → S8 = 56-09 (genesis-review) → S9 = 56-10 (genesis-release, then genesis-docs). One at a time:
+56-07 (**done**, D40) → S7 = 56-08 (**done**, D41–D42) → S8 = 56-09 round 1 (genesis-review; **NEEDS_CHANGES**, M1; the
+user accepted A1–A13, D45) → S8b = 56-12 (genesis-dev, the fix pass, D46) → S8c = 56-09 re-review + A8 skill rows +
+A14 → S9 = 56-10 (genesis-release, then genesis-docs). One at a time:
 they share the genesis checkout. Every intermediate commit keeps the gates green.
 
 ## 7. Sub-phase ledger
 
 | Sub-phase | Repo | Content |
 |---|---|---|
-| 56-01 | project-tracker | Findings, research, decisions D1–D36, defaults F1–F9 |
+| 56-01 | project-tracker | Findings, research, decisions D1–D46, defaults F1–F9 |
 | 56-02 | genesis (`web/src/dev/`, `web/src/shared/ui/`) | `/dev/phase-56` mockups + `AppianMark`; user review gate — **BUILT** (genesis `14721760..94ed1174`, local; review SHIP at re-run 1; user verdict D16–D25) |
 | 56-03 | genesis (`web/src/shared/`, call sites, ESLint config) | DatePicker, TimePicker, Select rollout (7 sites), ConfirmDialog → shared, SegmentedControl rollout, guards — **BUILT** (genesis `f447c21c..6c1715d7`, local; review SHIP; minor fixes not re-reviewed, 56-09 §1.3b; D29–D32) |
 | 56-04 | genesis (`web/src/features/catalog/`, `runs/`, `settings/`, `documents/`, `run-detail/`; `api/skills.py`, `dist/system_items.py` for §0) | Skill protection narrowed (D27, D33: the `skills` contract, reader and fail-closed), Agents tab, delete hiding by the new fields, Runs column, apwt CLI detail, HTML preview — **BUILT** (genesis `6c1715d7..3280a6da`, local; review SHIP; D34–D36) |
@@ -122,9 +129,10 @@ they share the genesis checkout. Every intermediate commit keeps the gates green
 | 56-06 | genesis (`web/src/features/applications/`, `overview/`, `shared/layout/`, `styles/`; `api/skills.py` for §0) | §0 `GET /skills/{id}` protection fields (D36) + the sort rule (D37); Home + nav brand areas + `--primary-subtle` (D23) — **BUILT** (genesis `3280a6da..36b95b23`, local; review SHIP; D38–D39) |
 | 56-07 | genesis (`web/src/features/applications/`) | Application page grouped navigation — **BUILT** (genesis `36b95b23..c947204d`, local; review SHIP; D40) |
 | 56-08 | genesis (`web/src/features/memory/`) | Memory graph, list, inspector — **BUILT** (genesis `c947204d..0ccfac00`, local; review SHIP at round 2; D41–D42) |
-| 56-09 | genesis | Review + gates + live acceptance |
+| 56-09 | genesis | Review + gates + live acceptance — round 1 **NEEDS_CHANGES** (M1; `reviews/56-09-review.md`); A1–A13 accepted by the user (D45) |
 | 56-10 | genesis, genesis-workflows, project-tracker | Release genesis v0.85.0 → genesis-workflows v0.29.0 + docs write-back |
 | 56-11 | genesis-workflows (`workflows/**`, `ci/`, `registry.json`) | Every workflow declares `skills`; CI compares with the compiled graph; pins → `genesis.git@v0.85.0` (D33) — **BUILT** (genesis-workflows `2017afb..b4990ba`, local; review SHIP; D37; don't push before genesis v0.85.0 is tagged) |
+| 56-12 | genesis (`api/skills.py`, `dist/system_items.py`, `web/src/features/catalog/skills/`, `eslint.config.js`) | Fix pass after 56-09 round 1: M1 (D43), restore library version (D44), m3, m2, n1, n2 (D46) |
 
 API sub-spec: **56-05**.
 
@@ -170,7 +178,8 @@ F1–F9 in `56-01-findings.md` §4.
 - **ADR-069 amendment (D33):** workflows declare their skills in `META`/`workflow.yaml`, lint-checked against the
   graph; the app reads only the declaration.
 
-- **ADR-091:** system items cannot be deleted; the backend refuses with 409; one list in code (D5).
+- **ADR-091:** system items cannot be deleted or replaced; the backend refuses with 409; one list in code (D5, D43);
+  the only write on a protected skill is Restore library version (D44).
 - **ADR-027 amendment:** Genesis-owned controls only (no native select, date/time input or browser dialog);
   lint-guarded (D3, D4, F2).
 
