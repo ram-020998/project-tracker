@@ -1,7 +1,7 @@
 # 56-01 — Findings: UI modernisation and consistency fixes
 
 > **Status:** SPEC-DRAFTED 2026-11-25 — Q&A complete: decisions D1–D15 (§5), defaults F1–F9 (§4, all confirmed);
-> D16–D25 from the 56-02 mockup review (2026-11-26); D26–D28 after 56-05 (2026-11-26). Parent: `specs/phase-56-ui-modernisation.md`.
+> D16–D25 from the 56-02 mockup review (2026-11-26); D26–D28 after 56-05; D29–D32 after 56-03 (2026-11-26). Parent: `specs/phase-56-ui-modernisation.md`.
 >
 > What was researched and decided before the spec set is written: the request as the user stated it, the code as it is
 > today, the external research, the proposed design, the open questions, and every decision.
@@ -209,6 +209,10 @@ remove, bulk.
 | D26 | **The system-workflow list covers every workflow Genesis launches** (a build ruling in 56-05): beyond the four sources in 56-05 §1, it also includes `test-execution`, `setup-composer`, `action-capture` and `generate-business-map`. A source-scan test fails if a platform launch is missing from `system_workflow_ids()` (`genesis/dist/system_items.py`). | 56-05 As built, accepted by the reviewer and the user, 2026-11-26. This is D5's meaning ("every workflow Genesis itself launches"), not an ADR deviation. |
 | D27 | **D5 is narrowed for skills:** a library skill is protected only **while an installed workflow declares it** (`kiro_node(skills=[...])`, ADR-069). Skill items carry `system: bool` and `required_by: [workflow ids]`, and `DELETE /skills/{id}` answers 409 `system_item` with a message naming those workflows. Every other library skill and every authored skill stays deletable. The rule is computed from the installed workflows' declarations, not a list (L-109). Built in 56-04 §0, since 56-05 is already built. | User chose option (b), 2026-11-26. 56-05 as built protects every library skill, which leaves no way to remove a skill installed by mistake. Custom agents that use a removed skill are already handled (the Phase 54 editor shows the blocking field). |
 | D28 | **Navigation footer data comes from a new `GET /system/shell-status`** (cached 60 s). It returns `{dev_env, update, kiro: {signed_in, email}}`; `kiro.email` was added for 56-06's "Kiro · <account>" line. | 56-05 As built: no existing route says whether the dev environment answers (56-05 §6 allowed a new route in that case). |
+| D29 | **A searchable `Select` is a popover with a listbox, not a dropdown menu** (a 56-03 build ruling). Only the chat model picker uses it, when there are more than 10 models. axe rejects a filter box inside a `menu`. Every other `Select` keeps the Radix DropdownMenu and its look. | 56-03 As built, agreed by the reviewer. This narrows 56-03 §3's "keep the Radix DropdownMenu base" to the plain `Select`. |
+| D30 | **The testing feature's own `ConfirmDialog` copy is replaced by the shared one**, so its Cancel button is now outlined instead of plain (one dialog, L-109). | 56-03 As built. |
+| D31 | **Known guard gaps are accepted:** the date guard cannot see `type={T}` when `T` is a constant, and the select guard cannot see `React.createElement("select")`. Both need type-aware linting. They are listed for the backlog (`phase-56-follow-ups.md`), and 56-09 §1.3's text search covers them for this phase. | 56-03 As built and review. |
+| D32 | **The web lockfile's registry hosts are checked before the release.** 56-03 installed `react-day-picker` from npmjs.org because the configured Artifactory registry was unreachable, and the lockfile already mixed both hosts. 56-10 checks every `resolved` host in `web/package-lock.json` against what CI uses, and gets a clean `npm ci` in the CI image before the release commit (L-112). | 56-03 As built ("not verified: CI against the lockfile"). |
 
 ## Context manifest
 

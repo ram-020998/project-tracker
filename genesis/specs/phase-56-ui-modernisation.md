@@ -53,6 +53,10 @@ documents shown as source (56-01 §2).
 | D26 | The system-workflow list covers every workflow Genesis launches (adds `test-execution`, `setup-composer`, `action-capture`, `generate-business-map`), enforced by a source-scan test. |
 | D27 | D5 narrowed for skills: a library skill is protected only while an installed workflow declares it (`system`, `required_by`); built in 56-04 §0. |
 | D28 | The nav footer reads a new `GET /system/shell-status` (cached 60 s, includes `kiro.email`). |
+| D29 | The searchable `Select` (chat models > 10) is a popover with a listbox; the plain `Select` keeps the dropdown menu. |
+| D30 | The testing feature's `ConfirmDialog` copy is replaced by the shared one. |
+| D31 | Known guard gaps (`type={CONST}`, `createElement("select")`) go to the backlog; 56-09 searches for them. |
+| D32 | 56-10 checks the lockfile's registry hosts and gets a clean `npm ci` in the CI image before the release. |
 | D9 | Application page: mock both A (grouped left rail) and B (compact header + group tabs + sub-tabs). Groups: Understand · Build · Quality · Operate. Old `?tab=` links keep working. |
 | D10 | Home: mock both A (hero strip + app cards + "At a glance" rail) and B (KPIs in the hero + full-width app cards). Up to 10 apps. |
 | D11 | *(Superseded by D17.)* The "Runs over time" chart stays lower on Home. The user may drop it at the mockup review. |
@@ -99,7 +103,7 @@ they share the genesis checkout. Every intermediate commit keeps the gates green
 |---|---|---|
 | 56-01 | project-tracker | Findings, research, decisions D1–D28, defaults F1–F9 |
 | 56-02 | genesis (`web/src/dev/`, `web/src/shared/ui/`) | `/dev/phase-56` mockups + `AppianMark`; user review gate — **BUILT** (genesis `14721760..94ed1174`, local; review SHIP at re-run 1; user verdict D16–D25) |
-| 56-03 | genesis (`web/src/shared/`, call sites, ESLint config) | DatePicker, TimePicker, Select rollout (7 sites), ConfirmDialog → shared, SegmentedControl rollout, guards |
+| 56-03 | genesis (`web/src/shared/`, call sites, ESLint config) | DatePicker, TimePicker, Select rollout (7 sites), ConfirmDialog → shared, SegmentedControl rollout, guards — **BUILT** (genesis `f447c21c..6c1715d7`, local; review SHIP; minor fixes not re-reviewed, 56-09 §1.3b; D29–D32) |
 | 56-04 | genesis (`web/src/features/catalog/`, `runs/`, `settings/`, `documents/`, `run-detail/`; `api/skills.py`, `dist/system_items.py` for §0) | Skill protection narrowed (D27, backend), Agents tab, delete hiding by the new fields, Runs column, apwt CLI detail, HTML preview |
 | 56-05 | genesis (`genesis/api/`, `genesis/dist/`, `genesis/agents/`, `web/src/types`, `web/src/lib/api`) | Contract table + fixtures for every API change — **BUILT** (genesis `bba95926`, `c63a6ae7`, `00147344`, local; review SHIP; D26, D28) |
 | 56-06 | genesis (`web/src/features/applications/`, `overview/`, `shared/layout/`, `styles/`) | Home + nav brand areas + `--primary-subtle` (D23) |

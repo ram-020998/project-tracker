@@ -10,7 +10,10 @@
    - Bump the version in the `pyproject.toml` files of the app and the three packages (one shared version, ADR-080),
      in `create_app`, and in `web/src/version.ts`.
    - There is no migration; the DB stays at v30 (F6).
-   - `web/package-lock.json` must hold `react-day-picker` 10.0.2 and `@date-fns/tz`.
+   - `web/package-lock.json` must hold `react-day-picker` 10.0.2 and `@date-fns/tz`. **Check the registry hosts (D32):**
+     list every `resolved` host in the lockfile and confirm CI can reach each one. 56-03 installed from npmjs.org while
+     the configured Artifactory registry was down, and the lockfile already mixed both. Get a clean `npm ci` in the CI
+     image before the release commit. If a host is wrong, ask the user before rewriting the lockfile.
    - Run `npm run build` and commit `web/static/` as separate steps (L-089).
    - Verify the release commit holds every changed file (L-056).
    - Do one CI run before the release commit (L-112).

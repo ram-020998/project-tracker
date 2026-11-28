@@ -16,7 +16,10 @@ Give file:line evidence for each point, plus `genesis-ctx check --since <phase b
    agent-authored document has CSP `script-src 'none'` and `nosniff` (the 54-10 9b rule).
 3. **No native controls:** the ESLint guards exist and fail on their negative fixtures (L-088). A search of
    `web/src` (outside `shared/ui` and `dev`) finds no `<select`, native date/time `<input>`, `window.confirm`, `alert(`
-   or `prompt(`. `CategoryChips` is gone.
+   or `prompt(`. It also checks the two cases the guards can't see (D31): `type={<constant>}` on an `input`, and
+   `createElement("select")`. `CategoryChips` is gone.
+3b. **56-03's post-review fixes** (m1 TimePicker Alt+ArrowDown state reset, m2 the template-literal date guard, m3 the
+   re-pick test) were not re-reviewed: review them here.
 4. **Contracts (56-05):** fixtures come from real responses (L-011). `GET /applications` signals are computed in a fixed
    number of queries, and the single get matches the list (L-039). Memory paging defaults keep old callers working.
 5. **Web rules:** tokens only, no `bg-*/NN` on var colours (L-123), no `Button asChild` (L-069), jest-axe on every new
@@ -43,7 +46,7 @@ Use the release candidate on its own port against a copy of the user's Genesis h
 | A3 | **Nav:** health dot correct with Dev reachable, with Dev unreachable (stop network or point at a bad URL on the copy) and with no dev env; update pill and Kiro status; collapse persists over reload | as stated |
 | A4 | **Application page:** every section reachable; old links from Features, Stories, Wiki, Testing and the ⌘K palette land on the right section | as stated |
 | A5 | **Memory:** graph on the real store settles without jank; legend filter; focus; list sort, paging and dates; delete and re-scope through Genesis dialogs; "As of" date via the picker | as stated (screenshots redacted, L-129) |
-| A6 | **Pickers:** Schedules once-date, end-date and times by mouse and by keyboard only, with min dates enforced; saved values are the same as before (compare the stored schedule) | as stated |
+| A6 | **Pickers:** Schedules once-date, end-date and times, and Memory "As of", by mouse and by keyboard only, with min dates enforced; saved values are the same as before (compare the stored schedule); the DatePicker and TimePicker popovers in both themes; a screen-reader pass (VoiceOver) on the calendar grid and the time lists (56-03 could not verify either) | as stated |
 | A7 | **Selects:** all 7 replaced sites work, the chat model change applies to the next turn, and the launch form's environment and enum values reach the run | as stated |
 | A8 | **Delete protection:** for each entity type a system item shows no Delete and a direct API call answers 409; a user item deletes. For skills (D27): a library skill an installed workflow declares answers 409 naming the workflow; after that workflow is uninstalled, the skill deletes; a library skill nobody declares deletes | as stated |
 | A9 | **apwt CLI:** listed as Built-in; detail shows runtime rows; Install/Reinstall Chromium works; no separate card; Testing → Setup unchanged | as stated |
