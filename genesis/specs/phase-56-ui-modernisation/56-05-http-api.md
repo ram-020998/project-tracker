@@ -149,7 +149,8 @@ house shape of 51-10's `_refused`; `detail` names the item.
 | `GET /catalog` | items gain `system: bool` | — | `CatalogEntry[]` + `system` | 200 |
 | `GET /catalog/available` | items gain `system: bool` | — | `AvailableEntry[]` + `system` | 200, 400, 502 (unchanged) |
 | `DELETE /library/{id}` | refused for a system workflow | — | `{ok, removed}` | 200; **409 `system_item`** |
-| `DELETE /skills/{id}` | refused when `source == "library"` (read from the source marker, without parsing the manifest, so a malformed skill stays removable) | — | `{ok}` | 200, 404, 400; **409 `system_item`** |
+| `DELETE /skills/{id}` | refused when `source == "library"` (read from the source marker, without parsing the manifest, so a malformed skill stays removable). **Narrowed by 56-04 §0 (D27, D33):** refused only while an installed workflow declares the skill in `workflow.yaml` `skills`, or while an installed workflow has no `skills` key; the `detail` names those workflows | — | `{ok}` | 200, 404, 400; **409 `system_item`** |
+| `GET /skills`, `POST /skills` (**56-04 §0**) | items gain `system: bool`, `required_by: [workflow ids]`, `protected_reason: "declared" \| "unknown_workflows" \| null`, `unknown_workflows: [workflow ids]` (fixtures `skills/skills.json`, `skills/skills-protected.json`, `skills/skill-system-item.json`) | — | `SkillInfo[]` / `SkillInfo` | unchanged |
 | `DELETE /config/mcp-servers/{name}` | refused when the name is curated and has no custom entry. A custom override of a curated name still deletes and reverts to curated; an unknown name is still a 200 no-op | — | `{ok}` | 200; **409 `system_item`** |
 | `DELETE /config/clis/{name}` | the same rule, plus `apwt` always | — | `{ok}` | 200; **409 `system_item`** |
 | `POST /config/clis`, `PUT /config/clis/{name}` | the name `apwt` is reserved (PUT upserts, so it is guarded too) | `{name, spec}` / `{spec}` | `{name, spec}` | 200, 400; **409 `name_reserved`** |

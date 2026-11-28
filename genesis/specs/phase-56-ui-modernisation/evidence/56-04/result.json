@@ -1,0 +1,356 @@
+{
+ "runs@1280/light": {
+  "tailwind_ok": true,
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "table_hscroll": false,
+  "table_width": 982,
+  "badges_truncated": [
+   "Scheduled: Nightly technical design",
+   "Scheduled: Memory consolidation (daily)"
+  ],
+  "columns": [
+   {
+    "name": "Status",
+    "width": 169,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 169
+   },
+   {
+    "name": "Workflow",
+    "width": 271,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 313
+   },
+   {
+    "name": "Run",
+    "width": 108,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 108
+   },
+   {
+    "name": "Started",
+    "width": 166,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 185
+   },
+   {
+    "name": "Duration",
+    "width": 91,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 94
+   },
+   {
+    "name": "Actions",
+    "width": 178,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 179
+   }
+  ]
+ },
+ "runs@1440/light": {
+  "tailwind_ok": true,
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "table_hscroll": false,
+  "table_width": 1142,
+  "badges_truncated": [],
+  "columns": [
+   {
+    "name": "Status",
+    "width": 169,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 169
+   },
+   {
+    "name": "Workflow",
+    "width": 431,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 313
+   },
+   {
+    "name": "Run",
+    "width": 108,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 108
+   },
+   {
+    "name": "Started",
+    "width": 166,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 185
+   },
+   {
+    "name": "Duration",
+    "width": 91,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 94
+   },
+   {
+    "name": "Actions",
+    "width": 178,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 179
+   }
+  ]
+ },
+ "runs@1920/light": {
+  "tailwind_ok": true,
+  "theme_class": "theme-light",
+  "page_hscroll": false,
+  "table_hscroll": false,
+  "table_width": 1350,
+  "badges_truncated": [],
+  "columns": [
+   {
+    "name": "Status",
+    "width": 169,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 169
+   },
+   {
+    "name": "Workflow",
+    "width": 639,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 313
+   },
+   {
+    "name": "Run",
+    "width": 108,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 108
+   },
+   {
+    "name": "Started",
+    "width": 166,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 185
+   },
+   {
+    "name": "Duration",
+    "width": 91,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 94
+   },
+   {
+    "name": "Actions",
+    "width": 178,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 179
+   }
+  ]
+ },
+ "runs@1280/dark": {
+  "tailwind_ok": true,
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "table_hscroll": false,
+  "table_width": 982,
+  "badges_truncated": [
+   "Scheduled: Nightly technical design",
+   "Scheduled: Memory consolidation (daily)"
+  ],
+  "columns": [
+   {
+    "name": "Status",
+    "width": 169,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 169
+   },
+   {
+    "name": "Workflow",
+    "width": 271,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 313
+   },
+   {
+    "name": "Run",
+    "width": 108,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 108
+   },
+   {
+    "name": "Started",
+    "width": 166,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 185
+   },
+   {
+    "name": "Duration",
+    "width": 91,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 94
+   },
+   {
+    "name": "Actions",
+    "width": 178,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 179
+   }
+  ]
+ },
+ "runs@1440/dark": {
+  "tailwind_ok": true,
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "table_hscroll": false,
+  "table_width": 1142,
+  "badges_truncated": [],
+  "columns": [
+   {
+    "name": "Status",
+    "width": 169,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 169
+   },
+   {
+    "name": "Workflow",
+    "width": 431,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 313
+   },
+   {
+    "name": "Run",
+    "width": 108,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 108
+   },
+   {
+    "name": "Started",
+    "width": 166,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 185
+   },
+   {
+    "name": "Duration",
+    "width": 91,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 94
+   },
+   {
+    "name": "Actions",
+    "width": 178,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 179
+   }
+  ]
+ },
+ "runs@1920/dark": {
+  "tailwind_ok": true,
+  "theme_class": "theme-dark",
+  "page_hscroll": false,
+  "table_hscroll": false,
+  "table_width": 1350,
+  "badges_truncated": [],
+  "columns": [
+   {
+    "name": "Status",
+    "width": 169,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 169
+   },
+   {
+    "name": "Workflow",
+    "width": 639,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 313
+   },
+   {
+    "name": "Run",
+    "width": 108,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 108
+   },
+   {
+    "name": "Started",
+    "width": 166,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 185
+   },
+   {
+    "name": "Duration",
+    "width": 91,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 94
+   },
+   {
+    "name": "Actions",
+    "width": 178,
+    "header_lines": 1,
+    "max_cell_lines": 1,
+    "spill": false,
+    "max_natural": 179
+   }
+  ]
+ }
+}
