@@ -68,8 +68,9 @@ replace, and **A14**. The other rows stand as accepted (D45).
 
 ## As built
 
-**Status:** round 1 done 2026-11-28 → **NEEDS_CHANGES** (`reviews/56-09-review.md`). No code was changed here
-(this sub-spec reviews; genesis-dev fixes in a follow-up pass). Nothing pushed or tagged.
+**Status:** round 1 done 2026-11-28 → **NEEDS_CHANGES**; round 2 done 2026-12-01 → **SHIP**
+(`reviews/56-09-review.md`). No code was changed here (this sub-spec reviews; genesis-dev fixed round 1 in 56-12).
+Nothing pushed or tagged.
 
 ### Round 1
 
@@ -102,6 +103,32 @@ replace, and **A14**. The other rows stand as accepted (D45).
 2. m3: a refusal for a skill declared only by system workflows must not say "uninstall it first".
 3. m2: jest-axe on ForkDialog and the launch form.
 4. Re-review the fix commit; re-run A8's skill-delete rows only.
+
+### Round 2 (re-review of the 56-12 fix pass)
+
+- **Verdict: SHIP** (`reviews/56-09-review.md`, "Round 2"). genesis `0ccfac00..19d9ee5f` (3 commits; HEAD `19d9ee5f`,
+  clean), genesis-workflows unchanged at `b4990ba`. `genesis-ctx check --since 0ccfac00 --repo genesis` = 103 files
+  (22 non-`web/static` source); every applicable rule answered OK/N/A.
+- **Round-1 findings all closed, with evidence:** M1 (the replace of a protected id now returns 409 `system_item`
+  under `library_lock`, and a declared **local** copy is refused too; regression
+  `test_the_56_09_sequence_409_replace_delete_no_longer_removes_a_protected_skill` fails on `0ccfac00`), m3 (system
+  workflows named as such, no "uninstall it first"), m2 (jest-axe on ForkDialog + launch form), n1
+  (`border-primary`/`ring-primary`), n2 (case-insensitive date guard + `type="Date"` fixture). n3/D47: `adr-drafts.md`
+  matches the code (the `src/dev` exemption, the D31 gaps and the sorted rule are stated; `unknown` protects library
+  skills only).
+- **Gates (at `19d9ee5f`, macOS dev venv):** genesis pytest **2478 passed, 3 skipped**; ruff clean; core **174** /
+  sdk **302** / parser **52 + 1 skipped**; web lint 0 errors/20 warnings, typecheck clean, **1256** tests (94 files);
+  a fresh out-of-tree build **identical** to `web/static`; genesis-workflows `validate_library` **19** (skills
+  self-test green).
+- **Live (A8 skill rows + M1 sequence + A14):** online-backup copy at `/tmp/gr-5609-r2/state` (L-125; schema 30 / mm 1,
+  counts equal to source), candidate `19d9ee5f` on **:8762** with an offline `LocalSource(b4990ba)`, fleet untouched.
+  Before install: library skills `unknown`-protected, `appian-object-generation` local+undeclared (not protected).
+  After `genesis install --from <b4990ba>`: `appian` and the declared **local** `appian-object-generation` → 409 naming
+  story-implementation as a system workflow; `genesis-test-authoring` → 409 (system workflows, plural); `gam` (declared
+  by nobody) deletes (200). **The round-1 sequence 409 → replace → delete now stops at the replace with 409**, `appian`
+  unchanged. A14: editing one reference file flips `library_differs` to true; restore → 200, `source: library`,
+  `library_differs: false`; delete and replace stay refused; a second restore → 409 `same_as_library`. Evidence:
+  `evidence/56-09/round2/`. No new findings.
 
 ### Lesson candidates
 

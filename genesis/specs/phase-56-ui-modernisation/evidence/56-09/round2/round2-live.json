@@ -1,0 +1,321 @@
+{
+  "ready": true,
+  "version": null,
+  "before_install": {
+    "rows": {
+      "appian": {
+        "source": "library",
+        "system": true,
+        "protected_reason": "unknown_workflows",
+        "required_by": [],
+        "required_by_system": [],
+        "unknown_workflows": [
+          "action-capture",
+          "agent-prompt",
+          "code-review",
+          "erd-generation",
+          "feature-breakdown-analysis",
+          "generate-business-map",
+          "hello-appian",
+          "memory-consolidation",
+          "memory-maintenance",
+          "setup-composer",
+          "story-design-analysis",
+          "story-implementation",
+          "story-verification",
+          "sync-application",
+          "sync-documents",
+          "technical-design-analysis",
+          "test-design-analysis",
+          "test-execution",
+          "ux-design-analysis"
+        ],
+        "library_differs": false
+      },
+      "appian-object-generation": {
+        "source": "local",
+        "system": false,
+        "protected_reason": null,
+        "required_by": [],
+        "required_by_system": [],
+        "unknown_workflows": [],
+        "library_differs": false
+      },
+      "gam": {
+        "source": "library",
+        "system": true,
+        "protected_reason": "unknown_workflows",
+        "required_by": [],
+        "required_by_system": [],
+        "unknown_workflows": [
+          "action-capture",
+          "agent-prompt",
+          "code-review",
+          "erd-generation",
+          "feature-breakdown-analysis",
+          "generate-business-map",
+          "hello-appian",
+          "memory-consolidation",
+          "memory-maintenance",
+          "setup-composer",
+          "story-design-analysis",
+          "story-implementation",
+          "story-verification",
+          "sync-application",
+          "sync-documents",
+          "technical-design-analysis",
+          "test-design-analysis",
+          "test-execution",
+          "ux-design-analysis"
+        ],
+        "library_differs": false
+      },
+      "genesis-test-authoring": {
+        "source": "library",
+        "system": true,
+        "protected_reason": "unknown_workflows",
+        "required_by": [],
+        "required_by_system": [],
+        "unknown_workflows": [
+          "action-capture",
+          "agent-prompt",
+          "code-review",
+          "erd-generation",
+          "feature-breakdown-analysis",
+          "generate-business-map",
+          "hello-appian",
+          "memory-consolidation",
+          "memory-maintenance",
+          "setup-composer",
+          "story-design-analysis",
+          "story-implementation",
+          "story-verification",
+          "sync-application",
+          "sync-documents",
+          "technical-design-analysis",
+          "test-design-analysis",
+          "test-execution",
+          "ux-design-analysis"
+        ],
+        "library_differs": false
+      }
+    },
+    "delete_gam": [
+      409,
+      {
+        "detail": "'gam' can't be deleted or replaced. Update these workflows so Genesis can tell which skills they use: action-capture, agent-prompt, code-review, erd-generation, feature-breakdown-analysis, generate-business-map, hello-appian, memory-consolidation, memory-maintenance, setup-composer, story-design-analysis, story-implementation, story-verification, sync-application, sync-documents, technical-design-analysis, test-design-analysis, test-execution, ux-design-analysis.",
+        "code": "system_item"
+      }
+    ],
+    "delete_appian": [
+      409,
+      {
+        "detail": "'appian' can't be deleted or replaced. Update these workflows so Genesis can tell which skills they use: action-capture, agent-prompt, code-review, erd-generation, feature-breakdown-analysis, generate-business-map, hello-appian, memory-consolidation, memory-maintenance, setup-composer, story-design-analysis, story-implementation, story-verification, sync-application, sync-documents, technical-design-analysis, test-design-analysis, test-execution, ux-design-analysis.",
+        "code": "system_item"
+      }
+    ]
+  },
+  "install_b4990ba": {
+    "rc": 0,
+    "stdout": "installed 19 workflow(s) @ ref 'local' into /tmp/gr-5609-r2/state/library:\n  - hello-appian (0.2.1)\n  - erd-generation (1.2.1)\n  - code-review (0.2.1)\n  - sync-application (0.4.1)\n  - generate-business-map (0.2.1)\n  - sync-documents (0.2.1)\n  - memory-consolidation (0.2.1)\n  - memory-maintenance (0.2.1)\n  - ux-design-analysis (0.3.1)\n  - technical-design-analysis (0.4.1)\n  - feature-breakdown-analysis (0.4.1)\n  - test-design-analysis (0.2.1)\n  - story-design-analysis (0.4.1)\n  - story-implementation (0.2.1)\n  - test-execution (0.2.1)\n  - action-capture (0.3.1)\n  - setup-composer (0.2.1)\n  - story-verification (0.2.1)\n  - agent-prompt (0.2.1)\nRefresh the workbench Catalog to see them.\n",
+    "stderr": ""
+  },
+  "after_install": {
+    "rows": {
+      "appian": {
+        "source": "library",
+        "system": true,
+        "protected_reason": "declared",
+        "required_by": [
+          "story-implementation"
+        ],
+        "required_by_system": [
+          "story-implementation"
+        ],
+        "unknown_workflows": [],
+        "library_differs": false
+      },
+      "appian-object-generation": {
+        "source": "local",
+        "system": true,
+        "protected_reason": "declared",
+        "required_by": [
+          "story-implementation"
+        ],
+        "required_by_system": [
+          "story-implementation"
+        ],
+        "unknown_workflows": [],
+        "library_differs": false
+      },
+      "gam": {
+        "source": "library",
+        "system": false,
+        "protected_reason": null,
+        "required_by": [],
+        "required_by_system": [],
+        "unknown_workflows": [],
+        "library_differs": false
+      },
+      "genesis-test-authoring": {
+        "source": "library",
+        "system": true,
+        "protected_reason": "declared",
+        "required_by": [
+          "action-capture",
+          "setup-composer",
+          "story-verification"
+        ],
+        "required_by_system": [
+          "action-capture",
+          "setup-composer",
+          "story-verification"
+        ],
+        "unknown_workflows": [],
+        "library_differs": false
+      }
+    },
+    "delete_appian": [
+      409,
+      {
+        "detail": "'appian' can't be deleted or replaced. Genesis needs this for story-implementation (a system workflow).",
+        "code": "system_item"
+      }
+    ],
+    "delete_gam": [
+      200,
+      {
+        "ok": true
+      }
+    ],
+    "delete_gentest": [
+      409,
+      {
+        "detail": "'genesis-test-authoring' can't be deleted or replaced. Genesis needs this for action-capture, setup-composer, story-verification (system workflows).",
+        "code": "system_item"
+      }
+    ],
+    "delete_appian_object_generation": [
+      409,
+      {
+        "detail": "'appian-object-generation' can't be deleted or replaced. Genesis needs this for story-implementation (a system workflow).",
+        "code": "system_item"
+      }
+    ]
+  },
+  "m1_sequence": {
+    "1_delete": [
+      409,
+      {
+        "detail": "'appian' can't be deleted or replaced. Genesis needs this for story-implementation (a system workflow).",
+        "code": "system_item"
+      }
+    ],
+    "2_replace": [
+      409,
+      {
+        "detail": "'appian' can't be deleted or replaced. Genesis needs this for story-implementation (a system workflow).",
+        "code": "system_item"
+      }
+    ],
+    "3_appian_still_library": {
+      "source": "library",
+      "system": true,
+      "protected_reason": "declared",
+      "required_by": [
+        "story-implementation"
+      ],
+      "required_by_system": [
+        "story-implementation"
+      ],
+      "unknown_workflows": [],
+      "library_differs": false
+    }
+  },
+  "a14": {
+    "0_before_edit": {
+      "source": "local",
+      "system": true,
+      "protected_reason": "declared",
+      "required_by": [
+        "story-implementation"
+      ],
+      "required_by_system": [
+        "story-implementation"
+      ],
+      "unknown_workflows": [],
+      "library_differs": false
+    },
+    "edited_file": "expression-rules.md",
+    "1_after_edit": {
+      "source": "local",
+      "system": true,
+      "protected_reason": "declared",
+      "required_by": [
+        "story-implementation"
+      ],
+      "required_by_system": [
+        "story-implementation"
+      ],
+      "unknown_workflows": [],
+      "library_differs": true
+    },
+    "2_restore": [
+      200,
+      {
+        "id": "appian-object-generation",
+        "name": "appian-object-generation",
+        "description": "Create, update, and maintain real Appian design objects \u2014 interfaces, expression rules, record types and data model, process models, constants, and sites \u2014 by authoring SAIL and configuration and persisting them through the lcp-mcp-server MCP tools. Use when an agent must generate or modify functional Appian objects in an environment (not throwaway mockups): building a data model, wiring record-backed interfaces and queries, creating expression rules or process models, or hosting objects on a site. Applies SAIL best practices and a validate-then-iterate loop until objects have zero errors.",
+        "source": "library",
+        "has_scripts": false,
+        "has_references": true,
+        "has_assets": false,
+        "bytes": 117775,
+        "system": true,
+        "required_by": [
+          "story-implementation"
+        ],
+        "required_by_system": [
+          "story-implementation"
+        ],
+        "protected_reason": "declared",
+        "unknown_workflows": [],
+        "library_differs": false
+      }
+    ],
+    "3_after_restore": {
+      "source": "library",
+      "system": true,
+      "protected_reason": "declared",
+      "required_by": [
+        "story-implementation"
+      ],
+      "required_by_system": [
+        "story-implementation"
+      ],
+      "unknown_workflows": [],
+      "library_differs": false
+    },
+    "4_delete_still_refused": [
+      409,
+      {
+        "detail": "'appian-object-generation' can't be deleted or replaced. Genesis needs this for story-implementation (a system workflow).",
+        "code": "system_item"
+      }
+    ],
+    "5_replace_still_refused": [
+      409,
+      {
+        "detail": "'appian-object-generation' can't be deleted or replaced. Genesis needs this for story-implementation (a system workflow).",
+        "code": "system_item"
+      }
+    ],
+    "6_restore_identical": [
+      409,
+      {
+        "detail": "'appian-object-generation' already is the library version.",
+        "code": "same_as_library"
+      }
+    ]
+  }
+}

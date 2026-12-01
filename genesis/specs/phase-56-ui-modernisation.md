@@ -115,7 +115,7 @@ S1 = 56-02 (**done 2026-11-26:** the gate passed; the verdict is D16–D25, fold
 D33–D36) → S4b = 56-11 (genesis-workflows, after 56-04's contract; **done**, D37) → S5 = 56-06 (**done**, D38–D39) → S6 =
 56-07 (**done**, D40) → S7 = 56-08 (**done**, D41–D42) → S8 = 56-09 round 1 (genesis-review; **NEEDS_CHANGES**, M1; the
 user accepted A1–A13, D45) → S8b = 56-12 (genesis-dev, the fix pass, D46; **done**, D47) → S8c = 56-09 re-review + A8 skill rows +
-A14 → S9 = 56-10 (genesis-release, then genesis-docs). One at a time:
+A14 (**SHIP**, round 2) → S9 = 56-10 (genesis-release, then genesis-docs). One at a time:
 they share the genesis checkout. Every intermediate commit keeps the gates green.
 
 ## 7. Sub-phase ledger
@@ -130,7 +130,7 @@ they share the genesis checkout. Every intermediate commit keeps the gates green
 | 56-06 | genesis (`web/src/features/applications/`, `overview/`, `shared/layout/`, `styles/`; `api/skills.py` for §0) | §0 `GET /skills/{id}` protection fields (D36) + the sort rule (D37); Home + nav brand areas + `--primary-subtle` (D23) — **BUILT** (genesis `3280a6da..36b95b23`, local; review SHIP; D38–D39) |
 | 56-07 | genesis (`web/src/features/applications/`) | Application page grouped navigation — **BUILT** (genesis `36b95b23..c947204d`, local; review SHIP; D40) |
 | 56-08 | genesis (`web/src/features/memory/`) | Memory graph, list, inspector — **BUILT** (genesis `c947204d..0ccfac00`, local; review SHIP at round 2; D41–D42) |
-| 56-09 | genesis | Review + gates + live acceptance — round 1 **NEEDS_CHANGES** (M1; `reviews/56-09-review.md`); A1–A13 accepted by the user (D45) |
+| 56-09 | genesis | Review + gates + live acceptance — round 1 NEEDS_CHANGES (M1); **round 2 SHIP** (2026-11-28, after 56-12; `reviews/56-09-review.md`); A1–A13 accepted by the user (D45), A8 skill rows and A14 re-run live |
 | 56-10 | genesis, genesis-workflows, project-tracker | Release genesis v0.85.0 → genesis-workflows v0.29.0 + docs write-back |
 | 56-11 | genesis-workflows (`workflows/**`, `ci/`, `registry.json`) | Every workflow declares `skills`; CI compares with the compiled graph; pins → `genesis.git@v0.85.0` (D33) — **BUILT** (genesis-workflows `2017afb..b4990ba`, local; review SHIP; D37; don't push before genesis v0.85.0 is tagged) |
 | 56-12 | genesis (`api/skills.py`, `dist/system_items.py`, `web/src/features/catalog/skills/`, `eslint.config.js`) | Fix pass after 56-09 round 1: M1 (D43), restore library version (D44), m3, m2, n1, n2 (D46) — **BUILT** (genesis `55246bdd`, `44292291`, `19d9ee5f`, local; review SHIP at round 2; D47) |

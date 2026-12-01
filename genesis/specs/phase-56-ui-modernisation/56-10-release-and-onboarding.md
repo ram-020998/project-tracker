@@ -32,7 +32,10 @@
    parser's `test_parse_returns_populated_result`. The same three failed in 55-12's image run of v0.84.0, whose real CI
    pipeline was green, and Phase 56 doesn't touch those files. If any goes red in the real pipeline at the tag, stop and
    ask the user. Don't re-tag or skip the test on your own.
-4. Name every 56-09 §3 row that could not run in the release notes, README row and state (L-111).
+4. Name every 56-09 §3 row that could not run in the release notes, README row and state (L-111). From round 2: the
+   56-12 controls (the author dialog's System reason, Restore library version) were checked by component tests and the
+   API, not in a real browser; and the 56-12 diff has had no CI-image run, so the step-1 run before the release commit
+   must cover genesis `19d9ee5f` (L-112).
 
 ## 2. Deploy
 

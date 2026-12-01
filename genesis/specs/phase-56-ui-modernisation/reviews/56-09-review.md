@@ -353,3 +353,142 @@ The scan before committing this report covered the report, the 56-09 spec and th
 windows). Hits in 3 files, all identifiers that are already in the specs and repos: the app UUID (in two probe scripts),
 the feature name "Leave Request Management" and the Dev host name. **No memory text.** Screenshots of the Memory page
 were left out of the tracker.
+
+---
+
+# Round 2 — re-review of the 56-12 fix pass (genesis-review, 2026-12-01)
+
+Scope (56-09 §4, D46): confirm the 56-12 diff closes round 1's **M1, m2, m3, n1, n2**; check `adr-drafts.md` against
+the code (**n3**, D47 wording); re-run the §2 gates at the fix tip; and the scoped live rows — **A8's skill rows** with
+the round-1 M1 sequence now refused at the replace, and the new **A14** (restore library version). Every other row
+stands as accepted (D45).
+
+Base: genesis `0ccfac00..19d9ee5f` (3 commits — `55246bdd`, `44292291`, `19d9ee5f`; HEAD = `19d9ee5f`, tree clean).
+`git diff --stat 0ccfac00 19d9ee5f` = 103 files, of which the non-`web/static` source is 22 files; the rest is the
+rebuilt bundle. genesis-workflows unchanged at `b4990ba`. Read-only on code; I ran the gates and a live candidate on a
+throwaway copy.
+
+`genesis-ctx check --since 0ccfac00 --repo genesis`: 103 files → areas api, browser-testing, chat, distribution,
+features-stages, release-ci, security, stories-workbench, web-runs (+ always-on). The rules that bear on this diff:
+
+- [OK] ADR-034 / ADR-069 / ADR-091(draft) — the protection rule now keys on the declared id whatever the source, and a
+  replace is refused like a delete (`dist/system_items.py:118-150`, `api/skills.py:312-325`); see M1 below. Restore is
+  the one write that puts library content back (`api/skills.py:222-270`, D44).
+- [OK] ADR-006 — install/uninstall of non-system workflows unchanged; the diff adds only the skills restore path.
+- [OK] ADR-019 — no core change in this diff (`skill_install.blob_id` is app-side; `CORE_MAJOR` untouched).
+- [OK] ADR-027(amend) — the date/time guard is now case-insensitive (`web/eslint.config.js:7`), with a `type="Date"`
+  must-fail fixture; see n2.
+- [OK] ADR-028 — the new client call goes through `src/lib/api/skills.ts` (`restoreLibrary`), no literal `/api` in a
+  component.
+- [OK] L-011 / L-083 — the 6 new and 4 re-recorded skill fixtures are recorded from real responses
+  (`GENESIS_WRITE_CONTRACT_FIXTURES=1`; 56-12 As built "Contract"); the `Exact<SkillInfo>`/`SKILL_MANIFEST` lists carry
+  the two new keys (`phase56-contract.test.ts`, `phase53-contract.test.ts`).
+- [OK] L-014 — jest-axe added on the ForkDialog (`run-detail-hitl.test.tsx:253`) and the filled launch form
+  (`catalog.test.tsx:165`); the restore confirm and the system author dialog are axe-checked in `skills.test.tsx`.
+  Closes m2.
+- [OK] L-039 — `library_differs` + the protection fields are added by the one `_item()` helper on the list, the single
+  get, create and restore alike (`api/skills.py:160-166`).
+- [OK] L-069 — no `<Button asChild>` introduced.
+- [OK] L-088 — the guard fixture gains line 14 (`type="Date"`) and the test asserts 8 hits; `lint-guards.test.ts` 4/4
+  passed in my run.
+- [OK] L-094 — the fix lists every writer that can change a skill's source, not only the delete route: `create_skill`
+  (replace), `install`, `update`, `restore-library`; only `create_skill` writes *local* content and it is now guarded.
+- [OK] L-109 — restore reuses `SkillInstaller.update` (the Catalog Update path), not a copy (`api/skills.py:244-249`);
+  one declared-skills reader (`parse_declared_skills`) still serves app and lint.
+- [OK] L-123 — the four `border-primary/NN` / `ring-primary/NN` sites that generated no CSS are now
+  `border-primary` / `ring-primary` (`business-map/nodes.tsx:9,68`, `NodeIterationsDialog.tsx:108`,
+  `BoardColumn.tsx:31`), probed before/after (`scripts/probes/phase56-12-n1.mjs`). Closes n1.
+- [OK] L-125 — the live copy's two DBs are SQLite online backups, not file copies (below).
+- [N/A] every other ADR/lesson line the check lists — the diff does not touch the behaviour each guards (read in the
+  diff).
+
+## Round-1 findings — closed?
+
+| id | round-1 | closed by | evidence |
+|---|---|---|---|
+| **M1** | major: a protected library skill could be `POST /skills {replace:true}`'d into a `local` skill and then deleted | **yes** | `protection()` no longer exempts a non-library source: a declared id is `system` whatever its source, and `unknown` applies to library skills only (`dist/system_items.py:118-128`). `create_skill` takes `refusal_detail` under `library_lock` and returns 409 `system_item` before `service.create` when `replace` hits a protected id (`api/skills.py:313-325`). Regression `test_the_56_09_sequence_409_replace_delete_no_longer_removes_a_protected_skill` replays 409→replace→delete and fails on `0ccfac00` (`assert 200 == 409`). Proven live below. |
+| **m3** | minor: a skill declared only by system workflows said "uninstall it first", which is impossible | **yes** | `refusal_detail` splits `required_by` into `required_by_system` (named "a system workflow"/"system workflows", no uninstall advice) and the rest ("uninstall it/them first"); lead is now "can't be deleted or replaced" (`dist/system_items.py:130-150`). `protection.ts skillSystemReason` mirrors it and is checked against the recorded system-only and mixed 409s. Live: `appian` → "Genesis needs this for story-implementation (a system workflow)." |
+| **m2** | minor: no jest-axe on ForkDialog and the launch form after the Select swap | **yes** | see L-014 above. |
+| **n1** | nit: `border-primary/NN` / `ring-primary/NN` generate no CSS | **yes** | see L-123 above. |
+| **n2** | nit: the date/time guard was case-sensitive (`type="Date"` slipped through) | **yes** | see L-088 above. |
+| **n3** | nit: `adr-drafts.md` omitted the `src/dev` exemption, the D31 gaps and the D37 sorted rule | **yes** | the ADR-027 amendment now says the guard "exempts `src/shared/ui/**` and `src/dev/**`", "matches input types case-insensitively" and states the D31 gaps; the ADR-069 amendment states "sorted, no duplicates" and that `check_declared_skills` enforces it. See below. |
+
+## `adr-drafts.md` vs the code (n3, D47)
+
+- **ADR-091** matches `dist/system_items.py` + `api/skills.py`: a declared id is a system item whatever its source;
+  every library skill while an unknown workflow is installed; "can be neither deleted nor replaced"; overwritten only
+  with library content (Restore / Install / Update), local content refused; `{detail, code:"system_item"}`. The
+  round-1 mismatch ("cannot be deleted" was false through replace) is gone.
+- **D47's two corrections hold in the code:** (1) `unknown` protects **library** skills only
+  (`protection():126` — `unknown = … if source == SOURCE_LIBRARY else []`), matching D43's corrected text and the
+  draft's "every library skill while any installed workflow has no `skills` key"; (2) a protected skill is overwritten
+  only with library content — `create_skill` refuses local content (replace) while `update`/`install`/`restore` carry
+  library content; the draft states this.
+- **ADR-027 amendment** matches `web/eslint.config.js`: exempts `src/shared/ui/**` and `src/dev/**` (`:80-88`),
+  case-insensitive (`:7`, the `/i` flag), D31 gaps stated.
+- **ADR-069 amendment** matches: `META.skills` + `workflow.yaml` `skills`, sorted/no-dupes/`[]`, enforced by
+  `check_declared_skills`, app reads only the declaration, missing key = unknown, `agent-prompt` `[]`, additive.
+
+## Gates (at `19d9ee5f`, dev venv, macOS)
+
+| gate | result |
+|---|---|
+| genesis `pytest -q` (testpaths=`tests`, fresh `TMPDIR`) | **2478 passed, 3 skipped** (858 s) |
+| `ruff check` genesis + the three packages (0.15.20) | all clean |
+| genesis-core / kiro-agent-sdk / genesis-appian-parser pytest | **174** / **302** / **52 passed, 1 skipped** |
+| web `npm run lint` | 0 errors, 20 warnings (baseline) |
+| web `npm run typecheck` | clean |
+| web `npm test` | **94 files, 1256 passed** |
+| fresh out-of-tree build (`vite build --outDir /tmp/…`) vs committed `web/static` | `diff -r` **identical**; tree clean afterwards |
+| genesis-workflows `ci/validate_library.py` (this genesis checkout, library `b4990ba`) | **LIBRARY VALIDATION PASSED (19)**; skills self-test passes and fails as expected |
+
+All green. The three image-only failures round 1 recorded (`test_sail_cli` ×2, parser bundle count) are outside this
+diff; I did not re-run the CI image for the 56-12 diff — see Not checked.
+
+## Live acceptance (A8 skill rows + M1 sequence + A14)
+
+Set-up (L-125, no fleet change, no credits): copy at `/tmp/gr-5609-r2/state` — rsync of `~/.genesis` without the
+databases and without `mcp-servers/`, `testing/`, `run/`; `genesis.db` and `memory.db` by SQLite **online backup** from
+a `mode=ro` source (`setup_db.py`): integrity ok, schema **30** / mm **1**, counts equal to the source (512 runs,
+302,429 events, 40 chat sessions, 5 scheduled jobs, 1 application, 69 memories). Candidate = the clean `19d9ee5f`
+checkout on **:8762** (app version 0.84.0 — no bump before 56-10), with an offline `LocalSource` over the
+genesis-workflows checkout at `b4990ba`, so skill install/available and the D44 restore run against that exact tree and
+never GitLab. Fleet :8760/:8761 untouched (still listening at the end); the candidate port is free again. Evidence:
+`evidence/56-09/round2/` (the API log `round2-live.json`, `server.log`, `setup_db.py`, `serve_candidate.py`,
+`drive.py`). No screenshots, no memory text (API JSON only, L-129).
+
+| # | row | result | evidence |
+|---|---|---|---|
+| A8 | **before install** (copy carries v0.28.0 workflows, no `skills` key) | PASS | every library skill is `unknown_workflows`-protected naming all 19 workflows; `DELETE /skills/gam` and `/skills/appian` → 409 "Update these workflows…". `appian-object-generation` is `source: local`, `system: false` (a local, undeclared skill — not protected; not touched) |
+| A8 | **install `b4990ba` from the local checkout** | PASS | `genesis install --from <checkout>` rc 0, 19 workflows at x.y.1 |
+| A8 | **declared library skill** | PASS | `DELETE /skills/appian` → 409 "…Genesis needs this for story-implementation (a system workflow)." (m3 wording); `genesis-test-authoring` → 409 "…action-capture, setup-composer, story-verification (system workflows)." |
+| A8 | **a library skill nobody declares deletes** | PASS | at `b4990ba` no workflow declares `gam`; `DELETE /skills/gam` → 200 `{ok:true}` |
+| A8 | **a declared LOCAL copy can't be deleted** (the M1 extension, D43) | PASS | `appian-object-generation` is `source: local`, declared by story-implementation → `system: true`; `DELETE` → 409 `system_item` |
+| A8 / M1 | **the round-1 sequence 409 → replace → delete now stops at the replace** | PASS | `DELETE /skills/appian` → 409; `POST /skills {replace:true, name:appian}` → **409 `system_item`** (round 1 returned 200); `GET /skills` shows `appian` unchanged — still `source: library`, `system: true` |
+| A14 | **restore library version** (D44, after 56-12) | PASS | the copy's `appian-object-generation` starts identical (`library_differs: false`); after editing one reference file (`references/expression-rules.md`) → `library_differs: true` and the action would show; `POST /skills/appian-object-generation/restore-library` → 200, item becomes `source: library`, `library_differs: false`; `DELETE` and `POST {replace:true}` still → 409; a second restore on the now-identical copy → 409 `same_as_library` |
+
+Every other acceptance row stands as accepted at round 1 (D45).
+
+## Findings (round 2)
+
+None. M1, m2, m3, n1, n2 are closed with evidence and the M1 fix carries a regression test that fails on `0ccfac00`;
+n3/D47 wording matches the code; the new restore path (D44) is covered by `test_skill_protection.py` and verified live.
+
+## Not checked (round 2)
+
+- The browser (Playwright) for the 56-12 UI — the SkillCard "Restore library version" button, the author dialog's
+  System-skill message with no save, the restore ConfirmDialog. Covered by component tests (`skills.test.tsx`,
+  `catalog.test.tsx`, `run-detail-hitl.test.tsx`, green) and the backend proven live; not driven in a real browser this
+  round. Round 1's UI rows were accepted by the user (D45).
+- Concurrency stress of the `library_differs` fetch (one in-flight fetch, TTL reuse, hung-source behaviour) — covered
+  by the `test_skill_protection.py` hang/TTL/stale-refresh tests, not live-stressed.
+- The CI image (L-112) for the 56-12 diff — round 1 established the image baseline (three image-only, pre-existing
+  failures outside this diff); local gates are green here. The release agent should run the image, or let the 56-10 tag
+  pipeline be the first real CI, before the release commit (L-111/L-112).
+
+## Verdict (round 2): SHIP
+
+All round-1 findings are closed and proven (M1 with a regression test, m2, m3, n1, n2); `adr-drafts.md` matches the
+code (n3, D47). Every gate is green. The live A8 skill rows, the M1 sequence (now refused at the replace) and A14
+(restore) all pass on a fresh copy, with the fleet untouched. No blockers, no majors, no new findings. The phase is
+ready for the 56-10 doc write-back and release.
