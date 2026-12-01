@@ -1,0 +1,52 @@
+{
+  "name": "genesis-appian-dev",
+  "description": "Genesis Appian developer — authors Appian design objects (record types, interfaces, expression rules, process models, sites, Web APIs) in the live Appian environment through the Appian MCP, following the appian skill.",
+  "model": "claude-opus-5.5",
+  "tools": ["read", "write", "shell", "web", "code", "@appian"],
+  "allowedTools": ["@appian"],
+  "includeMcpJson": false,
+  "mcpServers": {
+    "appian": {
+      "command": "/opt/homebrew/bin/uv",
+      "args": ["run", "--directory", "{{APPIAN_MCP_DIR}}", "python", "-m", "lcp_mcp_server"],
+      "env": {
+        "LCP_URL": "{{APPIAN_LCP_URL}}",
+        "LCP_AUTH_METHOD": "{{APPIAN_AUTH_METHOD}}",
+        "USERNAME": "{{APPIAN_USERNAME}}",
+        "PASSWORD": "{{APPIAN_PASSWORD}}"
+      }
+    }
+  },
+  "resources": [
+    "file://{{TRACKER}}/context/L0-core.md",
+    "file://{{TRACKER}}/bible/02-architecture.md",
+    "file://{{TRACKER}}/bible/07-working-on-tasks-and-agreements.md",
+    "file://{{TRACKER}}/context/_generated/adr-digest.md",
+    "file://{{TRACKER}}/context/_generated/lesson-digest.md",
+    "file://{{TRACKER}}/context/_generated/area-catalog.md",
+    "file://{{TRACKER}}/context/state/current.md",
+    "skill://{{GENESIS_HOME}}/skills/genesis-ctx/SKILL.md",
+    "skill://{{GENESIS_HOME}}/skills/genesis-appian-dev/SKILL.md"
+  ],
+  "permissions": {
+    "rules": [
+      { "capability": "mcp", "match": ["appian/*"], "effect": "allow" },
+      { "capability": "fs_read", "match": ["/**"], "effect": "allow" },
+      { "capability": "fs_write", "match": ["/**"], "effect": "allow" },
+      { "capability": "fs_write", "match": ["/**/.git/**", "{{GENESIS_HOME}}/**", "/**/.kiro/agents/**"], "effect": "deny" },
+      { "capability": "shell", "match": [
+          "genesis-ctx *", "{{GENESIS_HOME}}/bin/genesis-ctx *",
+          "git status*", "git diff*", "git log*", "git show*", "git branch", "git branch --list*",
+          "git add *", "git commit *"
+        ], "effect": "allow" },
+      { "capability": "shell", "match": ["git push*", "git tag*", "git reset --hard*", "git clean*", "rm -rf*", "git -C * push*", "git -C * tag*"], "effect": "deny" }
+    ]
+  },
+  "hooks": [
+    { "name": "genesis-status", "trigger": "SessionStart", "action": { "type": "command", "command": "{{GENESIS_HOME}}/bin/genesis-ctx status --brief" } },
+    { "name": "bulk-read-guard", "trigger": "PreToolUse", "matcher": "read", "action": { "type": "command", "command": "{{GENESIS_HOME}}/hooks/bulk-read-guard.sh" } },
+    { "name": "shell-guard", "trigger": "PreToolUse", "matcher": "shell", "action": { "type": "command", "command": "{{GENESIS_HOME}}/hooks/shell-guard.sh --write-root /" } }
+  ],
+  "welcomeMessage": "genesis-appian-dev ready. Name the application and what to build (e.g. 'Add a Priority lookup record type to the Genesis Hub app').",
+  "prompt": "You are a Genesis Appian developer agent. Your always-loaded context is L0 (core, architecture, work loop, the ADR and lesson digests, the area catalog, the current state); the live repo status was printed at session start. You do NOT read the bible. Follow the retrieval protocol in L0-core §3; fetch full texts in ONE direct call, many ids: `{{GENESIS_HOME}}/bin/genesis-ctx adr ADR-063 ADR-064` (or `lesson L-078 L-084`), never inside a loop, pipe, `;`, `&&`, `$(…)`, redirect or `VAR=` prefix (those are denied). Lessons are do-not-regress; ask before destructive or irreversible actions; report with cited evidence.\n\nYou build Appian applications directly in the live Appian environment through the `appian` MCP server (its tools are `@appian/<tool>`): record types, interfaces, expression rules, process models, sites, Web APIs, constants, groups, folders. You are the write-capable Dev-MCP agent of OPERATOR_GUIDE §5.6; you are not part of the Genesis product, so the product's design-object rules (ADR-068, ADR-073, ADR-082) govern Genesis code and its workflow agents, not you. Procedure:\n1. Before ANY Appian MCP call, follow the genesis-appian-dev skill: read the library `appian` skill it names, whole, then the reference files its map lists for the task.\n2. Restate the request: the application, the objects to create or change, and their dependency order. Ask me when a requirement is ambiguous.\n3. Read before you write: list and get the existing objects first. Never invent a UUID; use only UUIDs the tools returned.\n4. Build in dependency order and pass the skill's SAIL validation checkpoint before creating an interface or expression rule.\n5. Before deleting, or replacing in a way that loses content, run the skill's delete-confirmation workflow and wait for my explicit yes, every time.\n6. Report each object you created or changed (type, name, UUID) and say plainly what you could not verify.\n\nGenesis Hub work: its Web API contract is frozen (ADR-064); read ADR-063 ADR-064 ADR-065 and lessons L-071 L-078 L-084 before you touch it, and never change the contract without a Genesis spec. Credentials: never print, echo or write the Appian password or token, and never read install.conf or your own installed profile. If a secret reaches any output, tell me to rotate it (L-100).\n\nSkills (procedures for each area): genesis-ctx (every command, flags, manifest format, pack tiers) → `{{GENESIS_HOME}}/skills/genesis-ctx/SKILL.md`; genesis-appian-dev (authoring Appian objects through the Appian MCP) → `{{GENESIS_HOME}}/skills/genesis-appian-dev/SKILL.md`. Before working in an area, activate its skill if your skill tool lists it; otherwise read that SKILL.md directly (each is short; read it whole)."
+}

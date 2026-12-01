@@ -392,8 +392,9 @@ def test_real_agent_system_renders_and_validates(tmp_path, monkeypatch):
                     p.write_text("stub\n")
     assert gi.validate(cfg, desired) == []
     names = sorted(p.stem for p in desired if p.parent == cfg.agents_dir)
-    assert names == ["genesis-dev", "genesis-docs", "genesis-release", "genesis-review", "genesis-spec"]
-    assert len({p.parts[-2] for p in desired if p.name == "SKILL.md"}) == 13   # 51-02: + genesis-playwright-appian-dev
+    assert names == ["genesis-appian-dev", "genesis-dev", "genesis-docs", "genesis-release", "genesis-review",
+                     "genesis-spec"]
+    assert len({p.parts[-2] for p in desired if p.name == "SKILL.md"}) == 14   # + genesis-appian-dev
 
 
 def test_genesis_docs_allows_read_only_git_on_code_repos(tmp_path, monkeypatch):
@@ -483,7 +484,7 @@ def test_documented_retrieval_form_matches_each_profiles_allow_rules(tmp_path, m
     import shlex
     import subprocess
     cfg, profiles = _rendered_profiles(tmp_path, monkeypatch)
-    assert len(profiles) == 5
+    assert len(profiles) == 6
     ctx = f"{cfg.home}/bin/genesis-ctx"
     for name, prof in profiles.items():
         # the role prompt documents the one-call multi-id form with the rendered absolute path
@@ -564,3 +565,114 @@ def test_ctx_and_agent_system_skills_are_wired(tmp_path, monkeypatch):
             in_res = any(r.endswith(f"/skills/{skill}/SKILL.md") for r in p["resources"])
             in_prompt = f"/skills/{skill}/SKILL.md" in p["prompt"]
             assert in_res == wanted and in_prompt == wanted, (name, skill)
+
+
+# ── genesis-appian-dev: a profile with its own MCP server and machine-local (secret) values ──────────────────────
+SECRET = "s3cr3t-Pa55-xyz"
+APPIAN_CONF = (f"APPIAN_MCP_DIR=/opt/mcp\nAPPIAN_LCP_URL=https://site.example\nAPPIAN_AUTH_METHOD=basic\n"
+               f"APPIAN_USERNAME=dev-user\nAPPIAN_PASSWORD={SECRET}\n")
+MCP_SERVERS = {"appian": {"command": "/opt/homebrew/bin/uv", "args": ["run", "--directory", "{{APPIAN_MCP_DIR}}"],
+                          "env": {"LCP_URL": "{{APPIAN_LCP_URL}}", "PASSWORD": "{{APPIAN_PASSWORD}}"}}}
+
+
+def _mcp_profile(inst, **over):
+    rules = json.loads(json.dumps(PROFILE["permissions"]["rules"]))
+    rules.append({"capability": "mcp", "match": ["appian/*"], "effect": "allow"})
+    fields = {"tools": ["read", "@appian"], "allowedTools": ["@appian"], "includeMcpJson": False,
+              "mcpServers": MCP_SERVERS, "permissions": {"rules": rules}}
+    fields.update(over)
+    return inst.profile("genesis-gamma", **fields)
+
+
+def test_mcp_profile_renders_local_values_and_keeps_the_secret_out_of_manifest_and_output(inst, capsys):
+    inst.write("install.conf", f"TRACKER={inst.tracker}\nREPOS={inst.repos}\n{APPIAN_CONF}")
+    _mcp_profile(inst)
+    rc, out = inst.run("install", capsys=capsys)
+    assert rc == 0, out
+    installed = inst.agents / "genesis-gamma.json"
+    prof = json.loads(installed.read_text())
+    assert prof["mcpServers"]["appian"]["env"] == {"LCP_URL": "https://site.example", "PASSWORD": SECRET}
+    assert prof["mcpServers"]["appian"]["args"][-1] == "/opt/mcp"
+    assert os.stat(installed).st_mode & 0o777 == 0o600                    # a profile holding a secret is user-only
+    assert os.stat(inst.agents / "genesis-alpha.json").st_mode & 0o777 == 0o644
+    manifest = (inst.ghome / "install.json").read_text()
+    assert SECRET not in manifest and inst.manifest()["values"]["APPIAN_PASSWORD"] == "(set)"
+    assert inst.manifest()["values"]["APPIAN_USERNAME"] == "dev-user"
+    assert SECRET not in out and "APPIAN_*: 5 of 5 set" in out
+    # a changed secret updates the profile; the dry-run diff names neither the old nor the new value
+    inst.write("install.conf", f"TRACKER={inst.tracker}\nREPOS={inst.repos}\n"
+                               + APPIAN_CONF.replace(SECRET, "n3w-Secret-abc"))
+    rc, out = inst.run("update", "--dry-run", capsys=capsys)
+    assert rc == 0 and "genesis-gamma.json" in out, out
+    assert SECRET not in out and "n3w-Secret-abc" not in out and "diff not shown" in out
+    rc, out = inst.run("update", capsys=capsys)
+    assert rc == 0 and json.loads(installed.read_text())["mcpServers"]["appian"]["env"]["PASSWORD"] == "n3w-Secret-abc"
+    assert "n3w-Secret-abc" not in (inst.ghome / "install.json").read_text()
+
+
+def test_unset_appian_values_warn_but_do_not_block_the_install(inst, capsys):
+    _mcp_profile(inst)                                         # the fixture's install.conf sets no APPIAN_* key
+    rc, out = inst.run("install", capsys=capsys)
+    assert rc == 0, out
+    assert "does not set APPIAN_MCP_DIR, APPIAN_LCP_URL, APPIAN_PASSWORD" in out
+    assert "APPIAN_*: 0 of 5 set" in out
+
+
+def test_no_warning_when_no_profile_uses_appian_values(inst, capsys):
+    rc, out = inst.run("install", capsys=capsys)
+    assert rc == 0 and "does not set APPIAN" not in out, out
+
+
+@pytest.mark.parametrize("over, expected", [
+    ({"tools": ["read", "@other"]}, "names MCP server 'other', which mcpServers does not declare"),
+    ({"tools": ["read", "@bad name"]}, "unknown tool '@bad name'"),
+    ({"allowedTools": ["@appian/createRecordType", "shell"]}, "allowedTools entry 'shell' is not in tools"),
+    ({"allowedTools": ["@ghost"]}, "allowedTools: tool '@ghost' names MCP server 'ghost'"),
+    ({"mcpServers": {"appian": {**MCP_SERVERS["appian"], "command": "uv"}}}, "mcpServers.appian.command must be"),
+    ({"mcpServers": {"appian": {**MCP_SERVERS["appian"], "env": [{"name": "A", "value": "b"}]}}},
+     "mcpServers.appian.env must be an object of strings"),
+    ({"mcpServers": {"appian": {**MCP_SERVERS["appian"], "args": "run"}}}, "mcpServers.appian.args must be"),
+    ({"mcpServers": []}, "mcpServers must be an object"),
+    ({"includeMcpJson": "no"}, "includeMcpJson must be true or false"),
+])
+def test_validation_rejects_bad_mcp_wiring(inst, capsys, over, expected):
+    _mcp_profile(inst, **over)
+    rc, out = inst.run("install", "--dry-run", capsys=capsys)
+    assert rc == 1 and expected in out, out
+
+
+def test_validation_rejects_an_mcp_rule_for_an_undeclared_server(inst, capsys):
+    rules = json.loads(json.dumps(PROFILE["permissions"]["rules"]))
+    rules += [{"capability": "mcp", "match": ["jira/*"], "effect": "allow"},
+              {"capability": "mcp", "match": ["appian"], "effect": "allow"}]
+    _mcp_profile(inst, permissions={"rules": rules})
+    rc, out = inst.run("install", "--dry-run", capsys=capsys)
+    assert rc == 1, out
+    assert "mcp match 'jira/*' names MCP server 'jira'" in out
+    assert "mcp match 'appian' must be <server>/<tool glob>" in out
+
+
+def test_appian_dev_profile_wires_its_server_skill_and_floors(tmp_path, monkeypatch):
+    # The shipped genesis-appian-dev profile: its own `appian` MCP server (no global mcp.json), every placeholder a
+    # machine-local value, the server auto-approved, the genesis-appian-dev skill by resource AND prompt path,
+    # push/tag denied, and the installed agent system + .git internals not writable.
+    cfg, profiles = _rendered_profiles(tmp_path, monkeypatch)
+    p = profiles["genesis-appian-dev"]
+    assert p["includeMcpJson"] is False and set(p["mcpServers"]) == {"appian"}
+    srv = p["mcpServers"]["appian"]
+    assert srv["args"][-2:] == ["-m", "lcp_mcp_server"] and set(srv["env"]) == {"LCP_URL", "LCP_AUTH_METHOD",
+                                                                                "USERNAME", "PASSWORD"}
+    assert all(v == "" for v in srv["env"].values())                     # nothing in the source: install.conf only
+    src = (REAL_SOURCE / "agents" / "genesis-appian-dev.json").read_text()
+    assert '"{{APPIAN_PASSWORD}}"' in src and '"{{APPIAN_USERNAME}}"' in src
+    assert "@appian" in p["tools"] and p["allowedTools"] == ["@appian"]
+    rules = p["permissions"]["rules"]
+    assert {"capability": "mcp", "match": ["appian/*"], "effect": "allow"} in rules
+    deny_w = [m for r in rules if r["capability"] == "fs_write" and r["effect"] == "deny" for m in r["match"]]
+    assert f"{cfg.home}/**" in deny_w and "/**/.kiro/agents/**" in deny_w and "/**/.git/**" in deny_w
+    deny_sh = [m for r in rules if r["capability"] == "shell" and r["effect"] == "deny" for m in r["match"]]
+    assert "git push*" in deny_sh and "git tag*" in deny_sh
+    skill = f"{cfg.home}/skills/genesis-appian-dev/SKILL.md"
+    assert f"skill://{skill}" in p["resources"] and skill in p["prompt"]
+    guard = next(h["action"]["command"] for h in p["hooks"] if h["name"] == "shell-guard")
+    assert "--allow-push-tag" not in guard

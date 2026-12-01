@@ -19,5 +19,15 @@ REPOS=/Users/ramaswamy.u/repo-gitlab/ramaswamy.u
 GENESIS_HOME=~/.kiro/genesis
 
 # Optional model override. Every profile pins claude-opus-5.5 (Phase 47 Q6, operator decision S5b);
-# a non-empty MODEL replaces it in all five installed profiles. Empty = keep each profile's own model.
+# a non-empty MODEL replaces it in every installed profile. Empty = keep each profile's own model.
 MODEL=
+
+# genesis-appian-dev's Appian MCP server (the lcp_mcp_server Dev MCP). These are rendered into that one profile only
+# and never committed: keep the real values in install.conf, which is git-ignored. The installed profile is written
+# 0600, the password is kept out of install.json and out of every printed plan. Unset keys render empty and the
+# installer warns. After changing a value, run update.sh and start a new session.
+APPIAN_MCP_DIR=/Users/you/appian-dev-mcp-server
+APPIAN_LCP_URL=https://your-site.appianpreview.com
+APPIAN_AUTH_METHOD=basic
+APPIAN_USERNAME=your-appian-user
+APPIAN_PASSWORD=change-me

@@ -20,3 +20,13 @@
 5. **Ruff `ambiguous variable name` warnings** (22, pre-existing) in `agent-system/tools/genesis_ctx/` — cosmetic.
 6. **Live pilot (47-09 §5)** — carried into Phase 48 (the first phase built end to end with the new agents); record the
    `/context show` numbers and any operator-guide gaps there.
+7. **genesis-appian-dev (added 2026-12-01): first-launch MCP check, not yet live-verified.** The sixth role agent is
+   the first profile with its own `mcpServers` (the Appian Dev MCP, `lcp_mcp_server`), `"@appian"` in `tools`,
+   `allowedTools: ["@appian"]`, an `mcp` rule `appian/*` and `includeMcpJson: false`. The format comes from the agent-v1
+   schema (`~/.kiro/agents/agent_config.json.example`) and KiroCrew's V3 agents (`src/kiro_crew/acp/kas_agents.py`,
+   `kas_permissions.py`, `platform/tool_names.py`). KiroCrew projects its agents over ACP, so the
+   `kiro-cli --v3 chat --agent` path itself is unproven. On first launch, check that `/tools` lists `@appian/*` and that a
+   read call (e.g. list applications) runs without a prompt. If the server is missing, try `includeMcpJson: true`. If
+   it prompts, the `mcp` rule is the fix. Record the result as a CLI-3 fact in the genesis-agent-system skill.
+   Machine values: the `APPIAN_*` keys in the git-ignored `install.conf`; the installed profile is 0600, and the
+   password is kept out of `install.json` and every printed plan.

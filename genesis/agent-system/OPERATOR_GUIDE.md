@@ -18,6 +18,7 @@ prompt, and in what order. You never paste the bible again.
 | `genesis-review` | after all build sub-specs (whole phase), or any time you want a second opinion | phase/sub-spec ids + base tags | a review report (SHIP / NEEDS_CHANGES) + live-acceptance evidence | review reports only |
 | `genesis-release` | the review says SHIP and you want to ship | the release sub-spec id | version bumps, tags, pushes (each asked), CI ids, **As run** | version files, commits; tag/push only after you say yes |
 | `genesis-docs` | after release (or at any phase end) | the phase id | ADRs, lessons, code map, state, progress doc, changelog, README row, architecture docs | `project-tracker/genesis/**` and the genesis repo's `docs/architecture/` only |
+| `genesis-appian-dev` | to build or change an Appian application (incl. the Genesis Hub app) | the app + what to build | Appian design objects in the live environment via the Appian MCP, a report of each object (type, name, UUID) | Appian (through `@appian`); files anywhere except `.git/` internals and the installed agent system; never pushes or tags |
 
 Every agent starts with the same small core (L0: architecture, work loop, a one-line rule for **every** ADR and lesson,
 the area catalog, current state) and the live repo status. Each one pulls the rest itself with `genesis-ctx`.
@@ -289,8 +290,19 @@ Why did we decide <X>? Look it up with genesis-ctx (ADRs first, then the archive
 
 ### 5.6 Appian-side (Genesis Hub) work
 
-Genesis agents stay read-only against Appian. Hub/app changes still go to the separate write-capable Dev-MCP agent, as
-today; the spec agent writes the hand-off prompt (as in 46-09).
+The Genesis build agents stay read-only against Appian. Appian app changes, the Hub included, go to the write-capable
+Dev-MCP agent `genesis-appian-dev`; for a Hub change the spec agent writes the hand-off prompt (as in 46-09).
+
+```bash
+cd ~/repo-gitlab/ramaswamy.u && kiro-cli --v3 chat --agent genesis-appian-dev
+```
+
+It runs the Appian Dev MCP (`lcp_mcp_server`) as its own `appian` server and follows the library `appian` skill
+(through its `genesis-appian-dev` skill). Its connection comes from the `APPIAN_*` keys in your git-ignored
+`agent-system/install.conf` (template: `install.conf.example`). To change the site or the password, edit those keys,
+run `update.sh`, and start a new session. The installed profile is user-only (0600) and the password is never printed
+or stored in `install.json`. **First launch:** check that `/tools` lists the `@appian` tools (backlog
+`specs/backlog/phase-47-follow-ups.md` item 7).
 
 ---
 

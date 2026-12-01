@@ -30,13 +30,25 @@ SOURCE_DEFAULT = Path(__file__).resolve().parents[2]  # .../agent-system
 DEFAULT_REPOS = "/Users/ramaswamy.u/repo-gitlab/ramaswamy.u"
 # The Genesis code repos under {{REPOS}} (same list as genesis_ctx.config.REPO_NAMES; Phase 50 D12, 51-02 D19).
 REPO_NAMES = ("genesis", "genesis-workflows", "playwright-appian")
-CONF_KEYS = ("TRACKER", "REPOS", "GENESIS_HOME", "MODEL")
+# Machine-local values for genesis-appian-dev's Appian MCP server. They live only in the git-ignored install.conf,
+# never in a committed profile; an unset key renders empty and preflight warns. SECRET_KEYS are kept out of the
+# manifest and of every printed plan/diff (L-100), and a profile that uses one is installed 0600.
+APPIAN_KEYS = ("APPIAN_MCP_DIR", "APPIAN_LCP_URL", "APPIAN_AUTH_METHOD", "APPIAN_USERNAME", "APPIAN_PASSWORD")
+SECRET_KEYS = ("APPIAN_PASSWORD",)
+CONF_KEYS = ("TRACKER", "REPOS", "GENESIS_HOME", "MODEL", *APPIAN_KEYS)
 PLACEHOLDER = re.compile(r"\{\{[A-Z][A-Z0-9_]*\}\}")
 MANIFEST_VERSION = 1
 
 # What the installer accepts in a profile. Deliberately strict — extend on purpose, not by accident.
 KNOWN_TOOLS = {"read", "write", "shell", "web", "subagent", "code"}  # V3 tool tags (47-06 As-built §3; S5b probe)
-KNOWN_CAPABILITIES = {"fs_read", "fs_write", "shell", "subagent"}  # subagent: 47-09 round 3 (m6 live)
+# subagent: 47-09 round 3 (m6 live). mcp: approval of a profile's own MCP server's tools, match `<server>/<tool glob>`
+# (the KAS rule form; KiroCrew src/kiro_crew/acp/kas_permissions.py).
+KNOWN_CAPABILITIES = {"fs_read", "fs_write", "shell", "subagent", "mcp"}
+# An MCP tool reference in `tools`/`allowedTools`: `@server` (all its tools) or `@server/tool`. V3 passes these through
+# as written (KiroCrew src/kiro_crew/platform/tool_names.py); the server must be declared in the profile's mcpServers.
+MCP_SERVER_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
+MCP_REF = re.compile(r"^@([A-Za-z0-9][A-Za-z0-9_.-]*)(?:/[A-Za-z0-9_.*-]+)?$")
+MCP_RULE = re.compile(r"^([A-Za-z0-9][A-Za-z0-9_.-]*)/[A-Za-z0-9_.*-]+$")
 EFFECTS = {"allow", "deny", "ask"}
 TRIGGERS = {"SessionStart", "UserPromptSubmit", "PreToolUse", "PostToolUse", "Stop", "PreTaskExec", "PostTaskExec",
             "PostFileCreate", "PostFileSave", "PostFileDelete"}
@@ -74,14 +86,27 @@ class Config:
     home: Path          # {{GENESIS_HOME}}
     agents_dir: Path    # ~/.kiro/agents
     model: str          # "" = keep the profile's own value
+    local: dict[str, str] = field(default_factory=dict)  # APPIAN_KEYS from install.conf ("" / absent = unset)
 
     @property
     def manifest_path(self) -> Path:
         return self.home / "install.json"
 
     def values(self) -> dict[str, str]:
+        """Every placeholder's value — secrets included. Use only to render; never print or store it."""
         return {"TRACKER": str(self.tracker), "REPOS": str(self.repos), "GENESIS_HOME": str(self.home),
-                "MODEL": self.model}
+                "MODEL": self.model, **{k: self.local.get(k, "") for k in APPIAN_KEYS}}
+
+    def public_values(self) -> dict[str, str]:
+        """values() with each secret replaced by "(set)" / "" — what the manifest stores and the plan prints."""
+        return {k: (("(set)" if v else "") if k in SECRET_KEYS else v) for k, v in self.values().items()}
+
+    def redact(self, text: str) -> str:
+        for k in SECRET_KEYS:
+            v = self.local.get(k, "")
+            if v:
+                text = text.replace(v, f"<{k} redacted>")
+        return text
 
 
 def parse_conf(text: str) -> dict[str, str]:
@@ -119,7 +144,8 @@ def load_config(source: Path | None = None, conf: Path | None = None) -> Config:
     repos = _abs("REPOS", values.get("REPOS") or DEFAULT_REPOS)
     home = _abs("GENESIS_HOME", values.get("GENESIS_HOME") or str(Path.home() / ".kiro" / "genesis"))
     return Config(source=source, tracker=tracker, repos=repos, home=home,
-                  agents_dir=Path.home() / ".kiro" / "agents", model=values.get("MODEL", ""))
+                  agents_dir=Path.home() / ".kiro" / "agents", model=values.get("MODEL", ""),
+                  local={k: values[k] for k in APPIAN_KEYS if values.get(k)})
 
 
 # ── render ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -131,6 +157,7 @@ class Item:
     mode: int
     source: str     # path relative to agent-system/, or "generated"
     text: bool      # rendered (utf-8) vs copied verbatim
+    secret: bool = False  # renders a SECRET_KEYS value: never diffed in a printed plan (old value unknown, L-100)
 
 
 def render_text(text: str, values: dict[str, str]) -> str:
@@ -160,7 +187,9 @@ def build_desired(cfg: Config) -> dict[Path, Item]:
     out: dict[Path, Item] = {}
     agents = cfg.source / "agents"
     for p in sorted(agents.glob("genesis-*.json")):
-        item = _render_file(p, f"agents/{p.name}", 0o644, values)
+        # A profile that renders a secret is user-only on disk (the agents dir is shared with other tools).
+        secret = any("{{" + k + "}}" in p.read_text(encoding="utf-8", errors="replace") for k in SECRET_KEYS)
+        item = _render_file(p, f"agents/{p.name}", 0o600 if secret else 0o644, values)
         if cfg.model:
             try:
                 obj = json.loads(item.data)
@@ -169,6 +198,8 @@ def build_desired(cfg: Config) -> dict[Path, Item]:
                             item.mode, item.source, True)
             except ValueError:
                 pass  # reported by validate()
+        if secret:
+            item = Item(item.data, item.mode, item.source, item.text, secret=True)
         out[cfg.agents_dir / p.name] = item
     for d in sorted((cfg.source / "skills").glob("genesis-*")):
         if not d.is_dir():
@@ -245,13 +276,58 @@ def validate(cfg: Config, desired: dict[Path, Item]) -> list[str]:
                 errors.append(f"{where}: {key} must be a non-empty string")
         if "model" in prof and (not isinstance(prof["model"], str) or not prof["model"].strip()):
             errors.append(f"{where}: model, when present, must be a non-empty string")
+        servers = prof.get("mcpServers")
+        if servers is None:
+            servers = {}
+        if not isinstance(servers, dict):
+            errors.append(f"{where}: mcpServers must be an object")
+            servers = {}
+        for sname, spec in servers.items():
+            label = f"{where}: mcpServers.{sname}"
+            if not MCP_SERVER_NAME.match(sname):
+                errors.append(f"{label}: invalid server name")
+            if not isinstance(spec, dict):
+                errors.append(f"{label} must be an object")
+                continue
+            cmd = spec.get("command")
+            if not isinstance(cmd, str) or not Path(cmd).is_absolute():
+                errors.append(f"{label}.command must be an absolute path (agent shells have no PATH setup)")
+            args = spec.get("args", [])
+            if not isinstance(args, list) or not all(isinstance(a, str) for a in args):
+                errors.append(f"{label}.args must be a list of strings")
+            env = spec.get("env", {})
+            if not isinstance(env, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in env.items()):
+                errors.append(f"{label}.env must be an object of strings (the agent-file form, not ACP's list)")
+        if "includeMcpJson" in prof and not isinstance(prof["includeMcpJson"], bool):
+            errors.append(f"{where}: includeMcpJson must be true or false")
+
+        def tool_ok(t: str) -> str | None:
+            """None when *t* is a known tool or a reference to a declared MCP server, else the reason."""
+            if t in KNOWN_TOOLS:
+                return None
+            m = MCP_REF.match(t)
+            if not m:
+                return f"unknown tool {t!r} (known: {', '.join(sorted(KNOWN_TOOLS))}, or @<server>[/<tool>])"
+            if m.group(1) not in servers:
+                return f"tool {t!r} names MCP server {m.group(1)!r}, which mcpServers does not declare"
+            return None
+
         tools = prof.get("tools")
         if not isinstance(tools, list) or not all(isinstance(t, str) for t in tools):
             errors.append(f"{where}: tools must be a list of strings")
         else:
             for t in tools:
-                if t not in KNOWN_TOOLS:
-                    errors.append(f"{where}: unknown tool {t!r} (known: {', '.join(sorted(KNOWN_TOOLS))})")
+                if (why := tool_ok(t)):
+                    errors.append(f"{where}: {why}")
+        allowed = prof.get("allowedTools", [])
+        if not isinstance(allowed, list) or not all(isinstance(t, str) for t in allowed):
+            errors.append(f"{where}: allowedTools must be a list of strings")
+        else:
+            for t in allowed:
+                if (why := tool_ok(t)):
+                    errors.append(f"{where}: allowedTools: {why}")
+                elif isinstance(tools, list) and t not in tools and t.split("/", 1)[0] not in tools:
+                    errors.append(f"{where}: allowedTools entry {t!r} is not in tools")
         for r in prof.get("resources") or []:
             scheme = next((s for s in RESOURCE_SCHEMES if isinstance(r, str) and r.startswith(s)), None)
             if scheme is None:
@@ -289,6 +365,14 @@ def validate(cfg: Config, desired: dict[Path, Item]) -> list[str]:
             m = rule.get("match")
             if not isinstance(m, list) or not m or not all(isinstance(x, str) and x for x in m):
                 errors.append(f"{where}: permissions.rules[{i}] match must be a non-empty list of strings")
+            elif rule.get("capability") == "mcp":
+                for pat in m:
+                    mm = MCP_RULE.match(pat)
+                    if not mm:
+                        errors.append(f"{where}: permissions.rules[{i}] mcp match {pat!r} must be <server>/<tool glob>")
+                    elif mm.group(1) not in servers:
+                        errors.append(f"{where}: permissions.rules[{i}] mcp match {pat!r} names MCP server "
+                                      f"{mm.group(1)!r}, which mcpServers does not declare")
             elif rule.get("capability") == "shell" and rule.get("effect") == "allow":
                 for pat in m:
                     bare = BARE_ALLOW_RE.match(pat.strip())
@@ -516,7 +600,7 @@ def build_manifest(cfg: Config, desired: dict[Path, Item]) -> dict:
         "manifest_version": MANIFEST_VERSION,
         "installed_at": _dt.datetime.now().astimezone().isoformat(timespec="seconds"),
         "source": source_revision(cfg),
-        "values": cfg.values(),
+        "values": cfg.public_values(),
         "repos": str(cfg.repos),  # read by genesis-ctx (config.default_repos)
         "genesis_home": str(cfg.home),
         "agents_dir": str(cfg.agents_dir),
@@ -584,7 +668,20 @@ def preflight(cfg: Config) -> Preflight:
         else:
             pf.notes.append(f"{len(REPO_NAMES)} repos")
     _engine_check(pf)
+    _local_values_check(cfg, pf)
     return pf
+
+
+def _local_values_check(cfg: Config, pf: Preflight) -> None:
+    """Warn (never fail: the other agents still install) when a profile uses an APPIAN_* key install.conf lacks."""
+    used: set[str] = set()
+    for p in sorted((cfg.source / "agents").glob("genesis-*.json")):
+        text = p.read_text(encoding="utf-8", errors="replace")
+        used |= {k for k in APPIAN_KEYS if "{{" + k + "}}" in text}
+    missing = [k for k in APPIAN_KEYS if k in used and not cfg.local.get(k)]
+    if missing:
+        pf.warnings.append(f"install.conf does not set {', '.join(missing)} — genesis-appian-dev's Appian MCP "
+                           "server will not start or authenticate (see install.conf.example)")
 
 
 def _engine_check(pf: Preflight) -> None:
@@ -636,11 +733,15 @@ def _print_plan(cfg: Config, desired: dict[Path, Item], plan: Plan, diffs: bool)
             if old == new:
                 print(f"\n  {_tilde(p)}: mode {_mode(p):04o} → {desired[p].mode:04o}")
                 continue
+            if desired[p].secret:
+                print(f"\n  {_tilde(p)}: content differs (it holds a secret from install.conf; diff not shown)")
+                continue
             try:
                 a, b = old.decode("utf-8").splitlines(True), new.decode("utf-8").splitlines(True)
             except UnicodeDecodeError:
                 print(f"\n  {_tilde(p)}: binary content differs")
                 continue
+            a, b = [cfg.redact(x) for x in a], [cfg.redact(x) for x in b]  # never print a secret (L-100)
             sys.stdout.writelines(difflib.unified_diff(a, b, f"{_tilde(p)} (installed)", f"{_tilde(p)} (new)"))
 
 
@@ -670,7 +771,8 @@ def cmd_sync(cfg: Config, *, mode: str, dry_run: bool, force: bool, pull: bool) 
     print(f"Source:  {cfg.source} @ {rev['commit'] or 'no git'}"
           + ("" if rev["dirty"] is None else (" (uncommitted changes)" if rev["dirty"] else " (clean)")))
     print(f"Values:  TRACKER={cfg.tracker}\n         REPOS={cfg.repos}\n         GENESIS_HOME={cfg.home}\n"
-          f"         MODEL={cfg.model or '(as in each profile)'}")
+          f"         MODEL={cfg.model or '(as in each profile)'}\n"
+          f"         APPIAN_*: {sum(1 for k in APPIAN_KEYS if cfg.local.get(k))} of {len(APPIAN_KEYS)} set")
     pf = preflight(cfg)
     print("Preflight: " + ("FAILED" if pf.errors else "ok") + " — " + " · ".join(pf.notes))
     for w in pf.warnings:
@@ -694,7 +796,7 @@ def cmd_sync(cfg: Config, *, mode: str, dry_run: bool, force: bool, pull: bool) 
               "Move them away, or re-run with --force to back them up and replace them.", file=sys.stderr)
         return 1
     manifest_stale = manifest is None or set(manifest.get("files", {})) != {str(p) for p in desired} or \
-        manifest.get("values") != cfg.values()
+        manifest.get("values") != cfg.public_values()
     if not plan.writes and not manifest_stale:
         print("Nothing to change — the installation is up to date.")
         return 0
