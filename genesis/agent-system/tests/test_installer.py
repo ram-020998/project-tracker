@@ -394,7 +394,7 @@ def test_real_agent_system_renders_and_validates(tmp_path, monkeypatch):
     names = sorted(p.stem for p in desired if p.parent == cfg.agents_dir)
     assert names == ["genesis-appian-dev", "genesis-dev", "genesis-docs", "genesis-release", "genesis-review",
                      "genesis-spec"]
-    assert len({p.parts[-2] for p in desired if p.name == "SKILL.md"}) == 15   # + genesis-appian-dev, -development
+    assert len({p.parts[-2] for p in desired if p.name == "SKILL.md"}) == 16   # + appian-dev, -development, -js-site
 
 
 def test_genesis_docs_allows_read_only_git_on_code_repos(tmp_path, monkeypatch):
@@ -677,6 +677,10 @@ def test_appian_dev_profile_wires_its_server_skill_and_floors(tmp_path, monkeypa
     domain = f"{cfg.home}/skills/genesis-appian-development/SKILL.md"
     assert f"skill://{domain}" in p["resources"] and domain in p["prompt"]
     assert "genesis-workflows/skills/appian" not in p["prompt"]           # not the older library copy
+    js = f"{cfg.home}/skills/genesis-appian-js-site/SKILL.md"
+    assert f"skill://{js}" in p["resources"] and js in p["prompt"]
+    build = f"python3 {cfg.home}/skills/genesis-appian-js-site/scripts/build_site.py *"
+    assert build in [m for r in rules if r["capability"] == "shell" and r["effect"] == "allow" for m in r["match"]]
     guard = next(h["action"]["command"] for h in p["hooks"] if h["name"] == "shell-guard")
     assert "--allow-push-tag" not in guard
 

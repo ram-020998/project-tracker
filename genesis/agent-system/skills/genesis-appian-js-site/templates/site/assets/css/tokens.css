@@ -1,0 +1,39 @@
+/* Design tokens. Every colour, size and font used by app.css comes from here; change the look here, not in app.css.
+   Fonts: only bundled files (assets/fonts/) or system stacks. Never a CDN or Google Fonts (style-src 'self'). */
+:root {
+  --color-primary: #2322f0;
+  --color-primary-hover: #1716c4;
+  --color-on-primary: #ffffff;
+  --color-text: #11223c;
+  --color-text-secondary: #4f5c75;
+  --color-border: #b3c3da;
+  --color-surface: #ffffff;
+  --color-page: #f2f3f6;
+  --color-positive: #117a4b;
+  --color-positive-subtle: #e3f5ec;
+  --color-negative: #b42318;
+  --color-negative-subtle: #fdecea;
+  --color-info: #1a3257;
+  --color-info-subtle: #e5edf6;
+  --color-focus: #2322f0;
+
+  --font-family-base: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Icons: bundle assets/font-awesome-4.7/fontawesome-webfont.woff2 (+ its LICENSE) and declare it with @font-face
+     in a CSS file (src: url("__SITE_BASE__/assets/font-awesome-4.7/fontawesome-webfont.woff2")). */
+  --font-family-icon: "FontAwesome";
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius: 4px;
+  --shadow-card: 0 1px 2px rgba(9, 10, 22, 0.08);
+  --page-max: 1200px;
+}

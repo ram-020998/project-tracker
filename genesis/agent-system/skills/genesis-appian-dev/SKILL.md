@@ -24,6 +24,9 @@ check the `APPIAN_*` keys in install.conf, run `{{TRACKER}}/agent-system/update.
 work around it with another server.
 
 ## Scope for now
+- JavaScript sites (Web Application sites): follow `{{GENESIS_HOME}}/skills/genesis-appian-js-site/SKILL.md`. You
+  build the web APIs, their rules and the front-end ZIP; the user creates/updates the site, uploads the ZIP and
+  attaches the web APIs by hand (the MCP cannot set those site fields).
 - No site testing: skip the domain skill's "Test before you report done" site step and `references/site-testing.md`
   (no SAIL CLI runs) until the user turns testing on. Saving and `testInterface` renders still apply. Say in every
   report that the site was not tested.

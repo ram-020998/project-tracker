@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- __SITE_BASE__ is replaced by /suite/sites/<url stub> at build time (scripts/build_site.py). Keep every asset
+       URL absolute through it, and keep the <base> tag: deep links such as /items/5/edit must still find the assets. -->
+  <base href="__SITE_BASE__/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <title>APP_TITLE</title>
+  <link rel="stylesheet" href="__SITE_BASE__/assets/css/tokens.css">
+  <link rel="stylesheet" href="__SITE_BASE__/assets/css/app.css">
+  <script src="__SITE_BASE__/assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="shell-header" id="shell-header"></header>
+  <main id="main" class="page" tabindex="-1">
+    <div class="page-wrap"><p class="loading" role="status">Loading…</p></div>
+  </main>
+  <div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
+  <noscript><p class="page-wrap">This site needs JavaScript enabled.</p></noscript>
+</body>
+</html>
