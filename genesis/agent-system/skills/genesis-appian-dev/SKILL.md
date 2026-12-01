@@ -1,6 +1,6 @@
 ---
 name: genesis-appian-dev
-description: Use before any Appian MCP call by the genesis-appian-dev agent — where the Appian domain skill is, how the Appian MCP server is wired, the scope limits (no site testing yet), the Genesis Hub cautions, credential handling and how to refresh the domain skill from the server bundle.
+description: Use before any Appian MCP call by the genesis-appian-dev agent — where the Appian domain skill is, how the Appian MCP server is wired, the scope limits (no site testing yet), the Genesis Hub cautions and the Hub site repo (genesis-hub-site), credential handling and how to refresh the domain skill from the server bundle.
 ---
 
 # Appian development through the Appian MCP
@@ -37,6 +37,12 @@ Its Web API contract is frozen (ADR-064); collaboration rules in ADR-063 and ADR
 L-071 (the local emulator hid a contract mismatch), L-078 (live Appian differs from the documented contract) and
 L-084 (`a!fromJson` turns date-looking strings into datetimes; null text comes back as `""`). A contract change needs
 a Genesis spec first: hand it to genesis-spec.
+
+**The Genesis Hub site** (ADR-092) is part of Genesis: the Hub's read-only JavaScript site, with its sources in the repo
+`{{REPOS}}/genesis-hub-site` (branch `main`, untagged; area `hub-site`). That repo is the project folder for all Hub
+site work: start at its `docs/README.md`, which routes to its architecture, porting procedure, backend cookbook,
+verification and the Genesis sync log. It is GET-only (`gh_mui_*` web APIs, `GH_MUI_*` rules) and never edits the
+contract's `GH_*` objects. Commit locally there; never push or tag. Each hand-off records the uploaded ZIP's sha256.
 
 ## Credentials
 Never print, echo or write the Appian password or token, and never read install.conf or the installed profile

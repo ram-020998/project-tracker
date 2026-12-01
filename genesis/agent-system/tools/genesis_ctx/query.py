@@ -166,15 +166,17 @@ def cmd_lesson(ctx: Ctx, ids: list[str]) -> int:
     return 0
 
 
-def area_line(name: str, a: dict) -> str:
+def area_line(name: str, a: dict, counts: bool = True) -> str:
+    """One area's line. The always-loaded catalog passes counts=False: the glob and gate counts cost L0 tokens and
+    no agent acts on them (2026-12-01); `genesis-ctx area <name>` keeps them."""
     bits = [f"**{name}** — {a.get('title', '(no title)')}"]
     if a.get("always"):
         bits.append("always-on")
-    else:
+    elif counts:
         bits.append(f"{len(a.get('paths', []) or [])} path globs")
     if a.get("skills"):
         bits.append("skills: " + ", ".join(a["skills"]))
-    if a.get("gates"):
+    if counts and a.get("gates"):
         bits.append(f"{len(a['gates'])} gates")
     return " · ".join(bits)
 

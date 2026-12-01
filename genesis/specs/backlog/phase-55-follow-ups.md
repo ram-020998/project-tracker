@@ -117,3 +117,10 @@ Release and docs (55-12 As run, the write-back):
   a pip cache or a pre-built image under `/tmp/colima`.
 - **L0 budget:** the always-loaded layer is at ~23,996 / 24,000 tokens after this write-back; the next phase needs a
   compression (proposed in `progress/phase-55-workflow-execution.md`, "Agent-system notes").
+
+## 7. For the user: clean-up and unconfirmed checks (moved from `context/state/current.md` 2026-12-01, L0 budget)
+
+- Delete `/tmp/genesis-release-55-12/` (database backups) once happy with v0.84.0, then `/tmp/colima/gr-55-12/`;
+  also `/tmp/genesis-release-54-11/`.
+- Unconfirmed from Phase 50: `details.kb_format_version` = 1 on each instance; old library checkouts moved to
+  `_archived/`.

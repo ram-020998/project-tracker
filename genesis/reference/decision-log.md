@@ -1995,3 +1995,46 @@ remove-propagation (delete a card when a teammate clears `on_board`). See bible/
   (the introspection MCP server, chat); the event bus and SSE subscribers are bounded (history 500, a subscriber
   queue 1,000 then one `RESYNC`); the supervisor drains worker stderr on its own thread. No migration, no
   genesis-core change.
+
+## ADR-092 — The Genesis Hub site: a read-only JavaScript site with its own web APIs beside the frozen contract (genesis-hub-site, 2026-12) — **Accepted**
+
+- **Status:** **Accepted** — 2026-12-01.
+- **Context.** The Hub (ADR-063, ADR-064) could be browsed only from Genesis itself or through the old SAIL site
+  `GH Genesis Hub` (URL stub `genesis-hub`, `GH_UI_*` objects), which does not match the Genesis web app. Team members
+  need to see what was published from inside Appian, with Genesis's look and its applications-first navigation. An
+  Appian Web Application site serves a static JavaScript front end (one ZIP) under a fixed CSP (`script-src 'self'`,
+  `style-src 'self'`) and reaches data only through the application's web APIs (skill `genesis-appian-js-site`). The
+  site was built in the repo `genesis-hub-site` by the `genesis-appian-dev` agent (decided with the user 2026-12-01).
+- **Decision.**
+  1. **The Genesis Hub site is part of Genesis**: a read-only Appian Web Application site in the `Genesis Hub`
+     application, with its sources in its own repo `genesis-hub-site` (branch `main`) under the code repos root.
+     `genesis-ctx status` lists it and the area `hub-site` routes its files. Its own `docs/` are the home of how it
+     works (start at `docs/README.md`); `api-contract.md` is the source of truth for its endpoints.
+  2. **Read-only, with its own web APIs.** The site has its own GET-only web API family (`gh_mui_*`) and expression
+     rules (`GH_MUI_*`). It never writes: no POST web API, no process model, no `a!writeRecords`. Every request is
+     authorized on the server from the Hub's groups (GH Users, GH Administrators); the JavaScript only hides.
+  3. **The frozen contract stays frozen.** The site reads the Hub's record types and never edits the contract web
+     APIs, their `GH_*` rules or the record types. If a screen needs a value the Hub does not store, that is a contract
+     change: it needs a Genesis spec first (handed to `genesis-spec`).
+  4. **It follows the Genesis web app.** The front end is plain JavaScript that re-expresses `genesis/web` screens
+     (its `tokens.css`, Poppins, Lucide icons), never a React build. The repo's `docs/genesis-sync-log.md` records
+     the last ported genesis commit; the phase write-back reports when a release leaves the site behind.
+  5. **Shipping is manual and untagged.** The user creates or updates the site, uploads the ZIP and attaches the web
+     APIs in Site Designer (the Appian MCP cannot set those fields). The repo carries no version tags: each hand-off
+     records the uploaded ZIP's sha256. `genesis-release` does not ship it.
+- **Alternatives rejected.** Keep the SAIL site (`GH_UI_*`): it does not match Genesis's look or navigation and is
+  being replaced. Add the site's reads to the frozen contract: it would change the Genesis↔Hub interface and the
+  `AppianHubProvider` tests for a display concern. Build `genesis/web` with React: `react-dom` uses `innerHTML`, which
+  the site CSP check refuses. Let the site write: Hub writes stay with Genesis (single writer per artifact, base-version
+  CAS, payload-carried attribution, ADR-063/064). Keep the sources in the genesis repo: the site ships on its own
+  cadence by manual upload, not with the genesis tag. Tag the repo: nothing consumes a version, and the ZIP sha256
+  identifies what was uploaded.
+- **Consequences.** A fourth code repo in the agent system (`genesis-ctx` and installer `REPO_NAMES`, area
+  `hub-site`, ADR-063/064/065 and L-071/078/084 tagged with it); `genesis-appian-dev` builds it, `genesis-docs` may not
+  write it. The Hub app now holds a second, read-only web API family beside the contract; the contract and its
+  `contract_version` are unchanged. The site shows only what Genesis publishes, so the screens without Hub data (chat,
+  runs, schedules, catalog, documents, memory, settings, testing) are not ported (ADR-063). A Genesis UI change leaves
+  the site behind until it is ported. The site is not tested in Appian by an agent yet (no site testing): every report
+  says so. Amends ADR-064: the Hub app also hosts the read-only Genesis Hub site and its `gh_mui_*` web APIs and
+  `GH_MUI_*` rules, built outside the genesis repo in `genesis-hub-site`; the frozen contract still has one owner and
+  only a Genesis spec changes it.

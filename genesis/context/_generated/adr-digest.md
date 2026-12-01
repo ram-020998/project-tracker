@@ -66,7 +66,7 @@ Full text: `genesis-ctx adr <ID>` (loads the amendment chain). Areas: `genesis-c
 - ADR-061 (amends 049; amended by 062,084) — The Workbench is a curated set of per-application Kanban boards over finalized stories, with eight fixed lanes; board membership is explicit (v0.69.0 amendment).
 - ADR-062 {amended} (amends 061; amended by 068; superseded by 068) — Dragging a ticket into Design opens a confirm dialog that launches the design workflow; ADR-068 supersedes its proposal-only clause for the Implementation lane.
 - ADR-063 (amends 026; amended by 065,074) — Genesis stays local-first and single-user; collaboration is an OPT-IN, selective centralization of a defined data subset to the shared Hub.
-- ADR-064 — The Hub is a dedicated `Genesis Hub` Appian app in the existing dev env, exposing a FROZEN Web API contract.
+- ADR-064 (amended by 092) — The Hub is a dedicated `Genesis Hub` Appian app in the existing dev env, exposing a FROZEN Web API contract.
 - ADR-065 (amends 063) — Collaboration is active only when BOTH gates are on: the env master `GENESIS_COLLAB_ENABLED` and the Settings switch (gated on Hub availability).
 - ADR-066 — Capture what each agent was given and produced, per iteration, and expose it in the run-detail node summary + turn explorer.
 - ADR-067 — Use genesis-core `attach_healing` (grounded verify → heal → patch in place or one guided restart → escalate, bounded by `META.healing`) as the second reliability tier beside the ADR-011 trio.
@@ -93,3 +93,4 @@ Full text: `genesis-ctx adr <ID>` (loads the amendment chain). Areas: `genesis-c
 - ADR-088 (amends 053,054) — At run start program code writes a budgeted memory brief into the run folder; every agent prompt points at it and agent nodes get the read-only genesis-memory MCP; a brief never fails a run.
 - ADR-089 (amends 011,031,033) — Every agent node escalates to genesis-core's standard escalation_gate (retry, accept, fix then accept, rerun, restart from a step, stop); a Resolve agent only proposes, the human confirms, program code applies.
 - ADR-090 — Run Detail's graph renders only from GET /runs/{id}/snapshot, versioned by event seq; /live sends hints that trigger a re-fetch, with a 3 s poll floor; an edge lights only when its target runs.
+- ADR-092 (amends 064) — The Hub site (genesis-hub-site) is read-only: GET-only gh_mui_* web APIs and GH_MUI_* rules; it never edits the frozen Hub contract (a change needs a Genesis spec).

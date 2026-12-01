@@ -16,6 +16,8 @@ and `packages/genesis-appian-parser`, all released by ONE tag `vX.Y.Z` (no per-l
 keep their old tags). **genesis-workflows** pins that tag. **playwright-appian** (branch `main`) is the browser-test tool
 genesis vendors as a tarball. Order: playwright-appian (when it changed) → genesis → genesis-workflows. The loader
 refuses a library whose `genesis_core_major != CORE_MAJOR` — bump `CORE_MAJOR` deliberately, additive-only within a major.
+**genesis-hub-site** (the Hub's read-only JS site, ADR-092) is not released here: no tags, no CI; the user uploads its
+ZIP and pushes it by hand. Never tag it.
 
 ## playwright-appian (its BIBLE §10.4–§10.5, D-37/D-38)
 - Tag `vX.Y.Z` = `package.json` version = `VERSION` in `src/core/version.ts`; move the CHANGELOG `[Unreleased]` notes and

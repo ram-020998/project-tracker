@@ -785,7 +785,7 @@ b04 = "include"
 [ADR-063]
 title = "The Genesis Collaboration Hub: local-first with selective centralization (Phase 35–38)"
 status = "accepted"
-areas = ["collaboration-hub", "stories-workbench", "features-stages", "config-secrets"]
+areas = ["collaboration-hub", "stories-workbench", "features-stages", "config-secrets", "hub-site"]
 paths = []
 amends = ["ADR-026"]
 amended_by = ["ADR-065", "ADR-074"]
@@ -797,10 +797,10 @@ b04 = "include"
 [ADR-064]
 title = "The Genesis Hub Appian application + its frozen API contract (Phase 36)"
 status = "accepted"
-areas = ["collaboration-hub", "kb-sync", "stories-workbench", "appian-integration", "features-stages"]
+areas = ["collaboration-hub", "kb-sync", "stories-workbench", "appian-integration", "features-stages", "hub-site"]
 paths = []
 amends = []
-amended_by = []
+amended_by = ["ADR-092"]
 superseded_by = ""
 rule = "The Hub is a dedicated `Genesis Hub` Appian app in the existing dev env, exposing a FROZEN Web API contract."
 reviewed_fp = "f88ff69025a63c0e"
@@ -809,7 +809,7 @@ b04 = "include"
 [ADR-065]
 title = "Two-toggle collaboration enablement (Settings switch gated on Hub availability) (post-Phase-38)"
 status = "accepted"
-areas = ["collaboration-hub", "config-secrets"]
+areas = ["collaboration-hub", "config-secrets", "hub-site"]
 paths = []
 amends = ["ADR-063"]
 amended_by = []
@@ -1103,3 +1103,14 @@ amended_by = []
 superseded_by = ""
 rule = "Run Detail's graph renders only from GET /runs/{id}/snapshot, versioned by event seq; /live sends hints that trigger a re-fetch, with a 3 s poll floor; an edge lights only when its target runs."
 reviewed_fp = "ff48dc7d14c35ea2"
+
+[ADR-092]
+title = "The Genesis Hub site: a read-only JavaScript site with its own web APIs beside the frozen contract (genesis-hub-site, 2026-12)"
+status = "accepted"
+areas = ["hub-site", "collaboration-hub", "appian-integration"]
+paths = []
+amends = ["ADR-064"]
+amended_by = []
+superseded_by = ""
+rule = "The Hub site (genesis-hub-site) is read-only: GET-only gh_mui_* web APIs and GH_MUI_* rules; it never edits the frozen Hub contract (a change needs a Genesis spec)."
+reviewed_fp = "60e448b19018c0fb"

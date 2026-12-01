@@ -24,7 +24,8 @@
 #
 # The code repos under {{REPOS}} (Phase 50, D12): genesis (app: genesis/genesis + genesis/web; libraries:
 # genesis/packages/{genesis-core,kiro-agent-sdk,genesis-appian-parser}), genesis-workflows, and (51-02, D19)
-# playwright-appian (Genesis's browser-test tool: own repo, own Node toolchain and semver).
+# playwright-appian (Genesis's browser-test tool: own repo, own Node toolchain and semver), and (2026-12-01,
+# ADR-092) genesis-hub-site (the Genesis Hub's read-only JavaScript site: own repo on `main`, untagged).
 # Library gates run from the package directory with the shared venv (genesis/.venv).
 # An area glob that matches no file is a lint error (50-04).
 
@@ -274,6 +275,23 @@ gates    = ["cd genesis && .venv/bin/python -m pytest -q -p no:warnings",
             "cd genesis && .venv/bin/ruff check genesis",
             "cd genesis/web && npm run lint && npm run typecheck && npm test",
             "cd genesis/web && npm run build   # then commit web/static/"]
+
+# The Genesis Hub site (ADR-092): a read-only Appian Web Application site over the Hub app, its own repo
+# genesis-hub-site (branch `main`, untagged; ships by a manual ZIP upload). Built by genesis-appian-dev through the
+# Appian MCP; its own docs/ are the home of how it works (start at docs/README.md). It ports genesis/web's look:
+# docs/genesis-sync-log.md holds the last ported genesis commit.
+[area.hub-site]
+title    = "The Hub's read-only JS site (genesis-hub-site)"
+paths    = ["genesis-hub-site/site/**", "genesis-hub-site/sail/**", "genesis-hub-site/tools/**",
+            "genesis-hub-site/docs/**", "genesis-hub-site/api-contract.md", "genesis-hub-site/README.md"]
+keywords = ["hub site", "js site", "javascript site", "web application site", "gh_mui", "site zip",
+            "porting genesis ui"]
+skills   = ["genesis-appian-dev", "genesis-appian-js-site", "genesis-appian-development"]
+docs     = ["genesis-hub-site/docs/README.md", "genesis-hub-site/docs/architecture.md",
+            "genesis-hub-site/api-contract.md", "genesis-hub-site/docs/porting-genesis-ui.md",
+            "genesis-hub-site/docs/genesis-sync-log.md"]
+gates    = ["cd genesis-hub-site && python3 ~/.kiro/genesis/skills/genesis-appian-js-site/scripts/build_site.py build --src site --url-stub genesis-hub-next   # then commit build/genesis-hub-next-site.zip",
+            "cd genesis-hub-site && python3 tools/make_fixtures.py && node tools/smoke.cjs ../playwright-appian/node_modules"]
 
 [area.memory]
 title    = "Memory store, embeddings, retrieval, memory jobs"

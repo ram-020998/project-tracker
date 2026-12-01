@@ -23,7 +23,7 @@
       { "capability": "fs_write", "match": [
           "{{REPOS}}/genesis/genesis/**", "{{REPOS}}/genesis/web/**", "{{REPOS}}/genesis/packages/**",
           "{{REPOS}}/genesis/scripts/**", "{{REPOS}}/genesis/tests/**", "{{REPOS}}/genesis-workflows/**",
-          "{{REPOS}}/playwright-appian/**", "{{REPOS}}/**/.git/**"
+          "{{REPOS}}/playwright-appian/**", "{{REPOS}}/genesis-hub-site/**", "{{REPOS}}/**/.git/**"
         ], "effect": "deny" },
       { "capability": "shell", "match": [
           "genesis-ctx *", "{{GENESIS_HOME}}/bin/genesis-ctx *",

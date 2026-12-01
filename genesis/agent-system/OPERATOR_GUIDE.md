@@ -18,7 +18,7 @@ prompt, and in what order. You never paste the bible again.
 | `genesis-review` | after all build sub-specs (whole phase), or any time you want a second opinion | phase/sub-spec ids + base tags | a review report (SHIP / NEEDS_CHANGES) + live-acceptance evidence | review reports only |
 | `genesis-release` | the review says SHIP and you want to ship | the release sub-spec id | version bumps, tags, pushes (each asked), CI ids, **As run** | version files, commits; tag/push only after you say yes |
 | `genesis-docs` | after release (or at any phase end) | the phase id | ADRs, lessons, code map, state, progress doc, changelog, README row, architecture docs | `project-tracker/genesis/**` and the genesis repo's `docs/architecture/` only |
-| `genesis-appian-dev` | to build or change an Appian application (incl. the Genesis Hub app) | the app + what to build | Appian design objects in the live environment via the Appian MCP, a report of each object (type, name, UUID) | Appian (through `@appian`); files anywhere except `.git/` internals and the installed agent system; never pushes or tags |
+| `genesis-appian-dev` | to build or change an Appian application (incl. the Genesis Hub app and its site, repo `genesis-hub-site`) | the app + what to build | Appian design objects in the live environment via the Appian MCP, a report of each object (type, name, UUID) | Appian (through `@appian`); files anywhere except `.git/` internals and the installed agent system; never pushes or tags |
 
 Every agent starts with the same small core (L0: architecture, work loop, a one-line rule for **every** ADR and lesson,
 the area catalog, current state) and the live repo status. Each one pulls the rest itself with `genesis-ctx`.
@@ -47,7 +47,7 @@ cp /Users/ramaswamy.u/repo/project-tracker/genesis/agent-system/install.conf.exa
 
 # 4. Check
 kiro-cli --v3 agent list | grep genesis-     # five agents
-~/.kiro/genesis/bin/genesis-ctx status --brief   # four rows: genesis, genesis-workflows, playwright-appian, project-tracker
+~/.kiro/genesis/bin/genesis-ctx status --brief   # five rows: genesis, genesis-workflows, playwright-appian, genesis-hub-site, project-tracker
 ```
 
 The installer needs three code repos under the repos root, `genesis`, `genesis-workflows` and (since 51-02)
@@ -303,6 +303,14 @@ It runs the Appian Dev MCP (`lcp_mcp_server`) as its own `appian` server and fol
 run `update.sh`, and start a new session. The installed profile is user-only (0600) and the password is never printed
 or stored in `install.json`. **First launch:** check that `/tools` lists the `@appian` tools (backlog
 `specs/backlog/phase-47-follow-ups.md` item 7).
+
+**The Genesis Hub site** (ADR-092) is part of Genesis: the Hub's read-only JavaScript site (an Appian Web Application
+site), with its sources in `~/repo-gitlab/ramaswamy.u/genesis-hub-site` (branch `main`, no tags; `genesis-ctx status`
+lists it). `genesis-appian-dev` builds it there: tell it what to change, or `Port the Genesis UI changes since the
+last sync to the Hub site.` (it follows the repo's `docs/porting-genesis-ui.md` and records the baseline in
+`docs/genesis-sync-log.md`). It rebuilds `build/genesis-hub-next-site.zip` and hands you a checklist; you upload the ZIP,
+attach any new web API in Site Designer and push the repo yourself. When a Genesis release changes `genesis/web/src/`,
+the docs agent notes "Hub site port pending" in the state's known open items.
 
 ---
 

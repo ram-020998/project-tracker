@@ -28,8 +28,8 @@ from pathlib import Path
 
 SOURCE_DEFAULT = Path(__file__).resolve().parents[2]  # .../agent-system
 DEFAULT_REPOS = "/Users/ramaswamy.u/repo-gitlab/ramaswamy.u"
-# The Genesis code repos under {{REPOS}} (same list as genesis_ctx.config.REPO_NAMES; Phase 50 D12, 51-02 D19).
-REPO_NAMES = ("genesis", "genesis-workflows", "playwright-appian")
+# The Genesis code repos under {{REPOS}} (same list as genesis_ctx.config.REPO_NAMES; Phase 50 D12, 51-02 D19, ADR-092).
+REPO_NAMES = ("genesis", "genesis-workflows", "playwright-appian", "genesis-hub-site")
 # Machine-local values for genesis-appian-dev's Appian MCP server. They live only in the git-ignored install.conf,
 # never in a committed profile; an unset key renders empty and preflight warns. SECRET_KEYS are kept out of the
 # manifest and of every printed plan/diff (L-100), and a profile that uses one is installed 0600.

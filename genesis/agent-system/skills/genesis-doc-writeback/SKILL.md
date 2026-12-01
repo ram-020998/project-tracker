@@ -39,6 +39,9 @@ one per tool call: they write the same files and each assigns the next id; a ver
    (append a sentence, refresh its fingerprint with `{{GENESIS_HOME}}/bin/genesis-ctx index --reviewed L-0NN`), or drop (say why in `progress/`).
 4. **Code map:** "Code-map changes" → a `bible/03` block + a `tags/codemap.toml` entry.
 5. **State:** overwrite `context/state/current.md` (versions, DB version, test counts, what works, active phase).
+   **Hub site (ADR-092):** if the release changed `genesis/web/src/**`, read the newest entry's **Genesis baseline** in
+   `{{REPOS}}/genesis-hub-site/docs/genesis-sync-log.md` and add the known open item "Hub site port pending: genesis
+   `<baseline>..<tag>`" (drop it once the log reaches the tag). You never write that repo; `genesis-appian-dev` ports.
 6. **History:** write `progress/phase-NN-<slug>.md` (from the As-builts, cited); one `changelog.md` line
    (`2026-10-25 — Phase 48 <title> — genesis v0.78.0 … — ADR-078`); a ≤ 5-line `tracker.md` §6 entry; the README row.
 7. **Architecture docs** (`{{REPOS}}/genesis/docs/architecture/`, the only copy): map the release's

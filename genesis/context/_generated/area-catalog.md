@@ -3,26 +3,27 @@
 
 Detail: `genesis-ctx area <name>`. Always-on areas are part of every pack.
 
-- **api** — FastAPI /api surface · 1 path globs · skills: genesis-backend-dev · 2 gates
-- **appian-integration** — Appian integration: Dev MCP, SAIL CLI, DevOps, write tools · 8 path globs · skills: genesis-backend-dev · 2 gates
-- **browser-testing** — playwright-appian (apwt) + Genesis test execution · 23 path globs · skills: genesis-playwright-appian-dev, genesis-backend-dev, genesis-web-dev, genesis-workflow-authoring · 8 gates
-- **chat** — Chat, copilot, chat modes, skills-in-chat · 12 path globs · skills: genesis-backend-dev, genesis-web-dev · 5 gates
-- **collaboration-hub** — Collaboration, Hub provider, collab sync · 5 path globs · skills: genesis-backend-dev · 4 gates
-- **config-secrets** — Settings, secrets, environments, MCP/CLI registries, managed-native · 11 path globs · skills: genesis-backend-dev, genesis-web-dev · 4 gates
-- **core-engine** — genesis-core: LangGraph nodes, state, validators, reliability, healing · 1 path globs · skills: genesis-backend-dev · 2 gates
-- **db** — genesis DB layer and migrations · 1 path globs · skills: genesis-db-migration · 2 gates
-- **distribution** — Install, lockfile, shipping, launcher, update · 7 path globs · skills: genesis-backend-dev · 2 gates
-- **documents** — Document library, rendering, GWS/document integrations · 8 path globs · skills: genesis-backend-dev, genesis-web-dev · 4 gates
-- **features-stages** — Feature workspace, spec, UX/TD/breakdown stages, stage finalizers, spec change requests · 26 path globs · skills: genesis-backend-dev, genesis-web-dev · 4 gates
-- **kb-sync** — Appian KB store, sync, delta sync, business map · 7 path globs · skills: genesis-backend-dev · 2 gates
-- **memory** — Memory store, embeddings, retrieval, memory jobs · 4 path globs · skills: genesis-backend-dev · 4 gates
-- **observability-credits** — Metrics snapshot, run provenance, credits, logging · 2 path globs · skills: genesis-backend-dev · 2 gates
-- **parser** — genesis-appian-parser: Appian object/XML parsing · 1 path globs · skills: genesis-backend-dev · 2 gates
+- **api** — FastAPI /api surface · skills: genesis-backend-dev
+- **appian-integration** — Appian integration: Dev MCP, SAIL CLI, DevOps, write tools · skills: genesis-backend-dev
+- **browser-testing** — playwright-appian (apwt) + Genesis test execution · skills: genesis-playwright-appian-dev, genesis-backend-dev, genesis-web-dev, genesis-workflow-authoring
+- **chat** — Chat, copilot, chat modes, skills-in-chat · skills: genesis-backend-dev, genesis-web-dev
+- **collaboration-hub** — Collaboration, Hub provider, collab sync · skills: genesis-backend-dev
+- **config-secrets** — Settings, secrets, environments, MCP/CLI registries, managed-native · skills: genesis-backend-dev, genesis-web-dev
+- **core-engine** — genesis-core: LangGraph nodes, state, validators, reliability, healing · skills: genesis-backend-dev
+- **db** — genesis DB layer and migrations · skills: genesis-db-migration
+- **distribution** — Install, lockfile, shipping, launcher, update · skills: genesis-backend-dev
+- **documents** — Document library, rendering, GWS/document integrations · skills: genesis-backend-dev, genesis-web-dev
+- **features-stages** — Feature workspace, spec, UX/TD/breakdown stages, stage finalizers, spec change requests · skills: genesis-backend-dev, genesis-web-dev
+- **hub-site** — The Hub's read-only JS site (genesis-hub-site) · skills: genesis-appian-dev, genesis-appian-js-site, genesis-appian-development
+- **kb-sync** — Appian KB store, sync, delta sync, business map · skills: genesis-backend-dev
+- **memory** — Memory store, embeddings, retrieval, memory jobs · skills: genesis-backend-dev
+- **observability-credits** — Metrics snapshot, run provenance, credits, logging · skills: genesis-backend-dev
+- **parser** — genesis-appian-parser: Appian object/XML parsing · skills: genesis-backend-dev
 - **release-ci** — Versioning, pins, tags, CI pipelines · always-on
-- **runs-worker** — Run manager, subprocess worker, HITL gates, events/SSE, checkpoints, scheduler · 19 path globs · skills: genesis-backend-dev · 2 gates
-- **sdk-acp** — kiro-agent-sdk: ACP client/session, tool bridge · 6 path globs · skills: genesis-backend-dev · 2 gates
+- **runs-worker** — Run manager, subprocess worker, HITL gates, events/SSE, checkpoints, scheduler · skills: genesis-backend-dev
+- **sdk-acp** — kiro-agent-sdk: ACP client/session, tool bridge · skills: genesis-backend-dev
 - **security** — Localhost guardrail, read-only chat, trust, secrets handling · always-on
-- **stories-workbench** — Stories, boards, design/implementation lanes, story workspace, object wiki · 17 path globs · skills: genesis-backend-dev, genesis-web-dev · 4 gates
-- **web-runs** — Runs list, run detail graph, run inspection (web) · 10 path globs · skills: genesis-web-dev · 2 gates
-- **web-shell** — Web app shell, design system, tokens, theming, system pages · 7 path globs · skills: genesis-web-dev · 2 gates
-- **workflows-library** — genesis-workflows: workflows, skills, registries, CI publish gates · 17 path globs · skills: genesis-workflow-authoring · 4 gates
+- **stories-workbench** — Stories, boards, design/implementation lanes, story workspace, object wiki · skills: genesis-backend-dev, genesis-web-dev
+- **web-runs** — Runs list, run detail graph, run inspection (web) · skills: genesis-web-dev
+- **web-shell** — Web app shell, design system, tokens, theming, system pages · skills: genesis-web-dev
+- **workflows-library** — genesis-workflows: workflows, skills, registries, CI publish gates · skills: genesis-workflow-authoring

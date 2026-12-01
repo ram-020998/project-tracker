@@ -12,6 +12,7 @@ Active phase: none in build — Phase 55 (workflow execution) SHIPPED 2026-11-24
 | `playwright-appian` | v0.3.1 — `apwt` (npm, project 13864), vendored in genesis `testexec/vendor/` | main |
 | `genesis` | v0.84.0 — app + `packages/` genesis-core (`CORE_MAJOR=1`), kiro-agent-sdk, genesis-appian-parser (`KB_FORMAT_VERSION=1`), all 0.84.0; `fastembed==0.7.4` | master |
 | `genesis-workflows` | v0.28.0 — pins on `genesis.git@v0.84.0`; its agent workflows need genesis ≥ 0.84.0; skill `appian` 1.0.0 | master |
+| `genesis-hub-site` | untagged (ADR-092): the Hub's read-only JS site, ported from genesis v0.85.0 | main |
 
 kiro-cli: only verified version **2.37.1** (newer warns and runs); 3.x unverified (`specs/backlog/kiro-cli-3x-reverify.md`).
 
@@ -49,7 +50,6 @@ genesis app CI **2346** passed + 72 skipped; web vitest **1051** (86 files); gen
   (51-12), 53 (53-11 §5) and 54 (54-10 not-run rows) acceptance still open: each progress doc's "Live acceptance".
 - **D35:** a run started on a workflow from before v0.28.0 escalates through its old gate: answer it from the Flow
   tab's gate panel, not Resolve. Known issue m7 (Phase 54 backlog §1).
-- **For the user:** delete `/tmp/genesis-release-55-12/` (database backups) once happy with v0.84.0, then
-  `/tmp/colima/gr-55-12/`; also `/tmp/genesis-release-54-11/`. Unconfirmed from Phase 50: `details.kb_format_version`
-  = 1 on each instance; old library checkouts to `_archived/`.
+- **For the user:** clean-up and unconfirmed checks in `specs/backlog/phase-55-follow-ups.md` §7.
 - Agent isolation is Phase 52 (ADR-083 a–c). Backlog: `specs/backlog/phase-5{0,1,3,4,5}-follow-ups.md`.
+- **Hub site (ADR-092):** not yet created or tested in Appian; the checklist is in its README.

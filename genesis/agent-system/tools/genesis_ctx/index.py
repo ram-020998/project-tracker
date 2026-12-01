@@ -54,7 +54,7 @@ def lesson_digest(c: Corpus) -> str:
 def area_catalog(c: Corpus) -> str:
     out = [GEN_NOTE, "# Area catalog — one line per area (context/areas.toml)",
            "", "Detail: `genesis-ctx area <name>`. Always-on areas are part of every pack.", ""]
-    out += ["- " + area_line(n, c.areas[n]) for n in sorted(c.areas)]
+    out += ["- " + area_line(n, c.areas[n], counts=False) for n in sorted(c.areas)]
     return "\n".join(out) + "\n"
 
 

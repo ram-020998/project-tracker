@@ -442,7 +442,7 @@ rule = ""
 reviewed_fp = "a1a80b05fe3d956e"
 
 [L-071]
-areas = ["collaboration-hub", "features-stages"]
+areas = ["collaboration-hub", "features-stages", "hub-site"]
 phase = "37"
 rule = ""
 reviewed_fp = "6317da74e82a0d91"
@@ -484,7 +484,7 @@ rule = ""
 reviewed_fp = "a8dcd90cf782ffb1"
 
 [L-078]
-areas = ["kb-sync", "appian-integration", "collaboration-hub"]
+areas = ["kb-sync", "appian-integration", "collaboration-hub", "hub-site"]
 phase = "45"
 rule = ""
 reviewed_fp = "4ba9ced1f034b58a"
@@ -520,7 +520,7 @@ rule = ""
 reviewed_fp = "dd8281f464869479"
 
 [L-084]
-areas = ["collaboration-hub", "appian-integration", "features-stages"]
+areas = ["collaboration-hub", "appian-integration", "features-stages", "hub-site"]
 phase = "46"
 rule = ""
 reviewed_fp = "a4c959d231a0f1bf"

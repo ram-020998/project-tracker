@@ -80,14 +80,16 @@ def test_empty_area_glob_fails_lint(env):
 def test_status_lists_the_monorepo_repo_set(env):
     code, out, _ = env.run("status", "--json")
     assert code == 0
-    assert list(json.loads(out)["repos"]) == ["genesis", "genesis-workflows", "playwright-appian", "project-tracker"]
+    assert list(json.loads(out)["repos"]) == ["genesis", "genesis-workflows", "playwright-appian", "genesis-hub-site",
+                                              "project-tracker"]
     _, brief, _ = env.run("status", "--brief")
     rows = [line.split()[0] for line in brief.strip().split("\n")[1:-1]]
-    assert rows == ["genesis", "genesis-workflows", "playwright-appian", "project-tracker"]
+    assert rows == ["genesis", "genesis-workflows", "playwright-appian", "genesis-hub-site", "project-tracker"]
 
 
 def test_installer_and_genesis_ctx_share_the_repo_list():
-    assert gi.REPO_NAMES == config.REPO_NAMES == ("genesis", "genesis-workflows", "playwright-appian")
+    assert gi.REPO_NAMES == config.REPO_NAMES == ("genesis", "genesis-workflows", "playwright-appian",
+                                                  "genesis-hub-site")
 
 
 # ── 51-02 (D19): playwright-appian joins the agent system ───────────────────────────────────────────────────────
@@ -178,3 +180,57 @@ def test_dev_and_review_may_run_apwt_but_not_bare_npx_apwt(profile):
     assert not any(p.startswith("npx apwt") or p in ("npx *", "node *") for p in allow)
     assert "{{GENESIS_HOME}}/skills/genesis-playwright-appian-dev/SKILL.md" in prof["prompt"]
     assert "skill://{{GENESIS_HOME}}/skills/genesis-playwright-appian-dev/SKILL.md" in prof["resources"]
+
+
+# ── ADR-092 (2026-12-01): genesis-hub-site, the Genesis Hub's read-only JS site, joins the repo set ──────────────
+
+@pytest.mark.parametrize("path", [
+    "genesis-hub-site/site/assets/js/app.js",
+    "genesis-hub-site/sail/GH_MUI_apiBoard.sail",
+    "genesis-hub-site/sail/webapi/gh_mui_board.sail",
+    "genesis-hub-site/tools/smoke.cjs",
+    "genesis-hub-site/docs/porting-genesis-ui.md",
+    "genesis-hub-site/api-contract.md",
+])
+def test_real_areas_route_genesis_hub_site_to_hub_site(real, path):
+    assert real.areas_for_path(path) == ["hub-site"]
+
+
+@pytest.mark.parametrize("path", [
+    "genesis-hub-site/build/genesis-hub-next-site.zip",      # build output, not source
+    "genesis-hub-site/build/smoke/home-light.png",
+])
+def test_real_areas_leave_hub_site_build_output_unmapped(real, path):
+    assert real.areas_for_path(path) == []
+
+
+def test_real_hub_site_area_carries_the_hub_rules(real):
+    a = real.areas["hub-site"]
+    assert a["gates"][0].startswith("cd genesis-hub-site && python3 ")
+    assert "build_site.py build --src site --url-stub genesis-hub-next" in a["gates"][0]
+    assert {"genesis-appian-dev", "genesis-appian-js-site"} <= set(a["skills"])
+    assert "genesis-hub-site/docs/README.md" in a["docs"]
+    adrs = {i for i, t in real.adr_tags.items() if "hub-site" in t.get("areas", [])}
+    lessons = {i for i, t in real.lesson_tags.items() if "hub-site" in t.get("areas", [])}
+    assert {"ADR-063", "ADR-064", "ADR-065", "ADR-092"} <= adrs
+    assert {"L-071", "L-078", "L-084"} <= lessons
+
+
+def test_status_shows_an_untagged_repo_with_a_dash(env):
+    _repo(env.repos / "genesis-hub-site", "main", {"README.md": "hub site\n"})
+    code, out, _ = env.run("status", "--json")
+    assert code == 0
+    assert json.loads(out)["repos"]["genesis-hub-site"] == {"present": True, "branch": "main", "tag": "-",
+                                                            "dirty": 0, "ahead": None}
+    _, brief, _ = env.run("status", "--brief")
+    row = next(line for line in brief.split("\n") if line.startswith("genesis-hub-site"))
+    assert row.split()[1:3] == ["main", "-"]
+
+
+def test_the_always_loaded_catalog_drops_the_counts_but_area_keeps_them(env):
+    # 2026-12-01 (L0 budget): the catalog line keeps the title and skills; `area <name>` still shows the counts.
+    from genesis_ctx.query import area_line
+    a = {"title": "T", "paths": ["x/**", "y/**"], "skills": ["s"], "gates": ["g1", "g2"]}
+    assert area_line("n", a, counts=False) == "**n** — T · skills: s"
+    assert area_line("n", a) == "**n** — T · 2 path globs · skills: s · 2 gates"
+    assert area_line("c", {"title": "C", "always": True}, counts=False) == "**c** — C · always-on"

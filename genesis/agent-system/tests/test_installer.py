@@ -443,7 +443,8 @@ def test_genesis_docs_writes_only_the_genesis_architecture_docs(tmp_path, monkey
     assert f"{arch}/**" in w_allow
     assert not any(m.startswith(str(repos)) and m != f"{arch}/**" for m in w_allow)
     assert f"{repos}/**" not in w_deny                       # a blanket deny would win over the folder allow
-    for denied in ("genesis/genesis", "genesis/web", "genesis/packages", "genesis-workflows", "playwright-appian"):
+    for denied in ("genesis/genesis", "genesis/web", "genesis/packages", "genesis-workflows", "playwright-appian",
+                   "genesis-hub-site"):
         assert f"{repos}/{denied}/**" in w_deny
     assert f"{repos}/**/.git/**" in w_deny
     sh_allow = [m for r in rules if r["capability"] == "shell" and r["effect"] == "allow" for m in r["match"]]
