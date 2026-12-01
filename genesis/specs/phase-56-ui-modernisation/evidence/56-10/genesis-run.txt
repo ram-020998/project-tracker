@@ -1,0 +1,24 @@
+== install 2026-12-01T12:09:04Z
+install exit=0
+{'genesis': '0.85.0', 'genesis-core': '0.85.0', 'kiro-agent-sdk': '0.85.0', 'genesis-appian-parser': '0.85.0'}
+== genesis app 2026-12-01T12:09:28Z
+All checks passed!
+ruff genesis exit=0
+pytest genesis exit=1
+FAILED tests/test_sail_cli.py::test_extract_sail_binary_for_host - assert (No...
+FAILED tests/test_sail_cli.py::test_install_appian_dev_bundle_installs_both
+2 failed, 2407 passed, 72 skipped in 659.91s (0:10:59)
+== genesis-core 2026-12-01T12:20:30Z
+All checks passed!
+core exit=0
+174 passed in 10.30s
+== kiro-agent-sdk 2026-12-01T12:20:41Z
+All checks passed!
+sdk exit=0
+302 passed in 6.74s
+== genesis-appian-parser 2026-12-01T12:20:48Z
+All checks passed!
+parser exit=1
+FAILED tests/test_parse.py::test_parse_returns_populated_result - AssertionEr...
+FAILED tests/test_parse.py::test_parse_returns_populated_result - AssertionEr...
+== done 2026-12-01T12:21:15Z

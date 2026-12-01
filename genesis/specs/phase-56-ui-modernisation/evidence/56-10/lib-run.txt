@@ -1,0 +1,18 @@
+== gate 9 2026-12-01T15:23:44Z
+OK: internal-pin check correctly rejects 9 known-bad tables and accepts a good one
+INTERNAL-PIN CHECK PASSED
+== install genesis v0.85.0 2026-12-01T15:23:44Z
+install exit=0
+lib install exit=0
+{'genesis': '0.85.0', 'genesis-core': '0.85.0', 'kiro-agent-sdk': '0.85.0', 'genesis-appian-parser': '0.85.0', 'genesis-workflows': '0.29.0'}
+check_declared_skills ok
+== validate_library 2026-12-01T15:24:29Z
+validate_library exit=0
+OK: skills check passes skills-declared and fails skills-mismatch and 7 wrong declarations
+LIBRARY VALIDATION PASSED (19 workflow(s) validated)
+== validate_skills 2026-12-01T15:24:31Z
+SKILLS VALIDATION PASSED (5 skill(s) validated)
+== workflow-tests 2026-12-01T15:24:31Z
+pytest exit=0
+678 passed in 27.51s
+== done 2026-12-01T15:24:59Z

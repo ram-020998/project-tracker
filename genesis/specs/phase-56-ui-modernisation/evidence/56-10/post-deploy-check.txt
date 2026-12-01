@@ -1,0 +1,33 @@
+== main :8760
+version 0.85.0
+catalog: 19/19 library workflows, version mismatches: none
+catalog system items: ['action-capture', 'agent-prompt', 'feature-breakdown-analysis', 'generate-business-map', 'memory-consolidation', 'memory-maintenance', 'setup-composer', 'story-design-analysis', 'story-implementation', 'story-verification', 'sync-application', 'sync-documents', 'technical-design-analysis', 'test-design-analysis', 'test-execution', 'ux-design-analysis']
+skill appian: source=library system=True required_by=['story-implementation'] library_differs=False unknown=None
+skill appian-object-generation: source=local system=True required_by=['story-implementation'] library_differs=False unknown=None
+skill gam: source=library system=False required_by=[] library_differs=False unknown=None
+skill genesis-test-authoring: source=library system=True required_by=['action-capture', 'setup-composer', 'story-verification'] library_differs=False unknown=None
+home?days=7 200 keys: ['active_runs', 'installed', 'integrations', 'metrics', 'trend', 'window']
+applications 200 1
+application detail 200
+SPA /applications/<uuid> 200 text/html
+memory 200 total 67 page 50
+shell-status 200 ['dev_env', 'kiro', 'update']
+SPA /  200 [b'assets/index-E4rDpSWh.js']
+SPA /memory 200
+== userb :8761
+version 0.85.0
+catalog: 19/19 library workflows, version mismatches: none
+catalog system items: ['action-capture', 'agent-prompt', 'feature-breakdown-analysis', 'generate-business-map', 'memory-consolidation', 'memory-maintenance', 'setup-composer', 'story-design-analysis', 'story-implementation', 'story-verification', 'sync-application', 'sync-documents', 'technical-design-analysis', 'test-design-analysis', 'test-execution', 'ux-design-analysis']
+skill appian: source=library system=True required_by=['story-implementation'] library_differs=False unknown=None
+skill appian-object-generation: source=library system=True required_by=['story-implementation'] library_differs=False unknown=None
+skill gam: source=library system=False required_by=[] library_differs=False unknown=None
+skill genesis-test-authoring: source=library system=True required_by=['action-capture', 'setup-composer', 'story-verification'] library_differs=False unknown=None
+skill sail-mockup-generation: source=library system=False required_by=[] library_differs=False unknown=None
+home?days=7 200 keys: ['active_runs', 'installed', 'integrations', 'metrics', 'trend', 'window']
+applications 200 1
+application detail 200
+SPA /applications/<uuid> 200 text/html
+memory 200 total 0 page 0
+shell-status 200 ['dev_env', 'kiro', 'update']
+SPA /  200 [b'assets/index-E4rDpSWh.js']
+SPA /memory 200
