@@ -158,3 +158,134 @@ mixed-wording parity test). m1 and m2 are spec-agent wording decisions for the u
 nits are optional. The rest of the diff is sound: the D43 protection and replace refusal are proven by a regression
 test that fails on 0ccfac00, restore reuses the Update path, list/get/create/restore parity is tested, and every gate
 is green.
+
+---
+
+# Round 2 — fix commit 19d9ee5f (genesis-review, 2026-12-01)
+
+Scope: genesis `44292291..19d9ee5f` (`git rev-parse --short 19d9ee5f` resolves; HEAD of master). The commit touches
+`genesis/api/skills.py`, `tests/test_skill_protection.py`, `skills.test.tsx`, `phase56-contract.test.ts` and two new
+fixtures. Code review only; the 56-09 re-review and live acceptance are separate.
+
+What this change does: `_library()` keeps at most one library fetch in flight, on its own daemon thread, with state
+`{at, value, future, gen}` under a `threading.Lock`. Within `LIBRARY_TTL` it answers from the cache. Past the TTL it
+starts one background refresh and answers with the stale value. A request that finds a fetch running answers at
+once. Only a request with no value at all waits, for at most `LIBRARY_TIMEOUT`. `gen` keeps a fetch started before
+an install, update or restore from storing its result. The mixed-wording 409 and a differing local copy are now
+recorded fixtures, and the TS wording mirror is checked against both recorded 409s.
+
+## Gates (re-run by this review at 19d9ee5f)
+
+| Gate | Result |
+|---|---|
+| `env TMPDIR=/tmp/g56-12-r2-tmp .venv/bin/python -m pytest -q` | **2478 passed, 3 skipped** in 914 s (round 1: 2475; +4 new tests, −1 replaced) |
+| `.venv/bin/python -m pytest tests/test_skill_protection.py tests/test_skills_api.py` | 44 passed |
+| `ruff check genesis tests/test_skill_protection.py` | All checks passed |
+| `npm run lint` / `npm run typecheck` | 0 errors, 20 warnings (baseline) / clean |
+| `npx vitest run` | **94 files, 1256 passed** |
+| Stale bundle: `npx vite build --outDir /tmp/56-12-r2-static` then `diff -r … web/static` | IDENTICAL |
+| `git status --short --untracked-files=all` after both suites (the `record(...)` calls rewrote every fixture) | empty: the committed fixtures equal what the routes return now (L-011) |
+| Regression proof: the 19d9ee5f `tests/test_skill_protection.py` over a `git archive 55246bdd` tree (`PYTHONPATH` on it), `-k "hanging or ttl or failing"` | `test_a_hanging_library_is_fetched_once_and_waited_for_once` **fails** (`later = [0.510, 0.508, 0.506, 0.510]`, and the log shows six "library version check unavailable" lines, one fetch per request); `test_after_the_ttl_…` **fails** (the stale answer is lost); the TTL/invalidate and failing-library tests pass there, as the dev said |
+
+### The 3 `test_testexec_roles.py` failures: confirmed environmental
+
+I reproduced them with the default TMPDIR (`3 failed, 24 passed`, the same `ERR_MODULE_NOT_FOUND …
+node_modules/typescript/index.js`), and all 27 pass in the full run above with a fresh TMPDIR. The cause is the cached
+workspace `$TMPDIR/genesis-scan-fixtures-ws`, not 56-12:
+- `git diff --stat 0ccfac00 19d9ee5f -- genesis/testexec genesis/testing tests/test_testexec_roles.py` is empty.
+- In the cache, every package folder dated `1 Dec 04:33` has lost all its files and kept its directories:
+  `typescript/` holds only `bin/` and `lib/<locale>/` folders, all empty, with no `package.json`, which is why node
+  falls back to `index.js`; `require-from-string/` and `undici-types/` are empty too. Folders untouched since
+  `20 Nov 11:42` (`.bin`, `@playwright`, `@types`) are intact. That pattern (files gone, folders kept, at night) is
+  what macOS's periodic clean-up of `/var/folders/…/T` leaves, and nothing in Genesis deletes files that way.
+- It survives because `real_node_modules()` (`genesis/testing/scan_recording.py:53-54`) reinstalls only when
+  `node_modules/typescript` is not a directory. A hollow folder passes that check. This is a pre-existing
+  test-harness weakness from Phase 51, outside 56-12. It belongs in the backlog: check `typescript/package.json` (or
+  run `require.resolve('typescript')`) instead of `is_dir()`, so a hollowed cache reinstalls.
+
+## Checklist (`genesis-ctx check --since 44292291 --repo genesis`: areas api, features-stages, release-ci, security)
+
+### ADRs
+- [OK] ADR-012 — the app still never imports workflow Python; the fix only changes how `library_fingerprints()` is scheduled (`api/skills.py:107-144`).
+- [OK] ADR-024 — the event loop never blocks on GitLab. The fetch runs on its own thread (`:138-139`). The `threading.Lock` is held only around dict reads and writes and a `Thread.start()`, with no `await` inside (`:131-141`). The one wait is `asyncio.wait_for(asyncio.shield(asyncio.wrap_future(fut)), LIBRARY_TIMEOUT)` (`:143`). `shield` matters here: without it, the timeout's cancel would cancel the `concurrent.futures.Future` (still PENDING, since `set_running_or_notify_cancel` is never called), and the thread's later `set_result` would raise `InvalidStateError`.
+- [OK] ADR-026 / ADR-028 — no route added or moved.
+- [OK] ADR-020 / ADR-086 — no write path changed; the writes still go to `settings.skills_dir` only.
+- [OK] ADR-027 / ADR-055 — the web diff is tests and fixtures only. No component changed, so no classes or tokens changed.
+- [OK] ADR-031 / ADR-033 / ADR-034 — chat gains nothing; `_library` is read-only.
+- [OK] ADR-080 — one repo and one commit; no version or pin was touched.
+- [VIOLATION, minor, carried] ADR-091 draft wording: m2 is unchanged, by design (a spec-agent decision).
+- [N/A] every other ADR the check lists (001, 011, 019, 021, 023, 029, 030, 032, 035, 037, 041–047, 049, 050, 056–065, 067–069, 071–079, 081–085, 087, 089, 090). The diff touches no graph, run, stage, story, KB, Hub, schedule, report or credit code.
+
+### Lessons
+- [OK] L-011 / L-083 — `skill-needed-by-system-mixed.json` and `skill-local-differs.json` are written by `record(...)` from real route responses (`test_skill_protection.py:313,336`). They carry real values: the real wording, `required_by: ["story-implementation","uses-gam"]`, and `source: "local"` with `system: true` and `library_differs: true`. A re-run leaves them byte-identical (clean `git status` above). `LOCAL_COPY` is now the recorded item (`skills.test.tsx:240`). n1 is resolved.
+- [OK] L-039 — the list, the single get and create all still read `_library()` and build their fields through `_item`/the same `_differs`. `_get_matches_list` still passes (`test_library_differs_is_on_the_list_and_the_single_get_alike`).
+- [OK] L-094 — every consumer and writer of the old cache was converted. `grep library_cache genesis/` finds nothing. The install, update and restore routes each call `_invalidate_library()` (`api/skills.py:195,215,272`), and they are the only routes that write library content (round-1 L-094 list). A replace or delete of a local copy changes only the installed side, which `_differs` reads fresh on every request, so it needs no invalidation.
+- [OK] L-107 — the background fetch reaches a terminal state on every `Exception` path. `_fetch_library` catches the error, stores `None` and always calls `fut.set_result` (`:110-120`), so a failing fetch never leaves `future` set. (A `BaseException` such as `KeyboardInterrupt` in that thread would; that is not a realistic case.)
+- [OK] L-109 — m3 is resolved. `skills.test.tsx:230-236` asserts `` `'${item.id}' can't be deleted or replaced. ${skillSystemReason(item)}` `` `=== refusal.detail` for both the system-only and the mixed recorded 409s, plus the exact mixed sentence. `phase56-contract.test.ts:206-216` shape-checks both new fixtures with `SKILL`/`REFUSAL`. All three wording branches are now checked against server text: unknown (round 1), system-only and mixed.
+- [OK] L-131 — "the list never blocks on GitLab" is now true by its mechanism, within the bound the dev named. With a hanging GitLab, only the first request with no value waits (`0.4 < first < 3` with a 0.5 s timeout), and every later one answers in under 0.4 s with a single source call (`calls == [1]`). This is the test I asked for in round 1, and it fails on 55246bdd. See m4 for the one residual case.
+- [OK] L-030 / L-089 — `web/static` is unchanged and a fresh build is identical. No bundle commit was needed.
+- [OK] L-110 — the regression claims were proven by running the new tests over the old tree, not by reading them.
+- [N/A] L-112 — this is local work before a release. The release agent owns the CI run.
+- [N/A] the remaining lessons the check lists (003, 004, 010, 017–019, 025, 027, 031, 041–045, 048, 051, 056–058, 061–064, 068, 069, 071–073, 075, 076, 081, 082, 084–088, 090, 092, 093, 095, 096, 098–101, 104, 105, 111, 113, 116–119, 123, 125, 128–130). No SSE, ACP, trust, migration, route-order, Hub, stage, release or report code changed.
+
+### Gates
+- [OK] every area's `pytest` / `ruff` / `lint` / `typecheck` / `vitest` / `build` line. The results are in the table above.
+
+## Round-1 findings, status
+
+| id | status |
+|---|---|
+| M1 | **Fixed** (19d9ee5f), with the hang, TTL/invalidate and stale-refresh tests; the hang and stale tests fail on 55246bdd |
+| m1 | Open: a decision for the user and the spec agent (D43 vs the library-only rule); no code change expected |
+| m2 | Open: ADR-091 wording, for the spec agent |
+| m3 | **Fixed**: mixed 409 recorded, the TS mirror checked against it |
+| n1 | **Fixed**: `skill-local-differs.json` recorded and used as `LOCAL_COPY` |
+| n2 | Moved to the 56-10 follow-ups list (`phase-56-follow-ups.md`); not in this commit |
+| n3 | Open: the As built comes after this verdict |
+
+## Findings (round 2)
+
+### Blockers
+None.
+
+### Majors
+None.
+
+### Minors
+- m4 **A fetch that never returns turns `library_differs` off until the next install, update, restore or restart** (`genesis/api/skills.py:131-141`, with `genesis/dist/gitlab.py:41-44`).
+  What: while `lib_state["future"]` is set, every request returns the value it has and never starts another fetch.
+  Only `_fetch_library` finishing or `_invalidate_library()` clears `future`. `requests` gets no timeout, as the dev
+  stated.
+  Problem: GitLab accepts the TCP connection, then the VPN drops mid-response, leaving a half-open socket. With no
+  read timeout and no keepalive, `recv` can block for the life of the process. From then on, every `GET /skills`
+  answers at once (good) but with `library_differs: false` for every skill. So the Restore action disappears from a
+  differing local copy, the one place it is offered, until the user happens to install or update something or
+  restarts `genesis serve`. Nothing logs it, because the stuck thread never reaches the `log.info`. This is the
+  "one stuck thread per invalidation" bound working as designed. The cost of the bound is a silently missing Restore,
+  not a slow list, which is why it is minor and not major.
+  Fix (smallest, at the root): give `GitLabSource._get` a `timeout=(10, 60)` (connect, read). Then every GitLab call
+  ends, including installs, which today can also hang inside `library_lock`. A fix local to skills: also treat a
+  `future` older than a few `LIBRARY_TTL` as abandoned and start a new one, which caps the stuck threads at one per
+  that interval. Either fix can go to the 56-10 follow-ups; it does not block 56-12.
+  If skipped: after a bad network moment, Restore stays hidden for the rest of that server's life.
+
+### Nits
+- n4 **The hang tests assert wall-clock bounds** (`test_skill_protection.py:441-442,499`: `0.4 < first < 3`,
+  `max(later) < 0.4`, `took < 0.4`). Coding-standards §4 asks for no real clocks in unit tests. The margins are wide
+  (the later requests take milliseconds; the old code takes 0.51 s each), and the full suite passed under load. The
+  call counts (`calls == [1]`) carry the real proof. If either test ever flakes on CI, drop the timing asserts and
+  keep the counts plus a "returned before `release.set()`" check.
+
+## Not checked
+- CI: the work is local only; the release agent runs it (L-112).
+- A real GitLab hang against the user's GitLab. I simulated it with a source that blocks in `latest_tag` and with a patched `library_fingerprints`; a live hang was not induced.
+- The 56-09 re-review items (A8 skill rows, A14, both themes): separate session.
+
+## Verdict: SHIP
+
+M1, m3 and n1 are fixed and proven. The hang and stale-refresh tests fail on 55246bdd and pass at 19d9ee5f. The mixed
+wording is checked against a recorded 409, and the fixtures re-record byte-identically. Every gate is green: pytest
+2478 passed with a fresh TMPDIR, and the 3 `test_testexec_roles.py` failures under the default TMPDIR come from a
+hollowed macOS temp cache, untouched by 56-12. m1 and m2 remain wording decisions for the user and the spec agent
+(resolve m1 before 56-10). m4 (a GitLab request timeout) and the scan-cache check in `real_node_modules()` belong on
+the follow-ups list. n3 (As built) can now be written with this verdict.
