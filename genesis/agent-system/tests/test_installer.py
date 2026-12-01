@@ -394,7 +394,7 @@ def test_real_agent_system_renders_and_validates(tmp_path, monkeypatch):
     names = sorted(p.stem for p in desired if p.parent == cfg.agents_dir)
     assert names == ["genesis-appian-dev", "genesis-dev", "genesis-docs", "genesis-release", "genesis-review",
                      "genesis-spec"]
-    assert len({p.parts[-2] for p in desired if p.name == "SKILL.md"}) == 14   # + genesis-appian-dev
+    assert len({p.parts[-2] for p in desired if p.name == "SKILL.md"}) == 15   # + genesis-appian-dev, -development
 
 
 def test_genesis_docs_allows_read_only_git_on_code_repos(tmp_path, monkeypatch):
@@ -674,5 +674,33 @@ def test_appian_dev_profile_wires_its_server_skill_and_floors(tmp_path, monkeypa
     assert "git push*" in deny_sh and "git tag*" in deny_sh
     skill = f"{cfg.home}/skills/genesis-appian-dev/SKILL.md"
     assert f"skill://{skill}" in p["resources"] and skill in p["prompt"]
+    domain = f"{cfg.home}/skills/genesis-appian-development/SKILL.md"
+    assert f"skill://{domain}" in p["resources"] and domain in p["prompt"]
+    assert "genesis-workflows/skills/appian" not in p["prompt"]           # not the older library copy
     guard = next(h["action"]["command"] for h in p["hooks"] if h["name"] == "shell-guard")
     assert "--allow-push-tag" not in guard
+
+
+def test_appian_development_skill_is_the_unedited_server_bundle():
+    # skills/genesis-appian-development is a verbatim copy of the Appian MCP server's bundled skill: every file must
+    # match its .bundle-manifest sha256, except SKILL.md's frontmatter name (the installer needs name = folder).
+    import hashlib
+    root = REAL_SOURCE / "skills" / "genesis-appian-development"
+    lines = (root / ".bundle-manifest").read_text(encoding="utf-8").splitlines()
+    assert lines[0].startswith("version=")
+    listed = dict(reversed(line.split(None, 1)) for line in lines[1:] if line.strip())
+    on_disk = {str(p.relative_to(root)) for p in root.rglob("*") if p.is_file() and p.name != ".bundle-manifest"
+               and "__pycache__" not in p.parts and p.name != ".DS_Store"}
+    assert set(listed) <= on_disk, sorted(set(listed) - on_disk)
+    # Leftovers of an older bundle that the server's install kept (copied as found): nothing current links to them.
+    stale = {"references/component-loading-index.md", "references/documentation-lookup-strategy.md",
+             "references/function-patterns-index.md", "references/sail-verification-checkpoint.md"}
+    assert on_disk - set(listed) == stale
+    current = "".join((root / rel).read_text(encoding="utf-8") for rel in listed)
+    assert not [s for s in stale if s.split("/")[-1] in current]
+    for rel, digest in listed.items():
+        data = (root / rel).read_bytes()
+        if rel == "SKILL.md":
+            assert data.startswith(b'---\nname: "genesis-appian-development"\n')
+            data = data.replace(b'name: "genesis-appian-development"', b'name: "appian"', 1)
+        assert hashlib.sha256(data).hexdigest() == digest, f"{rel} differs from the server bundle"
