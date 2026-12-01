@@ -22,9 +22,10 @@
     the copy is from the library or saved locally (D27, D33, D43). Also every library skill while any installed
     workflow has no `skills` key (unknown, so fail-closed). Such a skill can be neither deleted nor replaced. It is
     exposed as `system: true` with `required_by: [workflow ids]` and `protected_reason`. The 409 message names those
-    workflows, and calls them system workflows when they can't be uninstalled. The one allowed write is **Restore
-    library version** (D44), which overwrites the copy with the library's own version after a confirm, so the skill
-    never goes missing. Other skills stay the user's.
+    workflows, and calls them system workflows when they can't be uninstalled. Such a skill may be overwritten only
+    with **library content**: by **Restore library version** (D44, after a confirm), or by the Catalog's Install or
+    Update. The skill never goes missing. Uploading local content over it is refused (D47). Other skills stay the
+    user's.
   - **Workflow:** on the platform list (`genesis/dist/system_items.py` `system_workflow_ids()`: system-schedule
     targets, `agent-prompt`, every workflow a feature stage or Workbench lane launches, and the Testing and Business Map
     workflows the platform starts; a source-scan test fails when a launch is missing), exposed as `system: true`.

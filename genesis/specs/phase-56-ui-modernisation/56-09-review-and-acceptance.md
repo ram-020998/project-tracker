@@ -56,12 +56,13 @@ Use the release candidate on its own port against a copy of the user's Genesis h
 | A11 | **Filters:** Feature Activity and every former `CategoryChips` page use `SegmentedControl` | as stated |
 | A12 | **Width and theme probe (L-090):** Home, Application page (all sections' headers), Memory list and graph, Runs grid, Catalog → Agents, Settings → CLI at 1280 / 1440 / 1920 px, light and dark, in a real browser | no overflow or clipping |
 | A13 | **Tokens (D23):** `--primary-subtle` renders on the active nav row, `Badge tone="primary"` and the application page's active tab in both themes (previously no CSS, L-123); glyphs on `grad-brand` meet 3:1 in dark; the 4.45:1 `text-primary` on `grad-brand-soft` pairing carries no body text on Home or the nav | as stated |
-| A14 | **Restore library version (D44, after 56-12):** on a protected local copy that differs from the library (the copy's `appian-object-generation`, if it differs), the action shows; its confirm restores the library version, the item becomes `source: library` and the action disappears; replace and delete stay refused (D43) | as stated |
+| A14 | **Restore library version (D44, after 56-12):** the user's real `appian-object-generation` is identical to the library (56-12 As built), so on the store copy first edit one of its files to make it differ. Then on that protected local copy the action shows; its confirm restores the library version, the item becomes `source: library` and the action disappears; replace and delete stay refused (D43) | as stated |
 
 ## 4. Fix pass and re-review (D46)
 
-Round 1's findings are fixed in **56-12** (`56-12-review-fixes.md`). After 56-12 is built, this sub-spec re-reviews the
-56-12 diff (M1 closed by D43; m2, m3, n1, n2), and checks `adr-drafts.md` against the code (n3). On a fresh copy of the
+Round 1's findings are fixed in **56-12** (`56-12-review-fixes.md`; BUILT, its own review SHIP at round 2). This
+sub-spec's re-review confirms the 56-12 diff closes round 1's findings (M1 by D43; m2, m3, n1, n2), and checks
+`adr-drafts.md` against the code (n3, plus D47's wording). On a fresh copy of the
 user's home it re-runs **A8's skill rows**, with the 56-09 M1 sequence (409 → replace → delete) now refused at the
 replace, and **A14**. The other rows stand as accepted (D45).
 

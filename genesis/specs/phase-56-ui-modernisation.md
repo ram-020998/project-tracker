@@ -72,6 +72,7 @@ documents shown as source (56-01 §2).
 | D44 | "Restore library version" for a protected skill whose copy differs from the library (after a confirm). |
 | D45 | The user's acceptance covers A1 (with D38), A4 (D40) and A5 (D41). |
 | D46 | 56-09's round-1 findings go to the fix pass 56-12, then a scoped re-review (A8 skill rows + A14). |
+| D47 | D43 corrected to "library skills" for the unknown-workflow case (D33's rule); ADR-091 allows only library content over a protected skill; a 60 s library-fetch cache; GitLab timeout to the backlog. |
 | D9 | Application page: mock both A (grouped left rail) and B (compact header + group tabs + sub-tabs). Groups: Understand · Build · Quality · Operate. Old `?tab=` links keep working. |
 | D10 | Home: mock both A (hero strip + app cards + "At a glance" rail) and B (KPIs in the hero + full-width app cards). Up to 10 apps. |
 | D11 | *(Superseded by D17.)* The "Runs over time" chart stays lower on Home. The user may drop it at the mockup review. |
@@ -113,7 +114,7 @@ S1 = 56-02 (**done 2026-11-26:** the gate passed; the verdict is D16–D25, fold
 56-04's and 56-06's UI have their fields; **done 2026-11-26**, D26–D28) → S3 = 56-03 (**done**) → S4 = 56-04 (**done**,
 D33–D36) → S4b = 56-11 (genesis-workflows, after 56-04's contract; **done**, D37) → S5 = 56-06 (**done**, D38–D39) → S6 =
 56-07 (**done**, D40) → S7 = 56-08 (**done**, D41–D42) → S8 = 56-09 round 1 (genesis-review; **NEEDS_CHANGES**, M1; the
-user accepted A1–A13, D45) → S8b = 56-12 (genesis-dev, the fix pass, D46) → S8c = 56-09 re-review + A8 skill rows +
+user accepted A1–A13, D45) → S8b = 56-12 (genesis-dev, the fix pass, D46; **done**, D47) → S8c = 56-09 re-review + A8 skill rows +
 A14 → S9 = 56-10 (genesis-release, then genesis-docs). One at a time:
 they share the genesis checkout. Every intermediate commit keeps the gates green.
 
@@ -121,7 +122,7 @@ they share the genesis checkout. Every intermediate commit keeps the gates green
 
 | Sub-phase | Repo | Content |
 |---|---|---|
-| 56-01 | project-tracker | Findings, research, decisions D1–D46, defaults F1–F9 |
+| 56-01 | project-tracker | Findings, research, decisions D1–D47, defaults F1–F9 |
 | 56-02 | genesis (`web/src/dev/`, `web/src/shared/ui/`) | `/dev/phase-56` mockups + `AppianMark`; user review gate — **BUILT** (genesis `14721760..94ed1174`, local; review SHIP at re-run 1; user verdict D16–D25) |
 | 56-03 | genesis (`web/src/shared/`, call sites, ESLint config) | DatePicker, TimePicker, Select rollout (7 sites), ConfirmDialog → shared, SegmentedControl rollout, guards — **BUILT** (genesis `f447c21c..6c1715d7`, local; review SHIP; minor fixes not re-reviewed, 56-09 §1.3b; D29–D32) |
 | 56-04 | genesis (`web/src/features/catalog/`, `runs/`, `settings/`, `documents/`, `run-detail/`; `api/skills.py`, `dist/system_items.py` for §0) | Skill protection narrowed (D27, D33: the `skills` contract, reader and fail-closed), Agents tab, delete hiding by the new fields, Runs column, apwt CLI detail, HTML preview — **BUILT** (genesis `6c1715d7..3280a6da`, local; review SHIP; D34–D36) |
@@ -132,7 +133,7 @@ they share the genesis checkout. Every intermediate commit keeps the gates green
 | 56-09 | genesis | Review + gates + live acceptance — round 1 **NEEDS_CHANGES** (M1; `reviews/56-09-review.md`); A1–A13 accepted by the user (D45) |
 | 56-10 | genesis, genesis-workflows, project-tracker | Release genesis v0.85.0 → genesis-workflows v0.29.0 + docs write-back |
 | 56-11 | genesis-workflows (`workflows/**`, `ci/`, `registry.json`) | Every workflow declares `skills`; CI compares with the compiled graph; pins → `genesis.git@v0.85.0` (D33) — **BUILT** (genesis-workflows `2017afb..b4990ba`, local; review SHIP; D37; don't push before genesis v0.85.0 is tagged) |
-| 56-12 | genesis (`api/skills.py`, `dist/system_items.py`, `web/src/features/catalog/skills/`, `eslint.config.js`) | Fix pass after 56-09 round 1: M1 (D43), restore library version (D44), m3, m2, n1, n2 (D46) |
+| 56-12 | genesis (`api/skills.py`, `dist/system_items.py`, `web/src/features/catalog/skills/`, `eslint.config.js`) | Fix pass after 56-09 round 1: M1 (D43), restore library version (D44), m3, m2, n1, n2 (D46) — **BUILT** (genesis `55246bdd`, `44292291`, `19d9ee5f`, local; review SHIP at round 2; D47) |
 
 API sub-spec: **56-05**.
 

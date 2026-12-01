@@ -78,8 +78,9 @@ User checklist for the release notes:
 - Also update: `context/state/current.md` (versions, test counts, what works), the code map,
   `progress/phase-56-ui-modernisation.md`, `changelog.md`, README row 56 → SHIPPED, tracker §6, and **create**
   `specs/backlog/phase-56-follow-ups.md` (56-09 m1). It holds D31 (the guard gaps), D39 (the 91 opacity classes, the
-  `SessionList.tsx:49` contrast, and the library's redundant sort check at `ci/validate_library.py:103-105`), and D42
-  (memory edge contrast, overlapping hub chips, a layout worker). Run `genesis-ctx index && lint` and get it green.
+  `SessionList.tsx:49` contrast, and the library's redundant sort check at `ci/validate_library.py:103-105`), D42
+  (memory edge contrast, overlapping hub chips, a layout worker), and D47 (a timeout on GitLab requests, the test
+  cache's `typescript/package.json` check, and the opacity-class count now 76). Run `genesis-ctx index && lint` and get it green.
 
 ## As run / As built
 
