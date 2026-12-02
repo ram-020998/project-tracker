@@ -1,0 +1,29 @@
+{
+  "label": "d",
+  "started": "2026-12-02T15:52:02.800Z",
+  "finished": "2026-12-02T16:01:39.350Z",
+  "errors": [],
+  "n": 60,
+  "by_method": {
+    "stable": {
+      "arrivals": 30,
+      "saw_dialog": 30,
+      "missed_dialog": 0,
+      "errors": 0,
+      "stable_reads": {
+        "2": 30
+      },
+      "unsettled": 0,
+      "settle_ms_max": 1144
+    },
+    "plain": {
+      "arrivals": 30,
+      "saw_dialog": 30,
+      "missed_dialog": 0,
+      "errors": 0,
+      "stable_reads": {},
+      "unsettled": 0,
+      "settle_ms_max": 914
+    }
+  }
+}

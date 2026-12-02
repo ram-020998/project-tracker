@@ -1,0 +1,81 @@
+{
+  "label": "t1",
+  "errors": [],
+  "reached": {
+    "place": "/suite/sites/source-selection/record/<id>/view/summary",
+    "overlay": "Update Details"
+  },
+  "t1_product_recorder_over_cdp": {
+    "contextsSeenOverCdp": 1,
+    "pagesOnDrivenPath": [
+      {
+        "overlay": null,
+        "place": "/suite/sites/source-selection/record/<id>/view/summary",
+        "pages": 2
+      },
+      {
+        "overlay": "Update Details",
+        "place": "/suite/sites/source-selection/record/<id>/view/summary",
+        "pages": 2
+      }
+    ],
+    "recorderPageFound": true,
+    "sameOverlay": false,
+    "samePlace": true,
+    "totalActions": 0,
+    "recorder_start": {
+      "place": "/suite/sites/source-selection/record/<id>/view/summary",
+      "overlay": null
+    }
+  },
+  "t2_spike_attach_same_page": {
+    "start_place_is_reached": true,
+    "raw_actions": 6,
+    "total_actions": 6,
+    "trace_start_equals_attach_point": true,
+    "actions": [
+      {
+        "action": "click",
+        "scope": {
+          "type": "dialog",
+          "label": "Update Details"
+        },
+        "text": "h:617c18a7df73/35"
+      },
+      {
+        "action": "submit",
+        "scope": {
+          "type": "dialog",
+          "label": "Update Details"
+        },
+        "text": "h:f59489e6b6c2/103"
+      },
+      {
+        "action": "click",
+        "scope": null,
+        "text": "Factors"
+      },
+      {
+        "action": "navigate",
+        "scope": null,
+        "text": null
+      },
+      {
+        "action": "click",
+        "scope": null,
+        "text": "Summary"
+      },
+      {
+        "action": "navigate",
+        "scope": null,
+        "text": null
+      }
+    ],
+    "validate": {
+      "ok": true,
+      "errors": 0
+    },
+    "error": null
+  },
+  "console_errors": 0
+}

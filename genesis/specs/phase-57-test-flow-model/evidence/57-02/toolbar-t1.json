@@ -1,0 +1,282 @@
+{
+  "label": "t1",
+  "errors": [],
+  "recorder_mode": "cdp",
+  "flow_steps": [
+    {
+      "step": 0,
+      "name": "open evaluations",
+      "error": null,
+      "mark": "button"
+    },
+    {
+      "step": 1,
+      "name": "open record 1",
+      "error": null,
+      "mark": "shortcut"
+    },
+    {
+      "step": 2,
+      "name": "open factors view",
+      "error": null,
+      "mark": null
+    },
+    {
+      "step": 3,
+      "name": "open summary view",
+      "error": null,
+      "mark": null
+    },
+    {
+      "step": 4,
+      "name": "open update details",
+      "error": null,
+      "mark": "enter"
+    },
+    {
+      "step": 5,
+      "name": "cancel dialog",
+      "error": null,
+      "mark": null
+    },
+    {
+      "step": 6,
+      "name": "back to my workspace",
+      "error": null,
+      "mark": null
+    }
+  ],
+  "trace": {
+    "total_actions": 13,
+    "schema_errors": [],
+    "actions": [
+      {
+        "action": "click",
+        "type": "link",
+        "text": "Evaluations",
+        "scope": null
+      },
+      {
+        "action": "navigate",
+        "type": null,
+        "text": null,
+        "scope": null
+      },
+      {
+        "action": "click",
+        "type": "link",
+        "text": "h:6504b4b5b39e/39",
+        "scope": null
+      },
+      {
+        "action": "navigate",
+        "type": null,
+        "text": null,
+        "scope": null
+      },
+      {
+        "action": "click",
+        "type": "link",
+        "text": "Factors",
+        "scope": null
+      },
+      {
+        "action": "navigate",
+        "type": null,
+        "text": null,
+        "scope": null
+      },
+      {
+        "action": "click",
+        "type": "link",
+        "text": "Summary",
+        "scope": null
+      },
+      {
+        "action": "navigate",
+        "type": null,
+        "text": null,
+        "scope": null
+      },
+      {
+        "action": "click",
+        "type": "link",
+        "text": "Update Details",
+        "scope": null
+      },
+      {
+        "action": "click",
+        "type": "button",
+        "text": "h:617c18a7df73/35",
+        "scope": {
+          "type": "dialog",
+          "label": "Update Details"
+        }
+      },
+      {
+        "action": "submit",
+        "type": "element",
+        "text": "h:f59489e6b6c2/103",
+        "scope": {
+          "type": "dialog",
+          "label": "Update Details"
+        }
+      },
+      {
+        "action": "click",
+        "type": "link",
+        "text": "My Workspace",
+        "scope": null
+      },
+      {
+        "action": "navigate",
+        "type": null,
+        "text": null,
+        "scope": null
+      }
+    ],
+    "toolbar_words_in_trace": {},
+    "key_presses": 0
+  },
+  "marks": [
+    {
+      "name": "Evaluations list",
+      "source": "button",
+      "fingerprint": {
+        "place": "/suite/sites/source-selection/page/evaluations",
+        "overlay": null,
+        "landmarks": []
+      },
+      "same_with_and_without_toolbar": true,
+      "toolbar_hosts_read": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "mark 2",
+      "source": "shortcut",
+      "fingerprint": {
+        "place": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "landmarks": [
+          [
+            "viewstubs",
+            "_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_bo-GTw|_j9bz9g|_n_87YA|_wHo-OA|summary"
+          ]
+        ]
+      },
+      "same_with_and_without_toolbar": true,
+      "toolbar_hosts_read": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "Update Details open",
+      "source": "enter",
+      "fingerprint": {
+        "place": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": "Update Details",
+        "landmarks": []
+      },
+      "same_with_and_without_toolbar": true,
+      "toolbar_hosts_read": [
+        1,
+        0
+      ]
+    }
+  ],
+  "compare": {
+    "without-toolbar": {
+      "steps": [
+        [
+          0,
+          "[[\"/suite/sites/source-selection/page/evaluations\", null], []]"
+        ],
+        [
+          1,
+          "[[\"/suite/sites/source-selection/record/<id>/view/summary\", null], [[\"viewstubs\", \"_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_bo-GTw|_j9bz9g|_n_87YA|_wHo-OA|summary\"]]]"
+        ],
+        [
+          2,
+          "[[\"/suite/sites/source-selection/record/<id>/view/_n_87YA\", null], [[\"viewstubs\", \"_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_bo-GTw|_j9bz9g|_n_87YA|_wHo-OA|summary\"]]]"
+        ],
+        [
+          3,
+          "[[\"/suite/sites/source-selection/record/<id>/view/summary\", null], [[\"viewstubs\", \"_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_bo-GTw|_j9bz9g|_n_87YA|_wHo-OA|summary\"]]]"
+        ],
+        [
+          4,
+          "[[\"/suite/sites/source-selection/record/<id>/view/summary\", \"Update Details\"], []]"
+        ],
+        [
+          5,
+          "[[\"/suite/sites/source-selection/record/<id>/view/summary\", null], [[\"viewstubs\", \"_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_bo-GTw|_j9bz9g|_n_87YA|_wHo-OA|summary\"]]]"
+        ],
+        [
+          6,
+          "[[\"/suite/sites/source-selection/page/my-activities\", null], []]"
+        ]
+      ],
+      "console_errors": 0,
+      "console_error_kinds": [],
+      "console_error_hashes": []
+    },
+    "with-toolbar": {
+      "steps": [
+        [
+          0,
+          "[[\"/suite/sites/source-selection/page/evaluations\", null], []]"
+        ],
+        [
+          1,
+          "[[\"/suite/sites/source-selection/record/<id>/view/summary\", null], [[\"viewstubs\", \"_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_bo-GTw|_j9bz9g|_n_87YA|_wHo-OA|summary\"]]]"
+        ],
+        [
+          2,
+          "[[\"/suite/sites/source-selection/record/<id>/view/_n_87YA\", null], [[\"viewstubs\", \"_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_bo-GTw|_j9bz9g|_n_87YA|_wHo-OA|summary\"]]]"
+        ],
+        [
+          3,
+          "[[\"/suite/sites/source-selection/record/<id>/view/summary\", null], [[\"viewstubs\", \"_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_bo-GTw|_j9bz9g|_n_87YA|_wHo-OA|summary\"]]]"
+        ],
+        [
+          4,
+          "[[\"/suite/sites/source-selection/record/<id>/view/summary\", \"Update Details\"], []]"
+        ],
+        [
+          5,
+          "[[\"/suite/sites/source-selection/record/<id>/view/summary\", null], [[\"viewstubs\", \"_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_bo-GTw|_j9bz9g|_n_87YA|_wHo-OA|summary\"]]]"
+        ],
+        [
+          6,
+          "[[\"/suite/sites/source-selection/page/my-activities\", null], []]"
+        ]
+      ],
+      "console_errors": 0,
+      "console_error_kinds": [],
+      "console_error_hashes": []
+    }
+  },
+  "same_fingerprints_with_and_without": true,
+  "replay": {
+    "status": "passed",
+    "stats": {
+      "startTime": "2026-12-02T15:35:01.021Z",
+      "duration": 22767.68,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "error_hashes": [],
+    "generate": [
+      "TEST_FILE: p57-toolbar-flow.spec.ts",
+      "STEPS: 7  TODOS: 0  WARNINGS: 0"
+    ],
+    "spec_mentions_toolbar": {}
+  },
+  "console_errors_while_recording": 0,
+  "console_error_hashes_while_recording": []
+}

@@ -1,0 +1,1614 @@
+{
+  "sessions": [
+    "a",
+    "a2",
+    "b",
+    "c"
+  ],
+  "reads": 332,
+  "errors": [
+    {
+      "session": "c",
+      "screen": "task-setup-approach",
+      "route": "my-tasks-grid",
+      "record": 1,
+      "attempt": 1,
+      "error": "locator.waitFor: Timeout 30000ms exceeded."
+    },
+    {
+      "session": "c",
+      "screen": "task-setup-approach",
+      "route": "my-tasks-grid",
+      "record": 2,
+      "attempt": 1,
+      "error": "locator.waitFor: Timeout 30000ms exceeded."
+    },
+    {
+      "session": "c",
+      "screen": "task-setup-approach",
+      "route": "my-tasks-grid",
+      "record": 3,
+      "attempt": 1,
+      "error": "locator.waitFor: Timeout 30000ms exceeded."
+    },
+    {
+      "session": "c",
+      "screen": "eval-summary",
+      "route": "workspace-card",
+      "record": "card1",
+      "attempt": 1,
+      "error": "locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "session": "c",
+      "screen": "eval-view-factors",
+      "route": "workspace-card+view-link",
+      "record": "card1",
+      "attempt": 1,
+      "error": "locator.click: Timeout 30000ms exceeded."
+    }
+  ],
+  "p1_records": {
+    "dlg-continue-setup": {
+      "kb_record_type": [
+        "AS_GSS_Evaluation_RECORD"
+      ],
+      "kb_resolved_reads": 12,
+      "records": [
+        "1",
+        "2",
+        "3"
+      ],
+      "reads": 12,
+      "distinct_required": 1,
+      "required": [
+        [
+          "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+          "Continue Setup"
+        ]
+      ],
+      "distinct_proposed_landmarks": 1,
+      "varying_candidate_texts": [
+        "h:4c8b42a20cfa/44",
+        "h:d4f388a732b7/18"
+      ]
+    },
+    "dlg-update-details": {
+      "kb_record_type": [
+        "AS_GSS_Evaluation_RECORD"
+      ],
+      "kb_resolved_reads": 32,
+      "records": [
+        "1",
+        "2",
+        "3"
+      ],
+      "reads": 32,
+      "distinct_required": 2,
+      "required": [
+        [
+          "/suite/sites/source-selection/record/<id>/view/summary",
+          null
+        ],
+        [
+          "/suite/sites/source-selection/record/<id>/view/summary",
+          "Update Details"
+        ]
+      ],
+      "distinct_proposed_landmarks": 2,
+      "varying_candidate_texts": [
+        "h:0046857df62c/7",
+        "h:12524b09dbd1/7",
+        "h:212c3aa81ba8/11",
+        "h:39c1d53f0957/14",
+        "h:5c9ba9a684b2/39",
+        "h:6517874f7d02/11",
+        "h:6f31c9235037/7",
+        "h:a899cde51341/9",
+        "h:c7021c4d09a1/7",
+        "h:d90c174ff32a/16",
+        "h:e1bd98feb349/11",
+        "h:ee7d91331903/12"
+      ]
+    },
+    "dlg-update-name": {
+      "kb_record_type": [
+        "AS_GSS_Evaluation_RECORD"
+      ],
+      "kb_resolved_reads": 12,
+      "records": [
+        "1",
+        "2",
+        "3"
+      ],
+      "reads": 12,
+      "distinct_required": 1,
+      "required": [
+        [
+          "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+          "Update Name"
+        ]
+      ],
+      "distinct_proposed_landmarks": 1,
+      "varying_candidate_texts": []
+    },
+    "eval-summary": {
+      "kb_record_type": [
+        "AS_GSS_Evaluation_RECORD"
+      ],
+      "kb_resolved_reads": 47,
+      "records": [
+        "1",
+        "2",
+        "3",
+        "card1"
+      ],
+      "reads": 47,
+      "distinct_required": 1,
+      "required": [
+        [
+          "/suite/sites/source-selection/record/<id>/view/summary",
+          null
+        ]
+      ],
+      "distinct_proposed_landmarks": 1,
+      "varying_candidate_texts": [
+        "h:212c3aa81ba8/11",
+        "h:270ccb91a234/37",
+        "h:345fc71f8145/10",
+        "h:5c9ba9a684b2/39",
+        "h:723f2059598a/8",
+        "h:87c8c7d810ea/47",
+        "h:b5335021b107/6",
+        "h:c167598c3d3b/12",
+        "h:dd19ae8fdaa7/19",
+        "h:de3d94ccd892/39"
+      ]
+    },
+    "eval-view-factors": {
+      "kb_record_type": [
+        "AS_GSS_Evaluation_RECORD"
+      ],
+      "kb_resolved_reads": 35,
+      "records": [
+        "1",
+        "2",
+        "3",
+        "card1"
+      ],
+      "reads": 35,
+      "distinct_required": 1,
+      "required": [
+        [
+          "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+          null
+        ]
+      ],
+      "distinct_proposed_landmarks": 1,
+      "varying_candidate_texts": [
+        "h:212c3aa81ba8/11",
+        "h:270ccb91a234/37",
+        "h:5c9ba9a684b2/39",
+        "h:c167598c3d3b/12",
+        "h:dd19ae8fdaa7/19",
+        "h:de3d94ccd892/39"
+      ]
+    },
+    "eval-view-record-actions": {
+      "kb_record_type": [
+        "AS_GSS_Evaluation_RECORD"
+      ],
+      "kb_resolved_reads": 12,
+      "records": [
+        "1",
+        "2",
+        "3"
+      ],
+      "reads": 12,
+      "distinct_required": 1,
+      "required": [
+        [
+          "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+          null
+        ]
+      ],
+      "distinct_proposed_landmarks": 1,
+      "varying_candidate_texts": [
+        "h:270ccb91a234/37",
+        "h:5c9ba9a684b2/39",
+        "h:de3d94ccd892/39"
+      ]
+    },
+    "task-setup-approach": {
+      "kb_record_type": [],
+      "kb_resolved_reads": 0,
+      "records": [
+        "1",
+        "2",
+        "3"
+      ],
+      "reads": 29,
+      "distinct_required": 1,
+      "required": [
+        [
+          "/suite/sites/source-selection/start-process/<id>?parameters",
+          null
+        ]
+      ],
+      "distinct_proposed_landmarks": 1,
+      "varying_candidate_texts": []
+    },
+    "vendor-summary": {
+      "kb_record_type": [],
+      "kb_resolved_reads": 0,
+      "records": [
+        "1",
+        "2",
+        "3"
+      ],
+      "reads": 32,
+      "distinct_required": 1,
+      "required": [
+        [
+          "/suite/sites/source-selection/record/<id>/view/summary",
+          null
+        ]
+      ],
+      "distinct_proposed_landmarks": 1,
+      "varying_candidate_texts": [
+        "h:34023f0317b5/22",
+        "h:fdce16829142/22"
+      ]
+    }
+  },
+  "p2_sessions_routes": {
+    "create-validation-error": {
+      "routes": [
+        "from-my-workspace"
+      ],
+      "sessions": [
+        "a",
+        "a2",
+        "b",
+        "c"
+      ],
+      "distinct_required_plus_landmarks": 1,
+      "per_record_identical": {
+        "None": true
+      },
+      "distinct_required_only": 1,
+      "distinct_place_full": [
+        "/suite/sites/source-selection/page/my-activities/start-process/<id>?parameters"
+      ],
+      "distinct_place_core": [
+        "/suite/sites/source-selection/start-process/<id>?parameters"
+      ],
+      "values": [
+        [
+          [
+            "/suite/sites/source-selection/start-process/<id>?parameters",
+            null
+          ],
+          [
+            [
+              "heading",
+              "Create Evaluation"
+            ]
+          ]
+        ]
+      ]
+    },
+    "dlg-continue-setup": {
+      "routes": [
+        "factors-button"
+      ],
+      "sessions": [
+        "a",
+        "a2",
+        "b",
+        "c"
+      ],
+      "distinct_required_plus_landmarks": 1,
+      "per_record_identical": {
+        "1": true,
+        "2": true,
+        "3": true
+      },
+      "distinct_required_only": 1,
+      "distinct_place_full": [
+        "/suite/sites/source-selection/page/evaluations/record/<id>/view/_n_87YA"
+      ],
+      "distinct_place_core": [
+        "/suite/sites/source-selection/record/<id>/view/_n_87YA"
+      ],
+      "values": [
+        [
+          [
+            "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+            "Continue Setup"
+          ],
+          []
+        ]
+      ]
+    },
+    "dlg-update-details": {
+      "routes": [
+        "summary-link"
+      ],
+      "sessions": [
+        "a",
+        "a2",
+        "b",
+        "c"
+      ],
+      "distinct_required_plus_landmarks": 2,
+      "per_record_identical": {
+        "1": false,
+        "2": true,
+        "3": true
+      },
+      "distinct_required_only": 2,
+      "distinct_place_full": [
+        "/suite/sites/source-selection/page/evaluations/record/<id>/view/summary"
+      ],
+      "distinct_place_core": [
+        "/suite/sites/source-selection/record/<id>/view/summary"
+      ],
+      "values": [
+        [
+          [
+            "/suite/sites/source-selection/record/<id>/view/summary",
+            "Update Details"
+          ],
+          []
+        ],
+        [
+          [
+            "/suite/sites/source-selection/record/<id>/view/summary",
+            null
+          ],
+          [
+            [
+              "viewstubs",
+              "_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_bo-GTw|_j9bz9g|_n_87YA|_wHo-OA|summary"
+            ]
+          ]
+        ]
+      ]
+    },
+    "dlg-update-name": {
+      "routes": [
+        "record-actions-button"
+      ],
+      "sessions": [
+        "a",
+        "a2",
+        "b",
+        "c"
+      ],
+      "distinct_required_plus_landmarks": 1,
+      "per_record_identical": {
+        "1": true,
+        "2": true,
+        "3": true
+      },
+      "distinct_required_only": 1,
+      "distinct_place_full": [
+        "/suite/sites/source-selection/page/evaluations/record/<id>/view/_0C_hug"
+      ],
+      "distinct_place_core": [
+        "/suite/sites/source-selection/record/<id>/view/_0C_hug"
+      ],
+      "values": [
+        [
+          [
+            "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+            "Update Name"
+          ],
+          []
+        ]
+      ]
+    },
+    "eval-summary": {
+      "routes": [
+        "grid",
+        "url",
+        "workspace-card"
+      ],
+      "sessions": [
+        "a",
+        "a2",
+        "b",
+        "c"
+      ],
+      "distinct_required_plus_landmarks": 1,
+      "per_record_identical": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "card1": true
+      },
+      "distinct_required_only": 1,
+      "distinct_place_full": [
+        "/suite/sites/source-selection/page/evaluations/record/<id>/view/summary",
+        "/suite/sites/source-selection/page/my-activities/record/<id>/view/summary"
+      ],
+      "distinct_place_core": [
+        "/suite/sites/source-selection/record/<id>/view/summary"
+      ],
+      "values": [
+        [
+          [
+            "/suite/sites/source-selection/record/<id>/view/summary",
+            null
+          ],
+          [
+            [
+              "viewstubs",
+              "_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_bo-GTw|_j9bz9g|_n_87YA|_wHo-OA|summary"
+            ]
+          ]
+        ]
+      ]
+    },
+    "eval-view-factors": {
+      "routes": [
+        "view-link",
+        "workspace-card+view-link"
+      ],
+      "sessions": [
+        "a",
+        "a2",
+        "b",
+        "c"
+      ],
+      "distinct_required_plus_landmarks": 1,
+      "per_record_identical": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "card1": true
+      },
+      "distinct_required_only": 1,
+      "distinct_place_full": [
+        "/suite/sites/source-selection/page/evaluations/record/<id>/view/_n_87YA",
+        "/suite/sites/source-selection/page/my-activities/record/<id>/view/_n_87YA"
+      ],
+      "distinct_place_core": [
+        "/suite/sites/source-selection/record/<id>/view/_n_87YA"
+      ],
+      "values": [
+        [
+          [
+            "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+            null
+          ],
+          [
+            [
+              "viewstubs",
+              "_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_bo-GTw|_j9bz9g|_n_87YA|_wHo-OA|summary"
+            ]
+          ]
+        ]
+      ]
+    },
+    "eval-view-record-actions": {
+      "routes": [
+        "view-link"
+      ],
+      "sessions": [
+        "a",
+        "a2",
+        "b",
+        "c"
+      ],
+      "distinct_required_plus_landmarks": 1,
+      "per_record_identical": {
+        "1": true,
+        "2": true,
+        "3": true
+      },
+      "distinct_required_only": 1,
+      "distinct_place_full": [
+        "/suite/sites/source-selection/page/evaluations/record/<id>/view/_0C_hug"
+      ],
+      "distinct_place_core": [
+        "/suite/sites/source-selection/record/<id>/view/_0C_hug"
+      ],
+      "values": [
+        [
+          [
+            "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+            null
+          ],
+          [
+            [
+              "viewstubs",
+              "_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_bo-GTw|_j9bz9g|_n_87YA|_wHo-OA|summary"
+            ]
+          ]
+        ]
+      ]
+    },
+    "evaluations-page": {
+      "routes": [
+        "nav-link",
+        "url"
+      ],
+      "sessions": [
+        "a",
+        "a2",
+        "b",
+        "c"
+      ],
+      "distinct_required_plus_landmarks": 1,
+      "per_record_identical": {
+        "None": true
+      },
+      "distinct_required_only": 1,
+      "distinct_place_full": [
+        "/suite/sites/source-selection/page/evaluations"
+      ],
+      "distinct_place_core": [
+        "/suite/sites/source-selection/page/evaluations"
+      ],
+      "values": [
+        [
+          [
+            "/suite/sites/source-selection/page/evaluations",
+            null
+          ],
+          []
+        ]
+      ]
+    },
+    "site-default": {
+      "routes": [
+        "nav-link",
+        "url-bare"
+      ],
+      "sessions": [
+        "a",
+        "a2",
+        "b",
+        "c"
+      ],
+      "distinct_required_plus_landmarks": 1,
+      "per_record_identical": {
+        "None": true
+      },
+      "distinct_required_only": 1,
+      "distinct_place_full": [
+        "/suite/sites/source-selection",
+        "/suite/sites/source-selection/page/my-activities"
+      ],
+      "distinct_place_core": [
+        "/suite/sites/source-selection",
+        "/suite/sites/source-selection/page/my-activities"
+      ],
+      "values": [
+        [
+          [
+            "/suite/sites/source-selection/page/my-activities",
+            null
+          ],
+          []
+        ]
+      ]
+    },
+    "start-create-evaluation": {
+      "routes": [
+        "from-evaluations",
+        "from-my-workspace"
+      ],
+      "sessions": [
+        "a",
+        "a2",
+        "b",
+        "c"
+      ],
+      "distinct_required_plus_landmarks": 1,
+      "per_record_identical": {
+        "None": true
+      },
+      "distinct_required_only": 1,
+      "distinct_place_full": [
+        "/suite/sites/source-selection/page/evaluations/start-process/<id>?parameters",
+        "/suite/sites/source-selection/page/my-activities/start-process/<id>?parameters"
+      ],
+      "distinct_place_core": [
+        "/suite/sites/source-selection/start-process/<id>?parameters"
+      ],
+      "values": [
+        [
+          [
+            "/suite/sites/source-selection/start-process/<id>?parameters",
+            null
+          ],
+          [
+            [
+              "heading",
+              "Create Evaluation"
+            ]
+          ]
+        ]
+      ]
+    },
+    "task-setup-approach": {
+      "routes": [
+        "my-tasks-grid"
+      ],
+      "sessions": [
+        "a",
+        "a2",
+        "b"
+      ],
+      "distinct_required_plus_landmarks": 1,
+      "per_record_identical": {
+        "1": true,
+        "2": true,
+        "3": true
+      },
+      "distinct_required_only": 1,
+      "distinct_place_full": [
+        "/suite/sites/source-selection/page/my-activities/start-process/<id>?parameters"
+      ],
+      "distinct_place_core": [
+        "/suite/sites/source-selection/start-process/<id>?parameters"
+      ],
+      "values": [
+        [
+          [
+            "/suite/sites/source-selection/start-process/<id>?parameters",
+            null
+          ],
+          [
+            [
+              "heading",
+              "Set up Approach"
+            ]
+          ]
+        ]
+      ]
+    },
+    "vendor-summary": {
+      "routes": [
+        "grid"
+      ],
+      "sessions": [
+        "a",
+        "a2",
+        "b",
+        "c"
+      ],
+      "distinct_required_plus_landmarks": 1,
+      "per_record_identical": {
+        "1": true,
+        "2": true,
+        "3": true
+      },
+      "distinct_required_only": 1,
+      "distinct_place_full": [
+        "/suite/sites/source-selection/page/vendors/record/<id>/view/summary"
+      ],
+      "distinct_place_core": [
+        "/suite/sites/source-selection/record/<id>/view/summary"
+      ],
+      "values": [
+        [
+          [
+            "/suite/sites/source-selection/record/<id>/view/summary",
+            null
+          ],
+          [
+            [
+              "viewstubs",
+              "_8K9kwA|_RwtxAQ|_S2fmzg|_oMWkFw|summary"
+            ]
+          ]
+        ]
+      ]
+    },
+    "vendors-page": {
+      "routes": [
+        "nav-link"
+      ],
+      "sessions": [
+        "a",
+        "a2",
+        "b",
+        "c"
+      ],
+      "distinct_required_plus_landmarks": 1,
+      "per_record_identical": {
+        "None": true
+      },
+      "distinct_required_only": 1,
+      "distinct_place_full": [
+        "/suite/sites/source-selection/page/vendors"
+      ],
+      "distinct_place_core": [
+        "/suite/sites/source-selection/page/vendors"
+      ],
+      "values": [
+        [
+          [
+            "/suite/sites/source-selection/page/vendors",
+            null
+          ],
+          []
+        ]
+      ]
+    }
+  },
+  "p3_clashes": [
+    {
+      "screens": [
+        "create-validation-error",
+        "start-create-evaluation"
+      ],
+      "required": [
+        "/suite/sites/source-selection/start-process/<id>?parameters",
+        null
+      ],
+      "landmark_a": [
+        [
+          "heading",
+          "Create Evaluation"
+        ]
+      ],
+      "landmark_b": [
+        [
+          "heading",
+          "Create Evaluation"
+        ]
+      ],
+      "separated": false,
+      "why": [
+        null,
+        null
+      ]
+    },
+    {
+      "screens": [
+        "create-validation-error",
+        "task-setup-approach"
+      ],
+      "required": [
+        "/suite/sites/source-selection/start-process/<id>?parameters",
+        null
+      ],
+      "landmark_a": [
+        [
+          "heading",
+          "Create Evaluation"
+        ]
+      ],
+      "landmark_b": [
+        [
+          "heading",
+          "Set up Approach"
+        ]
+      ],
+      "separated": true,
+      "why": [
+        "landmark heading",
+        "landmark heading"
+      ]
+    },
+    {
+      "screens": [
+        "eval-summary",
+        "vendor-summary"
+      ],
+      "required": [
+        "/suite/sites/source-selection/record/<id>/view/summary",
+        null
+      ],
+      "landmark_a": [
+        [
+          "viewstubs",
+          "h:ca78cc2cc6fb/95"
+        ]
+      ],
+      "landmark_b": [
+        [
+          "viewstubs",
+          "h:50e56bfa1fb3/39"
+        ]
+      ],
+      "separated": true,
+      "why": [
+        "landmark viewstubs",
+        "landmark viewstubs"
+      ]
+    },
+    {
+      "screens": [
+        "start-create-evaluation",
+        "task-setup-approach"
+      ],
+      "required": [
+        "/suite/sites/source-selection/start-process/<id>?parameters",
+        null
+      ],
+      "landmark_a": [
+        [
+          "heading",
+          "Create Evaluation"
+        ]
+      ],
+      "landmark_b": [
+        [
+          "heading",
+          "Set up Approach"
+        ]
+      ],
+      "separated": true,
+      "why": [
+        "landmark heading",
+        "landmark heading"
+      ]
+    }
+  ],
+  "p3_false_matches": [
+    {
+      "stored": "eval-summary",
+      "read": "dlg-update-details",
+      "route": "summary-link",
+      "record": 1,
+      "session": "a"
+    }
+  ],
+  "positive_misses": [
+    {
+      "screen": "dlg-update-details",
+      "route": "summary-link",
+      "record": 1,
+      "session": "a",
+      "why": "overlay"
+    }
+  ],
+  "p4_dialogs": {
+    "dlg-update-details": {
+      "reads": 32,
+      "url_unchanged_all": true,
+      "url_checked": 32,
+      "distinct_labels": [
+        null,
+        "Update Details"
+      ],
+      "label_static": false,
+      "page_titles": [
+        "Update Details - Source Selection",
+        "h:d0f34e20d559/58"
+      ]
+    },
+    "dlg-update-name": {
+      "reads": 12,
+      "url_unchanged_all": true,
+      "url_checked": 12,
+      "distinct_labels": [
+        "Update Name"
+      ],
+      "label_static": true,
+      "page_titles": [
+        "Update Name - Source Selection"
+      ]
+    },
+    "dlg-continue-setup": {
+      "reads": 12,
+      "url_unchanged_all": true,
+      "url_checked": 12,
+      "distinct_labels": [
+        "Continue Setup"
+      ],
+      "label_static": true,
+      "page_titles": [
+        "Evaluation wizard - Source Selection"
+      ]
+    }
+  },
+  "p5_settle": {
+    "a:evaluations-page:nav-link": {
+      "attempts": 10,
+      "errors": 0,
+      "has_stable": false,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 0,
+      "stable_reads_max": null,
+      "stable_errors": 0,
+      "settle_ms_max": 885
+    },
+    "a:eval-summary:grid": {
+      "attempts": 10,
+      "errors": 0,
+      "has_stable": false,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 10,
+      "stable_reads_max": null,
+      "stable_errors": 0,
+      "settle_ms_max": 3224
+    },
+    "a:eval-view-factors:view-link": {
+      "attempts": 10,
+      "errors": 0,
+      "has_stable": false,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 0,
+      "stable_reads_max": null,
+      "stable_errors": 0,
+      "settle_ms_max": 1346
+    },
+    "a:dlg-update-details:summary-link": {
+      "attempts": 10,
+      "errors": 0,
+      "has_stable": false,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 1,
+      "immediate_differing": 10,
+      "stable_reads_max": null,
+      "stable_errors": 0,
+      "settle_ms_max": 781
+    },
+    "a:task-setup-approach:my-tasks-grid": {
+      "attempts": 10,
+      "errors": 0,
+      "has_stable": false,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 10,
+      "stable_reads_max": null,
+      "stable_errors": 0,
+      "settle_ms_max": 831
+    },
+    "a:vendor-summary:grid": {
+      "attempts": 10,
+      "errors": 0,
+      "has_stable": false,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 10,
+      "stable_reads_max": null,
+      "stable_errors": 0,
+      "settle_ms_max": 1684
+    },
+    "a:start-create-evaluation:from-my-workspace": {
+      "attempts": 10,
+      "errors": 0,
+      "has_stable": false,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 10,
+      "stable_reads_max": null,
+      "stable_errors": 0,
+      "settle_ms_max": 563
+    },
+    "a:start-create-evaluation:from-evaluations": {
+      "attempts": 10,
+      "errors": 0,
+      "has_stable": false,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 10,
+      "stable_reads_max": null,
+      "stable_errors": 0,
+      "settle_ms_max": 550
+    },
+    "a:create-validation-error:from-my-workspace": {
+      "attempts": 10,
+      "errors": 0,
+      "has_stable": false,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 0,
+      "stable_reads_max": null,
+      "stable_errors": 0,
+      "settle_ms_max": 449
+    },
+    "a2:evaluations-page:nav-link": {
+      "attempts": 10,
+      "errors": 0,
+      "has_stable": true,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 0,
+      "stable_reads_max": 2,
+      "stable_errors": 0,
+      "settle_ms_max": 638
+    },
+    "a2:eval-summary:grid": {
+      "attempts": 10,
+      "errors": 0,
+      "has_stable": true,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 10,
+      "stable_reads_max": 2,
+      "stable_errors": 0,
+      "settle_ms_max": 640
+    },
+    "a2:eval-view-factors:view-link": {
+      "attempts": 10,
+      "errors": 0,
+      "has_stable": true,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 0,
+      "stable_reads_max": 2,
+      "stable_errors": 0,
+      "settle_ms_max": 626
+    },
+    "a2:dlg-update-details:summary-link": {
+      "attempts": 10,
+      "errors": 0,
+      "has_stable": true,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 10,
+      "stable_reads_max": 2,
+      "stable_errors": 0,
+      "settle_ms_max": 627
+    },
+    "a2:task-setup-approach:my-tasks-grid": {
+      "attempts": 10,
+      "errors": 0,
+      "has_stable": true,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 10,
+      "stable_reads_max": 2,
+      "stable_errors": 0,
+      "settle_ms_max": 628
+    },
+    "a2:vendor-summary:grid": {
+      "attempts": 10,
+      "errors": 0,
+      "has_stable": true,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 10,
+      "stable_reads_max": 2,
+      "stable_errors": 0,
+      "settle_ms_max": 627
+    },
+    "a2:start-create-evaluation:from-my-workspace": {
+      "attempts": 10,
+      "errors": 0,
+      "has_stable": true,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 10,
+      "stable_reads_max": 2,
+      "stable_errors": 0,
+      "settle_ms_max": 633
+    },
+    "a2:start-create-evaluation:from-evaluations": {
+      "attempts": 10,
+      "errors": 0,
+      "has_stable": true,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 10,
+      "stable_reads_max": 2,
+      "stable_errors": 0,
+      "settle_ms_max": 632
+    },
+    "a2:create-validation-error:from-my-workspace": {
+      "attempts": 10,
+      "errors": 0,
+      "has_stable": true,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 0,
+      "stable_reads_max": 2,
+      "stable_errors": 0,
+      "settle_ms_max": 641
+    },
+    "b:evaluations-page:nav-link": {
+      "attempts": 3,
+      "errors": 0,
+      "has_stable": false,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 0,
+      "stable_reads_max": null,
+      "stable_errors": 0,
+      "settle_ms_max": 646
+    },
+    "b:eval-summary:grid": {
+      "attempts": 3,
+      "errors": 0,
+      "has_stable": false,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 3,
+      "stable_reads_max": null,
+      "stable_errors": 0,
+      "settle_ms_max": 2743
+    },
+    "b:eval-view-factors:view-link": {
+      "attempts": 3,
+      "errors": 0,
+      "has_stable": false,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 0,
+      "stable_reads_max": null,
+      "stable_errors": 0,
+      "settle_ms_max": 988
+    },
+    "b:dlg-update-details:summary-link": {
+      "attempts": 3,
+      "errors": 0,
+      "has_stable": false,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 3,
+      "stable_reads_max": null,
+      "stable_errors": 0,
+      "settle_ms_max": 622
+    },
+    "b:task-setup-approach:my-tasks-grid": {
+      "attempts": 3,
+      "errors": 0,
+      "has_stable": false,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 3,
+      "stable_reads_max": null,
+      "stable_errors": 0,
+      "settle_ms_max": 807
+    },
+    "b:vendor-summary:grid": {
+      "attempts": 3,
+      "errors": 0,
+      "has_stable": false,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 3,
+      "stable_reads_max": null,
+      "stable_errors": 0,
+      "settle_ms_max": 1610
+    },
+    "b:start-create-evaluation:from-my-workspace": {
+      "attempts": 3,
+      "errors": 0,
+      "has_stable": false,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 3,
+      "stable_reads_max": null,
+      "stable_errors": 0,
+      "settle_ms_max": 760
+    },
+    "b:start-create-evaluation:from-evaluations": {
+      "attempts": 3,
+      "errors": 0,
+      "has_stable": false,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 3,
+      "stable_reads_max": null,
+      "stable_errors": 0,
+      "settle_ms_max": 522
+    },
+    "b:create-validation-error:from-my-workspace": {
+      "attempts": 3,
+      "errors": 0,
+      "has_stable": false,
+      "stable_differing": 0,
+      "plain_waitForAppian_differing": 0,
+      "immediate_differing": 0,
+      "stable_reads_max": null,
+      "stable_errors": 0,
+      "settle_ms_max": 469
+    }
+  },
+  "p8_live": [
+    {
+      "stored": "eval-summary",
+      "read": "vendor-summary",
+      "control": "wrong-screen",
+      "landmarks": 1,
+      "here": false,
+      "why": "landmark viewtabs",
+      "session": "a"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "eval-summary",
+      "control": "positive",
+      "record": 2,
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "a"
+    },
+    {
+      "stored": "dlg-update-details",
+      "read": "dlg-update-name",
+      "control": "wrong-screen",
+      "landmarks": 0,
+      "here": false,
+      "why": "place",
+      "session": "a"
+    },
+    {
+      "stored": "dlg-update-details",
+      "read": "dlg-update-details",
+      "control": "positive",
+      "record": 2,
+      "landmarks": 0,
+      "here": true,
+      "why": null,
+      "session": "a"
+    },
+    {
+      "stored": "start-create-evaluation",
+      "read": "task-setup-approach",
+      "control": "wrong-screen",
+      "landmarks": 1,
+      "here": false,
+      "why": "landmark heading",
+      "session": "a"
+    },
+    {
+      "stored": "start-create-evaluation",
+      "read": "start-create-evaluation",
+      "control": "positive",
+      "record": null,
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "a"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "eval-view-factors",
+      "control": "wrong-screen",
+      "landmarks": 1,
+      "here": false,
+      "why": "place",
+      "session": "a"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "eval-summary",
+      "control": "positive",
+      "record": 2,
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "a"
+    },
+    {
+      "stored": "start-create-evaluation",
+      "read": "create-validation-error",
+      "control": "same-screen-other-state",
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "a"
+    },
+    {
+      "stored": "start-create-evaluation",
+      "read": "start-create-evaluation",
+      "control": "positive",
+      "record": null,
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "a"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "after-logout",
+      "control": "logout",
+      "loginForm": true,
+      "place": "/suite/sites/source-selection/record/<id>/view/summary",
+      "here": false,
+      "why": "login page",
+      "session": "a"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "vendor-summary",
+      "control": "wrong-screen",
+      "landmarks": 1,
+      "here": false,
+      "why": "landmark viewtabs",
+      "session": "a2"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "eval-summary",
+      "control": "positive",
+      "record": 2,
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "a2"
+    },
+    {
+      "stored": "dlg-update-details",
+      "read": "dlg-update-name",
+      "control": "wrong-screen",
+      "landmarks": 0,
+      "here": false,
+      "why": "place",
+      "session": "a2"
+    },
+    {
+      "stored": "dlg-update-details",
+      "read": "dlg-update-details",
+      "control": "positive",
+      "record": 2,
+      "landmarks": 0,
+      "here": true,
+      "why": null,
+      "session": "a2"
+    },
+    {
+      "stored": "start-create-evaluation",
+      "read": "task-setup-approach",
+      "control": "wrong-screen",
+      "landmarks": 1,
+      "here": false,
+      "why": "landmark heading",
+      "session": "a2"
+    },
+    {
+      "stored": "start-create-evaluation",
+      "read": "start-create-evaluation",
+      "control": "positive",
+      "record": null,
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "a2"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "eval-view-factors",
+      "control": "wrong-screen",
+      "landmarks": 1,
+      "here": false,
+      "why": "place",
+      "session": "a2"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "eval-summary",
+      "control": "positive",
+      "record": 2,
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "a2"
+    },
+    {
+      "stored": "start-create-evaluation",
+      "read": "create-validation-error",
+      "control": "same-screen-other-state",
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "a2"
+    },
+    {
+      "stored": "start-create-evaluation",
+      "read": "start-create-evaluation",
+      "control": "positive",
+      "record": null,
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "a2"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "after-logout",
+      "control": "logout",
+      "loginForm": true,
+      "place": "/suite/sites/source-selection/record/<id>/view/summary",
+      "here": false,
+      "why": "login page",
+      "session": "a2"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "vendor-summary",
+      "control": "wrong-screen",
+      "landmarks": 1,
+      "here": false,
+      "why": "landmark viewtabs",
+      "session": "b"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "eval-summary",
+      "control": "positive",
+      "record": 2,
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "b"
+    },
+    {
+      "stored": "dlg-update-details",
+      "read": "dlg-update-name",
+      "control": "wrong-screen",
+      "landmarks": 0,
+      "here": false,
+      "why": "place",
+      "session": "b"
+    },
+    {
+      "stored": "dlg-update-details",
+      "read": "dlg-update-details",
+      "control": "positive",
+      "record": 2,
+      "landmarks": 0,
+      "here": true,
+      "why": null,
+      "session": "b"
+    },
+    {
+      "stored": "start-create-evaluation",
+      "read": "task-setup-approach",
+      "control": "wrong-screen",
+      "landmarks": 1,
+      "here": false,
+      "why": "landmark heading",
+      "session": "b"
+    },
+    {
+      "stored": "start-create-evaluation",
+      "read": "start-create-evaluation",
+      "control": "positive",
+      "record": null,
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "b"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "eval-view-factors",
+      "control": "wrong-screen",
+      "landmarks": 1,
+      "here": false,
+      "why": "place",
+      "session": "b"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "eval-summary",
+      "control": "positive",
+      "record": 2,
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "b"
+    },
+    {
+      "stored": "start-create-evaluation",
+      "read": "create-validation-error",
+      "control": "same-screen-other-state",
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "b"
+    },
+    {
+      "stored": "start-create-evaluation",
+      "read": "start-create-evaluation",
+      "control": "positive",
+      "record": null,
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "b"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "after-logout",
+      "control": "logout",
+      "loginForm": true,
+      "place": "/suite/sites/source-selection/record/<id>/view/summary",
+      "here": false,
+      "why": "login page",
+      "session": "b"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "vendor-summary",
+      "control": "wrong-screen",
+      "landmarks": 1,
+      "here": false,
+      "why": "landmark viewtabs",
+      "session": "c"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "eval-summary",
+      "control": "positive",
+      "record": 2,
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "c"
+    },
+    {
+      "stored": "dlg-update-details",
+      "read": "dlg-update-name",
+      "control": "wrong-screen",
+      "landmarks": 0,
+      "here": false,
+      "why": "place",
+      "session": "c"
+    },
+    {
+      "stored": "dlg-update-details",
+      "read": "dlg-update-details",
+      "control": "positive",
+      "record": 2,
+      "landmarks": 0,
+      "here": true,
+      "why": null,
+      "session": "c"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "eval-view-factors",
+      "control": "wrong-screen",
+      "landmarks": 1,
+      "here": false,
+      "why": "place",
+      "session": "c"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "eval-summary",
+      "control": "positive",
+      "record": 2,
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "c"
+    },
+    {
+      "stored": "start-create-evaluation",
+      "read": "create-validation-error",
+      "control": "same-screen-other-state",
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "c"
+    },
+    {
+      "stored": "start-create-evaluation",
+      "read": "start-create-evaluation",
+      "control": "positive",
+      "record": null,
+      "landmarks": 1,
+      "here": true,
+      "why": null,
+      "session": "c"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "after-logout",
+      "control": "logout",
+      "loginForm": true,
+      "place": "/suite/sites/source-selection/record/<id>/view/summary",
+      "here": false,
+      "why": "login page",
+      "session": "c"
+    }
+  ]
+}

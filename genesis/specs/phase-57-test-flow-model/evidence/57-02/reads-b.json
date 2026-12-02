@@ -1,0 +1,3388 @@
+{
+  "label": "b",
+  "started": "2026-12-02T15:04:21.414Z",
+  "finished": "2026-12-02T15:09:10.988Z",
+  "errors": [],
+  "console_errors": 1,
+  "reads": [
+    {
+      "screen": "site-default",
+      "route": "url-bare",
+      "record": null,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection",
+        "place_core": "/suite/sites/source-selection",
+        "place_resolved": "/suite/sites/source-selection/page/my-activities",
+        "ids": [],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [
+          "Active Evaluations",
+          "Tasks"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "My Workspace",
+            "value": "page",
+            "page_stub": "my-activities"
+          }
+        ],
+        "headings": [
+          "Active Evaluations",
+          "h:24a65da8fb80/8",
+          "h:9052d4bae353/8",
+          "h:67c03abcc1df/8",
+          "Tasks"
+        ],
+        "title": "h:78863dd103e7/31",
+        "login_form": false,
+        "landmarks_proposed": [],
+        "settle_ms": 170,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/page/my-activities",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "site-default",
+      "route": "nav-link",
+      "record": null,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/my-activities",
+        "place_core": "/suite/sites/source-selection/page/my-activities",
+        "place_resolved": "/suite/sites/source-selection/page/my-activities",
+        "ids": [],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [
+          "Active Evaluations",
+          "Tasks"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "My Workspace",
+            "value": "page",
+            "page_stub": "my-activities"
+          }
+        ],
+        "headings": [
+          "Active Evaluations",
+          "h:24a65da8fb80/8",
+          "h:9052d4bae353/8",
+          "h:67c03abcc1df/8",
+          "Tasks"
+        ],
+        "title": "h:78863dd103e7/31",
+        "login_form": false,
+        "landmarks_proposed": [],
+        "settle_ms": 1632,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/page/my-activities",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "evaluations-page",
+      "route": "nav-link",
+      "record": null,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations",
+        "place_core": "/suite/sites/source-selection/page/evaluations",
+        "place_resolved": "/suite/sites/source-selection/page/evaluations",
+        "ids": [],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "Evaluations",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [],
+        "title": "h:0a983773b620/30",
+        "login_form": false,
+        "landmarks_proposed": [],
+        "settle_ms": 638,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/page/evaluations",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "evaluations-page",
+      "route": "nav-link",
+      "record": null,
+      "attempt": 2,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations",
+        "place_core": "/suite/sites/source-selection/page/evaluations",
+        "place_resolved": "/suite/sites/source-selection/page/evaluations",
+        "ids": [],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "Evaluations",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [],
+        "title": "h:0a983773b620/30",
+        "login_form": false,
+        "landmarks_proposed": [],
+        "settle_ms": 643,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/page/evaluations",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "evaluations-page",
+      "route": "nav-link",
+      "record": null,
+      "attempt": 3,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations",
+        "place_core": "/suite/sites/source-selection/page/evaluations",
+        "place_resolved": "/suite/sites/source-selection/page/evaluations",
+        "ids": [],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "Evaluations",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [],
+        "title": "h:0a983773b620/30",
+        "login_form": false,
+        "landmarks_proposed": [],
+        "settle_ms": 646,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/page/evaluations",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "evaluations-page",
+      "route": "url",
+      "record": null,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations",
+        "place_core": "/suite/sites/source-selection/page/evaluations",
+        "place_resolved": "/suite/sites/source-selection/page/evaluations",
+        "ids": [],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "Evaluations",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [],
+        "title": "h:0a983773b620/30",
+        "login_form": false,
+        "landmarks_proposed": [],
+        "settle_ms": 169,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/page/evaluations",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "vendors-page",
+      "route": "nav-link",
+      "record": null,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/vendors",
+        "place_core": "/suite/sites/source-selection/page/vendors",
+        "place_resolved": "/suite/sites/source-selection/page/vendors",
+        "ids": [],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [
+          "Vendors",
+          "Recently Updated",
+          "All Vendors"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "Vendors",
+            "value": "page",
+            "page_stub": "vendors"
+          }
+        ],
+        "headings": [
+          "Vendors",
+          "Recently Updated",
+          "All Vendors"
+        ],
+        "title": "h:771f36fdccbe/26",
+        "login_form": false,
+        "landmarks_proposed": [],
+        "settle_ms": 2476,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/page/vendors",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "eval-summary",
+      "route": "grid",
+      "record": 1,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:a8c3559e2087/135"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [
+          "Details",
+          "Vendors",
+          "Factors",
+          "Evaluation Tasks",
+          "Description",
+          "Solicitation",
+          "Opportunity",
+          "Personnel"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "h:212c3aa81ba8/11",
+            "value": "page",
+            "page_stub": "evaluations"
+          },
+          {
+            "text": "Summary",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "h:5c9ba9a684b2/39",
+          "Details",
+          "Vendors",
+          "Factors",
+          "Evaluation Tasks",
+          "Description",
+          "Solicitation",
+          "Opportunity",
+          "Personnel"
+        ],
+        "title": "h:d0f34e20d559/58",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:ca78cc2cc6fb/95"
+          }
+        ],
+        "settle_ms": 2743,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "eval-summary",
+      "route": "grid",
+      "record": 1,
+      "attempt": 2,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:a8c3559e2087/135"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [
+          "Details",
+          "Vendors",
+          "Factors",
+          "Evaluation Tasks",
+          "Description",
+          "Solicitation",
+          "Opportunity",
+          "Personnel"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "h:212c3aa81ba8/11",
+            "value": "page",
+            "page_stub": "evaluations"
+          },
+          {
+            "text": "Summary",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "h:5c9ba9a684b2/39",
+          "Details",
+          "Vendors",
+          "Factors",
+          "Evaluation Tasks",
+          "Description",
+          "Solicitation",
+          "Opportunity",
+          "Personnel"
+        ],
+        "title": "h:d0f34e20d559/58",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:ca78cc2cc6fb/95"
+          }
+        ],
+        "settle_ms": 2061,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "eval-summary",
+      "route": "grid",
+      "record": 1,
+      "attempt": 3,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:a8c3559e2087/135"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [
+          "Details",
+          "Vendors",
+          "Factors",
+          "Evaluation Tasks",
+          "Description",
+          "Solicitation",
+          "Opportunity",
+          "Personnel"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "h:212c3aa81ba8/11",
+            "value": "page",
+            "page_stub": "evaluations"
+          },
+          {
+            "text": "Summary",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "h:5c9ba9a684b2/39",
+          "Details",
+          "Vendors",
+          "Factors",
+          "Evaluation Tasks",
+          "Description",
+          "Solicitation",
+          "Opportunity",
+          "Personnel"
+        ],
+        "title": "h:d0f34e20d559/58",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:ca78cc2cc6fb/95"
+          }
+        ],
+        "settle_ms": 2036,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "eval-summary",
+      "route": "url",
+      "record": 1,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:a8c3559e2087/135"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [
+          "Details",
+          "Vendors",
+          "Factors",
+          "Evaluation Tasks",
+          "Description",
+          "Solicitation",
+          "Opportunity",
+          "Personnel"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "h:212c3aa81ba8/11",
+            "value": "page",
+            "page_stub": "evaluations"
+          },
+          {
+            "text": "Summary",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "h:5c9ba9a684b2/39",
+          "Details",
+          "Vendors",
+          "Factors",
+          "Evaluation Tasks",
+          "Description",
+          "Solicitation",
+          "Opportunity",
+          "Personnel"
+        ],
+        "title": "h:d0f34e20d559/58",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:ca78cc2cc6fb/95"
+          }
+        ],
+        "settle_ms": 165,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "eval-view-factors",
+      "route": "view-link",
+      "record": 1,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/_n_87YA",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:a8c3559e2087/135"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "h:212c3aa81ba8/11",
+            "value": "page",
+            "page_stub": "evaluations"
+          },
+          {
+            "text": "Factors",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "h:5c9ba9a684b2/39"
+        ],
+        "title": "h:d0f34e20d559/58",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:ca78cc2cc6fb/95"
+          }
+        ],
+        "settle_ms": 988,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "eval-view-factors",
+      "route": "view-link",
+      "record": 1,
+      "attempt": 2,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/_n_87YA",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:a8c3559e2087/135"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "h:212c3aa81ba8/11",
+            "value": "page",
+            "page_stub": "evaluations"
+          },
+          {
+            "text": "Factors",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "h:5c9ba9a684b2/39"
+        ],
+        "title": "h:d0f34e20d559/58",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:ca78cc2cc6fb/95"
+          }
+        ],
+        "settle_ms": 932,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "eval-view-factors",
+      "route": "view-link",
+      "record": 1,
+      "attempt": 3,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/_n_87YA",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:a8c3559e2087/135"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "h:212c3aa81ba8/11",
+            "value": "page",
+            "page_stub": "evaluations"
+          },
+          {
+            "text": "Factors",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "h:5c9ba9a684b2/39"
+        ],
+        "title": "h:d0f34e20d559/58",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:ca78cc2cc6fb/95"
+          }
+        ],
+        "settle_ms": 938,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "eval-view-record-actions",
+      "route": "view-link",
+      "record": 1,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/_0C_hug",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:a8c3559e2087/135"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "Evaluations",
+            "value": "page",
+            "page_stub": "evaluations"
+          },
+          {
+            "text": "Record Actions",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "h:5c9ba9a684b2/39"
+        ],
+        "title": "h:d0f34e20d559/58",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:ca78cc2cc6fb/95"
+          }
+        ],
+        "settle_ms": 988,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "dlg-update-details",
+      "route": "summary-link",
+      "record": 1,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:a8c3559e2087/135"
+          }
+        ],
+        "overlay": "Update Details",
+        "dialogs": [
+          {
+            "modal": true,
+            "aria_label": "Update Details",
+            "heading": "Update Details"
+          }
+        ],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [],
+        "headings": [
+          "Update Details"
+        ],
+        "title": "Update Details - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [],
+        "settle_ms": 622,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": false,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "dlg-update-details",
+      "route": "summary-link",
+      "record": 1,
+      "attempt": 2,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:a8c3559e2087/135"
+          }
+        ],
+        "overlay": "Update Details",
+        "dialogs": [
+          {
+            "modal": true,
+            "aria_label": "Update Details",
+            "heading": "Update Details"
+          }
+        ],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [],
+        "headings": [
+          "Update Details"
+        ],
+        "title": "Update Details - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [],
+        "settle_ms": 586,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": false,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "dlg-update-details",
+      "route": "summary-link",
+      "record": 1,
+      "attempt": 3,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:a8c3559e2087/135"
+          }
+        ],
+        "overlay": "Update Details",
+        "dialogs": [
+          {
+            "modal": true,
+            "aria_label": "Update Details",
+            "heading": "Update Details"
+          }
+        ],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [],
+        "headings": [
+          "Update Details"
+        ],
+        "title": "Update Details - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [],
+        "settle_ms": 617,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": false,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "dlg-update-name",
+      "route": "record-actions-button",
+      "record": 1,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/_0C_hug",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:a8c3559e2087/135"
+          }
+        ],
+        "overlay": "Update Name",
+        "dialogs": [
+          {
+            "modal": true,
+            "aria_label": "Update Name",
+            "heading": "Update Name"
+          }
+        ],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [],
+        "headings": [
+          "Update Name"
+        ],
+        "title": "Update Name - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [],
+        "settle_ms": 1020,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+        "overlay": null,
+        "same_required_as_settled": false,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "dlg-continue-setup",
+      "route": "factors-button",
+      "record": 1,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/_n_87YA",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:a8c3559e2087/135"
+          }
+        ],
+        "overlay": "Continue Setup",
+        "dialogs": [
+          {
+            "modal": true,
+            "aria_label": "Continue Setup",
+            "heading": "Continue Setup"
+          }
+        ],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [
+          "Factor List",
+          "h:4c8b42a20cfa/44",
+          "Summary",
+          "Subfactors"
+        ],
+        "tabs": [],
+        "current": [],
+        "headings": [
+          "Continue Setup",
+          "Factor List",
+          "h:4c8b42a20cfa/44",
+          "Summary",
+          "Subfactors"
+        ],
+        "title": "Evaluation wizard - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [],
+        "settle_ms": 1202,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "overlay": null,
+        "same_required_as_settled": false,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "task-setup-approach",
+      "route": "my-tasks-grid",
+      "record": 1,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/my-activities/start-process/<id>?parameters",
+        "place_core": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "ids": [
+          {
+            "kind": "start-process",
+            "id": "h:c75959cbef6b/73"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "My Workspace",
+            "value": "page",
+            "page_stub": "my-activities"
+          }
+        ],
+        "headings": [
+          "Set up Approach",
+          "h:8af2c2584ab8/10",
+          "h:b55784da04c1/7",
+          "h:3019cf18f868/14",
+          "h:36a30f0c90c0/14",
+          "h:b8ef68a19ed3/10",
+          "h:44016507fb78/16",
+          "h:2d9cbe126e42/10",
+          "h:0c9dcc6a12aa/10",
+          "h:5374bfa57205/10",
+          "h:41a39e376941/10",
+          "h:e5631c4d83bc/10",
+          "h:689b41bdc03f/10",
+          "h:8c21778b35fd/10",
+          "h:feb549264612/10",
+          "h:28d1925869c2/10",
+          "h:60178c43b9e4/10",
+          "h:2ae8a984608d/10",
+          "h:d760302f0fb5/10",
+          "h:5cb92053bbd1/10",
+          "h:c49b2f05838c/10",
+          "h:9732fbad6b0d/10",
+          "h:e4a562ec395f/10",
+          "h:f363379ecacb/10",
+          "h:d3f5da1eba8b/10",
+          "h:4e384b20cf97/10",
+          "h:8b3f3e7094d2/10",
+          "h:b352e0ed47ea/10",
+          "h:3a39ea844ff5/11"
+        ],
+        "title": "Set up checklist - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "heading",
+            "text": "Set up Approach"
+          }
+        ],
+        "settle_ms": 807,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "task-setup-approach",
+      "route": "my-tasks-grid",
+      "record": 1,
+      "attempt": 2,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/my-activities/start-process/<id>?parameters",
+        "place_core": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "ids": [
+          {
+            "kind": "start-process",
+            "id": "h:c75959cbef6b/73"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "My Workspace",
+            "value": "page",
+            "page_stub": "my-activities"
+          }
+        ],
+        "headings": [
+          "Set up Approach",
+          "h:8af2c2584ab8/10",
+          "h:b55784da04c1/7",
+          "h:3019cf18f868/14",
+          "h:36a30f0c90c0/14",
+          "h:b8ef68a19ed3/10",
+          "h:44016507fb78/16",
+          "h:2d9cbe126e42/10",
+          "h:0c9dcc6a12aa/10",
+          "h:5374bfa57205/10",
+          "h:41a39e376941/10",
+          "h:e5631c4d83bc/10",
+          "h:689b41bdc03f/10",
+          "h:8c21778b35fd/10",
+          "h:feb549264612/10",
+          "h:28d1925869c2/10",
+          "h:60178c43b9e4/10",
+          "h:2ae8a984608d/10",
+          "h:d760302f0fb5/10",
+          "h:5cb92053bbd1/10",
+          "h:c49b2f05838c/10",
+          "h:9732fbad6b0d/10",
+          "h:e4a562ec395f/10",
+          "h:f363379ecacb/10",
+          "h:d3f5da1eba8b/10",
+          "h:4e384b20cf97/10",
+          "h:8b3f3e7094d2/10",
+          "h:b352e0ed47ea/10",
+          "h:3a39ea844ff5/11"
+        ],
+        "title": "Set up checklist - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "heading",
+            "text": "Set up Approach"
+          }
+        ],
+        "settle_ms": 729,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "task-setup-approach",
+      "route": "my-tasks-grid",
+      "record": 1,
+      "attempt": 3,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/my-activities/start-process/<id>?parameters",
+        "place_core": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "ids": [
+          {
+            "kind": "start-process",
+            "id": "h:c75959cbef6b/73"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "My Workspace",
+            "value": "page",
+            "page_stub": "my-activities"
+          }
+        ],
+        "headings": [
+          "Set up Approach",
+          "h:8af2c2584ab8/10",
+          "h:b55784da04c1/7",
+          "h:3019cf18f868/14",
+          "h:36a30f0c90c0/14",
+          "h:b8ef68a19ed3/10",
+          "h:44016507fb78/16",
+          "h:2d9cbe126e42/10",
+          "h:0c9dcc6a12aa/10",
+          "h:5374bfa57205/10",
+          "h:41a39e376941/10",
+          "h:e5631c4d83bc/10",
+          "h:689b41bdc03f/10",
+          "h:8c21778b35fd/10",
+          "h:feb549264612/10",
+          "h:28d1925869c2/10",
+          "h:60178c43b9e4/10",
+          "h:2ae8a984608d/10",
+          "h:d760302f0fb5/10",
+          "h:5cb92053bbd1/10",
+          "h:c49b2f05838c/10",
+          "h:9732fbad6b0d/10",
+          "h:e4a562ec395f/10",
+          "h:f363379ecacb/10",
+          "h:d3f5da1eba8b/10",
+          "h:4e384b20cf97/10",
+          "h:8b3f3e7094d2/10",
+          "h:b352e0ed47ea/10",
+          "h:3a39ea844ff5/11"
+        ],
+        "title": "Set up checklist - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "heading",
+            "text": "Set up Approach"
+          }
+        ],
+        "settle_ms": 731,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "vendor-summary",
+      "route": "grid",
+      "record": 1,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/vendors/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:a9627858535b/139"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_8K9kwA|_RwtxAQ|_S2fmzg|_oMWkFw|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "Vendors",
+            "value": "page",
+            "page_stub": "vendors"
+          },
+          {
+            "text": "Summary",
+            "value": "page",
+            "page_stub": "vendors"
+          }
+        ],
+        "headings": [
+          "h:fdce16829142/22",
+          "h:2542419efe1b/6",
+          "h:99e6fed6fbd8/13",
+          "h:09bbd0ad0fc5/22",
+          "h:5904c2f48298/13",
+          "h:76bb9c47a395/9",
+          "h:aa3a78a531b5/21",
+          "h:1d2e9fef53ed/20",
+          "h:fa8294fac364/12",
+          "h:5e1172c6da83/17"
+        ],
+        "title": "h:4cf07af81c7f/41",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:50e56bfa1fb3/39"
+          }
+        ],
+        "settle_ms": 1610,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "vendor-summary",
+      "route": "grid",
+      "record": 1,
+      "attempt": 2,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/vendors/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:a9627858535b/139"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_8K9kwA|_RwtxAQ|_S2fmzg|_oMWkFw|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "Vendors",
+            "value": "page",
+            "page_stub": "vendors"
+          },
+          {
+            "text": "Summary",
+            "value": "page",
+            "page_stub": "vendors"
+          }
+        ],
+        "headings": [
+          "h:fdce16829142/22",
+          "h:2542419efe1b/6",
+          "h:99e6fed6fbd8/13",
+          "h:09bbd0ad0fc5/22",
+          "h:5904c2f48298/13",
+          "h:76bb9c47a395/9",
+          "h:aa3a78a531b5/21",
+          "h:1d2e9fef53ed/20",
+          "h:fa8294fac364/12",
+          "h:5e1172c6da83/17"
+        ],
+        "title": "h:4cf07af81c7f/41",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:50e56bfa1fb3/39"
+          }
+        ],
+        "settle_ms": 1351,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "vendor-summary",
+      "route": "grid",
+      "record": 1,
+      "attempt": 3,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/vendors/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:a9627858535b/139"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_8K9kwA|_RwtxAQ|_S2fmzg|_oMWkFw|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "Vendors",
+            "value": "page",
+            "page_stub": "vendors"
+          },
+          {
+            "text": "Summary",
+            "value": "page",
+            "page_stub": "vendors"
+          }
+        ],
+        "headings": [
+          "h:fdce16829142/22",
+          "h:2542419efe1b/6",
+          "h:99e6fed6fbd8/13",
+          "h:09bbd0ad0fc5/22",
+          "h:5904c2f48298/13",
+          "h:76bb9c47a395/9",
+          "h:aa3a78a531b5/21",
+          "h:1d2e9fef53ed/20",
+          "h:fa8294fac364/12",
+          "h:5e1172c6da83/17"
+        ],
+        "title": "h:4cf07af81c7f/41",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:50e56bfa1fb3/39"
+          }
+        ],
+        "settle_ms": 1301,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "eval-summary",
+      "route": "grid",
+      "record": 2,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:d74d981d6e5f/135"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [
+          "Details",
+          "Vendors",
+          "Factors",
+          "Evaluation Tasks",
+          "Description",
+          "Solicitation",
+          "Opportunity",
+          "Personnel"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "h:212c3aa81ba8/11",
+            "value": "page",
+            "page_stub": "evaluations"
+          },
+          {
+            "text": "Summary",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "h:de3d94ccd892/39",
+          "Details",
+          "Vendors",
+          "Factors",
+          "Evaluation Tasks",
+          "Description",
+          "Solicitation",
+          "Opportunity",
+          "Personnel"
+        ],
+        "title": "h:7c713cf5e3b3/58",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:ca78cc2cc6fb/95"
+          }
+        ],
+        "settle_ms": 2523,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "eval-summary",
+      "route": "url",
+      "record": 2,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:d74d981d6e5f/135"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [
+          "Details",
+          "Vendors",
+          "Factors",
+          "Evaluation Tasks",
+          "Description",
+          "Solicitation",
+          "Opportunity",
+          "Personnel"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "h:212c3aa81ba8/11",
+            "value": "page",
+            "page_stub": "evaluations"
+          },
+          {
+            "text": "Summary",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "h:de3d94ccd892/39",
+          "Details",
+          "Vendors",
+          "Factors",
+          "Evaluation Tasks",
+          "Description",
+          "Solicitation",
+          "Opportunity",
+          "Personnel"
+        ],
+        "title": "h:7c713cf5e3b3/58",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:ca78cc2cc6fb/95"
+          }
+        ],
+        "settle_ms": 158,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "eval-view-factors",
+      "route": "view-link",
+      "record": 2,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/_n_87YA",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:d74d981d6e5f/135"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "h:212c3aa81ba8/11",
+            "value": "page",
+            "page_stub": "evaluations"
+          },
+          {
+            "text": "Factors",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "h:de3d94ccd892/39"
+        ],
+        "title": "h:7c713cf5e3b3/58",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:ca78cc2cc6fb/95"
+          }
+        ],
+        "settle_ms": 1144,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "eval-view-record-actions",
+      "route": "view-link",
+      "record": 2,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/_0C_hug",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:d74d981d6e5f/135"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "Evaluations",
+            "value": "page",
+            "page_stub": "evaluations"
+          },
+          {
+            "text": "Record Actions",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "h:de3d94ccd892/39"
+        ],
+        "title": "h:7c713cf5e3b3/58",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:ca78cc2cc6fb/95"
+          }
+        ],
+        "settle_ms": 758,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "dlg-update-details",
+      "route": "summary-link",
+      "record": 2,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:d74d981d6e5f/135"
+          }
+        ],
+        "overlay": "Update Details",
+        "dialogs": [
+          {
+            "modal": true,
+            "aria_label": "Update Details",
+            "heading": "Update Details"
+          }
+        ],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [],
+        "headings": [
+          "Update Details"
+        ],
+        "title": "Update Details - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [],
+        "settle_ms": 597,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": false,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "dlg-update-name",
+      "route": "record-actions-button",
+      "record": 2,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/_0C_hug",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:d74d981d6e5f/135"
+          }
+        ],
+        "overlay": "Update Name",
+        "dialogs": [
+          {
+            "modal": true,
+            "aria_label": "Update Name",
+            "heading": "Update Name"
+          }
+        ],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [],
+        "headings": [
+          "Update Name"
+        ],
+        "title": "Update Name - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [],
+        "settle_ms": 1016,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+        "overlay": null,
+        "same_required_as_settled": false,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "dlg-continue-setup",
+      "route": "factors-button",
+      "record": 2,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/_n_87YA",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:d74d981d6e5f/135"
+          }
+        ],
+        "overlay": "Continue Setup",
+        "dialogs": [
+          {
+            "modal": true,
+            "aria_label": "Continue Setup",
+            "heading": "Continue Setup"
+          }
+        ],
+        "view_tabs": "_0C_hug|_JJzYag|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [
+          "Factor List",
+          "h:4c8b42a20cfa/44",
+          "Summary",
+          "Subfactors"
+        ],
+        "tabs": [],
+        "current": [],
+        "headings": [
+          "Continue Setup",
+          "Factor List",
+          "h:4c8b42a20cfa/44",
+          "Summary",
+          "Subfactors"
+        ],
+        "title": "Evaluation wizard - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [],
+        "settle_ms": 1270,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "overlay": null,
+        "same_required_as_settled": false,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "task-setup-approach",
+      "route": "my-tasks-grid",
+      "record": 2,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/my-activities/start-process/<id>?parameters",
+        "place_core": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "ids": [
+          {
+            "kind": "start-process",
+            "id": "h:c75959cbef6b/73"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "My Workspace",
+            "value": "page",
+            "page_stub": "my-activities"
+          }
+        ],
+        "headings": [
+          "Set up Approach",
+          "h:8af2c2584ab8/10",
+          "h:b55784da04c1/7",
+          "h:3019cf18f868/14",
+          "h:36a30f0c90c0/14",
+          "h:b8ef68a19ed3/10",
+          "h:44016507fb78/16",
+          "h:2d9cbe126e42/10",
+          "h:0c9dcc6a12aa/10",
+          "h:5374bfa57205/10",
+          "h:41a39e376941/10",
+          "h:e5631c4d83bc/10",
+          "h:689b41bdc03f/10",
+          "h:8c21778b35fd/10",
+          "h:feb549264612/10",
+          "h:28d1925869c2/10",
+          "h:60178c43b9e4/10",
+          "h:2ae8a984608d/10",
+          "h:d760302f0fb5/10",
+          "h:5cb92053bbd1/10",
+          "h:c49b2f05838c/10",
+          "h:9732fbad6b0d/10",
+          "h:e4a562ec395f/10",
+          "h:f363379ecacb/10",
+          "h:d3f5da1eba8b/10",
+          "h:4e384b20cf97/10",
+          "h:8b3f3e7094d2/10",
+          "h:b352e0ed47ea/10",
+          "h:3a39ea844ff5/11"
+        ],
+        "title": "Set up checklist - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "heading",
+            "text": "Set up Approach"
+          }
+        ],
+        "settle_ms": 781,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "vendor-summary",
+      "route": "grid",
+      "record": 2,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/vendors/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:07ce2e4c8365/139"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_8K9kwA|_RwtxAQ|_S2fmzg|_oMWkFw|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "Vendors",
+            "value": "page",
+            "page_stub": "vendors"
+          },
+          {
+            "text": "Summary",
+            "value": "page",
+            "page_stub": "vendors"
+          }
+        ],
+        "headings": [
+          "h:fdce16829142/22",
+          "h:2542419efe1b/6",
+          "h:99e6fed6fbd8/13",
+          "h:09bbd0ad0fc5/22",
+          "h:5904c2f48298/13",
+          "h:76bb9c47a395/9",
+          "h:aa3a78a531b5/21",
+          "h:1d2e9fef53ed/20",
+          "h:fa8294fac364/12",
+          "h:5e1172c6da83/17"
+        ],
+        "title": "h:4cf07af81c7f/41",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:50e56bfa1fb3/39"
+          }
+        ],
+        "settle_ms": 1459,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "eval-summary",
+      "route": "grid",
+      "record": 3,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:3914b286cf97/135"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [
+          "Details",
+          "Vendors",
+          "Factors",
+          "Evaluation Tasks",
+          "h:b5335021b107/6",
+          "h:723f2059598a/8",
+          "Description",
+          "Solicitation",
+          "Opportunity",
+          "Personnel"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "h:212c3aa81ba8/11",
+            "value": "page",
+            "page_stub": "evaluations"
+          },
+          {
+            "text": "Summary",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "h:270ccb91a234/37",
+          "Details",
+          "Vendors",
+          "h:345fc71f8145/10",
+          "h:87c8c7d810ea/47",
+          "Factors",
+          "Evaluation Tasks",
+          "h:b5335021b107/6",
+          "h:723f2059598a/8",
+          "Description",
+          "Solicitation",
+          "Opportunity",
+          "Personnel"
+        ],
+        "title": "h:d49a25696562/56",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:ca78cc2cc6fb/95"
+          }
+        ],
+        "settle_ms": 2203,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "eval-summary",
+      "route": "url",
+      "record": 3,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:3914b286cf97/135"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [
+          "Details",
+          "Vendors",
+          "Factors",
+          "Evaluation Tasks",
+          "h:b5335021b107/6",
+          "h:723f2059598a/8",
+          "Description",
+          "Solicitation",
+          "Opportunity",
+          "Personnel"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "h:212c3aa81ba8/11",
+            "value": "page",
+            "page_stub": "evaluations"
+          },
+          {
+            "text": "Summary",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "h:270ccb91a234/37",
+          "Details",
+          "Vendors",
+          "h:345fc71f8145/10",
+          "h:87c8c7d810ea/47",
+          "Factors",
+          "Evaluation Tasks",
+          "h:b5335021b107/6",
+          "h:723f2059598a/8",
+          "Description",
+          "Solicitation",
+          "Opportunity",
+          "Personnel"
+        ],
+        "title": "h:d49a25696562/56",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:ca78cc2cc6fb/95"
+          }
+        ],
+        "settle_ms": 164,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "eval-view-factors",
+      "route": "view-link",
+      "record": 3,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/_n_87YA",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:3914b286cf97/135"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "h:212c3aa81ba8/11",
+            "value": "page",
+            "page_stub": "evaluations"
+          },
+          {
+            "text": "Factors",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "h:270ccb91a234/37"
+        ],
+        "title": "h:d49a25696562/56",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:ca78cc2cc6fb/95"
+          }
+        ],
+        "settle_ms": 964,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "eval-view-record-actions",
+      "route": "view-link",
+      "record": 3,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/_0C_hug",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:3914b286cf97/135"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "Evaluations",
+            "value": "page",
+            "page_stub": "evaluations"
+          },
+          {
+            "text": "Record Actions",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "h:270ccb91a234/37"
+        ],
+        "title": "h:d49a25696562/56",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:ca78cc2cc6fb/95"
+          }
+        ],
+        "settle_ms": 751,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "dlg-update-details",
+      "route": "summary-link",
+      "record": 3,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:3914b286cf97/135"
+          }
+        ],
+        "overlay": "Update Details",
+        "dialogs": [
+          {
+            "modal": true,
+            "aria_label": "Update Details",
+            "heading": "Update Details"
+          }
+        ],
+        "view_tabs": "_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [],
+        "headings": [
+          "Update Details"
+        ],
+        "title": "Update Details - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [],
+        "settle_ms": 599,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": false,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "dlg-update-name",
+      "route": "record-actions-button",
+      "record": 3,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/_0C_hug",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:3914b286cf97/135"
+          }
+        ],
+        "overlay": "Update Name",
+        "dialogs": [
+          {
+            "modal": true,
+            "aria_label": "Update Name",
+            "heading": "Update Name"
+          }
+        ],
+        "view_tabs": "_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [],
+        "headings": [
+          "Update Name"
+        ],
+        "title": "Update Name - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [],
+        "settle_ms": 776,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_0C_hug",
+        "overlay": null,
+        "same_required_as_settled": false,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "dlg-continue-setup",
+      "route": "factors-button",
+      "record": 3,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/_n_87YA",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:3914b286cf97/135"
+          }
+        ],
+        "overlay": "Continue Setup",
+        "dialogs": [
+          {
+            "modal": true,
+            "aria_label": "Continue Setup",
+            "heading": "Continue Setup"
+          }
+        ],
+        "view_tabs": "_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [
+          "Factor List",
+          "h:d4f388a732b7/18",
+          "Summary",
+          "Subfactors"
+        ],
+        "tabs": [],
+        "current": [],
+        "headings": [
+          "Continue Setup",
+          "Factor List",
+          "h:d4f388a732b7/18",
+          "Summary",
+          "Subfactors"
+        ],
+        "title": "Evaluation wizard - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [],
+        "settle_ms": 1299,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "overlay": null,
+        "same_required_as_settled": false,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "task-setup-approach",
+      "route": "my-tasks-grid",
+      "record": 3,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/my-activities/start-process/<id>?parameters",
+        "place_core": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "ids": [
+          {
+            "kind": "start-process",
+            "id": "h:c75959cbef6b/73"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "My Workspace",
+            "value": "page",
+            "page_stub": "my-activities"
+          }
+        ],
+        "headings": [
+          "Set up Approach",
+          "h:8af2c2584ab8/10",
+          "h:b55784da04c1/7",
+          "h:3019cf18f868/14",
+          "h:36a30f0c90c0/14",
+          "h:b8ef68a19ed3/10",
+          "h:44016507fb78/16",
+          "h:2d9cbe126e42/10",
+          "h:0c9dcc6a12aa/10",
+          "h:5374bfa57205/10",
+          "h:41a39e376941/10",
+          "h:e5631c4d83bc/10",
+          "h:689b41bdc03f/10",
+          "h:8c21778b35fd/10",
+          "h:feb549264612/10",
+          "h:28d1925869c2/10",
+          "h:60178c43b9e4/10",
+          "h:2ae8a984608d/10",
+          "h:d760302f0fb5/10",
+          "h:5cb92053bbd1/10",
+          "h:c49b2f05838c/10",
+          "h:9732fbad6b0d/10",
+          "h:e4a562ec395f/10",
+          "h:f363379ecacb/10",
+          "h:d3f5da1eba8b/10",
+          "h:4e384b20cf97/10",
+          "h:8b3f3e7094d2/10",
+          "h:b352e0ed47ea/10",
+          "h:3a39ea844ff5/11"
+        ],
+        "title": "Set up checklist - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "heading",
+            "text": "Set up Approach"
+          }
+        ],
+        "settle_ms": 752,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "vendor-summary",
+      "route": "grid",
+      "record": 3,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/vendors/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:d75a92ca99db/139"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_8K9kwA|_RwtxAQ|_S2fmzg|_oMWkFw|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "Vendors",
+            "value": "page",
+            "page_stub": "vendors"
+          },
+          {
+            "text": "Summary",
+            "value": "page",
+            "page_stub": "vendors"
+          }
+        ],
+        "headings": [
+          "h:34023f0317b5/22",
+          "h:2542419efe1b/6",
+          "h:99e6fed6fbd8/13",
+          "h:09bbd0ad0fc5/22",
+          "h:5904c2f48298/13",
+          "h:76bb9c47a395/9",
+          "h:aa3a78a531b5/21",
+          "h:1d2e9fef53ed/20",
+          "h:fa8294fac364/12",
+          "h:5e1172c6da83/17"
+        ],
+        "title": "h:4a86279ea7f9/41",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:50e56bfa1fb3/39"
+          }
+        ],
+        "settle_ms": 1560,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "eval-summary",
+      "route": "workspace-card",
+      "record": "card1",
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/my-activities/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:dea363597d5a/138"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [
+          "Details",
+          "Vendors",
+          "Factors",
+          "Evaluation Tasks",
+          "h:b5335021b107/6",
+          "h:723f2059598a/8",
+          "Description",
+          "Solicitation",
+          "Opportunity",
+          "Personnel"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "h:c167598c3d3b/12",
+            "value": "page",
+            "page_stub": "my-activities"
+          },
+          {
+            "text": "Summary",
+            "value": "page",
+            "page_stub": "my-activities"
+          }
+        ],
+        "headings": [
+          "h:dd19ae8fdaa7/19",
+          "Details",
+          "Vendors",
+          "Factors",
+          "Evaluation Tasks",
+          "h:b5335021b107/6",
+          "h:723f2059598a/8",
+          "Description",
+          "Solicitation",
+          "Opportunity",
+          "Personnel"
+        ],
+        "title": "h:8a7bd9052cd2/38",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:ca78cc2cc6fb/95"
+          }
+        ],
+        "settle_ms": 2312,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "eval-view-factors",
+      "route": "workspace-card+view-link",
+      "record": "card1",
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/my-activities/record/<id>/view/_n_87YA",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:dea363597d5a/138"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": "_0C_hug|_30fhDw|_JJzYag|_KJy-Pg|_WTzSLQ|_YpCKng|_aHLxfA|_j9bz9g|_n_87YA|_wHo-OA|summary",
+        "sections": [],
+        "tabs": [],
+        "current": [
+          {
+            "text": "h:c167598c3d3b/12",
+            "value": "page",
+            "page_stub": "my-activities"
+          },
+          {
+            "text": "Factors",
+            "value": "page",
+            "page_stub": "my-activities"
+          }
+        ],
+        "headings": [
+          "h:dd19ae8fdaa7/19"
+        ],
+        "title": "h:8a7bd9052cd2/38",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "viewstubs",
+            "text": "h:ca78cc2cc6fb/95"
+          }
+        ],
+        "settle_ms": 964,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/_n_87YA",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "start-create-evaluation",
+      "route": "from-my-workspace",
+      "record": null,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/my-activities/start-process/<id>?parameters",
+        "place_core": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "ids": [
+          {
+            "kind": "start-process",
+            "id": "h:adde0cfae553/74"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [
+          "Details",
+          "Personnel",
+          "Settings"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "My Workspace",
+            "value": "page",
+            "page_stub": "my-activities"
+          }
+        ],
+        "headings": [
+          "Create Evaluation",
+          "Details",
+          "Personnel",
+          "Settings"
+        ],
+        "title": "AS GSS Create Evaluation - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "heading",
+            "text": "Create Evaluation"
+          }
+        ],
+        "settle_ms": 760,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "start-create-evaluation",
+      "route": "from-my-workspace",
+      "record": null,
+      "attempt": 2,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/my-activities/start-process/<id>?parameters",
+        "place_core": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "ids": [
+          {
+            "kind": "start-process",
+            "id": "h:adde0cfae553/74"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [
+          "Details",
+          "Personnel",
+          "Settings"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "My Workspace",
+            "value": "page",
+            "page_stub": "my-activities"
+          }
+        ],
+        "headings": [
+          "Create Evaluation",
+          "Details",
+          "Personnel",
+          "Settings"
+        ],
+        "title": "AS GSS Create Evaluation - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "heading",
+            "text": "Create Evaluation"
+          }
+        ],
+        "settle_ms": 495,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "start-create-evaluation",
+      "route": "from-my-workspace",
+      "record": null,
+      "attempt": 3,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/my-activities/start-process/<id>?parameters",
+        "place_core": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "ids": [
+          {
+            "kind": "start-process",
+            "id": "h:adde0cfae553/74"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [
+          "Details",
+          "Personnel",
+          "Settings"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "My Workspace",
+            "value": "page",
+            "page_stub": "my-activities"
+          }
+        ],
+        "headings": [
+          "Create Evaluation",
+          "Details",
+          "Personnel",
+          "Settings"
+        ],
+        "title": "AS GSS Create Evaluation - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "heading",
+            "text": "Create Evaluation"
+          }
+        ],
+        "settle_ms": 574,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "start-create-evaluation",
+      "route": "from-evaluations",
+      "record": null,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/start-process/<id>?parameters",
+        "place_core": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "ids": [
+          {
+            "kind": "start-process",
+            "id": "h:adde0cfae553/74"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [
+          "Details",
+          "Personnel",
+          "Settings"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "Evaluations",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "Create Evaluation",
+          "Details",
+          "Personnel",
+          "Settings"
+        ],
+        "title": "AS GSS Create Evaluation - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "heading",
+            "text": "Create Evaluation"
+          }
+        ],
+        "settle_ms": 519,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "start-create-evaluation",
+      "route": "from-evaluations",
+      "record": null,
+      "attempt": 2,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/start-process/<id>?parameters",
+        "place_core": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "ids": [
+          {
+            "kind": "start-process",
+            "id": "h:adde0cfae553/74"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [
+          "Details",
+          "Personnel",
+          "Settings"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "Evaluations",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "Create Evaluation",
+          "Details",
+          "Personnel",
+          "Settings"
+        ],
+        "title": "AS GSS Create Evaluation - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "heading",
+            "text": "Create Evaluation"
+          }
+        ],
+        "settle_ms": 522,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "start-create-evaluation",
+      "route": "from-evaluations",
+      "record": null,
+      "attempt": 3,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/start-process/<id>?parameters",
+        "place_core": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "ids": [
+          {
+            "kind": "start-process",
+            "id": "h:adde0cfae553/74"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [
+          "Details",
+          "Personnel",
+          "Settings"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "Evaluations",
+            "value": "page",
+            "page_stub": "evaluations"
+          }
+        ],
+        "headings": [
+          "Create Evaluation",
+          "Details",
+          "Personnel",
+          "Settings"
+        ],
+        "title": "AS GSS Create Evaluation - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "heading",
+            "text": "Create Evaluation"
+          }
+        ],
+        "settle_ms": 519,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": false
+      }
+    },
+    {
+      "screen": "create-validation-error",
+      "route": "from-my-workspace",
+      "record": null,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/my-activities/start-process/<id>?parameters",
+        "place_core": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "ids": [
+          {
+            "kind": "start-process",
+            "id": "h:adde0cfae553/74"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [
+          "Details",
+          "Personnel",
+          "Settings"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "My Workspace",
+            "value": "page",
+            "page_stub": "my-activities"
+          }
+        ],
+        "headings": [
+          "Create Evaluation",
+          "Details",
+          "Personnel",
+          "Settings"
+        ],
+        "title": "AS GSS Create Evaluation - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "heading",
+            "text": "Create Evaluation"
+          }
+        ],
+        "settle_ms": 445,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "create-validation-error",
+      "route": "from-my-workspace",
+      "record": null,
+      "attempt": 2,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/my-activities/start-process/<id>?parameters",
+        "place_core": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "ids": [
+          {
+            "kind": "start-process",
+            "id": "h:adde0cfae553/74"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [
+          "Details",
+          "Personnel",
+          "Settings"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "My Workspace",
+            "value": "page",
+            "page_stub": "my-activities"
+          }
+        ],
+        "headings": [
+          "Create Evaluation",
+          "Details",
+          "Personnel",
+          "Settings"
+        ],
+        "title": "AS GSS Create Evaluation - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "heading",
+            "text": "Create Evaluation"
+          }
+        ],
+        "settle_ms": 444,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "create-validation-error",
+      "route": "from-my-workspace",
+      "record": null,
+      "attempt": 3,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/my-activities/start-process/<id>?parameters",
+        "place_core": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "ids": [
+          {
+            "kind": "start-process",
+            "id": "h:adde0cfae553/74"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [
+          "Details",
+          "Personnel",
+          "Settings"
+        ],
+        "tabs": [],
+        "current": [
+          {
+            "text": "My Workspace",
+            "value": "page",
+            "page_stub": "my-activities"
+          }
+        ],
+        "headings": [
+          "Create Evaluation",
+          "Details",
+          "Personnel",
+          "Settings"
+        ],
+        "title": "AS GSS Create Evaluation - Source Selection",
+        "login_form": false,
+        "landmarks_proposed": [
+          {
+            "kind": "heading",
+            "text": "Create Evaluation"
+          }
+        ],
+        "settle_ms": 469,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": {
+        "place_resolved": "/suite/sites/source-selection/start-process/<id>?parameters",
+        "overlay": null,
+        "same_required_as_settled": true,
+        "plain_wait_same_as_stable": null,
+        "same_landmarks_as_settled": true
+      }
+    },
+    {
+      "screen": "login-after-logout",
+      "route": "forced-logout",
+      "record": null,
+      "attempt": 1,
+      "error": null,
+      "settled": {
+        "place_full": "/suite/sites/source-selection/page/evaluations/record/<id>/view/summary",
+        "place_core": "/suite/sites/source-selection/record/<id>/view/summary",
+        "place_resolved": "/suite/sites/source-selection/record/<id>/view/summary",
+        "ids": [
+          {
+            "kind": "record",
+            "id": "h:a8c3559e2087/135"
+          }
+        ],
+        "overlay": null,
+        "dialogs": [],
+        "view_tabs": null,
+        "sections": [],
+        "tabs": [],
+        "current": [],
+        "headings": [],
+        "title": "h:10485db5bea6/14",
+        "login_form": true,
+        "landmarks_proposed": [],
+        "settle_ms": 156,
+        "settle_error": null,
+        "toolbar_hosts": 0
+      },
+      "immediate": null
+    }
+  ],
+  "negatives_live": [
+    {
+      "stored": "eval-summary",
+      "read": "vendor-summary",
+      "control": "wrong-screen",
+      "landmarks": 1,
+      "here": false,
+      "why": "landmark viewtabs"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "eval-summary",
+      "control": "positive",
+      "record": 2,
+      "landmarks": 1,
+      "here": true,
+      "why": null
+    },
+    {
+      "stored": "dlg-update-details",
+      "read": "dlg-update-name",
+      "control": "wrong-screen",
+      "landmarks": 0,
+      "here": false,
+      "why": "place"
+    },
+    {
+      "stored": "dlg-update-details",
+      "read": "dlg-update-details",
+      "control": "positive",
+      "record": 2,
+      "landmarks": 0,
+      "here": true,
+      "why": null
+    },
+    {
+      "stored": "start-create-evaluation",
+      "read": "task-setup-approach",
+      "control": "wrong-screen",
+      "landmarks": 1,
+      "here": false,
+      "why": "landmark heading"
+    },
+    {
+      "stored": "start-create-evaluation",
+      "read": "start-create-evaluation",
+      "control": "positive",
+      "record": null,
+      "landmarks": 1,
+      "here": true,
+      "why": null
+    },
+    {
+      "stored": "eval-summary",
+      "read": "eval-view-factors",
+      "control": "wrong-screen",
+      "landmarks": 1,
+      "here": false,
+      "why": "place"
+    },
+    {
+      "stored": "eval-summary",
+      "read": "eval-summary",
+      "control": "positive",
+      "record": 2,
+      "landmarks": 1,
+      "here": true,
+      "why": null
+    },
+    {
+      "stored": "start-create-evaluation",
+      "read": "create-validation-error",
+      "control": "same-screen-other-state",
+      "landmarks": 1,
+      "here": true,
+      "why": null
+    },
+    {
+      "stored": "start-create-evaluation",
+      "read": "start-create-evaluation",
+      "control": "positive",
+      "record": null,
+      "landmarks": 1,
+      "here": true,
+      "why": null
+    },
+    {
+      "stored": "eval-summary",
+      "read": "after-logout",
+      "control": "logout",
+      "loginForm": true,
+      "place": "/suite/sites/source-selection/record/<id>/view/summary",
+      "here": false,
+      "why": "login page"
+    }
+  ]
+}
