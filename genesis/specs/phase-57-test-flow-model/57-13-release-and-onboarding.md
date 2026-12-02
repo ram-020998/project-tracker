@@ -1,0 +1,59 @@
+# 57-13 — Release and onboarding
+
+> **Status:** SPEC-DRAFTED 2026-12-02. Repos: playwright-appian, genesis, genesis-workflows, project-tracker. Parent:
+> `specs/phase-57-test-flow-model.md`. Starts after 57-12 = SHIP **and its live acceptance has passed** (or an explicit
+> user decision to release first, then said plainly everywhere, L-111). **genesis-release** asks before every tag and
+> push; then **genesis-docs** does the write-back.
+
+## 1. Release (one coordinated release, D15; dependency order)
+
+1. **playwright-appian v0.4.0:** bump `package.json`; `npm run lint && npm run typecheck && npm test`; `npm run build`;
+   tag `v0.4.0` = package version; push on the user's go-ahead; publish to the project 13864 npm registry; CI green.
+2. **genesis v0.86.0** (assuming no v0.85.x patch moves the minor):
+   - vendor apwt v0.4.0: fetch with `npm pack playwright-appian@0.4.0 --registry <project URL>`, match `npm view
+     dist.shasum`, update `VENDORED_APWT_VERSION` and its test (L-119);
+   - migration m0031, DB → v31; tested on a store copy;
+   - bump the app and the three packages to one version (ADR-080), `create_app`, `web/src/version.ts`; `CORE_MAJOR`
+     stays 1;
+   - `npm run build`, then commit `web/static/` as a separate step (L-089); verify the release commit holds every
+     changed file (L-056); one CI run before the release commit (L-112);
+   - tag, push on the user's go-ahead; CI green (packages, genesis, frontend, clean-install); force the frontend job
+     with a real `web/**` touch if a follow-up tag touches no web file (L-030).
+3. **genesis-workflows v0.30.0:** don't push before genesis v0.86.0 is tagged; pins **and** `registry.json`
+   `genesis_core_version` → `genesis.git@v0.86.0` (L-057); each changed workflow (action-capture, test-design-analysis,
+   story-verification) patch- or minor-bumped and `skills` declarations current (ADR-094); a run in the `python:3.13`
+   CI image against the genesis release candidate (L-112); tag and push on the user's go-ahead; CI green.
+4. Never read CI variables through the API (L-100).
+5. Release notes: update workflows from the Catalog (L-033); run a full KB re-sync for the new URL stubs (57-05 §6);
+   old tests keep running unchanged (D12); name every 57-12 §3 row that did not run (L-111).
+
+## 2. Deploy
+
+Never restart while a run is active. Fleet: `gsm provision --all --no-mcp --no-env --force`, then `gsm restart --all`;
+update the workflows from the Catalog on each instance; run the full re-sync; check `/openapi.json` `info.version`;
+open the Flow map on each instance.
+
+## 3. Write-back (genesis-docs)
+
+- File ADR-095, ADR-096 and the ADR-078, ADR-081, ADR-084, ADR-087 amendments from `adr-drafts.md` (`genesis-ctx add
+  adr`), using the next free ids.
+- Lessons from the As built candidates; the code map (Phase 57 section: testexec planner, orchestrator, index tables,
+  apwt fingerprint module, the web Flow map); `context/state/current.md`; `progress/phase-57-test-flow-model.md`;
+  changelog; README row; tracker §6; `specs/backlog/phase-57-follow-ups.md` (incl. D26's deferred items).
+- Area routing: add the new paths (`genesis/genesis/testexec/planner*`, `playwright-appian/src/fingerprint/**`, any new
+  web folder) to the `browser-testing` area; `genesis-ctx lint` green.
+
+## 4. As run
+
+*(genesis-release fills: tags, pipeline ids, deploy notes. genesis-docs fills: write-back commits.)*
+
+## Context manifest
+
+```toml
+areas    = ["release-ci", "browser-testing", "distribution"]
+adrs     = ["ADR-019", "ADR-080", "ADR-094"]
+lessons  = ["L-030", "L-033", "L-056", "L-057", "L-089", "L-100", "L-111", "L-112", "L-119"]
+docs     = ["tracker:specs/phase-57-test-flow-model/adr-drafts.md", "tracker:specs/phase-56-ui-modernisation/56-10-release-and-onboarding.md"]
+code     = ["playwright-appian/package.json", "genesis/genesis/testexec/vendor.py", "genesis-workflows/registry.json"]
+upstream = ["57-12"]
+```

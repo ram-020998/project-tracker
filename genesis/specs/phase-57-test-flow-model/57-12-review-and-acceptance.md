@@ -1,0 +1,75 @@
+# 57-12 — Review, hardening and live acceptance
+
+> **Status:** SPEC-DRAFTED 2026-12-02. Repos: all three. Parent: `specs/phase-57-test-flow-model.md`. Run by
+> **genesis-review** (read-only on code) after 57-02..57-11 are BUILT. Report:
+> `specs/phase-57-test-flow-model/reviews/57-12-review.md` with SHIP / NEEDS_CHANGES. genesis-dev fixes findings (each
+> with a regression test) before the release; the release waits for §3 (L-111).
+
+## 1. Independent review
+
+File:line evidence per point, plus `genesis-ctx check --since <phase base>` in each repo.
+
+1. **Identity (D2, D4):** screen identity comes only from the fingerprint; no name is used as identity; the fingerprint
+   holds no per-instance id; one reader (apwt) used by recorder, routed specs and probes (L-109).
+2. **Files are the one home (D13):** no route or UI writes graph facts outside the review/apply path; index = files
+   (parity test); rows deleted with their source (L-103).
+3. **Lifecycle (D21):** same-data arrivals never verify; the planner uses accepted/verified only; Unverified never
+   reads as Passed.
+4. **Execution (D17, D24):** Blocked propagation; distinct causes; no agent at run time; legacy adapter byte-identical
+   behaviour on the Phase 51 fixtures; one result model.
+5. **Outcomes everywhere (L-094, L-122):** every consumer listed in 57-08 As built handles the six outcomes; web and
+   backend lists match both ways.
+6. **Ride-along (D9, D19):** eligibility needs a declared effect; `unknown` never rides; a state corruption stops the
+   route.
+7. **Fixtures (D20):** validated before every run; a missing fixture Blocks with cause `fixture`.
+8. **Safety:** QA only (ADR-082); credentials never in agent inputs, traces, evidence or reports (ADR-083, L-105); the
+   toolbar is isolated (57-04 §3 corpus); `npx --no-install` (L-101); processes reaped (L-104); terminal states on
+   every error path (L-107).
+9. **Test Design / verification (57-09):** no `e2e-N`; target screens stored with confirmed UUIDs only (L-095); the
+   verification mapping sends Blocked/Unverified to the gate.
+10. **ADR drafts** match what was built.
+
+## 2. Gates
+
+- playwright-appian: `npm run lint && npm run typecheck && npm test`
+- genesis: `pytest`, `ruff`; parser `pytest`, `ruff`; web `npm run lint && npm run typecheck && npm test`, then
+  `npm run build` and commit `web/static/`
+- genesis-workflows: `ci/validate_library.py` and `pytest` against the genesis release candidate
+- one CI run, or a run in each CI image, before the release commits (L-112)
+
+## 3. Live acceptance
+
+On QA (ADR-082) with the release candidate on its own port against a copy of the user's Genesis home made with the
+online backup (L-125); the fleet is not restarted. Proofs 3 and 4 of the review (D25) are A6 and A9.
+
+| # | Check | Pass |
+|---|---|---|
+| A1 | **Probe carried through:** the 57-02 rules hold on the release candidate for the probed screens (re-run the probe scripts) | identical verdicts |
+| A2 | **Record with marks:** record the Evaluation create flow with 3 toolbar marks; the trace has no toolbar events; the review shows screen/state proposals with the marks' names | as stated |
+| A3 | **Matching:** record a second flow through an existing screen; the review proposes `reuse`; a deliberately different screen is not merged; one flag of each kind seen | as stated |
+| A4 | **Record from here:** from *Evaluation summary* record the *Update Evaluation* branch; the recording starts at the state | as stated |
+| A5 | **Flow map:** the graph shows both recordings joined at the shared state; hierarchy, search, inspector, overlay work by mouse and keyboard | user confirms against 57-03 |
+| A6 | **Branches (proof 3):** a scenario with one case after Submit and one after Cancel plans 2 instances, runs 2 requests, both pass; a broken Submit transition makes its case Blocked, not Failed | as stated |
+| A7 | **Data instances:** feature 6's TS-000005 bound to states plans one instance per distinct instructions length and shows the cost before running | as stated |
+| A8 | **Fixtures:** TS-000006's legacy evaluation as a fixture is discovered and validated; with the criteria changed to match nothing, its cases are Blocked "fixture not found" | as stated |
+| A9 | **Walk (proof 4):** the walk covers 100 % of eligible transitions, runs a read-only marked case without an extra request, lists a mutating marked case as ineligible, and a broken transition Blocks only its route | as stated |
+| A10 | **Story verification:** drag a story with bound and unbound cases to Verification; bound cases run via the planner; the unbound case goes to the gate with *Record from the nearest state*; no Implementation move | as stated |
+| A11 | **Legacy unchanged:** an old scenario and the Phase 51 regression suite run as before; results show in the new result model | as stated |
+| A12 | **Width and theme probe (L-090):** Flow map, inspector, scenario plan, case page, regression page, capture review at 1280 / 1440 / 1920 px, light and dark, in a real browser | no overflow or clipping |
+| A13 | **Performance:** Flow map with ≥ 150 states (a stub graph on the copy) stays interactive; first level renders in < 1 s on the user's machine | as stated |
+| A14 | **Secrets scan:** traces, evidence, reports and the review report scanned in every escaped form (L-105) | nothing found |
+
+## 4. As built
+
+*(genesis-review fills: report path, verdict per round, acceptance results with run ids.)*
+
+## Context manifest
+
+```toml
+areas    = ["browser-testing"]
+adrs     = ["ADR-081", "ADR-082", "ADR-084"]
+lessons  = ["L-094", "L-105", "L-109", "L-110", "L-111", "L-112", "L-122"]
+docs     = ["tracker:specs/phase-57-test-flow-model/57-01-findings.md", "tracker:specs/phase-57-test-flow-model/adr-drafts.md"]
+code     = ["genesis/genesis/testexec/**"]
+upstream = ["57-02", "57-03", "57-04", "57-05", "57-06", "57-07", "57-08", "57-09", "57-10", "57-11"]
+```
