@@ -29,7 +29,7 @@ Full text: `genesis-ctx adr <ID>` (loads the amendment chain). Areas: `genesis-c
 - ADR-024 — The engine is async-first (ainvoke/astream + `AsyncSqliteSaver` + aiosqlite); Python is pinned to 3.13.
 - ADR-025 — "Fork" = seed a NEW thread from a past checkpoint; never time-travel in-thread — the original is untouched.
 - ADR-026 (amended by 063,085) — Web UI = React+TS for a local single-user app; `genesis serve`/`up` refuse a non-loopback bind unless explicitly opted in (`--i-understand-no-auth`) — Genesis ships no auth.
-- ADR-027 — Use the established web stack (Tailwind + shadcn/Radix + React Router + TanStack Query + React Flow + …); reuse existing primitives and design tokens, not raw palette colors.
+- ADR-027 (amended by 093) — Use the established web stack (Tailwind + shadcn/Radix + React Router + TanStack Query + React Flow + …); reuse existing primitives and design tokens, not raw palette colors.
 - ADR-028 (amended by 085) — ALL backend endpoints live under `/api` (+ SPA history fallback; only static Playwright reports sit on their own loopback origin, ADR-085); the client prepends `/api` centrally — never in components.
 - ADR-029 (amends 005,020; amended by 083,086,087) — Two-tier MCP/CLI registry: curated read-only (MR-governed) + custom user-writable; tool trust = `node.tools ∩ server.allowlist`, enforced by the engine's tool list (ADR-086: no tool list = its servers within allowlists).
 - ADR-030 (amended by 037,041) — Persistence stays SQLite; move to Postgres/pgvector only on an explicit trigger (multi-user, transcript RAG, heavy analytics); keep repository signatures DB-agnostic.
@@ -71,7 +71,7 @@ Full text: `genesis-ctx adr <ID>` (loads the amendment chain). Areas: `genesis-c
 - ADR-066 — Capture what each agent was given and produced, per iteration, and expose it in the run-detail node summary + turn explorer.
 - ADR-067 — Use genesis-core `attach_healing` (grounded verify → heal → patch in place or one guided restart → escalate, bounded by `META.healing`) as the second reliability tier beside the ADR-011 trio.
 - ADR-068 (amends 021,062; amended by 082) — Implementation is the only lane that mutates design objects; its confirm is the single blanket approval (rollback doc first); NEVER delete an object, no delete* tool (ADR-082: test users write QA app data).
-- ADR-069 (amended by 086) — A workflow agent node declares Kiro skills via `kiro_node(skills=[...])`; Genesis provisions them into the blackboard's `.kiro/skills/` — never rely on the host's global `~/.kiro/skills`.
+- ADR-069 (amended by 086,094) — A workflow agent node declares Kiro skills via `kiro_node(skills=[...])`; Genesis provisions them into the blackboard's `.kiro/skills/` — never rely on the host's global `~/.kiro/skills`.
 - ADR-070 — The Object Wiki is a local-first, Hub-shared, APPEND-ONLY per-object change ledger.
 - ADR-071 — ONE canonical story page (`/applications/:appUuid/stories/:storyId`) reached from every entry point; no parallel story surfaces.
 - ADR-072 — Every finalized or created story gets a global, monotonic `GNS_<6-digit>` id allocated from `kb_sequences` inside the finalize/create transaction.
@@ -93,4 +93,7 @@ Full text: `genesis-ctx adr <ID>` (loads the amendment chain). Areas: `genesis-c
 - ADR-088 (amends 053,054) — At run start program code writes a budgeted memory brief into the run folder; every agent prompt points at it and agent nodes get the read-only genesis-memory MCP; a brief never fails a run.
 - ADR-089 (amends 011,031,033) — Every agent node escalates to genesis-core's standard escalation_gate (retry, accept, fix then accept, rerun, restart from a step, stop); a Resolve agent only proposes, the human confirms, program code applies.
 - ADR-090 — Run Detail's graph renders only from GET /runs/{id}/snapshot, versioned by event seq; /live sends hints that trigger a re-fetch, with a 3 s poll floor; an edge lights only when its target runs.
+- ADR-091 — System items (curated MCP/CLI, built-in apwt, a declared skill, platform-launched workflows, library agents) refuse delete and replace with 409 `system_item`, from one code list.
 - ADR-092 (amends 064) — The Hub site (genesis-hub-site) is read-only: GET-only gh_mui_* web APIs and GH_MUI_* rules; it never edits the frozen Hub contract (a change needs a Genesis spec).
+- ADR-093 (amends 027) — Use only Genesis shared/ui controls — never a native <select>, date/time <input> or window.confirm/alert/prompt; an ESLint guard enforces it outside shared/ui and /dev.
+- ADR-094 (amends 069) — A workflow declares its agent nodes' skills in META.skills + workflow.yaml (sorted, [] if none); CI checks it against the compiled kiro_node(skills=…); the app reads only the declaration, not graph.py.

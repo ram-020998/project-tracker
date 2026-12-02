@@ -194,7 +194,10 @@ paths    = ["genesis/genesis/kb/store.py", "genesis/genesis/kb/blob.py",
             # Phase 54: the application-sync system schedule's handler
             "genesis/genesis/runtime/sync_jobs.py",
             # Phase 49: the impact engine walks the KB dependency graph (49-05)
-            "genesis/genesis/kb/_graph_reads_mixin.py", "genesis/genesis/services/testimpact.py"]
+            "genesis/genesis/kb/_graph_reads_mixin.py", "genesis/genesis/services/testimpact.py",
+            # Phase 56 (56-05): the application work signals (open features, stories in progress, newest regression,
+            # last activity) for Home and the Applications list
+            "genesis/genesis/kb/app_signals.py"]
 keywords = ["kb", "knowledge base", "sync", "delta sync", "business map", "store", "dependency graph", "impact"]
 skills   = ["genesis-backend-dev"]
 gates    = ["cd genesis && .venv/bin/python -m pytest -q -p no:warnings",
@@ -363,7 +366,9 @@ paths    = ["genesis/web/src/app/**", "genesis/web/src/shared/**",
             "genesis/web/src/styles/**", "genesis/web/src/features/system/**",
             "genesis/web/src/features/overview/**",
             # Phase 54 (ADR-087): the Schedules page and the notification bell
-            "genesis/web/src/features/schedules/**", "genesis/web/src/features/notifications/**"]
+            "genesis/web/src/features/schedules/**", "genesis/web/src/features/notifications/**",
+            # Phase 56 (56-02): the design-system mockup playground at /dev/phase-56 (AppianMark, the redesign mockups)
+            "genesis/web/src/dev/**"]
 keywords = ["app shell", "layout", "design system", "token", "theme", "ui", "router", "overview"]
 skills   = ["genesis-web-dev"]
 gates    = ["cd genesis/web && npm run lint && npm run typecheck && npm test",

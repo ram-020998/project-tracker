@@ -1285,3 +1285,82 @@ genesis-workflows/     every agent workflow on one escalation_gate("escalate") (
                       accept_as_passed + send_back; story-implementation reverify_gap; schemas/workflow.schema.json;
                       ci/validate_library.py schema check, check_required_mcp, check_node_models, catalog fields.
 ```
+
+**Phase 56 — UI modernisation: design-system controls, Home, grouped Application page, Memory page, delete protection, skill declarations (genesis v0.85.0 · genesis-workflows v0.29.0; no migration):**
+```
+genesis/genesis/
+  dist/system_items.py   the ONE system-item definition: SKILLS_KEY, parse_declared_skills, SkillRequirements
+                      (protection() keys on the declared id whatever the source + required_by_system; refusal_detail()
+                      names system workflows, lead "can't be deleted or replaced"), system_skill_requirements,
+                      system_workflow_ids() (schedule targets, agent-prompt, feature-stage + Workbench-lane launches,
+                      Testing + Business Map; a source-scan test fails on a missing launch), BUILTIN_CLI, refusal codes
+                      (system_item, name_reserved) (ADR-091).
+  dist/skill_install.py  blob_id(data) (git blob id), installed_fingerprint(store, sid),
+                      SkillInstaller.library_fingerprints(ids=, ref=) → (ref, {id: {path: blob id}}) from tree ids,
+                      _blobs() shared with _fetch_skill_files (D44 library_differs).
+  skills/store.py     SkillStore.files(id) → {relative path: Path} (no source marker).
+  kb/app_signals.py   the application work signals (open features, stories in progress, newest regression, last
+                      activity) in 4 queries, on the Applications list and the single get (D12).
+  api/skills.py       GET /skills + GET /skills/{id} protection fields (system, required_by, protected_reason,
+                      unknown_workflows) from one system_skill_requirements reader (D36); library_differs on every item
+                      from _item(); the library check (_library, _invalidate_library, LIBRARY_TTL, LIBRARY_TIMEOUT —
+                      one in-flight fetch on a daemon thread, TTL reuse, asyncio.shield, L-133); POST /skills/{id}/
+                      restore-library + SAME_AS_LIBRARY; the replace refusal in create_skill (replace of a protected id
+                      → the delete's 409 system_item under library_lock, L-132).
+  api/system.py       GET /system/shell-status (dev-env reachability, update, Kiro; 60 s cache, updater.check(fetch=
+                      False) — reads local tags, no fetch under the lock, L-133) (D28).
+  api/home.py         GET /home?days=1|7|30|all: WINDOWS, ALL_WEEKS_CAP (windowed KPIs + hourly/daily/weekly buckets;
+                      no days = the old response byte for byte) (D25).
+  api/memory.py / memory/store.py  GET /memory offset/sort/order/has_more through the read-only store; _MEMORY_SORTS
+                      + type, scope (D41, 56-08 deviation).
+  api/applications.py, catalog_routes.py, config_routes.py, custom_agents.py, _shared.py  system on /catalog, source on
+                      agents, 409 {detail, code: system_item} on every delete route; apwt a built-in CLI card (tier
+                      built-in, vendored version, name reserved → 409 name_reserved); .html/.htm preview as html with
+                      the read-only HTML headers on raw downloads.
+  chat/stage_finalizer.py  bound_workflow_ids().   lint/contract.py check_skills_key, check_declared_skills (exported
+                      from genesis.lint; sorted + compiled-graph parity for genesis test-workflow and 56-11 CI) (ADR-094).
+genesis/packages/genesis-core/genesis_core/nodes/agent.py  kiro_node sets _genesis_skills on the node for the
+                      declaration-vs-graph comparison (additive, CORE_MAJOR 1) (ADR-094).
+genesis/web/src/
+  shared/ui/          date-picker.tsx DatePicker (react-day-picker 10.0.2, pinned), time-picker.tsx TimePicker (clock
+                      inside the field; time-input.tsx internal), confirm-dialog.tsx ConfirmDialog (moved from
+                      settings), select.tsx Select (disabled, option disabled, id, name, aria-label, searchable
+                      Popover variant), segmented.tsx SegmentedControl (one line, own scroller), popover.tsx
+                      PopoverAnchor, appian-mark.tsx AppianMark + APPIAN_MARK_PATH/VIEWBOX, system-badge.tsx SystemBadge
+                      + SYSTEM_ITEM_REASON, logo.tsx GenesisMark; CategoryChips DELETED (ADR-093).
+  features/applications/  appSections.ts the one section list (APP_GROUPS, APP_SECTIONS, AppSectionId, DEFAULT_SECTION,
+                      resolveSection, groupSections, rememberSection, openingSection, LAST_SECTION_KEY), AppSectionNav.tsx
+                      (group tabs + sub-tab row, direction B), AppSectionViews.tsx (OverviewSection, SyncsSection,
+                      ReleasesSection), AppCard.tsx (AppCard, AppGrid, AppList, SyncStatus, RegressionSignalBadge,
+                      ReleaseBadge), app-signals.ts (appPath, appSectionPath, REGRESSION_BADGE, needsAttention),
+                      syncLabels.ts syncTone, ApplicationsPage.tsx (Home direction A), ApplicationDetail.tsx.
+  features/overview/  AtAGlance.tsx (AtAGlance, Sparkline), range.ts; hooks.ts useHome(days); OverviewPage.tsx DELETED
+                      (TrendSection/OverviewSection off Home, D17).
+  shared/layout/      NavBrand.tsx (NavTop, NavFooter), nav-brand.ts; Sidebar takes status; AppShell useShellStatus +
+                      stored collapse; SplitPane.tsx second may be null (same tree, no remount — 56-08 B1, L-094).
+  features/memory/    graph.ts layoutGraph (settle-once), capGraph(…, keepId), isDot, edgeEnds, labelPoint,
+                      neighbourInDirection, kindCounts/Color/Label, chipLabel/Width, NODE_CAP 300, BIG_GRAPH 120,
+                      DOT_ZOOM 1.3, CHIP_H (removed kindStyle/KIND_STYLE/nodeRadius); MemoryGraph.tsx direction A;
+                      MemoryList.tsx on DataTable; MemoryInspector.tsx on SectionCard + DefinitionList; hooks.ts
+                      useMemoryPages, MEMORY_PAGE 25 (useMemoryList removed).
+  features/catalog/skills/  protection.ts skillSystemReason (reads required_by_system), SkillCard onRestore/restoring,
+                      SkillAuthorDialog takes installed: SkillInfo[].   features/settings/components/cli/CliDetail.tsx
+                      apwt built-in (TestingRuntimeCard.tsx DELETED).   features/runs/components/RunsTable.tsx (Current
+                      node removed, D35).   features/documents/DocumentPreview.tsx (html iframe sandbox="").
+  lib/api/catalog.ts systemItemRefusalOf; lib/api/skills.ts restoreLibrary + useRestoreLibrarySkill; lib/query/keys.ts
+                      qk.home(days?), qk.shellStatus; stores/prefs.ts navCollapsed, homeView; types/skill.ts
+                      SkillProtection (+ required_by_system), *.library_differs.
+  styles/tokens.css   --primary-subtle (10 %/18 %) + Tailwind bg-primary-subtle (replaces bg-primary/NN, L-123); the
+                      --mem-* set (canvas, edge, edge-active, edge-invalid, node kinds).   eslint.config.js the control
+                      guards (native select, date/time input, browser dialog; exempts shared/ui + dev), test/lint-guards/*.
+  features/schedules/zones.ts todayIn/endDateMin; catalog/launch-schema.ts enumOptions; dev/mockups/phase56/ (/dev/
+                      phase-56) + AppianMark.
+genesis/scripts/probes/  phase56-mockups.mjs, phase56-appian-trace.py, phase56-home-nav.mjs, phase56-tints.mjs,
+                      phase56-app-page.mjs, phase56-memory.mjs, runs-widths.mjs, segmented-widths.mjs, phase56-12-n1.mjs.
+  New web dependency: react-day-picker@10.0.2 (+ @date-fns/tz), pinned exactly.
+genesis-workflows/    META.skills + workflow.yaml skills on all 19 workflows + _template (the sorted union of the
+                      agent nodes' kiro_node(skills=…), [] if none); ci/validate_library.py gate 3 (_skills_violations,
+                      SKILLS_BAD_CASES via genesis.lint.check_declared_skills), gate 6 (_skills_fixture_failures on
+                      _fixtures/skills-declared pass, skills-mismatch fail); schema + steering 07; all four internal
+                      pins + registry.json genesis_core_version on genesis.git@v0.85.0 (ADR-094, D33, L-057).
+```

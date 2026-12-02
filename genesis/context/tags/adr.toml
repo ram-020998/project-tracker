@@ -356,7 +356,7 @@ status = "accepted"
 areas = ["web-shell", "web-runs", "chat", "features-stages", "stories-workbench", "documents"]
 paths = ["genesis/web/src/**"]
 amends = []
-amended_by = []
+amended_by = ["ADR-093"]
 superseded_by = ""
 rule = "Use the established web stack (Tailwind + shadcn/Radix + React Router + TanStack Query + React Flow + …); reuse existing primitives and design tokens, not raw palette colors."
 reviewed_fp = "3f11219ad516c0fd"
@@ -860,7 +860,7 @@ status = "accepted"
 areas = ["workflows-library", "core-engine", "chat", "runs-worker", "sdk-acp"]
 paths = []
 amends = []
-amended_by = ["ADR-086"]
+amended_by = ["ADR-086", "ADR-094"]
 superseded_by = ""
 rule = "A workflow agent node declares Kiro skills via `kiro_node(skills=[...])`; Genesis provisions them into the blackboard's `.kiro/skills/` — never rely on the host's global `~/.kiro/skills`."
 reviewed_fp = "5ca819e2d75e7fdf"
@@ -1114,3 +1114,36 @@ amended_by = []
 superseded_by = ""
 rule = "The Hub site (genesis-hub-site) is read-only: GET-only gh_mui_* web APIs and GH_MUI_* rules; it never edits the frozen Hub contract (a change needs a Genesis spec)."
 reviewed_fp = "60e448b19018c0fb"
+
+[ADR-091]
+title = "System items cannot be deleted or replaced (Phase 56)"
+status = "accepted"
+areas = ["config-secrets", "distribution", "workflows-library", "web-shell", "security"]
+paths = []
+amends = []
+amended_by = []
+superseded_by = ""
+rule = "System items (curated MCP/CLI, built-in apwt, a declared skill, platform-launched workflows, library agents) refuse delete and replace with 409 `system_item`, from one code list."
+reviewed_fp = "4bf891e408d3566c"
+
+[ADR-093]
+title = "Genesis-owned controls only (no native form controls) (Phase 56)"
+status = "accepted"
+areas = ["web-shell"]
+paths = []
+amends = ["ADR-027"]
+amended_by = []
+superseded_by = ""
+rule = "Use only Genesis shared/ui controls — never a native <select>, date/time <input> or window.confirm/alert/prompt; an ESLint guard enforces it outside shared/ui and /dev."
+reviewed_fp = "a40946aa18bfedf1"
+
+[ADR-094]
+title = "Workflows declare their skills statically (Phase 56)"
+status = "accepted"
+areas = ["workflows-library", "core-engine"]
+paths = []
+amends = ["ADR-069"]
+amended_by = []
+superseded_by = ""
+rule = "A workflow declares its agent nodes' skills in META.skills + workflow.yaml (sorted, [] if none); CI checks it against the compiled kiro_node(skills=…); the app reads only the declaration, not graph.py."
+reviewed_fp = "71696a0ce8bbf4f7"

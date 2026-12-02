@@ -244,6 +244,12 @@ Detailed, evidence-backed records of what was actually built each phase live in
 
 From Phase 47 on: ≤ 5 lines per phase; detail lives in `progress/`.
 
+- **2026-12-01 — Phase 56 (UI modernisation): 🚢 SHIPPED, live acceptance partly open — genesis v0.85.0 → genesis-workflows v0.29.0 (no migration, DB v30; ADR-091/093/094).**
+  One family of Genesis `shared/ui` controls + ESLint guards (ADR-093), apps-first Home + a grouped Application page,
+  a redesigned Memory page; delete protection — system items refuse delete/replace (ADR-091, Restore library version);
+  every workflow declares `skills`, CI-checked (ADR-094). CI 2409, vitest 1256, workflows 678. L-132/L-133.
+  Not run: the 56-12 controls in a browser, the three pages on the deployed fleet (56-10 As run).
+
 - **2026-11-24 — Phase 55 (Workflow execution): 🚢 SHIPPED, live acceptance open — genesis v0.84.0 → genesis-workflows v0.28.0 (no migration, DB v30; ADR-088..090).**
   Memory brief in every agent run, one standard escalation gate + the Resolve tab (six confirm-gated actions), Documents
   by step/type, graph from a versioned snapshot, a model per agent node; CI 2346, vitest 1051, core 173, workflows 678.

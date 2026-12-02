@@ -134,3 +134,5 @@ Full text: `genesis-ctx lesson <ID>`. Areas: `genesis-ctx area <name>`.
 - L-129 — Evidence of a memory feature carries the user's memories: scan and redact briefs, outputs and fixtures before the first commit, since a later delete leaves the text in git history (Phase 55).
 - L-130 — Size and mtime are no change detector at task granularity: Linux can keep a same-size rewrite's mtime; key small files on content and force the case in a test with os.utime (Phase 55).
 - L-131 — Make a safety claim true by its mechanism, not its name: a read-only server opens its store read-only, and a guard over a declared list reads a string as one item, never its characters (Phase 55).
+- L-132 — A guard on one write path must cover every write that reaches the protected state: an overwrite that changes an item's source (replace) is a removal path too (Phase 56).
+- L-133 — A non-blocking cached status route must not fetch under its lock, and needs one shared in-flight fetch (shield the future); a bare timeout repeats the wait and stacks a stuck thread (Phase 56).

@@ -806,3 +806,15 @@ areas = ["security", "memory", "appian-integration"]
 phase = "55"
 rule = ""
 reviewed_fp = "c2a276f4f981ec05"
+
+[L-132]
+areas = ["distribution", "config-secrets", "api"]
+phase = "56"
+rule = ""
+reviewed_fp = "d464c484dddc60ba"
+
+[L-133]
+areas = ["api", "config-secrets"]
+phase = "56"
+rule = ""
+reviewed_fp = "95adfd1e3a433732"
