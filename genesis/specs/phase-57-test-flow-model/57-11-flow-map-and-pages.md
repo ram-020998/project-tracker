@@ -1,59 +1,100 @@
 # 57-11 — The Flow map and the page changes (web)
 
-> **Status:** SPEC-DRAFTED 2026-12-02. Repo: genesis (`web/src/features/testing/**`, `web/src/features/test-design/**`,
-> `web/src/features/workbench/Verification*.tsx`, `web/src/types/testing.ts`). Parent:
-> `specs/phase-57-test-flow-model.md`. Built by **genesis-dev** (skill `genesis-web-dev`) after 57-10, to the design the
-> user approved in 57-03 (its verdict decisions override this text where they differ).
+> **Status:** SPEC-DRAFTED 2026-12-02; 57-03 verdict folded in 2026-12-03 (D31–D36). Repo: genesis
+> (`web/src/features/testing/**`, `web/src/features/test-design/**`, `web/src/features/workbench/Verification*.tsx`,
+> `web/src/app/router.tsx`, `web/src/types/testing.ts`). Parent: `specs/phase-57-test-flow-model.md`. Built by
+> **genesis-dev** (skill `genesis-web-dev`) after 57-10, to the design the user approved in 57-03 (route
+> `/dev/phase-57`, genesis `75dc66ef`; screenshots in `evidence/57-03/`). Where this text and 57-03's approved drawing
+> differ, the drawing plus D31–D36 win.
 
-## 1. Flow map (D14)
+## 0. Starting from the mockups
+
+- Treat `web/src/dev/phase-57/{model,overlay,flow-layout,flow-canvas}.ts(x)` and
+  `scripts/probes/phase57-mockups.mjs` as **references to copy from**, never modules to import from `/dev`. Product code
+  reads the 57-06 API, not the stub.
+- Reuse the run graph's `detectBackEdges`, `roundedPath` and `midpoint` (`features/run-detail/graph/layout.ts`,
+  exported by 57-03).
+- Carry over the 57-03 lessons: edges between children of opaque containers need an explicit `zIndex` above the
+  containers; give ELK edge `labels` their measured size and use ELK's label positions; elkjs 0.9.3 positions are
+  relative to the parent / `container`, so add the absolute offset (57-03 As built, lesson candidates).
+
+## 1. Flow map (D14, D31)
 
 - A new section **Flow map** in the application page's Testing area (the Quality group, ADR-049 / Phase 56 grouping;
   old links keep working). Route chosen by the dev and listed in As built.
-- **Canvas:** React Flow (ADR-027) with an ELK layout loaded lazily in its own chunk (L-015); back-edges pre-reversed
-  and edges routed around nodes (L-067); screens as containers holding their states; transitions as labelled,
-  directed edges; branches and joins visible.
-- **Scale:** hierarchy from the fingerprint's place (application → site page / record type → screen → states), loaded
-  one level at a time from `GET …/flow-graph?group=&depth=` (57-06); level-of-detail by zoom (L-034), never
-  `fitView`-everything; minimap, zoom, pan, search (by state, screen, action, case key) that focuses and expands.
-- **Badges, never colour alone:** lifecycle; route-verified (D5); validation issues (D23); per state the case count and
-  regression-marked count.
-- **Inspector** (side panel, `GET …/states/…`): fingerprint in plain words, assertions, cases (links to the canonical
-  case and story pages, ADR-071), in/out transitions with role, provenance, lifecycle, evidence; actions *Record from
-  here*, *Merge with…*, *Split*, *Deprecate* — each opens a Genesis confirm dialog and creates a proposal (57-07 §5);
-  nothing edits files directly (D13).
-- **Execution overlay** (one `SegmentedControl` or `Select`, ADR-093): none · a scenario's plan · regression coverage ·
-  last run outcomes (icon + label for each of the six outcomes).
+- **Lazy (L-015):** the Flow map page **and** `RunDetailPage` are `React.lazy` routes, so elkjs and @xyflow/react leave
+  the main chunk (57-03 found both there because the router imports `RunDetailPage` eagerly). Record the chunk sizes
+  before and after in As built.
+- **Landing = B's application overview (D31):** one card per group (site page or record type) with screens, states,
+  cases, regression counts, lifecycle mix (icon + word), problem count; merged edges labelled by **count**.
+- **Opening a group = A's layered canvas inside the overview (D31):** ELK `layered` left→right with the hierarchy kept
+  (group › screen › state containers), labelled orthogonal edges, back-edges pre-reversed and routed around cards
+  (L-067), role changes as dashed "new session" edges (D22), unplanned transitions dotted with their lifecycle badge;
+  the other groups stay around it as dimmed cards with count-labelled edges; opens at zoom 0.7 with the leading
+  neighbour card at the left edge; clicking a dimmed card opens that group; *Application overview* returns.
+- **Level of detail (D31, L-034):** never fit-everything; a group opens at its flow's start at zoom 0.8; ≥ 0.7 full
+  badges and labels; 0.45–0.7 icons only; < 0.45 names only, with the overlay's outcome or coverage icon in place of
+  the lifecycle icon; edge labels from 0.7, below it only route steps, outcomes and overview counts keep a label; ELK
+  reserves label space; a 0.55 floor for automatic fits.
+- **Data loading:** one level at a time from `GET …/flow-graph?group=&depth=` (57-06).
+- **Breadcrumb** (application › group › screen › state), **search** (state, screen, action, case key; opens the group
+  holding the match and focuses it), **minimap**, zoom controls.
+- **Badges, never colour alone** (D36, the 57-03 badge key): lifecycle; route-verified (D5); validation issues (D23,
+  incl. D30's ambiguous record type and QA-only tab); case and regression counts. Card secondary text stays small;
+  details are read in the inspector (D36).
+- **Inspector** (D36): docks at 360 px, only while a state is selected, and stays open on the route overlay. Content
+  from `GET …/states/…` as drawn: header, issues, fingerprint in words with KB objects, assertions or the
+  route-verified sentence, cases with Regression and effect, transitions with role / new session / needs route
+  values, provenance; actions *Record from here*, *Merge with…*, *Split*, *Deprecate* — each a Genesis confirm dialog
+  that creates a proposal (57-07 §5); nothing edits files directly (D13).
+- **Execution overlay** (one `SegmentedControl`, ADR-093): None · Scenario route (a `Select` of the app's scenarios;
+  numbered route steps, the rest dimmed, the route brought into view) · Regression coverage (covered / not covered /
+  not planned) · **Last run with a run picker (D35)** — a `Select` of the application's executions (regression walks
+  and scenario runs, newest selected) from 57-06's runs list; outcomes **per route step**, each of the six with an
+  icon, a word and its own line pattern as drawn; the cause in the inspector.
 - Empty state: an application with no screens explains Record workflow and links to it.
 
 ## 2. Page changes
 
-- **Scenario page:** a *Plan* panel from `GET /test-scenarios/{id}/plan` — instances as compact route strips, request
-  cost, unbound cases with *Record from the nearest state*, legacy cases, fixtures with status; *Show on Flow map*.
-- **Case page:** binding (bound/unbound/legacy), target screen (editable, D11), effect, route values, fixtures, and the
-  *Regression* toggle with its eligibility line (D9).
-- **Regression page:** the walk (routes, coverage numbers, ride-along and ineligible marked cases) beside the legacy
-  regression suite; *Run walk*; schedule link.
-- **Capture review:** screen and state proposals with the program's flags (57-07 §3), rename, reuse/new, confirm
-  *distinct*, reject.
+- **Scenario page:** a *Plan* panel from `GET /test-scenarios/{id}/plan` as drawn — "N data instances · this run
+  creates M requests" (D36's cost), each instance's values, fixtures and route as a wrapping strip, unbound cases with
+  *Record from <nearest state>*, not-plannable cases, legacy cases, the fixture table, and the **warning when a
+  mutating case runs on a fixture** (D33); *Show on Flow map*.
+- **Case page:** binding (bound / unbound / legacy), target screen (editable, D11), effect (a shared `Select`), route
+  values over the recorded defaults, fixtures, and the *Regression* switch with its eligibility line (D9).
+- **Regression page:** coverage meters (states %, transitions %), the walk's routes as **full strips** with per-step
+  outcomes (D35), Not covered and Not planned lists, marked cases with where they ride along and their result, the
+  legacy Phase 51 suite in a side card; *Run walk*; schedule link.
+- **Capture review (D34):** screen and state proposals beside actions; per card the agent's New / Reuse, *Marked by
+  you*, route-verified, details, then Check / Program flag / Note rows; each flag kind shows its resolution; **Accept
+  stays off until every flag on the card is resolved, Accept all is off while any is open**; no accept-anyway.
 - **Results everywhere** (Workbench Verification, run detail of a test execution, scenario last result): the six
-  outcomes with their cause; Blocked shows the failing step; Unverified shows why.
+  outcomes with their cause, per route step where a route exists; Blocked shows the failing step; Unverified shows why.
 
 ## 3. Rules
 
-Tokens and `*-subtle` tints only (L-123); shared controls only (ADR-093); no `Button asChild` (L-069); jest-axe on every
-new or changed view (L-014); keyboard reachability of the canvas (focusable nodes, a list fallback of the visible
-level for screen readers); stub data free of real QA values in tests; `npm run build` and commit `web/static/` as
-separate steps (L-089).
+Tokens and `*-subtle` tints only (L-123); shared controls only (ADR-093); no `Button asChild` (L-069), incl. Radix
+triggers (57-03 review n1); jest-axe on every new or changed view (L-014); stub data free of real QA values in tests;
+`npm run build` and commit `web/static/` as separate steps (L-089).
+**Keyboard:** React Flow's own keyboard model was not designed in 57-03. The dev checks it (tab through nodes, Enter
+opens the inspector, Escape closes, arrow-key panning) and keeps a list fallback of the visible level for screen
+readers; document what was chosen in As built.
 
-## 4. Tests and gates
+## 4. Tests, probes and gates
 
-Component tests per view; contract fixtures from 57-06 (L-011); the outcome list parity (L-122); `npm run lint &&
-npm run typecheck && npm test`, `npm run build`.
+- Component tests per view; contract fixtures from 57-06 (L-011); the outcome list parity (L-122); per-route-step
+  outcomes (a state Passed on one route and Blocked on another renders both).
+- Port `phase57-mockups.mjs`'s geometry checks to the product page (zoom floor, card overlaps, edges or labels over
+  cards, page/console errors) and run them at 1280 / 1440 / 1920 px, light and dark (L-090).
+- **Layout time on a large real graph:** probe a real application's graph (or the QA graph padded to several hundred
+  states on a copy); record layout time (57-03's 102-state stub: 210–270 ms). If it exceeds ~1 s, move the layout off
+  the main thread or cut the level loaded, and say which.
+- `npm run lint && npm run typecheck && npm test`, `npm run build`.
 
 ## 5. As built
 
-*(genesis-dev fills: commits, routes, components, the 57-03 verdict as applied, bundle sizes of the lazy chunk,
-decisions, notes for 57-12's probes.)*
+*(genesis-dev fills: commits, routes, components, the verdict as applied, chunk sizes before/after, the keyboard model,
+layout-time numbers, decisions, notes for 57-12's probes.)*
 
 ## Context manifest
 
@@ -62,6 +103,6 @@ areas    = ["web-shell", "browser-testing", "web-runs"]
 adrs     = ["ADR-027", "ADR-049", "ADR-055", "ADR-071", "ADR-093"]
 lessons  = ["L-011", "L-014", "L-015", "L-034", "L-067", "L-069", "L-089", "L-090", "L-122", "L-123"]
 docs     = ["tracker:specs/phase-57-test-flow-model/57-03-mockups.md", "tracker:specs/phase-57-test-flow-model/57-06-http-api.md"]
-code     = ["genesis/web/src/features/testing/**", "genesis/web/src/features/test-design/**", "genesis/web/src/features/workbench/Verification*.tsx", "genesis/web/src/types/testing.ts", "genesis/web/src/lib/api/testing.ts"]
+code     = ["genesis/web/src/features/testing/**", "genesis/web/src/features/test-design/**", "genesis/web/src/features/workbench/Verification*.tsx", "genesis/web/src/app/router.tsx", "genesis/web/src/types/testing.ts", "genesis/web/src/lib/api/testing.ts"]
 upstream = ["57-03", "57-06", "57-07", "57-08", "57-09", "57-10"]
 ```

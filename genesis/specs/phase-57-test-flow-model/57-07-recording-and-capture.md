@@ -1,6 +1,6 @@
 # 57-07 — Recording builds the model: screen and state proposals, matching, apply, Record from here
 
-> **Status:** SPEC-DRAFTED 2026-12-02; 57-02 verdict folded in 2026-12-02 (D29 moves Record from here to 57-08; D30 record-type check). Repos: genesis (`testexec/recording.py`, `testexec/proposals.py`,
+> **Status:** SPEC-DRAFTED 2026-12-02; 57-02 verdict folded in 2026-12-02 (D29 moves Record from here to 57-08; D30 record-type check); 57-03 verdict folded in 2026-12-03 (D32 two places, D34 flag resolutions). Repos: genesis (`testexec/recording.py`, `testexec/proposals.py`,
 > `testexec/compose.py` where touched, the capture finalizer, `api/testing.py` recordings), genesis-workflows
 > (`workflows/action-capture/**`, `skills/genesis-test-authoring/SKILL.md`). Parent:
 > `specs/phase-57-test-flow-model.md`. Built by **genesis-dev** after 57-06.
@@ -48,7 +48,20 @@
   the observed set (cross-app). Observed tabs are written to `kb_test_observed_view_tabs` on apply.
 
 The validator rejects malformed proposals and the trio retries (ADR-011); flags are not errors — they are shown in the
-review.
+review. **A flag blocks acceptance until resolved (D34)**, each kind with its own resolution:
+
+| Flag | Resolutions | Blocks accept |
+|---|---|---|
+| matches existing screen *X* | reuse *X* instead · keep new and add a discriminating landmark | yes |
+| fingerprint differs from the reused screen | update the stored fingerprint (screen → stale until re-verified, D21) · make it a new screen | yes |
+| ambiguous record type (D30) | pick the record type · add a second landmark | yes |
+| tab seen on QA but not in the KB (D30) | acknowledge (recorded in `kb_test_observed_view_tabs`) | no (a note) |
+| two states nothing tells apart (D5) | mark distinct (writes `distinct_from`) · merge into one state | yes |
+
+Program code applies the chosen resolution; *accept all* is refused while any blocking flag is open; there is no
+"accept anyway". **Two places, two screens (D32):** a proposed reuse across different places (e.g. a start form vs the
+same interface in a record-action dialog) raises *fingerprint differs*; the same screen under different hosting site
+pages is one screen (R1) and raises nothing.
 
 ## 4. Replay as evidence (D4, D21)
 

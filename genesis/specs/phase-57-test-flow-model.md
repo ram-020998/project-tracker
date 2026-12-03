@@ -3,7 +3,8 @@
 > **Status:** SPEC-DRAFTED 2026-12-02 (genesis-spec). Q&A complete: decisions D1–D26, with D2/D4/D5 rewritten after an
 > external architecture review (`phase-57-test-flow-model/57-01-findings.md` §5–§6). **57-02 BUILT and the probe gate
 > passed 2026-12-02** (review SHIP on re-review); its four rule changes are D27–D30, folded into 57-04, 57-05, 57-07,
-> 57-08 and 57-12.
+> 57-08 and 57-12. **57-03 BUILT and the mockup gate passed 2026-12-03** (review SHIP on re-run 1); the user's verdict
+> P1–P12 is D31–D36, folded into 57-04, 57-06, 57-07, 57-08, 57-11 and 57-12.
 > Sub-specs: `phase-57-test-flow-model/57-01..57-13`. ADR drafts: `phase-57-test-flow-model/adr-drafts.md`.
 > Repos: **playwright-appian** (recorder, fingerprint reader), **genesis** (model, index, planner, execution, API, web),
 > **genesis-workflows** (action-capture, test-design-analysis, story-verification, the test-authoring skill).
@@ -72,6 +73,12 @@ maintaining the model, which Genesis avoids by deriving the model from **recordi
 | D28 | The toolbar is styled through the CSSOM only (Appian's CSP) and guarded at window capture phase so neither Appian nor the recorder sees its events; shortcut on `e.code`. |
 | D29 | Record from here = recorder-drives-the-route: one recorder process runs an importable `(page) => Promise<void>` route without capture, checks the expected screen, then records on the same page; `--attach` dropped; the Genesis wiring moves to 57-08. |
 | D30 | A record view's record type is matched by "every observed view tab is in the stored set"; the set = KB view stubs ∪ tabs seen on QA, resolved at generation and embedded in generated specs (the screen file holds only the reference); ambiguity across two types is flagged by graph validation. |
+| D31 | Flow map lands on B's application overview; opening a group lays it out in A's canvas with the other groups dimmed around it; level of detail as drawn in 57-03. |
+| D32 | Different places are different screens (a start form vs the same interface in a dialog); the same screen under different hosting site pages stays one (R1). |
+| D33 | A mutating case on a fixture is warned about, not forbidden. |
+| D34 | A capture proposal with an open program flag cannot be accepted; each flag kind has its own resolution; no accept-anyway. |
+| D35 | The *Last run* overlay has a run picker; results carry outcomes per route step; regression routes are full strips. |
+| D36 | The rest of 57-03 stands (toolbar look, badges, 360 px inspector kept open on the route overlay, small card text); request cost = instances that create data. |
 
 Defaults confirmed by the user (57-01 §5 closing exchange, 2026-12-02): story verification writes check-only case
 scripts and runs through the planner; apwt trace v2 is additive (new minor); the parser stores record-type, site and
@@ -130,7 +137,7 @@ are built.
 |---|---|---|
 | 57-01 | project-tracker | Findings, research, decisions D1–D26, external review outcome |
 | 57-02 | genesis (`scripts/probes/`), playwright-appian (spike only) | Live QA probe P1–P8; evidence + verdict (gate) — **BUILT** (genesis `44e48eee`, playwright-appian `0fd9414` on `spike/57-02` only, project-tracker `e1be668`; local; review SHIP on re-review; D27–D30) |
-| 57-03 | genesis (`web/src/dev/`) | `/dev/phase-57` mockups; user review gate |
+| 57-03 | genesis (`web/src/dev/`) | `/dev/phase-57` mockups; user review gate — **BUILT** (genesis `7b7a8684`, `14968a03`, `75dc66ef`, `5ae1b59a`, local; review SHIP at re-run 1; user verdict P1–P12 = D31–D36) |
 | 57-04 | playwright-appian (`src/**`, `tests/**`) | Fingerprint reader, trace v2, toolbar, record from a driven page; v0.4.0 candidate |
 | 57-05 | genesis (`testexec/`, `kb/testexec_store.py`, `db/migrations/m0031_*`, `packages/genesis-appian-parser/`) | Workspace contracts, index, lifecycle/provenance, validation, parser stubs |
 | 57-06 | genesis (`api/testing.py`, `api/testdesign.py`, `web/src/types/testing.ts`, `web/src/lib/api/testing.ts`) | HTTP contract table + fixtures |

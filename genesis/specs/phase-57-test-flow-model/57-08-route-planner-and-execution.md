@@ -29,9 +29,11 @@ Input: a scenario (its cases), the index (accepted and verified elements only, n
 4. For each instance, find a route: a cheapest path (cost = transitions, a role change costs more) from the role start
    state through the needed states in order; prefer a data setup's composite edge when it covers a prefix. Fixtures
    replace the creating prefix: the instance starts by running the fixture's discovery action and checking `expect`.
-5. Output = the plan (57-06 `GET …/plan`): instances, routes, order, request cost (instances that create data),
-   unbound and legacy cases, reasons for anything Blocked before running (unknown state, fixture missing, unreachable
-   hand-off).
+5. Output = the plan (57-06 `GET …/plan`): instances, routes, order, the instance count and the **request cost**
+   (instances whose route passes a data-creating transition; fixture instances create none, D36), unbound,
+   not-plannable and legacy cases, reasons for anything Blocked before running (unknown state, fixture missing,
+   unreachable hand-off), and **warnings**: a mutating case that runs on a fixture ("may no longer match its expected
+   conditions", D33) — a warning, never a refusal.
 
 The plan is deterministic for the same index and inputs (tested); it is stored as a run artifact when executed.
 
@@ -71,7 +73,9 @@ The plan is deterministic for the same index and inputs (tested); it is stored a
 - One orchestrator takes a run request (scenario, story verification, regression suite, regression walk) and splits it:
   legacy cases → the **legacy adapter** (today's generator path, unchanged and frozen); bound cases → the **graph
   adapter** (§2–§3). A mixed scenario runs both and merges results.
-- Both adapters write one **result model** (D17 outcomes + causes + the old status for old clients, 57-06).
+- Both adapters write one **result model** (D17 outcomes + causes + the old status for old clients, 57-06), with
+  outcomes **per route step** (instance key, step index, transition or case), never per state (D35); a legacy result
+  is one step per case. The runs list and per-step read (57-06 `GET …/testing/runs`) read this model.
 - The Phase 51 regression suite runs through the legacy adapter unchanged (D12).
 
 ## 5. Consumers of the new outcomes (L-094, L-122)

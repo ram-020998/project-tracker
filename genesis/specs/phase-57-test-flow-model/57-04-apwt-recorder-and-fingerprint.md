@@ -53,9 +53,13 @@ The rules are **57-02 As built §5.3 R1–R7**, the one home for their detail; t
 ## 3. The mark toolbar (D16)
 
 - Injected by the recorder into every page of the recorded context, inside a **closed shadow root** on a host element
-  with a reserved attribute; positioned fixed, draggable, collapsed by default.
-- Controls: *Mark state* (opens a one-line name field; Enter confirms), a shortcut (the dev picks one Appian does not
-  use; documented), a small list of this recording's marks with *undo last*.
+  with a reserved attribute; positioned fixed bottom-right, draggable, collapsed by default.
+- **Look as approved in 57-03 (P9, D36):** a collapsed pill (*Recording · Mark state ⌥⇧M*); expanded with the screen
+  read and a one-line name field (Mark / Cancel); a confirmation with *Undo*; Mark disabled while the screen is still
+  settling (D27). Neutral colours chosen here (it lives outside Genesis's tokens), legible against Appian's light
+  pages, meeting 4.5:1 for text. 57-03's `recorder-toolbar.tsx` and its screenshots are the reference.
+- Controls: *Mark state* (opens the name field; Enter confirms), the shortcut, a small list of this recording's marks
+  with *undo last*.
 - The recorder's listener ignores every event whose target is inside the host. Because the root is closed, the
   toolbar resolves its own targets from the root, not from outside `composedPath()` (57-02 P6 run 1).
 - **A window capture-phase guard** (D28) stops toolbar events before Appian's listeners see them, and stops **only**

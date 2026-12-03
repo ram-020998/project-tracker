@@ -1,6 +1,6 @@
 # 57-06 — HTTP API: flow graph, inspector, plans, eligibility, fixtures, outcomes
 
-> **Status:** SPEC-DRAFTED 2026-12-02. Repo: genesis (`genesis/api/testing.py`, `genesis/api/testdesign.py`,
+> **Status:** SPEC-DRAFTED 2026-12-02; 57-03 verdict folded in 2026-12-03 (D33–D36: plan warnings and cost, per-step outcomes, runs list, flag resolutions). Repo: genesis (`genesis/api/testing.py`, `genesis/api/testdesign.py`,
 > `web/src/types/testing.ts`, `web/src/lib/api/testing.ts`, golden fixtures). Parent:
 > `specs/phase-57-test-flow-model.md`. Built by **genesis-dev** after 57-05 and before 57-07..57-11, which build on these
 > shapes; 57-03's verdict may add fields. Owns the contract table, the web types and the golden fixtures (L-011). All
@@ -19,14 +19,16 @@ generic `{id}` ones and prove the order by behaviour (L-096).
 | `POST …/graph-proposals` `{kind: merge\|split\|deprecate, …}` | creates a reviewable proposal (same review/apply path as captures, 57-07 §5); never edits files directly (D13) | 57-07 |
 | `POST …/recordings` (existing) | body gains optional `from_state: "<screen>:<state>"` (Record from here) | 57-08 |
 | `GET …/fixtures`, `POST …/fixtures/{key}/check` | fixtures + last validation; a check runs discovery on QA (program-opened session) | 57-08 |
-| `GET /test-scenarios/{id}/plan` | `{instances: [{key, role_path, route: [transition ids], cases: [case ids in order], fixtures, cost}], request_cost, unbound: [{case_id, target_screen, nearest_state}], legacy: [case ids], blocked_reasons: [...]}` — computed, never stored | 57-08 |
+| `GET /test-scenarios/{id}/plan` | `{instances: [{key, role_path, route: [transition ids], cases: [case ids in order], fixtures, creates_data}], instance_count, request_cost, warnings: [{kind: mutating_on_fixture, case_id, fixture}], unbound: [{case_id, target_screen, nearest_state}], not_plannable: [{case_id, reason}], legacy: [case ids], blocked_reasons: [...]}` — computed, never stored; `request_cost` = instances whose route passes a data-creating transition (D36); the fixture warning is D33 | 57-08 |
 | `POST /test-scenarios/{id}/run` (existing run path) | unchanged request; the result uses the D17 outcome model | 57-08 |
 | `GET …/regression/walk-plan` | `{routes: [...], coverage: {states: {covered, total}, transitions: {covered, total}}, ride_along: [{case_id, state, route}], ineligible_marked: [{case_id, reason}]}` | 57-10 |
 | `POST …/regression/walk/run` | starts a walk execution | 57-10 |
 | `PUT /test-cases/{id}/regression-mark` `{marked: bool}` | returns the case with `eligibility: {eligible, state?, reason?}` | 57-10 |
 | `GET /test-cases/{id}` and every list carrying cases | gain `binding: {status: bound\|unbound\|legacy, state?, effect?, data?, fixtures?}`, `target_screen`, `regression_marked`, `eligibility` (list = get, L-039) | 57-09, 57-10 |
 | `PATCH /test-cases/{id}` (existing) | accepts `target_screen` | 57-09 |
-| Execution results (existing executions API) | each case/transition result gains `outcome ∈ {passed, failed, blocked, unverified, stale, skipped}` and `cause ∈ {assertion, infrastructure, state_corruption, prerequisite, fixture, unbound, null}` beside the old status, which keeps its old values for old clients (L-081) | 57-08 |
+| Execution results (existing executions API) | each case/transition result gains `outcome ∈ {passed, failed, blocked, unverified, stale, skipped}` and `cause ∈ {assertion, infrastructure, state_corruption, prerequisite, fixture, unbound, null}` beside the old status, which keeps its old values for old clients (L-081). **Outcomes are keyed per route step** (`instance key, step index, transition or case id`), never per state: a state reached on two routes can be Passed on one and Blocked on the other (D35) | 57-08 |
+| `GET …/testing/runs?kind=walk\|scenario&limit=` | the application's executions, newest first: `{id, kind, title, started_at, status, summary}`; with `?id=` (or `GET …/testing/runs/{id}/steps`) the per-route-step outcomes the *Last run* overlay draws (D35) | 57-08, 57-11 |
+| Capture proposal accept (existing Phase 51 review routes) | each proposal carries `flags: [{kind, message, resolution_options}]`; accept is refused (409 `flag_open`) while a flag is unresolved; the request carries the chosen `resolution` per flag (reuse instead · update fingerprint · new screen + landmark · record type + landmark · acknowledge · distinct · merge); *accept all* is refused while any flag is open (D34) | 57-07 |
 
 ## 2. Rules
 
