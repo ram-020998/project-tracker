@@ -16,6 +16,10 @@
 
 ## 2. Ride-along cases (D9, D19)
 
+- **Inputs from 57-06 As built (§4.8, §4.9):** replace the walk 501s and add the execution kind `walk`
+  (`RUN_KINDS`/`WALK_EXECUTION_KINDS` in `api/testflow.py` already classify it); replace the `not-on-walk` proxy in
+  `TestDesignStore._case_flow` with "on a planned route"; add any new reason to `ELIGIBILITY_REASONS` (backend, web,
+  `outcomes.json`); type `WalkPlan.routes`.
 - `PUT /test-cases/{id}/regression-mark` (57-06) sets `kb_test_cases.regression_marked` (m0031, default 0); the
   case's `binding.effect` (57-05 index) decides ride-along; walk arrivals are reported with
   `record_arrival(source='walk', …)`.

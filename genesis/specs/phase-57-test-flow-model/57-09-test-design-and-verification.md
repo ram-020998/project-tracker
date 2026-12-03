@@ -42,7 +42,8 @@
 
 ## 4. Verification results (ADR-084 amendment)
 
-- Verification runs the story's scenarios through the orchestrator (57-08 §4).
+- Verification runs the story's scenarios through the orchestrator (57-08 §4). The finalizer reads `status` today
+  (57-06 §4.4 consumer list); it must read `outcome`/`cause` from `kb/result_outcomes`.
 - Mapping: all Passed → Done; any Failed (assertion/product) → Implementation; any Blocked or Unverified, none Failed →
   the gate (never Implementation), with the causes listed; Stale → the gate with "revalidate". The finalizer stores the
   terminal state before announcing it (L-093) and records the run's final status (L-120).

@@ -83,6 +83,12 @@ data, so it proves the transition, not fingerprint stability (same-data arrivals
 
 ## 5. Review and apply (D3, D13, D21)
 
+- **Inputs from 57-06 As built (§4.2, §4.9):** raise flags by writing `[{kind, message}]` on a proposal (kinds from
+  `CAPTURE_FLAG_KINDS`; the DTO adds `resolution_options`/`blocks`; `ProposalService.apply` already refuses with
+  `flag_open`); replace the 501 in `capture_apply` (`api/testing.py`, body already validated by
+  `resolution_problems`) and in `create_graph_proposal` (`api/testflow.py`); a new flag kind goes into
+  `CAPTURE_FLAG_KINDS`, the web const and `outcomes.json` together. D39's `kb_stubs_missing` is a graph issue, not a
+  capture flag.
 - **Inputs from 57-05 As built (§8.13):** write screens and fixtures with `kb/flow_model.screen_file_text` /
   `fixture_file_text` (canonical literals) and the action/case flow fields as literals; pass `capture_id` in
   `TestLibraryStore.create(fields)` and call `FlowIndexStore.set_provenance(...)` after apply; record replay arrivals

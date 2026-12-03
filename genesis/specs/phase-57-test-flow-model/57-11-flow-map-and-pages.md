@@ -9,6 +9,10 @@
 
 ## 0. Starting from the mockups
 
+- **Inputs from 57-06 As built (§4.2, §4.9):** the landing is `flowGraph({group: 'app', depth: 1})`; opening a group
+  uses that group with no depth limit; `group_edges` + `in_view: false` groups are the dimmed cards (site-page group
+  labels are the page stub and may need a KB name); answer 409 `index_stale` with `reindexFlow`; the *Last run*
+  picker reads `runs` + `runSteps`.
 - Treat `web/src/dev/phase-57/{model,overlay,flow-layout,flow-canvas}.ts(x)` and
   `scripts/probes/phase57-mockups.mjs` as **references to copy from**, never modules to import from `/dev`. Product code
   reads the 57-06 API, not the stub.

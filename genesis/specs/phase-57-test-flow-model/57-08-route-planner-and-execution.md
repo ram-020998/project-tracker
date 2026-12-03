@@ -19,6 +19,12 @@
 
 Input: a scenario (its cases), the index (accepted and verified elements only, no blocking issue, 57-05 §4), fixtures.
 
+**Inputs from 57-06 As built (§4.4, §4.9):** replace the 501s of `scenario_plan`, `check_fixture` and
+`start_recording`'s `from_state` branch; keep `ScenarioPlan` and its fixture in step; store graph results' `outcome`,
+`cause` and route-step key (instance, step index, transition id) — likely columns on `kb_test_results`, an m0031
+amendment while D38 holds — and make `kb/result_outcomes.result_outcome` prefer them and `runs/{key}/steps` fill
+`transition_id`; add `unverified`/`stale` where the stores validate values.
+
 **Inputs from 57-05 As built (§8.5, §8.6, §8.13):** plan only over elements in `GRAPH_PLANNABLE` lifecycles and outside
 `flow_model.blocked_elements(issues)`; apply `flow_lifecycle.route_floor` to every route (any accepted element ⇒ at best
 Unverified, never Passed); every instance starts at `@start` = the role's `SITE_URL` (`kb_test_settings.site_path`);
