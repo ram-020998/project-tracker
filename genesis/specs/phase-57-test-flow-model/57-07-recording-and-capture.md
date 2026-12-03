@@ -1,6 +1,7 @@
 # 57-07 — Recording builds the model: screen and state proposals, matching, apply, Record from here
 
-> **Status:** SPEC-DRAFTED 2026-12-02; 57-02 verdict folded in 2026-12-02 (D29 moves Record from here to 57-08; D30 record-type check); 57-03 verdict folded in 2026-12-03 (D32 two places, D34 flag resolutions); D39 missing-stubs warning and D40 labelled assertions (§2b) added 2026-12-03. Repos: genesis (`testexec/recording.py`, `testexec/proposals.py`,
+> **Status:** IN BUILD 2026-12-04 (genesis `1a588e03` + `a3120a3e`, local): §2b, D39 and the capture-side §1/§3 are
+> built; the workflow (§2, §4), apply (§5) and the review are open; see §7 and its Resume note. SPEC-DRAFTED 2026-12-02; 57-02 verdict folded in 2026-12-02 (D29 moves Record from here to 57-08; D30 record-type check); 57-03 verdict folded in 2026-12-03 (D32 two places, D34 flag resolutions); D39 missing-stubs warning and D40 labelled assertions (§2b) added 2026-12-03. Repos: genesis (`testexec/recording.py`, `testexec/proposals.py`,
 > `testexec/compose.py` where touched, the capture finalizer, `api/testing.py` recordings), genesis-workflows
 > (`workflows/action-capture/**`, `skills/genesis-test-authoring/SKILL.md`). Parent:
 > `specs/phase-57-test-flow-model.md`. Built by **genesis-dev** after 57-06.
@@ -130,8 +131,191 @@ data, so it proves the transition, not fingerprint stability (same-data arrivals
 
 ## 7. As built
 
-*(genesis-dev fills: commits in both repos, prompt changes, the skill §, flags, decisions, lesson candidates, notes for
-57-08/57-11.)*
+*(genesis-dev, 2026-12-04, session 1 of 2+. Base: genesis `master` `85709819`; genesis-workflows `master` `43c3f12`
+(untouched so far). No version bump, tag or push: the release is 57-13. The fleet was not restarted (D38); no live
+check was run.)* **Status: partly built, not reviewed. Read the Resume note (§7.8) first.**
+
+### 7.1 Commits (genesis `master`, local, not pushed)
+
+| Commit | What |
+|---|---|
+| `1a588e03` | §2b labelled assertions (D40) and D39's `kb_stubs_missing` graph warning |
+| `a3120a3e` | §1 the capture-folder L-105 scan, the v2 gate, the start-state check and the graph snapshot; §3 the program flags in `CaptureFinalizer` |
+
+genesis-workflows: nothing yet. project-tracker: the local commit with this As built.
+
+### 7.2 §2b as built (D40; amends 57-05 and 57-06)
+
+- **Contract** (`lib/index.ts`): `StateAssertions = Readonly<Record<string, (page: Page) => Promise<void>>>`;
+  `ScreenState.assertions?: StateAssertions`. The real `tsc` refuses the old bare function (tested with node).
+- **Reader** (`scan-refs.mjs` `labelledChecks`): a state's `assertions` object literal reads as `{label: sha256 of
+  that check}` with the labels sorted. A computed, spread or repeated label, or a value that is not a function, puts
+  `assertions` in `dynamic` (→ `not_literal`). The 57-05 bare function still reads as its sha256 **string**, so its
+  recorded scans did not change; `flow_model` refuses a string as `invalid_declaration` ("the bare function form is
+  not read, D40"). Legacy files (no `defineScreen`) print exactly as before.
+- **Model and store:** `StateDecl.assertion_labels` (sorted); `assertions_hash` = `digest` of the label → hash map;
+  `has_assertions` = at least one label. Labels must be non-blank, trimmed, ≤ 120 characters
+  (`ASSERTION_LABEL_MAX`). `screen_file_text` takes `assertions` as `{label: TypeScript source}` and writes the map
+  sorted by label (round-trip test). `FLOW_INDEX_VERSION` 1 → **2** (every index re-reads once).
+- **m0031 amendment** (allowed by D38: main `~/.genesis/genesis.db` and userb
+  `~/.genesis-fleet/instances/userb/state/genesis.db` were both read-only checked at **v30** first, `mode=ro`):
+  `kb_test_states.assertion_labels_json TEXT NOT NULL DEFAULT '[]'` in the `CREATE TABLE`. DB stays v31.
+- **API:** the state inspector's `assertions` = `{declared, labels, hash}`; `FlowIndexStore.screens()` states carry
+  `assertion_labels`. Web: `StateInspector`, the `flow-state` fixture (one key added, no other churn) and the
+  `phase57-contract.ts` key list changed together (L-011).
+
+### 7.3 D39 as built
+
+- `kb/screen_objects.kb_stubs_missing(conn, app)`: the KB holds record types and none carries its own `url_stub`.
+- Graph issue `kb_stubs_missing` (`ISSUE_KINDS`, **warning**), element `application` / key `kb`, message
+  `KB_STUBS_MISSING_MESSAGE` = "KB has no URL stubs for this application — run a full sync", raised only when the
+  graph has a screen. The web `GraphIssue.element_kind` gained `"application"`.
+- The capture side raises the same words as a capture **warning** (`proposals.warnings`), never a flag (§7.5).
+
+### 7.4 §1 as built (genesis side)
+
+- **L-105** (`runner.secret_files`, used by `RecordingService._secret_scan` at Stop, right after the debug trace is
+  dropped and before the trace is read): every test-user password of the application (`secret_values`) in every
+  written form (`_forms`: raw, JSON, `\u`-JSON, XML/HTML), zips and the HTML report's embedded zip opened, over the
+  whole `captures/<id>/` folder. A hit **scrubs** the folder (`scrub_dir`) and fails the capture with the file
+  names; a scan that cannot run fails it too (fail closed). Nothing reaches an agent either way.
+- **v2 gate:** a v2 trace needs `action-capture` ≥ **0.4.0** (`FLOW_WORKFLOW_VERSION`, D37: never drop marks
+  silently); checked at Stop.
+- **Start state** (D29 capture side): a v2 trace with `start_state` must name a stored state and its
+  `landmarks.start` must match that screen (`capture_checks.start_state_problem`); otherwise the capture fails.
+- **Graph snapshot:** the run gets `graph.json` (input `graph_path`): the stored screens (key, name, fingerprint,
+  record type, lifecycle, states with names, `assertion_labels`, `distinct_from`), from `FlowIndexService`
+  (`ensure_current` first, best-effort: an unreadable index gives `screens: []` and the reason). Wired in
+  `api/app.py` (`flow_index=test_flow`).
+- **Not done yet:** saved QA logins in a `finally` on the replay path (phase-55 follow-up 3 is in the workflow's
+  `_replay_sync`, §7.8).
+
+### 7.5 §3 as built: the flags (`testexec/capture_checks.py`, run by `CaptureFinalizer._check_flow`)
+
+Runs only when the result has a `screen` proposal, against `FlowIndexStore.capture_facts(app)` (stored screens,
+`all_view_stub_sets`, KB record types, the D39 fact) and the run's `trace.json`. A check that raises fails the
+capture loudly (unchecked identity never reaches the review). Each flag is stored as `{kind, message, detail}`;
+the DTO adds `resolution_options`, `blocks` and now `detail`.
+
+| Flag | Raised when | `detail` | Resolutions | Blocks |
+|---|---|---|---|---|
+| `matches_existing_screen` | a `new` screen's required fingerprint equals a live stored screen's | `screen` | `reuse_instead`, `new_screen_landmark` | yes |
+| `fingerprint_differs` | a `reuse` whose required fingerprint differs (D32: another place, e.g. a dialog over the record view); another hosting page has the same R1 path and raises nothing | `screen`, `stored`, `recorded` | `update_fingerprint`, `new_screen` | yes |
+| `ambiguous_record_type` | the observed tabs fit several KB record types' stored sets; **or** (decision, §7.6) QA shows a tab no stored set holds, `cross_app: true`, `unknown_tabs` | `candidates`, `tabs` | `record_type_landmark` | yes |
+| `qa_only_view_tab` | the type resolved and some observed tab is not in its KB views (it was seen on QA before) | `record_type`, `tabs` | `acknowledge` | no |
+| `indistinguishable_states` | two states of the screen (stored ones counted, at least one new) have no checks and no `distinct_from` | `pairs` | `distinct`, `merge` | yes |
+| `unsettled_mark` (**new kind**) | a state made from a mark whose `fingerprint` is null | `states` | `confirm_state` | yes |
+
+- Record type (D30): one fit → `fingerprint.recordType = {key}`; no KB type at all → `local:<screen key>`; a reuse
+  keeps its screen's type when it fits. `landmarks.viewTabs` is removed from the proposal's fingerprint (never in the
+  file); the observed set is kept as `observed_view_tabs` for apply (`record_view_tabs`).
+- The new kind went into `CAPTURE_FLAG_KINDS`, the web const and `outcomes.json` together. A resolution in the
+  apply body may be an option string or `{choice, …params}` (`CaptureApplyBody`, web `FlagResolutionChoice`); the
+  param shapes are listed in the web type and in §7.8.
+- **Legacy (D12):** `proposals_from_run` copies `from`, `to`, `fingerprint`, `landmark`, `states` (and the result's
+  `arrivals`) only when present, and `check_proposals` returns actions and setups unchanged; a result without
+  screens is stored exactly as before (tested).
+- `TestLibraryService.create_many` passes a spec's `capture_id` to `TestLibraryStore.create`; `ProposalService.apply`
+  sets it for every new item (57-05 §2's missing link).
+
+### 7.6 Decisions and deviations so far
+
+- **The old function form keeps its scan output** (a sha256 string) and is refused in Python, so no recorded scan
+  of the old form had to change and the refusal message can name D40.
+- **A tab no stored set holds blocks as `ambiguous_record_type` (cross-app), not as the non-blocking
+  `qa_only_view_tab`.** D30's rule is "every observed tab ∈ the stored set"; on a first capture of a view dev
+  removed, no type fits, and linking it by the remaining tabs would be a guess (57-04's vendor negative). After the
+  person picks, apply records the tabs as observed, so the next capture fits and gets only the note.
+- **Flags are computed at finalize time.** Apply (next session) must re-run `check_proposals` on the resolved
+  proposals, keeping resolved kinds closed, so a graph that changed between Ready and Accept is caught.
+- **Large recordings (L-064):** the plan is a deterministic program outline of the trace (split candidates, marks,
+  action indices) and Genesis-written screen files, so the one `segment` turn (L-076) emits only small JSON.
+- No ADR deviation.
+
+### 7.7 Tests and gates so far
+
+- New: `tests/test_capture_checks.py` (12: every flag kind, D32 both ways, the record-type cases, view tabs out of
+  the file, D39 as a warning, trace pointers, the start state); in `test_testexec_recording.py` the escaped
+  password in a mark name (scrubbed, failed, no run), the fail-closed scan, the v2 gate, the graph snapshot, the
+  start state, and the finalizer's flags with a legacy action kept as is; in `test_flow_index.py` the old form
+  refused by `tsc` and by the reader (real node), the label rules, the labels in the index, the `kb_stubs_missing`
+  kind; `test_flow_api.py` a labelled state through the inspector; `test_flow_migration.py` the new column.
+- `ruff check genesis` clean. Testing-area suites (`test_testexec_*`, `test_testing_api`, `test_flow_*`,
+  `test_capture_checks`, `test_test_design_store`): **496 passed, 1 skipped** (the opt-in real-store copy). The
+  full genesis `pytest` has **not** been run yet.
+- Web: `npm run typecheck` clean; `vitest run src/features/testing` 237 passed; `npm run build` leaves
+  `web/static` unchanged (checked after the build exited, L-089). `lint` and the full `vitest` not run yet.
+
+### 7.8 Resume note (session 1 → 2)
+
+**Done:** §2b, D39, §1 genesis side, §3 (§7.2–§7.5). **Next, in this order:**
+
+1. **genesis-workflows `action-capture` 0.4.0** (skills `genesis-workflow-authoring`; ADR-011/089/094):
+   - a program step that writes `outline.json` from a v2 trace (split candidates = `landmarks.start/end`, per-action
+     `landmark` pointers `action:<i>:before|after`, `mark:<i>`; the actions with their 0-based page-order index);
+     the prompt adds the outline, `graph_path` and the skill section **only for v2**; a v1 trace gets today's
+     prompt and validator byte for byte (D12, test it);
+   - the proposal shape Genesis now reads: screen `{id: "S1", kind: "screen", match: reuse|new, key, name,
+     landmark: <pointer>, fingerprint: <ExpectedFingerprint copied from that read, no viewTabs/recordType>, states:
+     [{key, name, marks: [<mark index>], assertions?: {label: "async (page) => …"}, distinct_from?}]}`; actions gain
+     `from`/`to` (`'@start'` or `'<screen>:<state>'`) and `contract.inputs[].default` = the recorded `input`;
+   - `v_segment` rules: pointer resolves to a non-null read and the fingerprint is derivable from it (path equal;
+     overlay equal or `{present: true}` with a heading/section from the read; headings/sections ⊆ the read's);
+     reuse names a stored screen, new a fresh key; state keys and names unique per screen (one state reached twice
+     stays one state); every mark in exactly one state with the person's name (marks win, D3); assertion labels
+     ≤ 120 and checks contain `expect(`; `from`/`to` name a proposed or stored state, `to` ≠ `@start`; the scanner's
+     reading of each new/updated action equals its proposal's `from`/`to`/defaults;
+   - the replay (§4): for v2, after each action step `waitForScreen` on its `to` (and `from` before the first),
+     results as Playwright annotations → `result.json` `arrivals: [{proposal, ref, here, missing, view_tabs}]`; the
+     `.auth` removal in a `finally` (phase-55 follow-up 3, L-107, test with a raising runner);
+   - META 0.4.0 + `workflow.yaml` (optional `graph_path` input), registry patch; the skill's **Screens and states**
+     section with strict-YAML front matter (L-115: test with PyYAML `safe_load`);
+   - tests with a v2 fixture trace built from real 57-04 shapes (`playwright-appian/tests/recorder/*v2*` output or
+     `evidence/57-04/acceptance.json`, signals only; scrubbed); `ci/validate_library.py` incl. the skills gate and
+     `pytest`.
+2. **genesis apply (§5)**, a new `testexec/capture_apply.py` used by `ProposalService.apply`:
+   - resolutions and their params: `reuse_instead {screen?}`, `new_screen_landmark {landmark: {headings?|sections?}
+     from the read}`, `update_fingerprint` (the stored screen goes stale until re-verified, D21 — check what
+     `flow_lifecycle.decide` does on `changed`), `new_screen {key?, name?}`, `record_type_landmark {record_type,
+     landmark?}` (landmark required unless `cross_app`; `local` allowed for cross-app), `acknowledge`, `distinct`
+     (writes `distinct_from` both ways, stored states too), `merge {into?}`, `confirm_state`; 400 on a bad param;
+     resolved flags closed; then `check_proposals` again (resolved kinds stay closed) and `open_flags`; replace the
+     501 in `api/testing.capture_apply`;
+   - screen proposals in apply: an accepted action needs its `from`/`to` screen accepted (extend
+     `dependency_problems`); new files with `screen_file_text`, a stored screen's file edited in the canonical form
+     Genesis writes (add states, `distinct_from`, fingerprint line, remove a merged state; refuse a hand-edited
+     file); state refs rewritten in action code by a rename map; `ws` tsconfig brought current first
+     (`_tsconfig_stale` → `_update_tsconfig` under the lock; refuse with its reason); screen files in `extra_files`
+     of the one commit; after the commit and re-index: `set_provenance` per screen/state/transition (proposer human
+     for a mark, else agent; `source_action`; `recorded_at` = the mark's `at`; environment `qa`), `record_view_tabs`
+     (the `observed_view_tabs`), `record_arrival(source='capture', data_key=f"capture:{id}", view_tabs=…)` from the
+     result's `arrivals`, `record_replay` for transitions whose replay passed at their code; store the resolved
+     proposals on the capture;
+   - `create_graph_proposal` (`api/testflow.py`) merge / split / deprecate through the same review and apply path
+     (decide how a graph proposal is stored: check the `kb_test_captures.kind` values m0026 allows); a merge
+     rewrites `from`/`to`/`at` of the merged state in every file in one commit;
+   - web: `CaptureProposal` gains the optional screen fields; the review data carries the states' labels.
+3. Gates: full genesis `pytest` (deselect the known `test_server_readiness_probe` docker hang), `ruff check
+   genesis`; web `npm run lint && npm run typecheck && npm test` and the build; genesis-workflows
+   `ci/validate_library.py` + `pytest`.
+4. Spawn `genesis-review` with base genesis `85709819` / genesis-workflows `43c3f12`; fix to SHIP; finish this As
+   built (prompt and skill diffs, the final flag/resolution table, lesson candidates, notes for 57-08..57-11,
+   code-map changes); commit in all three repos. Never push; do not push genesis-workflows (its pins would name an
+   untagged genesis).
+
+**Open problems:** none blocking. The v2 replay's `waitForScreen` needs apwt 0.4.0 in the workspace (vendored at
+57-13); a v2 trace only comes from that recorder, so gate the arrival checks on v2.
+
+### 7.9 Lesson candidates so far
+
+1. **A tightened declaration form is best refused by the reader, not by changing what the scanner emits for the
+   old form**: the old form's recorded scans stayed valid, and the refusal could name the decision (D40).
+2. **"Every observed item is in the stored set" has a first-time case**: the stored set grows from observations,
+   so the first observation of a new item fits nothing; say what the person must decide instead of matching by
+   the remaining items (D30).
+
+*(genesis-dev fills at the end: prompt changes, the skill §, the final flag table, review verdict, notes for
+57-08/57-11, code-map changes.)*
 
 ## Context manifest
 
