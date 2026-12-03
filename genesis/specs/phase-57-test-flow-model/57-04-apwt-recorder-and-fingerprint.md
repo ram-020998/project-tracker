@@ -47,7 +47,8 @@ The rules are **57-02 As built §5.3 R1–R7**, the one home for their detail; t
     after it (`readStable`, D27);
   - `marks: [{after_action: <index>, name, fingerprint, at}]` from the toolbar (§3);
   - `start_state?: {screen, state}` when the recording started from a reached state (§4).
-- `apwt analyze` and `apwt generate` accept v1 and v2. A v1 reader ignores the new keys (type-tested both ways).
+- `apwt analyze` and `apwt generate` accept v1 and v2. An older apwt **refuses** a v2 trace by its version (D37,
+  57-04 D-118); a reader that skips the version check ignores the new keys (type-tested both ways).
 - Secret scrubbing (password redaction at capture, BIBLE.md:217; L-105) covers landmark text and mark names.
 
 ## 3. The mark toolbar (D16)

@@ -79,6 +79,7 @@ maintaining the model, which Genesis avoids by deriving the model from **recordi
 | D34 | A capture proposal with an open program flag cannot be accepted; each flag kind has its own resolution; no accept-anyway. |
 | D35 | The *Last run* overlay has a run picker; results carry outcomes per route step; regression routes are full strips. |
 | D36 | The rest of 57-03 stands (toolbar look, badges, 360 px inspector kept open on the route overlay, small card text); request cost = instances that create data. |
+| D37 | An older apwt refuses a v2 trace by its version instead of silently dropping landmarks and marks; the schema `$id` is v2 (57-04 D-118). |
 
 Defaults confirmed by the user (57-01 §5 closing exchange, 2026-12-02): story verification writes check-only case
 scripts and runs through the planner; apwt trace v2 is additive (new minor); the parser stores record-type, site and
@@ -138,7 +139,7 @@ are built.
 | 57-01 | project-tracker | Findings, research, decisions D1–D26, external review outcome |
 | 57-02 | genesis (`scripts/probes/`), playwright-appian (spike only) | Live QA probe P1–P8; evidence + verdict (gate) — **BUILT** (genesis `44e48eee`, playwright-appian `0fd9414` on `spike/57-02` only, project-tracker `e1be668`; local; review SHIP on re-review; D27–D30) |
 | 57-03 | genesis (`web/src/dev/`) | `/dev/phase-57` mockups; user review gate — **BUILT** (genesis `7b7a8684`, `14968a03`, `75dc66ef`, `5ae1b59a`, local; review SHIP at re-run 1; user verdict P1–P12 = D31–D36) |
-| 57-04 | playwright-appian (`src/**`, `tests/**`) | Fingerprint reader, trace v2, toolbar, record from a driven page; v0.4.0 candidate — **BUILT** (playwright-appian `bbb222a`, `9741f80`, `fdb4e05`, `408441d` on `main`, local; review SHIP at re-review 3); open: the user's headed toolbar check, D-118 confirmation |
+| 57-04 | playwright-appian (`src/**`, `tests/**`) | Fingerprint reader, trace v2, toolbar, record from a driven page; v0.4.0 candidate — **BUILT** (playwright-appian `bbb222a`, `9741f80`, `fdb4e05`, `408441d` on `main`, local; review SHIP at re-review 3; D-118 = D37); open: the user's headed toolbar check |
 | 57-05 | genesis (`testexec/`, `kb/testexec_store.py`, `db/migrations/m0031_*`, `packages/genesis-appian-parser/`) | Workspace contracts, index, lifecycle/provenance, validation, parser stubs |
 | 57-06 | genesis (`api/testing.py`, `api/testdesign.py`, `web/src/types/testing.ts`, `web/src/lib/api/testing.ts`) | HTTP contract table + fixtures |
 | 57-07 | genesis (`testexec/recording.py`, `testexec/proposals.py`, `capture_finalizer`), genesis-workflows (`workflows/action-capture/`, `skills/genesis-test-authoring/`) | Recording builds the model |
