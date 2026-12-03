@@ -7,7 +7,9 @@
 
 ## 1. Release (one coordinated release, D15; dependency order)
 
-1. **playwright-appian v0.4.0:** bump `package.json`; `npm run lint && npm run typecheck && npm test`; `npm run build`;
+1. **playwright-appian v0.4.0:** bump `package.json`; `npm run lint && npm run typecheck && npm test`, plus **one suite
+   run in the CI image** before the release commit (L-112; 57-04 saw 5 s CLI tests time out under heavy local load
+   with unbounded workers); `npm run build`;
    tag `v0.4.0` = package version; push on the user's go-ahead; publish to the project 13864 npm registry; CI green.
 2. **genesis v0.86.0** (assuming no v0.85.x patch moves the minor):
    - vendor apwt v0.4.0: fetch with `npm pack playwright-appian@0.4.0 --registry <project URL>`, match `npm view

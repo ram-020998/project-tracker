@@ -48,7 +48,9 @@ The plan is deterministic for the same index and inputs (tested); it is stored a
   (annotations) instead of letting Playwright skip them silently; the result parser maps them to outcomes.
 - Fixture checks run first in their instance; a failure Blocks the instance with cause `fixture`.
 - Runs only committed code (ADR-081); `workers: 1` stays unless 57-02/57-12 evidence justifies more.
-- **Checkpoints** call apwt `waitForScreen` (D27, expected-screen check with its timeout), never a single read.
+- **Checkpoints** call apwt `waitForScreen(page, expected, {timeoutMs})` from the package's main entry (D27; default
+  10 s, configurable per app), never a single read; a `false` result carries `missing` (the differing signals), which
+  becomes the Blocked step's cause detail.
 - **Record-type sets (D30):** for every record-view screen on a route, the generator calls
   `record_type_view_stubs` (57-05 §6) and embeds the set in the generated spec's expected fingerprint. The set is never
   written to a committed file. Arrivals during the run add their observed tabs to `kb_test_observed_view_tabs`.
@@ -59,8 +61,12 @@ The plan is deterministic for the same index and inputs (tested); it is stored a
 
 - `POST …/recordings` with `from_state` (57-06): the planner finds the route from the role's start state to the state
   (§2 step 4), the generator emits the route module and the expected fingerprint, and Genesis starts
-  `apwt record start --route <module> --start-state … --expect …` (57-04 §4) from a saved login, program-opened and
-  QA-pinned. Credentials never reach an agent (ADR-083).
+  `apwt record start --detach --json --browser chromium --state <saved login> --url <start page> --route <module>
+  --start-state <screen>:<state> --expect <fingerprint.json> [--expect-timeout <ms>]` (57-04 As built §6.10) from a
+  saved login, program-opened and QA-pinned. Credentials never reach an agent (ADR-083).
+- **Route-module contract (57-04 As built):** default export `(page) => Promise<void>`, label-only calls, no login or
+  credentials, loadable by plain Node — emit `.mjs`, not `.ts`. A refusal is exit 1 with `{started: false, error}`
+  (detached: `error` only) and no trace; Genesis shows the error and the differing signals.
 - A route step that fails, or a start-state mismatch, stops before recording, names the failing transition or the
   differing signals, and leaves no partial trace.
 - One recording at a time (unchanged). Every error path reaches a terminal state (L-107); saved logins are removed in a

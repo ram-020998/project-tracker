@@ -13,9 +13,13 @@ outputs today, so one static reader can index them. Names below are the intent; 
 - **Screen** — `screens/<slug>.ts`:
   `export default defineScreen({key, name, fingerprint: {place, overlay, landmarks?}, states: [{key, name,
   assertions?: (page) => Promise<void>, distinct_from?: [stateKey], deprecated?}], deprecated?})`.
-  `fingerprint` is the apwt `Fingerprint` shape (57-04 §1) with only the signals chosen as required/optional. On a
+  `fingerprint` is the apwt **`ExpectedFingerprint`** shape as built (57-04 As built §6.2, §6.10): `place.path` (R1
+  form), `overlay` (a string, `null`, or `{present: true}` plus a dialog heading or section when the title carries
+  data), `landmarks.headings` on start-process/task screens, `landmarks.sections` where needed; `area` is
+  informational only. On a
   record view it carries `recordType: {key}` (a reference to the KB record type, or a local key for a cross-app type)
-  and **never a copy of the view-stub set** (D30: the set is resolved at generation, 57-08 §3). A state
+  and **never a copy of the view-stub set** (D30: the set is resolved at generation, 57-08 §3); apwt ignores
+  `landmarks.viewTabs` when `recordType` is given. A state
   with no `assertions` is route-verified (D5); two such states on one screen need `distinct_from` (the human's
   confirmation, written by the apply step after review).
 - **Action** — `defineAction({…, from: '<screen>:<state>', to: '<screen>:<state>', inputs: {<name>: {type, required,

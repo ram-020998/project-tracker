@@ -25,7 +25,10 @@
 ## 3. Story verification: binding and check-only scripts (D11, D13, D19)
 
 - The `author` agent (`workflows/story-verification/graph.py:776-802`) gets the graph snapshot (screens, states,
-  fingerprints, KB objects resolved from stubs) as files (L-042).
+  fingerprints, KB objects resolved from stubs) as files (L-042). Its exploration may use the read-only
+  `apwt fingerprint --json` on its program-opened session: add `fingerprint` to Genesis's apwt subcommand allowlist and
+  to the `genesis-test-authoring` skill (57-04 As built §6.10 found neither lists it), with a bypass and a positive
+  corpus for the guard (L-088).
 - For each case it proposes `at`, `effect` (default `unknown` unless the checks clearly only read or navigate),
   `data` (overrides of recorded inputs) and `fixtures`, and writes a **check-only** `defineCase` (no navigation, no
   route).

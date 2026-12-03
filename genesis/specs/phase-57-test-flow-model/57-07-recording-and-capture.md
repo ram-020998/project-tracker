@@ -8,6 +8,14 @@
 ## 1. Recording (D3, D16)
 
 - Genesis starts the apwt v0.4.0 recorder (vendored, 57-13) with the toolbar enabled; the trace is v2 (57-04 §2).
+  Read it per 57-04 As built §6.3/§6.10: `schema_version` `playwright_appian.trace.v2`; `landmarks.{start,end}`;
+  per-action `landmark.{before,after}` only on page-group starts and place/overlay changes (it may sit one action
+  late, never invented); `marks[].{after_action, name, fingerprint, at}` (`fingerprint` is null when the screen was
+  unsettled — such a mark becomes a state the human must confirm); `start_state`. `record stop --json` gives the
+  `marks` and `landmarks` counts.
+- **Scrub (L-105):** apwt does not scrub mark names or landmark text (57-04 As built §6.8, review m4). Genesis runs its L-105 scan over
+  the whole capture folder, the trace included, before anything is committed or shown to an agent; a hit fails the
+  capture loudly.
 - `RecordDialog` gains nothing mandatory; the toolbar is how states are marked. The dialog explains it in one line.
 - **Record from here moves to 57-08 (D29):** its Genesis wiring needs the route function that 57-08's generator
   produces. 57-07 only makes the capture side ready for it: a v2 trace with `start_state` is accepted, and its first
