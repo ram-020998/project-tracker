@@ -82,6 +82,7 @@ maintaining the model, which Genesis avoids by deriving the model from **recordi
 | D37 | An older apwt refuses a v2 trace by its version instead of silently dropping landmarks and marks; the schema `$id` is v2 (57-04 D-118). |
 | D38 | No restart of main or userb until the 57-13 release (they run from the shared editable dev venv); m0031 may be amended until then; an unavoidable restart is asked first and freezes m0031 (later changes → m0032). |
 | D39 | `KB_FORMAT_VERSION` stays 1; the stubs arrive by a full sync per application (release notes + deploy step); a "KB has no URL stubs — run a full sync" warning on capture and the Flow map keeps the gap visible. |
+| D40 | State assertions are a labelled literal map (`{label: check}`); the reader indexes the labels; inspector and capture review show them; built in 57-07 as an amendment to the 57-05 contract, m0031 and the 57-06 inspector field. |
 
 Defaults confirmed by the user (57-01 §5 closing exchange, 2026-12-02): story verification writes check-only case
 scripts and runs through the planner; apwt trace v2 is additive (new minor); the parser stores record-type, site and

@@ -47,7 +47,7 @@
   incl. D30's ambiguous record type and QA-only tab); case and regression counts. Card secondary text stays small;
   details are read in the inspector (D36).
 - **Inspector** (D36): docks at 360 px, only while a state is selected, and stays open on the route overlay. Content
-  from `GET …/states/…` as drawn: header, issues, fingerprint in words with KB objects, assertions or the
+  from `GET …/states/…` as drawn: header, issues, fingerprint in words with KB objects, assertion labels (D40) or the
   route-verified sentence, cases with Regression and effect, transitions with role / new session / needs route
   values, provenance; actions *Record from here*, *Merge with…*, *Split*, *Deprecate* — each a Genesis confirm dialog
   that creates a proposal (57-07 §5); nothing edits files directly (D13).
@@ -69,7 +69,7 @@
 - **Regression page:** coverage meters (states %, transitions %), the walk's routes as **full strips** with per-step
   outcomes (D35), Not covered and Not planned lists, marked cases with where they ride along and their result, the
   legacy Phase 51 suite in a side card; *Run walk*; schedule link.
-- **Capture review (D34):** screen and state proposals beside actions; per card the agent's New / Reuse, *Marked by
+- **Capture review (D34):** screen and state proposals beside actions, each state with its assertion labels (D40); per card the agent's New / Reuse, *Marked by
   you*, route-verified, details, then Check / Program flag / Note rows; each flag kind shows its resolution; **Accept
   stays off until every flag on the card is resolved, Accept all is off while any is open**; no accept-anyway.
 - **Results everywhere** (Workbench Verification, run detail of a test execution, scenario last result): the six

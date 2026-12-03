@@ -1,6 +1,6 @@
 # 57-07 — Recording builds the model: screen and state proposals, matching, apply, Record from here
 
-> **Status:** SPEC-DRAFTED 2026-12-02; 57-02 verdict folded in 2026-12-02 (D29 moves Record from here to 57-08; D30 record-type check); 57-03 verdict folded in 2026-12-03 (D32 two places, D34 flag resolutions). Repos: genesis (`testexec/recording.py`, `testexec/proposals.py`,
+> **Status:** SPEC-DRAFTED 2026-12-02; 57-02 verdict folded in 2026-12-02 (D29 moves Record from here to 57-08; D30 record-type check); 57-03 verdict folded in 2026-12-03 (D32 two places, D34 flag resolutions); D39 missing-stubs warning and D40 labelled assertions (§2b) added 2026-12-03. Repos: genesis (`testexec/recording.py`, `testexec/proposals.py`,
 > `testexec/compose.py` where touched, the capture finalizer, `api/testing.py` recordings), genesis-workflows
 > (`workflows/action-capture/**`, `skills/genesis-test-authoring/SKILL.md`). Parent:
 > `specs/phase-57-test-flow-model.md`. Built by **genesis-dev** after 57-06.
@@ -36,10 +36,25 @@
   - match each landmark against existing screens: `reuse` an existing screen when its fingerprint matches, else
     `new`; never invent a fingerprint — copy the trace's landmark;
   - propose state assertions only when the recording shows a stable, observable condition (a validation message, a
-    status label); otherwise leave none (route-verified, D5);
+    status label); otherwise leave none (route-verified, D5). Each assertion gets a short human **label** saying what
+    it checks (D40);
   - never let the arriving action define a state (D2): the same state reached twice is one state.
 - One agent turn handles the whole recording (the items must agree, L-076); a large recording is decomposed
   deterministically, not by fanning out per item (L-064).
+
+## 2b. Labelled state assertions (D40; amends 57-05 and 57-06)
+
+- **Contract:** `ScreenState.assertions` becomes `Record<string, (page) => Promise<void>>` (label → check), literal
+  labels, in `lib/index.ts`; tsc refuses the old bare-function form.
+- **Reader:** `scan-refs.mjs` emits the labels (sorted) and one hash per check; the old form is
+  `invalid_declaration`. Legacy files (no `defineScreen`) print exactly as before (re-check every recorded text).
+- **Model and store:** `flow_model` carries the labels; `screen_file_text` writes the map canonically (round-trip
+  test); m0031 gains `kb_test_states.assertion_labels_json` (an amendment allowed while D38 holds — confirm no live
+  store holds v31 first); `has_assertions` = at least one label.
+- **API:** the inspector's `assertions` becomes `{declared, labels, hash}`; update `StateInspector`, the `flow-state`
+  fixture and the contract check together (L-011).
+- **Review UI data:** the capture proposal's states carry their labels so the review (57-11) and the
+  *indistinguishable_states* resolution show them.
 
 ## 3. Program checks (D2, D4, D23)
 
@@ -125,6 +140,6 @@ areas    = ["browser-testing"]
 adrs     = ["ADR-081", "ADR-082", "ADR-083"]
 lessons  = ["L-042", "L-064", "L-076", "L-083", "L-104", "L-105", "L-107", "L-110", "L-115"]
 docs     = ["tracker:specs/phase-57-test-flow-model/57-01-findings.md", "tracker:specs/phase-51-test-execution-engine/51-07-action-library-and-recording.md", "genesis-workflows/skills/genesis-test-authoring/SKILL.md"]
-code     = ["genesis/genesis/testexec/**", "genesis/genesis/api/testing.py", "genesis-workflows/workflows/action-capture/**", "genesis-workflows/skills/genesis-test-authoring/**"]
+code     = ["genesis/genesis/testexec/**", "genesis/genesis/api/testing.py", "genesis/genesis/api/testflow.py", "genesis/genesis/kb/flow_model.py", "genesis/genesis/kb/flow_store.py", "genesis/genesis/db/migrations/m0031_test_flow.py", "genesis-workflows/workflows/action-capture/**", "genesis-workflows/skills/genesis-test-authoring/**"]
 upstream = ["57-04", "57-05", "57-06"]
 ```
