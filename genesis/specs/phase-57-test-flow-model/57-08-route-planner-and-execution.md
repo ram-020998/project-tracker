@@ -19,6 +19,15 @@
 
 Input: a scenario (its cases), the index (accepted and verified elements only, no blocking issue, 57-05 §4), fixtures.
 
+**Inputs from 57-05 As built (§8.5, §8.6, §8.13):** plan only over elements in `GRAPH_PLANNABLE` lifecycles and outside
+`flow_model.blocked_elements(issues)`; apply `flow_lifecycle.route_floor` to every route (any accepted element ⇒ at best
+Unverified, never Passed); every instance starts at `@start` = the role's `SITE_URL` (`kb_test_settings.site_path`);
+group data instances from `contract.inputs[].default` + `binding.data` + `fixtures` + `depends_on`; embed
+`record_type_view_stubs(conn, app, key)` as apwt's `recordType.viewStubs` with `place`, `overlay` and `landmarks` from
+the screen row; report `record_arrival(source='routed', data_key=<instance key>)` and `record_replay`; add `unverified`
+and `stale` to `VALID_RESULT_STATUSES` and every consumer (D17, L-122); add `screens/` and `fixtures/` to
+`LIBRARY_DIRS` if the drift check must cover them.
+
 1. Classify each case: **bound** (`at` set) → planned; **legacy** (script without `at`) → the legacy adapter (§4);
    **unbound** (no script yet, 57-09) → Unverified, with its target screen and the nearest known state.
 2. Resolve each bound case's **data-instance key** (D20B): route identity + every resolved input value (case `data`

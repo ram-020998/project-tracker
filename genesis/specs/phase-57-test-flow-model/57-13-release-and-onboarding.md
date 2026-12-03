@@ -26,8 +26,11 @@
    story-verification) patch- or minor-bumped and `skills` declarations current (ADR-094); a run in the `python:3.13`
    CI image against the genesis release candidate (L-112); tag and push on the user's go-ahead; CI green.
 4. Never read CI variables through the API (L-100).
-5. Release notes: update workflows from the Catalog (L-033); run a full KB re-sync for the new URL stubs (57-05 §6);
-   old tests keep running unchanged (D12); name every 57-12 §3 row that did not run (L-111).
+5. Release notes: update workflows from the Catalog (L-033); the KB URL stubs (57-05 §8.9 — the `KB_FORMAT_VERSION`
+   decision in 57-01, else a full sync per application); old tests keep running unchanged (D12); name every 57-12 §3
+   row that did not run (L-111).
+6. Backlog at write-back: `tests/test_config.py::test_server_readiness_probe` hangs when a real docker (Colima) is
+   running; it needs a stub or a timeout (57-05 §8.8).
 
 ## 2. Deploy
 

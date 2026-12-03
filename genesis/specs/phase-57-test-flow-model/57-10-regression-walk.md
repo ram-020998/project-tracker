@@ -16,7 +16,9 @@
 
 ## 2. Ride-along cases (D9, D19)
 
-- `PUT /test-cases/{id}/regression-mark` (57-06) sets `kb_test_cases.regression_marked`.
+- `PUT /test-cases/{id}/regression-mark` (57-06) sets `kb_test_cases.regression_marked` (m0031, default 0); the
+  case's `binding.effect` (57-05 index) decides ride-along; walk arrivals are reported with
+  `record_arrival(source='walk', …)`.
 - **Eligible** when all hold: the case is bound; its `effect` is `read-only` or `navigation`; its state lies on a route
   the walk takes; it sets no `data` overrides and needs no fixture (it uses the route's recorded defaults); it has no
   `depends_on`. Eligibility is computed on marking and on every re-index, and shown with its reason (57-06).

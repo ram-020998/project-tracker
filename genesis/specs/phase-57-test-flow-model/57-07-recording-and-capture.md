@@ -79,6 +79,13 @@ data, so it proves the transition, not fingerprint stability (same-data arrivals
 
 ## 5. Review and apply (D3, D13, D21)
 
+- **Inputs from 57-05 As built (§8.13):** write screens and fixtures with `kb/flow_model.screen_file_text` /
+  `fixture_file_text` (canonical literals) and the action/case flow fields as literals; pass `capture_id` in
+  `TestLibraryStore.create(fields)` and call `FlowIndexStore.set_provenance(...)` after apply; record replay arrivals
+  with `record_arrival(..., source='capture', data_key=<record>, view_tabs=…)` (or `record_view_tabs`); resolve a
+  record view's type against `kb/screen_objects.all_view_stub_sets` (key = the KB UUID, else `local:<slug>`); bring
+  the workspace tsconfig current before the first `screens/` file, or tsc will not cover it. Existing KB objects carry
+  the URL stubs only after a full sync (57-05 §8.9).
 - The capture review (57-11 draws it) shows screen and state proposals with their flags, and lets the human rename,
   pick reuse/new, confirm *distinct*, or reject. Nothing joins the workspace until accepted (51-01 D13.6 kept).
 - Apply writes `screens/*.ts` and the action/setup files, commits them (`origin='record'`), stamps `capture_id` on the

@@ -19,7 +19,8 @@
 ## 2. Target screen on every case (D11)
 
 - `design_cases_prompt` asks for `target_screen: {name, objects: [KB object refs]}` per case; objects follow L-095
-  (UUID only when the KB confirms it). Finalize stores it in `kb_test_cases.target_screen_json` (57-05 §2).
+  (UUID only when the KB confirms it). Finalize stores it in `kb_test_cases.target_screen_json` (57-05 §2; the column
+  exists, NULL by default) through the testdesign store, and it is added to the case DTO and the web types.
 - `PATCH /test-cases/{id}` accepts it (57-06); the case page shows it (57-11).
 
 ## 3. Story verification: binding and check-only scripts (D11, D13, D19)

@@ -32,6 +32,13 @@ generic `{id}` ones and prove the order by behaviour (L-096).
 
 ## 2. Rules
 
+- **Inputs from 57-05 As built (§8.5, §8.13):** every read calls `FlowIndexService.ensure_current(app)` first;
+  `FlowIndexUnavailable` → 409 `index_stale` (or 503 when the reader cannot run) carrying the stored `error_text`.
+  Serve `FlowIndexStore.screens / transitions / bindings / fixtures / issues / evidence / index_state`; issues carry
+  `element_kind` / `element_key` (`screen` = key, `state` = `screen:state`, `transition` = `action:ACT-…` /
+  `setup:DS-…`, `binding` = `case:TC-…`, `fixture` = key) and `severity`. Call `store.revalidate(app)` after a retire
+  or restore (57-05 review m4). Add `ContractField.default` to the web types and fixtures (57-05 review n2), and expose
+  `capture_id`, `target_screen_json` and `regression_marked` with their web types (L-011).
 - **Outcome list:** one backend list; the web list and the golden fixtures are tested against it both ways (L-122);
   the dev lists every consumer, backend and web (Workbench Verification, Runs, run detail, regression page, story
   verification finalizer, Home's regression badge, schedules), and updates or opts out each (L-094).
