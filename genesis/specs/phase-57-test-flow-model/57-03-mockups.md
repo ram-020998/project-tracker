@@ -49,8 +49,9 @@ The user walks the mockups. The dev records the verdict (direction A or B, chang
 
 ## 4. As built
 
-**Status:** built, gates green, review **SHIP** (re-run 1); **the user's walk-through is open** (the gate). Nothing downstream
-(57-06, 57-11) may use these mockups until the verdict below is filled in and genesis-spec has folded it in.
+**Status:** built, gates green, review **SHIP** (re-run 1); **the user's verdict is recorded** (2026-12-03, below). The
+gate passes once genesis-spec folds the proposed decisions into 57-01 §5, 57-06 and 57-11; until then neither starts
+from these mockups.
 
 ### Commits (genesis, local, not pushed or tagged; base `44e48eee`)
 
@@ -256,7 +257,27 @@ No ADR deviation. Choices the spec did not fix, each for the user to confirm:
 
 ### The user's verdict (proposed decisions for genesis-spec to fold into 57-01 §5, 57-06 and 57-11)
 
-*(pending: the user walks `/dev/phase-57`)*
+The user answered the twelve open questions on 2026-12-03. The mockup was not changed after the verdict: the one
+change asked for (P1) and the new run picker (P7) are for 57-11 to build.
+
+| # | question | the user's answer | proposed decision | fold into |
+|---|---|---|---|---|
+| P1 | Direction A or B | **A mix**: B's overview as the landing page, opening a group into A's canvas | The Flow map lands on B's application overview (one card per group with counts, merged edges labelled by count). Opening a group shows that group in A's layered canvas (group › screen › state containers, labelled edges, breadcrumb, search, minimap, inspector). How the other groups show around the open one (B's dimmed cards, or none) is not decided yet; 57-11 states its choice and confirms it with the user. | 57-01 §5, 57-11 |
+| P2 | Opening view and level of detail | **Yes**, as drawn | Never fit-everything: A opens at the flow's start at zoom 0.8; the levels of detail are full badges and labels at ≥ 0.7, icons only at 0.45–0.7, names only below 0.45, with the overlay's outcome or coverage icon at the far level (L-034). | 57-11 |
+| P3 | Edge labels at every zoom? | **Yes** to the question as asked, read as keep the drawn behaviour | Edge labels show from zoom 0.7; below it, only route steps, outcomes and B's counts keep a label; ELK reserves each label's space. *(Confirm at 57-11 if "yes" meant "every zoom".)* | 57-11 |
+| P4 | Same form reached from two places | **Two screens** | Place stays a required fingerprint signal (D4): a form opened from two places is two screens, each with its own states and routes; the capture review's "fingerprint differs" flag stands. | 57-01 §5 (D4 note), 57-07, 57-11 |
+| P5 | A mutating case on a shared fixture | **Warn** | The scenario plan warns when a mutating case runs on a fixture ("may no longer match its expected conditions"); it does not forbid it and does not require a dedicated fixture. The before-every-run fixture check (D20) still applies. | 57-01 §5 (D20 note), 57-06, 57-08, 57-11 |
+| P6 | Capture review: Accept with an open flag | **Accept off until the flag is resolved** | A proposal with an open program flag cannot be accepted; Accept all is off while any flag is open. Each flag kind offers its resolution (reuse instead, update the stored fingerprint, a second landmark, distinct or merge). | 57-01 §5, 57-06, 57-07, 57-11 |
+| P7 | Last run overlay: which run | **Any run picked from a list** (a change from the drawing) | The "Last run" overlay gets a run picker listing the application's executions (regression walks and scenario runs), the newest selected by default; the outcomes shown are those of the picked run, per route step. 57-06 needs an endpoint (or a field on an existing one) that lists an application's runs with per-step outcomes. | 57-01 §5, 57-06, 57-11 |
+| P8 | Regression routes repeat their shared start | **Keep the full strips** | Each walk route is drawn as its full strip from the role's start state, with its own per-step outcomes. | 57-11 |
+| P9 | Recorder toolbar (position, ⌥⇧M, wording, palette) | **Fine** | As drawn: a bottom-right pill (Recording · Mark state ⌥⇧M), expanded with the screen read and the name field, a confirmation with Undo, Mark off while the screen is settling. 57-04 picks the colours for the apwt shadow root and keeps them neutral against Appian. | 57-04 |
+| P10 | Badge colours and words | **OK** | As drawn (the badge key, surface 10). | 57-11 |
+| P11 | Route overlay with the inspector open | **Fine** | Keep it: the inspector stays open when the route overlay opens, and the route fit stops at the 0.55 floor (review n5 closed as accepted). | 57-11 |
+| P12 | Cards' small text (fingerprint line, case counts) | **Leave it to the inspector** | The secondary card text stays at its size; the inspector is where the fingerprint and the cases are read. | 57-11 |
+
+Also for genesis-spec (from the build and the review, not questions the user answered): 57-11 lazy-loads the product
+Flow map page and `RunDetailPage` so elkjs and @xyflow/react leave the main chunk (L-015); 57-11 probes a real
+application's graph for layout time; the result model carries outcomes per route step (review m4).
 
 ### For the spec agent (findings for downstream sub-specs)
 
