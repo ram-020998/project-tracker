@@ -80,6 +80,7 @@ maintaining the model, which Genesis avoids by deriving the model from **recordi
 | D35 | The *Last run* overlay has a run picker; results carry outcomes per route step; regression routes are full strips. |
 | D36 | The rest of 57-03 stands (toolbar look, badges, 360 px inspector kept open on the route overlay, small card text); request cost = instances that create data. |
 | D37 | An older apwt refuses a v2 trace by its version instead of silently dropping landmarks and marks; the schema `$id` is v2 (57-04 D-118). |
+| D38 | No restart of main or userb until the 57-13 release (they run from the shared editable dev venv); m0031 may be amended until then; an unavoidable restart is asked first and freezes m0031 (later changes → m0032). |
 
 Defaults confirmed by the user (57-01 §5 closing exchange, 2026-12-02): story verification writes check-only case
 scripts and runs through the planner; apwt trace v2 is additive (new minor); the parser stores record-type, site and
@@ -130,7 +131,8 @@ genesis + genesis-workflows) → S7 = 57-08 (planner, execution) → S8 = 57-09 
 57-10 (regression walk) → S10 = 57-11 (Flow map and pages) → S11 = 57-12 (review + live acceptance) → S12 = 57-13
 (release, then docs). One at a time where they share a checkout; 57-04 (playwright-appian) may overlap 57-03. Every
 intermediate commit keeps the gates green. Each sub-phase's As built is folded into the later sub-specs before they
-are built.
+are built. **Fleet rule (D38):** no restart of main or userb until the release; every sub-phase's dev and review
+sessions use their own port and a store copy.
 
 ## 7. Sub-phase ledger
 
