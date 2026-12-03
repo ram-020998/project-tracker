@@ -1,6 +1,6 @@
 # 57-08 — Route planner and execution engine
 
-> **Status:** SPEC-DRAFTED 2026-12-02. Repo: genesis (`genesis/testexec/**`: a new planner module, the generator, the
+> **Status:** SPEC-DRAFTED 2026-12-02; 57-02 verdict folded in 2026-12-02 (D27 checkpoints, D29 Record from here §3b, D30 embedded record-type sets). Repo: genesis (`genesis/testexec/**`: a new planner module, the generator, the
 > orchestrator and result model; `genesis/kb/testexec_store.py` for results; consumers listed in As built). Parent:
 > `specs/phase-57-test-flow-model.md`. Built by **genesis-dev** after 57-07. Program code only: no agent plans or
 > heals at run time (ADR-081).
@@ -11,7 +11,7 @@
 |---|---|
 | **Route** | an ordered list of transitions from a role's start state (57-05 §5) to a target state; may include a data setup with `ends_at` as one composite step, and role changes (D22) |
 | **Execution instance** | one fresh browser context per role + fresh data, running one route and the cases attached along it; branches never share an instance; *reset* = a new instance |
-| **Checkpoint** | after each transition: `matchFingerprint` (57-04) for the target screen, then the target state's assertions if any (D5) |
+| **Checkpoint** | after each transition: apwt `waitForScreen` (57-04 §1, D27) for the target screen, then the target state's assertions if any (D5) |
 | **Recovery** | a failed transition or checkpoint stops the instance; every later transition and case in it is **Blocked** with the failing step named; no retry beyond Playwright's configured retries; no agent |
 | **Outcome** | Passed · Failed (assertion / product behaviour) · Blocked (prerequisite, checkpoint, fixture) · Unverified (unbound case; a route through an accepted-but-unverified element) · Stale (a stale element on the route) · Skipped (deliberately excluded); each with a `cause` (57-06) |
 
@@ -46,6 +46,25 @@ The plan is deterministic for the same index and inputs (tested); it is stored a
   (annotations) instead of letting Playwright skip them silently; the result parser maps them to outcomes.
 - Fixture checks run first in their instance; a failure Blocks the instance with cause `fixture`.
 - Runs only committed code (ADR-081); `workers: 1` stays unless 57-02/57-12 evidence justifies more.
+- **Checkpoints** call apwt `waitForScreen` (D27, expected-screen check with its timeout), never a single read.
+- **Record-type sets (D30):** for every record-view screen on a route, the generator calls
+  `record_type_view_stubs` (57-05 §6) and embeds the set in the generated spec's expected fingerprint. The set is never
+  written to a committed file. Arrivals during the run add their observed tabs to `kb_test_observed_view_tabs`.
+- **Route functions:** besides specs, the generator can emit a route as an importable module whose default export is
+  `(page) => Promise<void>`: label-only calls, no login and no credentials. Record from here uses it (§3b).
+
+## 3b. Record from here (D11, D23, D29; moved from 57-07)
+
+- `POST …/recordings` with `from_state` (57-06): the planner finds the route from the role's start state to the state
+  (§2 step 4), the generator emits the route module and the expected fingerprint, and Genesis starts
+  `apwt record start --route <module> --start-state … --expect …` (57-04 §4) from a saved login, program-opened and
+  QA-pinned. Credentials never reach an agent (ADR-083).
+- A route step that fails, or a start-state mismatch, stops before recording, names the failing transition or the
+  differing signals, and leaves no partial trace.
+- One recording at a time (unchanged). Every error path reaches a terminal state (L-107); saved logins are removed in a
+  `finally`.
+- Tests: route failure stops before recording; mismatch refuses; a recording started from a state is accepted by
+  action-capture with its `start_state` (57-07 §1).
 
 ## 4. Orchestrator and adapters (D24)
 

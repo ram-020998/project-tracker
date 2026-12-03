@@ -1,6 +1,6 @@
 # 57-07 — Recording builds the model: screen and state proposals, matching, apply, Record from here
 
-> **Status:** SPEC-DRAFTED 2026-12-02. Repos: genesis (`testexec/recording.py`, `testexec/proposals.py`,
+> **Status:** SPEC-DRAFTED 2026-12-02; 57-02 verdict folded in 2026-12-02 (D29 moves Record from here to 57-08; D30 record-type check). Repos: genesis (`testexec/recording.py`, `testexec/proposals.py`,
 > `testexec/compose.py` where touched, the capture finalizer, `api/testing.py` recordings), genesis-workflows
 > (`workflows/action-capture/**`, `skills/genesis-test-authoring/SKILL.md`). Parent:
 > `specs/phase-57-test-flow-model.md`. Built by **genesis-dev** after 57-06.
@@ -9,13 +9,11 @@
 
 - Genesis starts the apwt v0.4.0 recorder (vendored, 57-13) with the toolbar enabled; the trace is v2 (57-04 §2).
 - `RecordDialog` gains nothing mandatory; the toolbar is how states are marked. The dialog explains it in one line.
-- Record from here (`POST …/recordings` with `from_state`, 57-06): Genesis builds a route spec to the state (57-08's
-  planner and generator, the role's start state as origin), then starts the recorder by the method 57-02 chose
-  (attach or recorder-drives-the-route, 57-04 §4). The session is program-opened and QA-pinned; credentials never reach
-  an agent (ADR-083). A route that fails stops before recording, with the failing transition named. One recording at a
-  time (unchanged).
-- Every error path reaches a terminal state (L-107), including the route-before-recording phase; saved QA logins are
-  removed in a `finally` (fixes phase-55 follow-up 3 on this path).
+- **Record from here moves to 57-08 (D29):** its Genesis wiring needs the route function that 57-08's generator
+  produces. 57-07 only makes the capture side ready for it: a v2 trace with `start_state` is accepted, and its first
+  landmark is checked against the start state's screen.
+- Every error path reaches a terminal state (L-107); saved QA logins are removed in a `finally` (fixes phase-55
+  follow-up 3 on the recording path).
 
 ## 2. action-capture: proposals (D2, D3, D5, D23)
 
@@ -43,15 +41,19 @@
 - a `reuse` whose fingerprint differs from the reused screen → flag "fingerprint differs";
 - two proposed states on one screen, both without assertions → require the human's *distinct* confirmation in review;
 - an action whose `from`/`to` is not a proposed or existing state; a proposed screen whose fingerprint fails 57-04's
-  rules (e.g. a per-instance id left in place).
+  rules (e.g. a per-instance id left in place);
+- **record type (D30):** for a record-view screen, program code resolves the record type by matching the observed view
+  tabs against `record_type_view_stubs` (57-05 §6); exactly one match → set the reference; several → flag "ambiguous
+  record type" for the human to pick and add a second landmark; none in this app's KB → a local record-type key with
+  the observed set (cross-app). Observed tabs are written to `kb_test_observed_view_tabs` on apply.
 
 The validator rejects malformed proposals and the trio retries (ADR-011); flags are not errors — they are shown in the
 review.
 
 ## 4. Replay as evidence (D4, D21)
 
-The existing replay (`replay` ↔ `heal`) also checks every `from`/`to` state's fingerprint on arrival (apwt
-`matchFingerprint`). Results are stored as arrivals in `kb_test_graph_evidence` (57-05). A replay uses the recorded
+The existing replay (`replay` ↔ `heal`) also checks every `from`/`to` state's screen on arrival (apwt `waitForScreen`,
+D27) and records the observed view tabs. Results are stored as arrivals in `kb_test_graph_evidence` (57-05). A replay uses the recorded
 data, so it proves the transition, not fingerprint stability (same-data arrivals do not verify, 57-05 §3).
 
 ## 5. Review and apply (D3, D13, D21)
@@ -69,7 +71,7 @@ data, so it proves the transition, not fingerprint stability (same-data arrivals
 - Workflow tests with a v2 fixture trace (scrubbed, real shapes, L-083): marks win; reuse vs new; the four flags; one
   state reached twice stays one state.
 - Apply round trip: files written, index rows, provenance, `capture_id`.
-- Record from here: route failure stops before recording; terminal state on every error path (L-107).
+- Record from here: covered in 57-08 §3b (D29).
 - genesis `pytest`, `ruff`; genesis-workflows `ci/validate_library.py` (incl. the `skills` declaration, ADR-094) and
   `pytest`.
 

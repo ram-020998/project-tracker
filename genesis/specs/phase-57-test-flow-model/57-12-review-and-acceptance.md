@@ -47,7 +47,7 @@ online backup (L-125); the fleet is not restarted. Proofs 3 and 4 of the review 
 | A1 | **Probe carried through:** the 57-02 rules hold on the release candidate for the probed screens (re-run the probe scripts) | identical verdicts |
 | A2 | **Record with marks:** record the Evaluation create flow with 3 toolbar marks; the trace has no toolbar events; the review shows screen/state proposals with the marks' names | as stated |
 | A3 | **Matching:** record a second flow through an existing screen; the review proposes `reuse`; a deliberately different screen is not merged; one flag of each kind seen | as stated |
-| A4 | **Record from here:** from *Evaluation summary* record the *Update Evaluation* branch; the recording starts at the state | as stated |
+| A4 | **Record from here (D29):** from *Evaluation summary* record the *Update Evaluation* branch (or, if it is still not on QA, *Update Details*); the recorder drives the route itself, starts with the dialog still open, and refuses when the expected screen is wrong | as stated |
 | A5 | **Flow map:** the graph shows both recordings joined at the shared state; hierarchy, search, inspector, overlay work by mouse and keyboard | user confirms against 57-03 |
 | A6 | **Branches (proof 3):** a scenario with one case after Submit and one after Cancel plans 2 instances, runs 2 requests, both pass; a broken Submit transition makes its case Blocked, not Failed | as stated |
 | A7 | **Data instances:** feature 6's TS-000005 bound to states plans one instance per distinct instructions length and shows the cost before running | as stated |
@@ -58,6 +58,9 @@ online backup (L-125); the fleet is not restarted. Proofs 3 and 4 of the review 
 | A12 | **Width and theme probe (L-090):** Flow map, inspector, scenario plan, case page, regression page, capture review at 1280 / 1440 / 1920 px, light and dark, in a real browser | no overflow or clipping |
 | A13 | **Performance:** Flow map with ≥ 150 states (a stub graph on the copy) stays interactive; first level renders in < 1 s on the user's machine | as stated |
 | A14 | **Secrets scan:** traces, evidence, reports and the review report scanned in every escaped form (L-105) | nothing found |
+| A15 | **Ground 57-02 could not probe:** run each of these that exists on QA by then, and name each that does not in the release notes (L-111) — a related action opened as a page; *Update Evaluation* and TC-000008's from-solicitation path; an Appian `/tasks/` URL; a dialog whose title carries record data (R2's fallback branch); a second application with its own test users | each one run: fingerprint stable and unique as in 57-02, or the gap named |
+| A16 | **Record-type sets (D30):** a record view whose type shows a conditional view on one record and not another matches both; a view tab seen on QA but not in the KB shows the warning on the Flow map; a contrived tab set that is a subset of two types is flagged as ambiguous | as stated |
+| A17 | **Slow transition (D27):** on a transition whose first server call is slow (the slowest seen on QA, or a throttled network on the copy), the checkpoint waits for the expected screen and passes; it is not reported Blocked | as stated |
 
 ## 4. As built
 

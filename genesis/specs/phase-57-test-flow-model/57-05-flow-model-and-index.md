@@ -1,6 +1,6 @@
 # 57-05 — The flow model: workspace contracts, the index (m0031), lifecycle, validation, parser stubs
 
-> **Status:** SPEC-DRAFTED 2026-12-02. Repo: genesis (`genesis/testexec/**` incl. the workspace `lib/` templates,
+> **Status:** SPEC-DRAFTED 2026-12-02; 57-02 verdict folded in 2026-12-02 (D30: record-type reference, view-stub set, ambiguity check). Repo: genesis (`genesis/testexec/**` incl. the workspace `lib/` templates,
 > `genesis/kb/testexec_store.py`, `genesis/db/migrations/m0031_*`, `packages/genesis-appian-parser/`). Parent:
 > `specs/phase-57-test-flow-model.md`. Built by **genesis-dev** (skills `genesis-backend-dev`, `genesis-db-migration`)
 > after 57-04. Owns the model every later sub-spec reads.
@@ -13,7 +13,9 @@ outputs today, so one static reader can index them. Names below are the intent; 
 - **Screen** — `screens/<slug>.ts`:
   `export default defineScreen({key, name, fingerprint: {place, overlay, landmarks?}, states: [{key, name,
   assertions?: (page) => Promise<void>, distinct_from?: [stateKey], deprecated?}], deprecated?})`.
-  `fingerprint` is the apwt `Fingerprint` shape (57-04 §1) with only the signals chosen as required/optional. A state
+  `fingerprint` is the apwt `Fingerprint` shape (57-04 §1) with only the signals chosen as required/optional. On a
+  record view it carries `recordType: {key}` (a reference to the KB record type, or a local key for a cross-app type)
+  and **never a copy of the view-stub set** (D30: the set is resolved at generation, 57-08 §3). A state
   with no `assertions` is route-verified (D5); two such states on one screen need `distinct_from` (the human's
   confirmation, written by the apply step after review).
 - **Action** — `defineAction({…, from: '<screen>:<state>', to: '<screen>:<state>', inputs: {<name>: {type, required,
@@ -44,6 +46,7 @@ New tables (names indicative; follow the m0026 conventions, the migration runner
 | `kb_test_case_bindings` | one per case script with `at` | `case_id, state_id, effect, data_json, fixtures_json, depends_on_json` |
 | `kb_test_fixtures` | one per fixture file | `key, name, role_key, discover_json, expect_state_id, owner, last_check_json` |
 | `kb_test_graph_evidence` | provenance + proofs | `element_kind, element_id, capture_id, proposer (human/agent), source_action, recorded_at, kb_sync_id, arrivals_json, last_verified_at, last_failure_json` |
+| `kb_test_observed_view_tabs` | view-tab stubs seen on QA arrivals, per record type reference (D30) | `app_uuid, record_type_key, view_stub, first_seen_at, last_seen_at, in_kb` |
 
 Columns on existing tables: `kb_test_cases.target_screen_json` (57-09, D11: name + object links) and
 `kb_test_cases.regression_marked` (57-10, D9, a person's choice, so DB-held, not code). `kb_test_actions` /
@@ -74,6 +77,9 @@ One program check over the index, run after every re-index; results stored and s
 - unknown `from`/`to`/`at`/`expect.at` keys; states unreachable from any role's start state;
 - two screens with the same required fingerprint (ambiguous); two states on one screen, both route-verified, without
   `distinct_from` (indistinguishable);
+- **record-type ambiguity (D30):** any observed view-tab set that is a subset of two record types' stored sets (KB ∪
+  observed) — the screen then needs a second landmark; and view tabs seen on QA but absent from the KB (`in_kb = 0`),
+  reported as a warning (dev and QA differ), never hidden;
 - a role hand-off with no reachable entry for the next role (D22);
 - a case bound to a deprecated or broken state; a fixture whose `expect.at` is unknown.
 
@@ -94,6 +100,12 @@ lives and records it.
   page's `ui_object_uuid`; record type stub + view stub → the record type (and the view); fixes
   `testexec/settings_service.py:site_suggestions`, which reads a stub nothing stores today (57-01 §3.3 sub-agent note).
   Store a UUID only when the KB confirms it (L-095).
+- Add `record_type_view_stubs(app_uuid, record_type_key) -> set[str]` = the KB's full `views[].url_stub` set
+  (conditional views included; already in `kb_objects.metadata_json`) ∪ `kb_test_observed_view_tabs` (D30). For a
+  record type not in this app's KB, it returns the observed set only. This is the **only** producer of the set; 57-08's
+  generator calls it and embeds the result in generated specs. Since a site URL carries no record type, the record type
+  of a recorded record view is resolved by matching its observed view tabs against the KB sets at capture time
+  (57-07 §3), and confirmed by the human when ambiguous.
 - Incremental sync parses only modified objects (ADR-074), so existing objects get the new stubs only on a full
   re-parse. The dev confirms how `KB_FORMAT_VERSION` or a full sync triggers that (L-099, L-081) and picks the least
   surprising path; the release notes say what the user must run.

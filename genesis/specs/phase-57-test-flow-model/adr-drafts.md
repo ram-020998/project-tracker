@@ -18,11 +18,14 @@
   - **Identity (D2):** a *screen* is a structural Appian location identified by its screen fingerprint; a *workflow
     state* belongs to one screen and is keyed (screen, state key); names are labels; the arriving action does not
     define a state.
-  - **Fingerprint (D4):** required *place* (URL design stubs: site, page/group, record type, record view, report; all
-    per-instance ids removed) and *overlay* (the top dialog's `aria-label`, or none); optional *structure* landmarks
-    (static section headings, selected tab), required only to break a clash. Yes/no signals, read after the page
-    settles. *Stable* = two arrivals with different data agree; *unique* = no two screens of the app share it. One
-    reader, in playwright-appian, used by the recorder and the generated specs.
+  - **Fingerprint (D4, D27, D30):** required *place* (the URL path normalised by 57-02's R1: per-instance ids
+    removed, the hosting page stub dropped) and *overlay* (the top modal dialog's label, or none); optional
+    *structure* landmarks (view tabs, first heading, section labels), required only to break a clash. On a record
+    view the record type is a landmark matched by "every observed view tab is in the stored set" (KB view stubs ∪
+    tabs seen on QA, resolved at generation, never committed). Yes/no signals. *Identify* reads need two agreeing
+    reads; an *expected-screen* check waits for the match up to a timeout; the login page and an unsettled page are
+    never "here". *Stable* = two arrivals with different data agree; *unique* = no two screens of the app share it.
+    One reader, in playwright-appian, used by the recorder and the generated specs.
   - **Verification (D5):** a state is checked by its screen fingerprint plus optional state assertions; a state with
     none is *route-verified*; two indistinguishable states on one screen need a person's confirmation.
   - **Authoring (D1, D3, D11, D16, D23):** the human marks states in the recorded window (wins); the agent proposes the

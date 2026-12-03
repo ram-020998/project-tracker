@@ -17,7 +17,7 @@ generic `{id}` ones and prove the order by behaviour (L-096).
 | `GET …/screens/{key}` | screen + fingerprint in plain fields + states + KB objects resolved from its stubs (57-05 §6) | 57-11 |
 | `GET …/states/{screen}:{state}` | inspector: assertions (names), cases (id, key, title, scenario keys, regression mark), in/out transitions with role, provenance, lifecycle, evidence summary | 57-11 |
 | `POST …/graph-proposals` `{kind: merge\|split\|deprecate, …}` | creates a reviewable proposal (same review/apply path as captures, 57-07 §5); never edits files directly (D13) | 57-07 |
-| `POST …/recordings` (existing) | body gains optional `from_state: "<screen>:<state>"` (Record from here) | 57-07 |
+| `POST …/recordings` (existing) | body gains optional `from_state: "<screen>:<state>"` (Record from here) | 57-08 |
 | `GET …/fixtures`, `POST …/fixtures/{key}/check` | fixtures + last validation; a check runs discovery on QA (program-opened session) | 57-08 |
 | `GET /test-scenarios/{id}/plan` | `{instances: [{key, role_path, route: [transition ids], cases: [case ids in order], fixtures, cost}], request_cost, unbound: [{case_id, target_screen, nearest_state}], legacy: [case ids], blocked_reasons: [...]}` — computed, never stored | 57-08 |
 | `POST /test-scenarios/{id}/run` (existing run path) | unchanged request; the result uses the D17 outcome model | 57-08 |
