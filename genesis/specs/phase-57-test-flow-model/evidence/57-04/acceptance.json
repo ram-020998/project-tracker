@@ -1,0 +1,64 @@
+{
+  "what": "Genesis 57-04 \u00a75b acceptance on QA, 2026-12-03: playwright-appian main: settle at bbb222a; route re-run at the M2 fix (working tree on 9741f80, committed as the next 57-04 commit), tests/e2e/probe-57-04-acceptance.ts run through genesis scripts/probes/phase57_session.py (own process group, reaped). The contracting-officer test user's saved login (program-opened session, deleted after). Signals only: labels, counts, action types; no host, id, field value or user data.",
+  "settle": {
+    "mode": "settle",
+    "arrivals": 30,
+    "sawDialog": 30,
+    "missed": 0,
+    "unsettled": 0,
+    "errors": 0,
+    "readsPerArrival": {
+      "2": 30
+    },
+    "overlays": [
+      "Update Details"
+    ]
+  },
+  "route": {
+    "mode": "route",
+    "refusal": {
+      "exit": 1,
+      "started": false,
+      "namesOverlay": true,
+      "error": "not at the expected screen eval-summary:update-details-open: overlay: expected \"Update Name\", got \"Update Details\"; timed out after 8000 ms",
+      "traceWritten": false
+    },
+    "start": {
+      "exit": 0,
+      "started": true
+    },
+    "dialogOpenAtStart": true,
+    "recorded": {
+      "stopExit": 0,
+      "status": "STOPPED",
+      "schema": "playwright_appian.trace.v2",
+      "startState": {
+        "screen": "eval-summary",
+        "state": "update-details-open"
+      },
+      "startOverlay": "Update Details",
+      "startPlace": "/suite/sites/source-selection/record/<id>/view/summary",
+      "actions": 4,
+      "types": [
+        "set_value",
+        "set_value",
+        "click",
+        "submit"
+      ],
+      "scopes": [
+        "dialog:Update Details",
+        "dialog:Update Details",
+        "dialog:Update Details",
+        "dialog:Update Details"
+      ],
+      "schemaErrors": 0,
+      "marksAfterReload": 1
+    }
+  },
+  "notes": [
+    "The 3 person actions in the dialog were: type into its first text field, click its second text field, click Cancel. They are 4 trace entries: the second field's set_value is its read on leaving it, and the submit is the Cancel button's form event (as in 57-02 P7). Nothing was saved: the dialog was cancelled.",
+    "The recorder ran as `record start --detach --json --cdp <local headless Chromium> --state <saved login> --url <record summary> --route \u2026 --expect \u2026`, so the probe could act as the person; the route, expect and recording code is the product path.",
+    "Two earlier route runs failed in the probe harness, not in apwt: the probe waited for the CLI with spawnSync, which blocked the process that had launched the browser, so Playwright never released the recorder's new targets (newContext storage-state ERR_ABORTED, then a connectOverCDP timeout and a page.goto timeout). The probe now waits asynchronously.",
+    "Route re-run after the re-review (M1/m1/M2 fixes): same results, and after a full reload of the routed recording's page the Alt+Shift+M shortcut gave 1 mark and no key entry in the trace (the guard is on in a document loaded after the start). The first route run (at bbb222a) gave the same refusal and recording results."
+  ]
+}
