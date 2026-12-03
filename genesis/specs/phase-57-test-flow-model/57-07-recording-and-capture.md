@@ -54,6 +54,10 @@
   tabs against `record_type_view_stubs` (57-05 §6); exactly one match → set the reference; several → flag "ambiguous
   record type" for the human to pick and add a second landmark; none in this app's KB → a local record-type key with
   the observed set (cross-app). Observed tabs are written to `kb_test_observed_view_tabs` on apply.
+- **KB without URL stubs (D39):** when the application's KB holds record types but none carries a `url_stub` (parsed
+  before Phase 57), raise a warning on the capture review "KB has no URL stubs for this application — run a full
+  sync"; it does not block accept; record-type resolution uses the QA-observed set meanwhile. Graph validation raises
+  the same warning (`kb_stubs_missing`, severity warning) so the Flow map shows it.
 
 The validator rejects malformed proposals and the trio retries (ADR-011); flags are not errors — they are shown in the
 review. **A flag blocks acceptance until resolved (D34)**, each kind with its own resolution:

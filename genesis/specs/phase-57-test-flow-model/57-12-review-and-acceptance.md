@@ -61,7 +61,7 @@ online backup (L-125); the fleet is not restarted. Proofs 3 and 4 of the review 
 | A19 | **Mutating case on a fixture (D33):** the plan warns and still runs | as stated |
 | A14 | **Secrets scan:** traces, evidence, reports and the review report scanned in every escaped form (L-105) | nothing found |
 | A15 | **Ground 57-02 could not probe:** run each of these that exists on QA by then, and name each that does not in the release notes (L-111) — a related action opened as a page; *Update Evaluation* and TC-000008's from-solicitation path; an Appian `/tasks/` URL; a dialog whose title carries record data (R2's fallback branch); a second application with its own test users | each one run: fingerprint stable and unique as in 57-02, or the gap named |
-| A16 | **Record-type sets (D30):** a record view whose type shows a conditional view on one record and not another matches both; a view tab seen on QA but not in the KB shows the warning on the Flow map; a contrived tab set that is a subset of two types is flagged as ambiguous | as stated |
+| A16 | **Record-type sets (D30):** a record view whose type shows a conditional view on one record and not another matches both; a view tab seen on QA but not in the KB shows the warning on the Flow map; a contrived tab set that is a subset of two types is flagged as ambiguous; on a store copy whose KB predates the stubs, the "run a full sync" warning shows (D39) and disappears after a full sync | as stated |
 | A17 | **Slow transition (D27):** on a transition whose first server call is slow (the slowest seen on QA, or a throttled network on the copy), the checkpoint waits for the expected screen and passes; it is not reported Blocked | as stated |
 
 ## 4. As built

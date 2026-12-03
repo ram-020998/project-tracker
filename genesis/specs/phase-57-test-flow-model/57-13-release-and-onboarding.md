@@ -26,16 +26,17 @@
    story-verification) patch- or minor-bumped and `skills` declarations current (ADR-094); a run in the `python:3.13`
    CI image against the genesis release candidate (L-112); tag and push on the user's go-ahead; CI green.
 4. Never read CI variables through the API (L-100).
-5. Release notes: update workflows from the Catalog (L-033); the KB URL stubs (57-05 §8.9 — the `KB_FORMAT_VERSION`
-   decision in 57-01, else a full sync per application); old tests keep running unchanged (D12); name every 57-12 §3
-   row that did not run (L-111).
+5. Release notes: update workflows from the Catalog (L-033); **run Sync with mode full once per application** for the
+   KB URL stubs (D39: `KB_FORMAT_VERSION` stays 1; incremental-only schedules never get them otherwise); old tests keep
+   running unchanged (D12); name every 57-12 §3 row that did not run (L-111).
 6. Backlog at write-back: `tests/test_config.py::test_server_readiness_probe` hangs when a real docker (Colima) is
    running; it needs a stub or a timeout (57-05 §8.8).
 
 ## 2. Deploy
 
 Never restart while a run is active. Fleet: `gsm provision --all --no-mcp --no-env --force`, then `gsm restart --all`;
-update the workflows from the Catalog on each instance; run the full re-sync; check `/openapi.json` `info.version`;
+update the workflows from the Catalog on each instance; run Sync with mode full once per application on each instance
+(D39); check `/openapi.json` `info.version`;
 open the Flow map on each instance.
 
 ## 3. Write-back (genesis-docs)
