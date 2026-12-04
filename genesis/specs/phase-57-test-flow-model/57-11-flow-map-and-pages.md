@@ -85,6 +85,17 @@
   stays off until every flag on the card is resolved, Accept all is off while any is open**; no accept-anyway.
 - **Results everywhere** (Workbench Verification, run detail of a test execution, scenario last result): the six
   outcomes with their cause, per route step where a route exists; Blocked shows the failing step; Unverified shows why.
+- **From 57-10 As built (§6.9, §6.11):**
+  - The Regression page reads `walkPlan`: routes as full strips from `steps`, `covers` (what each route adds),
+    `coverage` meters, `uncovered` with `UNCOVERED_REASONS`, `ride_along`, `ineligible_marked`, and `schedule` (the
+    walk's schedule link, or "New schedule" with `?target=regression_walk&app=<uuid>`). *Run walk* → `runWalk` (409
+    `{detail, problems}` not ready; 400 `{detail, problems}` no route). The Phase 51 suite stays in its side card.
+  - The *Last run* picker includes walks: `runs?kind=walk` and `runs/{key}/steps` (instance keys `WALK.<n>`; a route
+    row has `case_key` null and no `step_kind`, so it is not in `steps`).
+  - The case page tells the person, when marking a **navigation** case for regression, that it must end on its own
+    state's screen or it reads as state corruption.
+  - Home's regression badge reads the Phase 51 suite only; whether a walk shows there is asked of the user before
+    57-11 builds it.
 - **From 57-09 As built (§6.8, §6.11):**
   - the case page shows `target_screen`;
   - Workbench Verification shows the bind rows (`bindings.json`, `authored.json` `unbound`) and the stored `refused`

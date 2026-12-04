@@ -49,7 +49,8 @@ open the Flow map on each instance.
 ## 3. Write-back (genesis-docs)
 
 - File ADR-095, ADR-096 and the ADR-078, ADR-081, ADR-084, ADR-087 amendments from `adr-drafts.md` (`genesis-ctx add
-  adr`), using the next free ids.
+  adr`), using the next free ids. The ADR-087 amendment states the `regression_walk` target and "one schedule per app
+  per target type" (57-10 §6.5); ADR-096's walk clause follows 57-10 as built.
 - Lessons from the As built candidates; the code map (Phase 57 section: testexec planner, orchestrator, index tables,
   apwt fingerprint module, the web Flow map); `context/state/current.md`; `progress/phase-57-test-flow-model.md`;
   changelog; README row; tracker §6; `specs/backlog/phase-57-follow-ups.md` (created during the build at 57-09; add
