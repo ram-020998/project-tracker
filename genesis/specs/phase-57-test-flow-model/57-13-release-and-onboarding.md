@@ -25,8 +25,12 @@
    - tag, push on the user's go-ahead; CI green (packages, genesis, frontend, clean-install); force the frontend job
      with a real `web/**` touch if a follow-up tag touches no web file (L-030).
 3. **genesis-workflows v0.30.0:** don't push before genesis v0.86.0 is tagged; pins **and** `registry.json`
-   `genesis_core_version` → `genesis.git@v0.86.0` (L-057); each changed workflow (action-capture, test-design-analysis,
-   story-verification) patch- or minor-bumped and `skills` declarations current (ADR-094); a run in the `python:3.13`
+   `genesis_core_version` → `genesis.git@v0.86.0` (L-057); each changed workflow (action-capture 0.4.0,
+   test-design-analysis 0.3.0, story-verification 0.3.0, the genesis-test-authoring skill 0.5.0 as built in 57-07 and
+   57-09) and `skills` declarations current (ADR-094). **Version coupling (57-09 §6.8):** genesis v0.86.0 refuses
+   story-verification < 0.3.0 (`MIN_WORKFLOW_VERSION`), and the 0.3.0 workflows need genesis ≥ `7a2f9578`; so
+   verification is unavailable on a machine between the genesis upgrade and the Catalog update — the release notes say
+   to update the workflows straight after upgrading. A run in the `python:3.13`
    CI image against the genesis release candidate (L-112); tag and push on the user's go-ahead; CI green.
 4. Never read CI variables through the API (L-100).
 5. Release notes: update workflows from the Catalog (L-033); **run Sync with mode full once per application** for the
@@ -48,7 +52,8 @@ open the Flow map on each instance.
   adr`), using the next free ids.
 - Lessons from the As built candidates; the code map (Phase 57 section: testexec planner, orchestrator, index tables,
   apwt fingerprint module, the web Flow map); `context/state/current.md`; `progress/phase-57-test-flow-model.md`;
-  changelog; README row; tracker §6; `specs/backlog/phase-57-follow-ups.md` (incl. D26's deferred items).
+  changelog; README row; tracker §6; `specs/backlog/phase-57-follow-ups.md` (created during the build at 57-09; add
+  D26's deferred items, the "creates" marker (D36), and the readiness-probe hang).
 - Area routing: add the new paths (`genesis/genesis/testexec/planner*`, `playwright-appian/src/fingerprint/**`, any new
   web folder) to the `browser-testing` area; `genesis-ctx lint` green.
 

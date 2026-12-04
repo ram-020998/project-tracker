@@ -85,6 +85,14 @@
   stays off until every flag on the card is resolved, Accept all is off while any is open**; no accept-anyway.
 - **Results everywhere** (Workbench Verification, run detail of a test execution, scenario last result): the six
   outcomes with their cause, per route step where a route exists; Blocked shows the failing step; Unverified shows why.
+- **From 57-09 As built (§6.8, §6.11):**
+  - the case page shows `target_screen`;
+  - Workbench Verification shows the bind rows (`bindings.json`, `authored.json` `unbound`) and the stored `refused`
+    reason (review R2-m1, backlog §4): `refused?: string` on the verification result type, one line under the Result
+    badge in `workbench/VerificationSection.tsx` ("The card stayed in Verification: {refused}"), a vitest with axe;
+  - a **Record from the nearest known state** action on unbound cases and in the bind gate's context (today only gate
+    text plus `nearest_state`), calling the 57-08 `from_state` recording;
+  - link each failed route step's screenshots and traces in the run views (backlog §2).
 
 ## 3. Rules
 
