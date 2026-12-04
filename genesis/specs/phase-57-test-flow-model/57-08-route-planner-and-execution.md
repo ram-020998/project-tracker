@@ -325,23 +325,25 @@ fleet untouched, D38):
    `testing/` workspaces, browsers included); then `sqlite3 ~/.genesis/genesis.db ".backup
    '$HOME/.genesis-57-08/genesis.db'"` and the same for `memory.db` (L-125, never a file copy). Start:
    `GENESIS_STATE_DIR=~/.genesis-57-08 GENESIS_ARTIFACTS_DIR=~/.genesis-57-08/runs
-   ~/repo-gitlab/ramaswamy.u/genesis/.venv/bin/genesis serve --port 8790` (reports on 8890; the testing dir follows
-   the state dir). The copy migrates to v31; main and userb stay on v30.
+   ~/repo-gitlab/ramaswamy.u/genesis/.venv/bin/genesis serve --port 8792` (reports on 8892; the testing dir follows
+   the state dir). **Not 8790:** a leftover Phase 55 review server (`/tmp/gr-55-11/venv`, pid 23960 on 2026-12-04)
+   still listens there; check the port is free with `lsof -nP -iTCP:<port> -sTCP:LISTEN` first. The copy migrates to
+   v31; main and userb stay on v30.
 2. **A proof-only apwt 0.4.0 in the workspace copy** (`~/.genesis-57-08/testing/apps/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416`).
    In a scratch clone of `playwright-appian` `main`: `npm ci && npm run build && npm version 0.4.0
    --no-git-tag-version && npm pack`; copy the tarball into the workspace copy's `vendor/`, point `package.json`
    `devDependencies.playwright-appian` at `file:vendor/playwright-appian-0.4.0.tgz`, `npm install`, commit. Never
    commit this tarball to genesis; 57-13 vendors the real release. Run apwt only as `npx --no-install` (L-101).
 3. **Record the branching flow** (Evaluation app, site `/suite/sites/source-selection`, role contracting-officer):
-   on :8790 Testing → Record, headed: create an evaluation, fill it, mark the state (toolbar *Mark state* or ⌥⇧M),
+   on :8792 Testing → Record, headed: create an evaluation, fill it, mark the state (toolbar *Mark state* or ⌥⇧M),
    Submit, mark it. Apply the capture's proposals (57-07). Then record the Cancel branch *from the filled state*:
    Record from here has no button until 57-11, so start it with `curl -s -X POST
-   http://127.0.0.1:8790/api/applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416/testing/recordings -H
+   http://127.0.0.1:8792/api/applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416/testing/recordings -H
    'content-type: application/json' -d '{"role": "contracting-officer", "intent": "Cancel branch", "from_state":
    "<screen>:<filled state>"}'` (the recorder drives the route, checks the screen, then opens for recording) → Cancel,
    mark it, stop, apply. `GET …/testing/flow-graph` should show one graph with Submit and Cancel branches (the Flow
    map page is 57-11's). Needs action-capture
-   0.4.0 installed on :8790 (genesis-workflows `master`, not released).
+   0.4.0 installed on :8792 (genesis-workflows `master`, not released).
 4. **Two cases, two instances.** Bind one read-only case at the Submit state and one at the Cancel state (case scripts
    with `at`), put them in one scenario, open `GET /api/test-scenarios/<id>/plan`: expect `instance_count` 2 and
    `request_cost` 2. Run it (Testing → Run): both pass (Unverified until each screen has two arrivals with different
@@ -352,7 +354,7 @@ fleet untouched, D38):
    passes.
 6. **Evidence and clean-up:** keep the execution keys and report paths; scrub the report folders (L-105, the runner
    does `data/routed`); after the last run check with `ps -A -ww | grep -c ms-playwright` that no browser is left
-   (L-104, L-107); stop :8790; delete `~/.genesis-57-08` when done (it holds a copy of the secrets).
+   (L-104, L-107); stop :8792; delete `~/.genesis-57-08` when done (it holds a copy of the secrets).
 
 ### 8.10 Lesson candidates
 

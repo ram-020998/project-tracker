@@ -16,6 +16,10 @@
 
 ## 2. Ride-along cases (D9, D19)
 
+- **Inputs from 57-08 As built (§8.2–§8.4, §8.11):** reuse `planner` (Dijkstra over (state, role), `HANDOFF_COST`),
+  `routed` (`RouteRun`, the per-attempt step documents), `graph_adapter.record_evidence` with `source='walk'` and the
+  result columns (`instance_key`, `step_index`, `step_kind`, `transition_key`, `outcome`, `cause`); add `walk` to the
+  execution kinds; the post-run floor rule (§8.4) applies unchanged.
 - **Inputs from 57-06 As built (§4.8, §4.9):** replace the walk 501s and add the execution kind `walk`
   (`RUN_KINDS`/`WALK_EXECUTION_KINDS` in `api/testflow.py` already classify it); replace the `not-on-walk` proxy in
   `TestDesignStore._case_flow` with "on a planned route"; add any new reason to `ELIGIBILITY_REASONS` (backend, web,

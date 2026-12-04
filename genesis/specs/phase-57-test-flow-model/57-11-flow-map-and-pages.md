@@ -13,6 +13,10 @@
   uses that group with no depth limit; `group_edges` + `in_view: false` groups are the dimmed cards (site-page group
   labels are the page stub and may need a KB name); answer 409 `index_stale` with `reindexFlow`; the *Last run*
   picker reads `runs` + `runSteps`.
+- **Inputs from 57-08 As built (§8.11):** `runs/{key}/steps` fills `transition_id`; step rows carry `instance_key` /
+  `step_index` / `step_kind`; the plan's steps carry `lifecycles` for the route overlay; the plan's `request_cost` is an
+  upper bound (no "creates" marker) — label it "up to N requests". **Record from here** is a real API now
+  (`POST …/recordings` with `from_state`); 57-11 adds its button in the inspector and on unbound cases.
 - Treat `web/src/dev/phase-57/{model,overlay,flow-layout,flow-canvas}.ts(x)` and
   `scripts/probes/phase57-mockups.mjs` as **references to copy from**, never modules to import from `/dev`. Product code
   reads the 57-06 API, not the stub.

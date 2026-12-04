@@ -43,7 +43,12 @@
 ## 4. Verification results (ADR-084 amendment)
 
 - Verification runs the story's scenarios through the orchestrator (57-08 §4). The finalizer reads `status` today
-  (57-06 §4.4 consumer list); it must read `outcome`/`cause` from `kb/result_outcomes`.
+  (57-06 §4.4 consumer list); it must read `outcome`/`cause` from `kb/result_outcomes`. **From 57-08 §8.11:** the
+  execution reads `blocked` for Unverified and Stale results, so map Blocked, Unverified **and Stale** to the gate.
+- **Author guidance for case scripts (57-08 §8.2, §8.8):** declare `effect` (only read-only cases share an instance
+  and can be depended on); `depends_on` only on a read-only case; route values via `data`; there is no "creates"
+  marker, so the plan's request cost is an upper bound. Put this in the `genesis-test-authoring` skill and the author
+  prompt.
 - Mapping: all Passed → Done; any Failed (assertion/product) → Implementation; any Blocked or Unverified, none Failed →
   the gate (never Implementation), with the causes listed; Stale → the gate with "revalidate". The finalizer stores the
   terminal state before announcing it (L-093) and records the run's final status (L-120).

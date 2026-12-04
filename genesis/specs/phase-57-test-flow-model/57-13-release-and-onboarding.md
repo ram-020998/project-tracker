@@ -13,7 +13,10 @@
    tag `v0.4.0` = package version; push on the user's go-ahead; publish to the project 13864 npm registry; CI green.
 2. **genesis v0.86.0** (assuming no v0.85.x patch moves the minor):
    - vendor apwt v0.4.0: fetch with `npm pack playwright-appian@0.4.0 --registry <project URL>`, match `npm view
-     dist.shasum`, update `VENDORED_APWT_VERSION` and its test (L-119);
+     dist.shasum`, update `VENDORED_APWT_VERSION` and its test (L-119); routed runs, fixture checks and Record from
+     here refuse below 0.4.0 (`ROUTED_MIN_APWT`, 57-08);
+   - check that `testexec/templates/route-build.mjs` and the other new templates ship as package data in a non-editable
+     install (L-048; the clean-install CI job);
    - migration m0031, DB → v31; tested on a store copy;
    - bump the app and the three packages to one version (ADR-080), `create_app`, `web/src/version.ts`; `CORE_MAJOR`
      stays 1;
