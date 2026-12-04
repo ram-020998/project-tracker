@@ -1,7 +1,7 @@
 # 57-07 — Recording builds the model: screen and state proposals, matching, apply, Record from here
 
-> **Status:** IN BUILD 2026-12-04 (genesis `1a588e03` + `a3120a3e`, local): §2b, D39 and the capture-side §1/§3 are
-> built; the workflow (§2, §4), apply (§5) and the review are open; see §7 and its Resume note. SPEC-DRAFTED 2026-12-02; 57-02 verdict folded in 2026-12-02 (D29 moves Record from here to 57-08; D30 record-type check); 57-03 verdict folded in 2026-12-03 (D32 two places, D34 flag resolutions); D39 missing-stubs warning and D40 labelled assertions (§2b) added 2026-12-03. Repos: genesis (`testexec/recording.py`, `testexec/proposals.py`,
+> **Status:** IN BUILD 2026-12-04 (genesis `1a588e03`, `a3120a3e`, wip `48f22de9`; genesis-workflows `6ffe6b3`; local):
+> everything is written; gates partly run, review open; see §7.8–§7.9 (Resume note). SPEC-DRAFTED 2026-12-02; 57-02 verdict folded in 2026-12-02 (D29 moves Record from here to 57-08; D30 record-type check); 57-03 verdict folded in 2026-12-03 (D32 two places, D34 flag resolutions); D39 missing-stubs warning and D40 labelled assertions (§2b) added 2026-12-03. Repos: genesis (`testexec/recording.py`, `testexec/proposals.py`,
 > `testexec/compose.py` where touched, the capture finalizer, `api/testing.py` recordings), genesis-workflows
 > (`workflows/action-capture/**`, `skills/genesis-test-authoring/SKILL.md`). Parent:
 > `specs/phase-57-test-flow-model.md`. Built by **genesis-dev** after 57-06.
@@ -246,65 +246,76 @@ the DTO adds `resolution_options`, `blocks` and now `detail`.
 - Web: `npm run typecheck` clean; `vitest run src/features/testing` 237 passed; `npm run build` leaves
   `web/static` unchanged (checked after the build exited, L-089). `lint` and the full `vitest` not run yet.
 
-### 7.8 Resume note (session 1 → 2)
+### 7.8 Session 2 as built (2026-12-04)
 
-**Done:** §2b, D39, §1 genesis side, §3 (§7.2–§7.5). **Next, in this order:**
+**Commits:** genesis-workflows `6ffe6b3` (action-capture 0.4.0 + the skill); genesis `48f22de9` (**wip**: §5 apply
+and graph proposals; gates not all run, `web/static` not rebuilt).
 
-1. **genesis-workflows `action-capture` 0.4.0** (skills `genesis-workflow-authoring`; ADR-011/089/094):
-   - a program step that writes `outline.json` from a v2 trace (split candidates = `landmarks.start/end`, per-action
-     `landmark` pointers `action:<i>:before|after`, `mark:<i>`; the actions with their 0-based page-order index);
-     the prompt adds the outline, `graph_path` and the skill section **only for v2**; a v1 trace gets today's
-     prompt and validator byte for byte (D12, test it);
-   - the proposal shape Genesis now reads: screen `{id: "S1", kind: "screen", match: reuse|new, key, name,
-     landmark: <pointer>, fingerprint: <ExpectedFingerprint copied from that read, no viewTabs/recordType>, states:
-     [{key, name, marks: [<mark index>], assertions?: {label: "async (page) => …"}, distinct_from?}]}`; actions gain
-     `from`/`to` (`'@start'` or `'<screen>:<state>'`) and `contract.inputs[].default` = the recorded `input`;
-   - `v_segment` rules: pointer resolves to a non-null read and the fingerprint is derivable from it (path equal;
-     overlay equal or `{present: true}` with a heading/section from the read; headings/sections ⊆ the read's);
-     reuse names a stored screen, new a fresh key; state keys and names unique per screen (one state reached twice
-     stays one state); every mark in exactly one state with the person's name (marks win, D3); assertion labels
-     ≤ 120 and checks contain `expect(`; `from`/`to` name a proposed or stored state, `to` ≠ `@start`; the scanner's
-     reading of each new/updated action equals its proposal's `from`/`to`/defaults;
-   - the replay (§4): for v2, after each action step `waitForScreen` on its `to` (and `from` before the first),
-     results as Playwright annotations → `result.json` `arrivals: [{proposal, ref, here, missing, view_tabs}]`; the
-     `.auth` removal in a `finally` (phase-55 follow-up 3, L-107, test with a raising runner);
-   - META 0.4.0 + `workflow.yaml` (optional `graph_path` input), registry patch; the skill's **Screens and states**
-     section with strict-YAML front matter (L-115: test with PyYAML `safe_load`);
-   - tests with a v2 fixture trace built from real 57-04 shapes (`playwright-appian/tests/recorder/*v2*` output or
-     `evidence/57-04/acceptance.json`, signals only; scrubbed); `ci/validate_library.py` incl. the skills gate and
-     `pytest`.
-2. **genesis apply (§5)**, a new `testexec/capture_apply.py` used by `ProposalService.apply`:
-   - resolutions and their params: `reuse_instead {screen?}`, `new_screen_landmark {landmark: {headings?|sections?}
-     from the read}`, `update_fingerprint` (the stored screen goes stale until re-verified, D21 — check what
-     `flow_lifecycle.decide` does on `changed`), `new_screen {key?, name?}`, `record_type_landmark {record_type,
-     landmark?}` (landmark required unless `cross_app`; `local` allowed for cross-app), `acknowledge`, `distinct`
-     (writes `distinct_from` both ways, stored states too), `merge {into?}`, `confirm_state`; 400 on a bad param;
-     resolved flags closed; then `check_proposals` again (resolved kinds stay closed) and `open_flags`; replace the
-     501 in `api/testing.capture_apply`;
-   - screen proposals in apply: an accepted action needs its `from`/`to` screen accepted (extend
-     `dependency_problems`); new files with `screen_file_text`, a stored screen's file edited in the canonical form
-     Genesis writes (add states, `distinct_from`, fingerprint line, remove a merged state; refuse a hand-edited
-     file); state refs rewritten in action code by a rename map; `ws` tsconfig brought current first
-     (`_tsconfig_stale` → `_update_tsconfig` under the lock; refuse with its reason); screen files in `extra_files`
-     of the one commit; after the commit and re-index: `set_provenance` per screen/state/transition (proposer human
-     for a mark, else agent; `source_action`; `recorded_at` = the mark's `at`; environment `qa`), `record_view_tabs`
-     (the `observed_view_tabs`), `record_arrival(source='capture', data_key=f"capture:{id}", view_tabs=…)` from the
-     result's `arrivals`, `record_replay` for transitions whose replay passed at their code; store the resolved
-     proposals on the capture;
-   - `create_graph_proposal` (`api/testflow.py`) merge / split / deprecate through the same review and apply path
-     (decide how a graph proposal is stored: check the `kb_test_captures.kind` values m0026 allows); a merge
-     rewrites `from`/`to`/`at` of the merged state in every file in one commit;
-   - web: `CaptureProposal` gains the optional screen fields; the review data carries the states' labels.
-3. Gates: full genesis `pytest` (deselect the known `test_server_readiness_probe` docker hang), `ruff check
-   genesis`; web `npm run lint && npm run typecheck && npm test` and the build; genesis-workflows
-   `ci/validate_library.py` + `pytest`.
-4. Spawn `genesis-review` with base genesis `85709819` / genesis-workflows `43c3f12`; fix to SHIP; finish this As
-   built (prompt and skill diffs, the final flag/resolution table, lesson candidates, notes for 57-08..57-11,
-   code-map changes); commit in all three repos. Never push; do not push genesis-workflows (its pins would name an
-   untagged genesis).
+- **action-capture 0.4.0** (`workflows/action-capture/graph.py`): `trace_outline` → `outline.json` in `generate`
+  (v2 only); the segment prompt adds the outline, `graph_path` and the skill section only for v2; `flow_problems`
+  (screen ids `S1…`, reuse a stored key / new a fresh one, fingerprint copied from the read its `landmark` points at
+  — path equal, overlay equal or `{present: true}` with a heading/section, landmarks ⊆ the read's, no
+  `viewTabs`/`recordType`; marks win and each mark is in exactly one state; one state reached twice is one state;
+  labelled observe-only checks ≤ 120 / ≤ 2000 chars with `expect(`; `from`/`to` on every action; recorded inputs as
+  `default`); `action_flow_code_problems` on the scanner's reading; `arrival_checks` + `arrive()` (apwt
+  `waitForScreen`, Playwright annotations `genesis-arrival`) in the loose replay only → `arrivals` in `replay.json`
+  and `result.json`; the replay's `.auth` removed in a `finally` (phase-55 follow-up 3). Optional input
+  `graph_path`, artifact `outline.json`, META ↔ yaml, `registry.json` 0.4.0. **v1 unchanged:** the v1 prompt (with
+  and without `setup_request`), `proposal_problems`, `replay_spec_ts` and `replay_outcome` were compared with
+  HEAD's 0.3.1 `graph.py` by a one-off script: identical. Tests: 25 new (`create-evaluation.trace.v2.json` derived by
+  script from playwright-appian's recorder trace + 57-02 reads, read by apwt 0.4.0 `analyze`/`generate`;
+  `flow-action-scan.json` = the real scanner on `create-evaluation.flow-action.ts`). Gates: pytest **703**,
+  `validate_library` 19, `validate_skills` 5 (strict YAML front matter, L-115), ruff clean.
+- **genesis-test-authoring 0.4.0** (skill + `skills-registry.json`): new §5 subsection **Screens and states**
+  (outline/graph inputs, reuse vs new, never write a fingerprint, marks win, one state reached twice, labelled
+  checks only for stable conditions, `from`/`to` + defaults in `defineAction`, Genesis writes `screens/`).
+- **genesis apply (`testexec/capture_apply.py`, wip):** `apply_resolutions` (params: `reuse_instead {screen?}`,
+  `new_screen_landmark {landmark}`, `update_fingerprint`, `new_screen {key?, name?}`, `record_type_landmark
+  {record_type | 'local', landmark?}` (landmark required unless `cross_app`), `distinct`, `merge {into?}`,
+  `acknowledge`, `confirm_state`); `ProposalService._resolve` re-runs `check_proposals` and `close_resolved` keeps
+  resolved kinds closed, except a `matches_existing_screen` that still holds after `new_screen_landmark` (400);
+  renames go into `applied_code` (the replayed `code` keeps its hash: only state-ref literals differ, like the key
+  literal, L-110); `flow_dependency_problems`; `screen_files` (new → `screen_file_text`, stored →
+  `flow_model.ScreenFile` canonical editor, a hand-edited file is refused); `TestWorkspace.ensure_tsconfig_current`
+  before the first screen file; screen files in the one commit; the applied capture stores the resolved proposals;
+  `record_capture_evidence` after commit + re-index (provenance human for marks else agent, `recorded_at` = mark
+  `at`, environment `qa`; `record_view_tabs`; arrivals `source='capture'`, `data_key='capture:<id>'`, state only
+  when it has no checks; `record_replay` for transitions replayed at their code). The `capture_apply` 501 is
+  replaced (`resolutions` passed to `apply`). `capture_checks`: a local record-type key seen before is reused, a
+  `record_type_chosen` is kept, flags are recomputed on every pass.
+- **Graph proposals (wip):** capture kind `graph` (`VALID_CAPTURE_KINDS`, `_LISTED_KINDS`);
+  `POST …/graph-proposals` → `ProposalService.propose_graph_change` → a `ready` capture with one proposal `G1`
+  (`graph_proposal`: merge `{from, into}` same screen; split `{state, new_state: {key, name}, move: {transitions,
+  cases}}`; deprecate `{element}`); applied through `POST …/captures/{id}/apply` → `_apply_graph` → `graph_files`
+  (merge rewrites every literal ref in every flow file of HEAD, one commit through `create_many` updates / cases /
+  extra files; a file no item owns is refused). Consequence to flag: a re-saved action follows the save rules
+  (changed code → Draft until replayed again, L-110).
+- **Web (wip):** `CaptureProposal` screen fields + `CaptureStateProposal`, `Capture.kind` + `"graph"`,
+  `CAPTURE_KIND_LABEL.graph`, `KIND_LABELS` screen/graph, `CapturesPanel` label; `logic.test.ts` updated.
+- **Tests (genesis):** `tests/test_capture_apply.py` (7: new screen end to end on a real workspace with real tsc;
+  tsconfig brought current; dependency; reuse_instead + rename + still Ready; bad landmark / bad choice 400; distinct
+  and merge; editor round trip + `rewrite_refs`); `test_flow_api.py` graph tests (merge one commit, split, deprecate,
+  400s); the 57-06 resolution test now expects the apply. Last runs: `test_flow_api` + `test_capture_apply` +
+  `test_testexec_roles` 71 passed; web typecheck clean, lint 0 errors / 20 warnings, `npm test` 1295/1296 before
+  the `logic.test.ts` fix (re-run not confirmed).
 
-**Open problems:** none blocking. The v2 replay's `waitForScreen` needs apwt 0.4.0 in the workspace (vendored at
-57-13); a v2 trace only comes from that recorder, so gate the arrival checks on v2.
+### 7.9 Resume note (session 2 → 3)
+
+1. **Verify the wip commit `48f22de9`:** web `npx --no-install vitest run src/features/testing`, full `npm test`,
+   `npm run lint`, `npm run typecheck`, then `npm run build` and commit `web/static` if it changed (check with
+   `git show --stat <sha> -- web/static` after the build exited, L-089). Full genesis `pytest -q` (deselect
+   `tests/test_config.py::test_server_readiness_probe`, the known docker hang) and `ruff check genesis`; re-record
+   scans with `GENESIS_WRITE_SCAN_FIXTURES=1` only when a test asks; restore churned web fixtures (only shape changes
+   may stay).
+2. **Gaps to close before review:** a test that the arrivals of a real v2 result reach `record_capture_evidence`
+   through the finalizer → apply; `update_fingerprint`, `new_screen`, `record_type_landmark` through
+   `ProposalService.apply`; a graph proposal whose file no item owns; `L-094` sweep for capture kind `graph`
+   (Library panel lists, discard, `CaptureFinalizer` kinds) and the new `CaptureFlag.detail`.
+3. Spawn **genesis-review** (base genesis `85709819`, genesis-workflows `43c3f12`), fix to SHIP, record the verdict.
+4. Finish this As built: final flag/resolution table (7.5 + the params above), decisions, lesson candidates, notes
+   for 57-08..57-11 (57-08: `capture_checks.start_state_problem` exists; arrivals use `data_key=capture:<id>`;
+   57-11: graph captures and `CaptureStateProposal` labels, `detail` on flags, `warnings` on the capture doc),
+   code-map changes. Commit in genesis, genesis-workflows, project-tracker; never push or tag.
 
 ### 7.9 Lesson candidates so far
 
