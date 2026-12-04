@@ -1,6 +1,7 @@
 # 57-10 — The regression walk and ride-along cases
 
-> **Status:** SPEC-DRAFTED 2026-12-02. Repo: genesis (`genesis/testexec/**` walk planner, `kb/` regression marks,
+> **Status:** BUILT 2026-12-04 (genesis `ff1d5a3d`, `edf15942`, `8c5d6fe7`; review SHIP); §4 proof open (57-12).
+> Drafted 2026-12-02. Repo: genesis (`genesis/testexec/**` walk planner, `kb/` regression marks,
 > schedules wiring). Parent: `specs/phase-57-test-flow-model.md`. Built by **genesis-dev** after 57-09.
 
 ## 1. The walk (D8, D18)
@@ -55,7 +56,298 @@ ride-along assertion failure continues, a state corruption stops; schedule targe
 
 ## 6. As built
 
-*(genesis-dev fills: commits, the walk algorithm as built, coverage numbers on QA, decisions, notes for 57-11/57-12.)*
+*(genesis-dev, 2026-12-04. Base: genesis `master` `7a2f9578`. No version bump, tag or push: the release is 57-13.
+No schema change (m0031 untouched), so no DB check was needed; the fleet (main :8760, userb :8761) was not restarted
+(D38). The §4 proof on QA is deferred to 57-12 by the user's decision; its steps are in §6.8.)*
+**Status: built, review SHIP (`reviews/57-10-review.md`); §4 proof open (57-12); review m1 open for the user (§6.9).**
+
+### 6.1 Commits (genesis `master`, local, not pushed)
+
+| Commit | What |
+|---|---|
+| `ff1d5a3d` | The walk planner, ride-along, walk executions, the walk routes, the `regression_walk` schedule target, web types/fixtures/labels, tests |
+| `edf15942` | `web/static` rebuilt for `ff1d5a3d` (71 files). Checked with `git show --stat` after the build had exited; the reviewer's fresh build was identical |
+| `8c5d6fe7` | Review n1: two web comments no longer promise 501s. A fresh build left `web/static` unchanged |
+
+project-tracker: the local commit with this As built and `reviews/57-10-review.md`.
+
+### 6.2 The walk algorithm as built (`genesis/testexec/planner.py`, pure, no DB)
+
+- **The graph** is the scenario planner's: `read_plan_graph(db, app)` (moved out of `RouteService.graph`, now one
+  reader for the scenario planner, the walk and the case DTO) → `PlanGraph`; `_Graph` = Dijkstra over (state, role), a
+  transition costs 1, a hand-off `HANDOFF_COST` = 2 and continues at the new role's `@start` (D22). Roles = the app's
+  test users ∪ the transitions' roles (or one role-less node).
+- **Eligible** = `usable_transitions(graph)` (factored out of `_Graph`): a plannable lifecycle (accepted, verified),
+  no blocking issue, both ends usable (not deprecated, plannable, unblocked). Eligible states = `state_problem` None.
+- **`walk(graph)`**, deterministic:
+  1. Take the uncovered eligible transition cheapest to reach from any role's start (base distance, then the edge
+     order: a setup before an action, then the key). Route there along the base Dijkstra path, then take it.
+  2. Extend greedily **from where the route is**: Dijkstra from the route's current node over the graph minus this
+     route's own transitions and minus hand-offs to a role the route already used; take the nearest uncovered
+     transition (distance, edge order, node order). Repeat until none is reachable.
+  3. The route is one execution instance `WALK.<n>` (fresh data, D17). Back to 1 until no uncovered eligible
+     transition is reachable.
+  - Terminates: every step covers at least one new transition. No promised minimum (D18).
+  - "No backtracking" as built: never re-take a transition already on the route, never hand back to a role already on
+    it (a return to a start state of a used role was read as a reset = a new instance, D17). Review m1 disputes the
+    second half (§6.9).
+- **`Walk.slot(state, role)`**: the first checkpoint, in route order, that arrives on `state` as `role` (a case with
+  no role matches any; a role-less graph matches every role). The one reader of "on a planned route" (L-109).
+- **`walk_plan(walk, cases)`** (`GET …/regression/walk-plan`, plus `schedule` added by the route):
+  - `routes`: `{key: WALK.<n>, data_key, role_path, route, cases, fixtures: [], creates_data: true, values: {}, floor,
+    steps, covers: {transitions, states}}`; steps are the scenario planner's transition steps (`_transition_step`,
+    factored out of `_plan_dict`; scenario plans unchanged) with the recorded input defaults, and after a transition
+    the ride-along case steps `{kind: case, key, case_id, label, role, at, effect, ride_along: true, lifecycles}`.
+  - `route_count`, `request_cost` (= routes: each creates data, an upper bound like a scenario plan's, D36).
+  - `coverage`: `{states, transitions}: {covered, total}` over the eligible elements only.
+  - `uncovered`: every state and transition not on a route, `{kind, key, reason, detail}`, reason in
+    `UNCOVERED_REASONS` = `unreachable` (eligible, no route reaches it) · `broken` · `stale` (its or an end's lifecycle)
+    · `excluded` (deprecated, a blocking issue, not accepted).
+  - `ride_along`: `{case_id, case_key, state, route, step_index}` in route order; `ineligible_marked`: `{case_id,
+    case_key, reason}`.
+  - At one checkpoint, read-only cases run before navigation cases, then by key. A case rides once, at its first slot.
+- On the fixture workspace: 2 routes (`[setup:DS-000001, action:ACT-000003]` with the ride-along case at step 1;
+  `[ACT-000001, ACT-000002, ACT-000004, ACT-000005]`), states 5/5, transitions 6/6 (`walk-plan.json`). **Coverage
+  numbers on QA: not measured (§4 deferred).**
+
+### 6.3 The eligibility table as built (`kb/flow_model.ride_along_eligibility`, read by `TestDesignStore._case_flow`)
+
+Checked in this order; the first that fails is the reason. No new reason was needed.
+
+| # | Rule | Reason when it fails |
+|---|---|---|
+| 1 | the case is not retired | `retired` |
+| 2 | its current script declares `at` (bound) | `unbound` (no script) · `legacy` (a script without `at`) |
+| 3 | `effect` is not `mutating` | `effect-mutating` |
+| 4 | `effect` is `read-only` or `navigation` | `effect-unknown` |
+| 5 | no `data` entry (also none equal to its default: a ride-along runs on the route's defaults, D9) | `route-values` |
+| 6 | no `fixtures` | `fixture` |
+| 7 | no `depends_on` | `depends-on` |
+| 8 | the binding has no blocking issue **and** `Walk.slot(at, role)` is not None | `not-on-walk` |
+
+- Rule 8 replaces the 57-06 proxy ("the state and screen are plannable"): `_case_flow` first evaluates rules 1–7 with
+  `on_walk=True`; only for an app with a case that passes them does it plan the walk (`_walk` → lazy import of
+  `testexec.planner.walk` + `route_service.read_plan_graph`), once per app per read. A walk that cannot be planned is
+  logged and reads `not-on-walk` (a case read never fails). `case_flow(ids, walks={app: walk})` lets a caller pass
+  its own walk: `RouteService.walk_plan` does, so the placement and the eligibility read one walk. The query that read
+  graph issues is gone (the walk carries `blocked`).
+- Test where the two readings differ: `test_on_the_walk_means_on_a_planned_route_not_merely_plannable` (a plannable
+  state no route reaches reads `not-on-walk`; mutation-checked against the old proxy).
+
+### 6.4 Ride-along and walk executions as built
+
+- **`RouteRun` (`routed.SUPPORT_TS`)**: a ride-along case step carries `ride: true` and `after` (its state's screen,
+  `checks: {}`: the fingerprint only, D9). After the case body, `waitForScreen` must still find that screen.
+  - An assertion failure (any body error that is not infrastructure; an `expect()` error with `matcherResult` always
+    is one) is the case's own (cause `assertion`); the screen is still checked; the route goes on.
+  - Infrastructure (`Target page, context or browser has been closed`, `browser has disconnected`, `net::ERR_`,
+    `ECONNREFUSED`, `ECONNRESET`, `socket hang up`, `Navigation failed`): cause `infrastructure`, no after-check, the
+    route stops.
+  - A screen that no longer matches after the case: cause `state_corruption` (with the assertion message first when
+    both happened), the route stops; every later step is Blocked (`prerequisite`), naming the case.
+  - The after-check records no arrival (the case moved the page; it says nothing about the screen).
+  - Scenario case steps are unchanged (golden `instance.spec.ts` unchanged; `_routed.ts` regenerated).
+- **Instance keys** `^(?:TS-\d+|WALK)\.\d+$` (`_INSTANCE_RE`), so `WALK.<n>` names a project, a tag and a file.
+- **Execution kind `walk`** (`VALID_EXECUTION_KINDS`). `TestExecutionService.start_walk(app, trigger=, username=)`:
+  workspace exists → `orchestrate_walk` (plans the walk; `FlowIndexUnavailable` → `ExecutionError`) → no route →
+  `ExecutionError` with the uncovered details as `problems` → readiness for the routes' roles + the 0.4.0 apwt gate
+  (`ExecutionNotReady`) → a queued execution with `selection.walk = {routes, coverage}` → `pump`. Returns the
+  execution plus `coverage`, `uncovered`, `ride_along`, `ineligible_marked`.
+- **Launch**: `_launch` takes `orchestrate_walk` for a walk, else `orchestrate`; both return one shape, so the rest
+  (regenerated legacy specs committed, the run's checkout, `prepare_checkout` writing the routed specs into the run
+  only, D30, `plan.json`, `set_running`) is the routed run's. The walk is planned again at launch from HEAD; the plan
+  stored on the execution is the one that ran. `GLOBAL_TIMEOUT_S["walk"]` = 7200. The grep builder is one helper,
+  `_route_grep`.
+- **Finalizer**: `_graph_rows` records evidence with `source='walk'` (data key `walk:<TE>:<route>`), reads the
+  lifecycles, applies the post-run floor (57-08 §8.4, unchanged), then `walk_route_rows`: per route one **route row**
+  (`scenario_id` NULL, `scenario_key` = `instance_key` = the route key, the worst status of its steps) before its step
+  rows. So `finalizer.outcome` counts routes (`totals.scenarios` = routes), and a failed ride-along case fails its
+  route row and the execution. `_existing` keeps scenario-less rows and still checks their cases.
+- **Store**: `ExecutionStore._result_row` accepts `scenario_id` None only with `scenario_key == instance_key`
+  matching `WALK.\d+`; `finish` refuses such a row for an execution that is not a walk (in the transaction, so nothing
+  is written).
+- **Reads**: `detail` titles a route row "Walk route WALK.<n>"; `_summary.scenario_count` = routes for a walk;
+  `GET …/runs?kind=walk` returns walks; `runs/{key}/steps` lists their steps keyed by `WALK.<n>`.
+- **Routes**: `GET …/regression/walk-plan` (index read; 409/503 like every flow read; plus `schedule` = the walk's
+  schedule pointer) and `POST …/regression/walk/run` (index read; 409 `{detail, problems}` not ready, 400 `{detail,
+  problems}` no route). `api/testing.not_implemented_yet` is gone: no 501 is left.
+
+### 6.5 Schedules wiring (ADR-087 amendment; L-124)
+
+- **Target** `{type: "regression_walk", app_uuid}` (`schedule_store.TARGET_TYPES`; `APP_TEST_TARGETS` =
+  `regression`, `regression_walk`). `validate_target` shapes it like `regression`.
+- **One per app per target type** (D40): `_one_regression_per_app` checks the target's own type inside the write's
+  `BEGIN IMMEDIATE` (L-091), so an app has at most one suite schedule and one walk schedule; a second or a Duplicate is
+  409 naming the existing one ("…already has a regression walk schedule…").
+- **Handler** `schedule_targets._regression_walk` (off the loop, L-026): skipped when test execution is not wired, the
+  app is not tracked, or a `walk` execution of the app is queued or running; `start_walk(app, trigger={source:
+  schedule, schedule_id, slot})`; `ExecutionNotReady` → skipped ("tests cannot run yet: …"); `ExecutionError` (no
+  route) → failed; else `Started(execution_key)`, which the engine follows to the execution's terminal status. The
+  engine's execution-status rule applies unchanged: a walk whose tests failed or were blocked is `failed` but does not
+  count toward auto-pause; error or cancelled counts.
+- **What the loop decides from (L-124)**: the row's target (`app_uuid`) and durable tables only (the executions table
+  by status and kind, the flow index at fire time). No in-memory state.
+- **Routes**: `schedule_routes` names a walk target's app (`app_name`) and checks the app is tracked (422
+  `target.app_uuid`). `regression_pointer(store, app, target_type="regression_walk")` gives the walk's schedule on the
+  walk plan.
+- **Web**: the wizard offers "Regression walk" (icon `Route`), auto-names "Regression walk: <app>", marks an app as
+  taken only by another walk schedule; the detail page, `targetLabel`, `matchesSearch` and `resultHref` (a slot opens
+  its `TE-` execution) learn the target. Fixture `schedules/schedule-regression-walk.json` (a real response).
+
+### 6.6 The consumer list (L-094)
+
+| Side | Consumer | Now |
+|---|---|---|
+| Writer | `TestExecutionService.start_walk` · `_launch` (walk branch) · `finalizer._graph_rows` → `walk_route_rows` → `ExecutionStore.finish` · `graph_adapter.record_evidence(source='walk')` | write walks, their route rows and `walk` evidence |
+| Backend, updated | `VALID_EXECUTION_KINDS` · `GLOBAL_TIMEOUT_S` · `execution_service.detail` (route titles) and `_summary` (route count) · `_routed_problems` (wording) · `finalizer._existing` · `ExecutionStore._result_row`/`finish` · `api/testflow` walk routes, `RUN_KINDS`/`_RUN_TITLES` (already classified `walk`) · `TestDesignStore._case_flow`/`case_flow` (on the walk) · `RouteService.walk_plan`/`_marked` · schedule store/handler/routes/scheduler docstring · `regression_pointer` | learn the walk |
+| Backend, unchanged and right for walks | `ExecutionStore.results`/`step_outcomes` (parents keyed by `scenario_key`, so a step's parent is its route row) · `case_history` and the case `last_result` (a walk's ride-along row counts) · `scheduler._EXECUTION_OUTCOME` (keyed by execution status) · `schedule_routes` history credits (the execution's run) · `finalizer._promote_actions` (no plan scenarios, no setup projects: proves nothing) · `_automation` (a ride-along case that ran → automated) · `prunable` (walks share the app's newest-20 file retention) · the `test-execution` workflow (reads `projects`/`grep`; ignores `route:` projects) | — |
+| Backend, opt-out (the Phase 51 suite, D12; 57-11 decides the page) | `RegressionService.latest`/`trend`/`summary` (`kind='regression'`) · `api/applications` regression field / Home badge (`app_signals`) · `services/testimpact` (suite kind) · `verification_service`, `api/workbench` (`kind='verification'`) | unchanged |
+| Web, updated | `types/testing.ts` (`ExecutionKind` + `walk`, `RunListItem.execution_kind`, `ScenarioResult.scenario_id: number \| null`, `ScenarioPlanStep.ride_along`, `UNCOVERED_REASONS`, `WalkRoute`, `WalkPlan`, `WalkRunResult`; `NotImplementedBody` removed) · `lib/api/testing.ts` (`runWalk` typed) · `ExecutionPage` (rows keyed by `scenario_key`) · `ExecutionsView` (`KIND_LABEL: Record<ExecutionKind, …>`, the kind filter) · `types/schedules.ts`, `features/schedules/{wizard-model, logic, ScheduleWizardPage, ScheduleDetailPage}` · `phase57-contract.ts` (`walk-plan`, `uncovered_reasons`) · `phase54-contract.test.ts` (the walk schedule) · `outcomes.json` (`uncovered_reasons`) | typed and shown |
+| Web, not yet a consumer | the Regression page, the Flow map's *Last run* picker over walks, `walkPlan`/`runWalk` callers | 57-11 |
+| Event kinds | none added (L-005) | — |
+
+### 6.7 Tests and gates
+
+- **New:** `test_testexec_planner.py` +7 (coverage, role hand-off, no re-take in a cycle, uncovered reasons, ride-along
+  placement and order, determinism, the floor); `test_testexec_routed.py` +4 (real node: an assertion continues, a
+  screen left is state corruption, infrastructure stops, the walk spec's after-check); `test_testexec_orchestrator.py`
+  +2 (a walk end to end through the real `RunManager._finalize`: routed specs in the checkout only, projects and grep,
+  a ride-along assertion failure that goes on, a broken transition Blocking only its own route, `walk` evidence once,
+  the case's last result, detail and list; the 0.4.0 gate and "no route"); `test_flow_api.py` +2 and one table row
+  (the walk plan and its fixture, the schedule pointer, the walk run's 409, on-the-walk vs plannable); `test_scheduler.py`
+  +2 (the walk handler through real ticks; one walk schedule per app beside the suite's); `test_schedules_api.py` (the
+  walk target, its fixture, 409, 422); `test_testexec_store.py` +1 (scenario-less rows only for a walk); web
+  `schedules.test.tsx` +2.
+- **Changed:** the 501 assertions became real walk responses; the eligibility table's parameter `state_plannable` →
+  `on_walk`; `_routed.ts` golden regenerated.
+- **Mutation checks** (each test failed, then restored): removing the no-backtracking filter; restoring the old
+  plannable-state proxy in `_case_flow`; making ride-along failures never stop the route.
+- **Gates:** genesis `pytest -q` at `ff1d5a3d`: **2737 passed, 4 skipped** (base 2719 + 4 at `7a2f9578`), then the
+  store test (+1); `ruff check genesis` clean. Web: typecheck clean, lint 0 errors / 20 warnings (baseline), vitest
+  **95 files / 1304** (1302 before); build committed. The reviewer re-ran all of them at `edf15942` (pytest 2737 / 4 /
+  1 deselected, the known `test_server_readiness_probe` hang) and checked the walk against an independent reachability
+  search on 58 random two-role graphs (equal) and its speed (0.09 s at 300 states / 800 transitions).
+- Not run: CI (L-112 applies at 57-13); any live check (§4, deferred).
+
+### 6.8 The §4 proof — deferred to 57-12 (exact steps)
+
+On QA only, as the app's test users (ADR-082); the fleet untouched (D38). Run it after 57-08 §8.9 steps 1–3 (they make
+the store copy, the proof-only playwright-appian 0.4.0 and the recorded branching flow), on the same copy and port.
+
+1. **Store copy and own port** — as 57-08 §8.9 step 1 (`~/.genesis-57-08`, `sqlite3 … ".backup …"`, `genesis serve
+   --port 8792`; check the port is free with `lsof -nP -iTCP:8792 -sTCP:LISTEN`). Install genesis-workflows `master`'s
+   `test-execution` and `action-capture` on :8792.
+2. **apwt 0.4.0 in the workspace copy** — 57-08 §8.9 step 2 (never commit the tarball to genesis).
+3. **The graph: 57-08 §6's branching flow plus one more branch.** Record (headed, 57-07): create an evaluation → fill
+   it (mark *filled*) → Submit (mark *submitted*); from *filled*, Record from here → Cancel (mark *cancelled*); then
+   **one more branch after Submit** that will have a step after it: from *submitted*, Record from here → open the
+   record's Audit view (mark *audit*). Apply each capture. Check `GET
+   http://127.0.0.1:8792/api/applications/<app>/testing/flow-graph`: the four transitions and their states.
+4. **Two marked cases.** In the workspace copy, commit:
+   - a **read-only** case at the *filled* state with no `data`, no `fixtures`, no `depends_on` (e.g. "the Title field
+     shows the typed title"), and mark it: `curl -s -X PUT http://127.0.0.1:8792/api/test-cases/<id>/regression-mark
+     -H 'content-type: application/json' -d '{"marked": true}'` → `eligibility` = `{eligible: true, state: …filled}`;
+   - a **mutating** case at *submitted* (e.g. "Withdraw"), marked → `eligibility.reason` = `effect-mutating`.
+5. **The plan.** `curl -s http://127.0.0.1:8792/api/applications/<app>/testing/regression/walk-plan`. Expect
+   `coverage.transitions.covered == total` (100 % of eligible transitions) and `states.covered == total`; `uncovered`
+   empty (or only excluded/broken elements, each with a reason); `ride_along` = the read-only case on the route that
+   passes *filled*; `ineligible_marked` = the mutating case with `effect-mutating`. **Note `request_cost`, then unmark
+   the read-only case and read the plan again: `request_cost` and `route_count` are the same** (riding along costs no
+   request, D9). Mark it again.
+6. **Run the walk.** `curl -s -X POST http://127.0.0.1:8792/api/applications/<app>/testing/regression/walk/run` (Run
+   is the approval, ADR-082). Wait for the execution (`GET …/testing/executions/<TE-key>`) to end. Expect every route
+   step passed or Unverified (accepted elements, D21), the read-only case's step passed on its route, the mutating case
+   not run. Read `GET …/testing/runs?kind=walk` and `GET …/testing/runs/<TE-key>/steps`.
+7. **Break one transition on the copy only.** Make the Submit transition's checkpoint fail without touching Appian:
+   in the workspace copy, edit `screens/<submitted screen>.ts`'s fingerprint (e.g. add a heading the page does not
+   have), commit. Run the walk again (step 6). Expect: on the route through Submit, the Submit step **failed** (cause
+   `state_corruption`) and the *audit* step after it **Blocked** (cause `prerequisite`); every other route (Cancel)
+   **passed** unchanged. Revert the edit and commit.
+8. **Evidence and clean-up** — keep the execution keys, the walk-plan JSON and the report paths; scrub the report
+   folders (L-105; the runner scrubs `data/routed`); after the last run `ps -A -ww | grep -c ms-playwright` shows no
+   browser left (L-104, L-107); stop :8792; delete `~/.genesis-57-08` when done (it holds a copy of the secrets).
+
+### 6.9 Decisions and deviations
+
+- **No ADR deviation.** Program-only (ADR-081), QA only as test users with Run as the approval (ADR-082), no agent,
+  lifecycle moves only through the existing evidence path (ADR-050), one schedule model (ADR-087; its amendment text
+  is genesis-docs' at write-back).
+1. **"On a planned route" = `Walk.slot(state, role)`**, read by both the case DTO and the walk (L-109). The kb layer
+  imports `testexec.planner`/`route_service` lazily inside `TestDesignStore._walk` (pure code; a module-level import
+  would cycle). The reviewer measured the cost as small.
+2. **Any `data` entry reads `route-values`**, also one equal to its default (the scenario planner treats that as no
+  override for grouping). A ride-along runs on the route's recorded defaults; a case that declares route values is not
+  a ride-along.
+3. **No backtracking**: an extension never re-takes its own transitions and never hands back to a role already on the
+  route. **Review m1 (open, for the user):** the reviewer reads a hand-back (officer → approver → officer) as D22's
+  session boundary, not a D17 reset, and shows it saves a route (a request) on a submit → approve → see-result flow,
+  where the officer's later view may also need the approved data. Against it: D17's "a branch never reuses another
+  branch's instance" (a hand-back lets one route walk into another branch of the first role). Either way the change is
+  one clause (`seen_roles` in `walk`) plus the `…_never_back` test. Left as built; to settle in 57-12.
+4. **Uncovered reasons** are four (`stale` split from `broken`); totals count eligible elements only, so an eligible
+  but unreachable element lowers coverage below 100 %.
+5. **Ride-along runtime**: read-only before navigation at one checkpoint; the after-check is the fingerprint only;
+  `expect()` errors are always assertions; infrastructure is a fixed message list; no arrival from the after-check.
+  A **navigation** case must end on its own state's screen, or it always reads `state_corruption` (nothing says so at
+  marking time yet; 57-11).
+6. **Walk rows have no scenario** (`scenario_key` = route key) and one route row per route. A failed ride-along case
+  fails its route row, so its Playwright test fails and the D14 retry (`retries: 1`) runs the whole route again: a
+  deterministic broken rule costs one more route of data per walk (as a failing scenario case has since 57-08).
+7. **The walk's schedule pointer** is on the walk plan, not on `GET …/regression` (the suite's view, unchanged).
+8. **`not_implemented_yet`, `NotImplementedBody` and `error-not-implemented.json` removed**: no 501 is left.
+9. **A scenario-less result row is refused outside a walk** in the store's own transaction (L-131), not only by the
+  finalizer.
+
+### 6.10 Lesson candidates
+
+1. **When a proxy predicate is replaced by the real computation, write the test where the two disagree** (a plannable
+   state no route reaches), and mutation-check it against the proxy: every older test passed with either.
+2. **A derived rule shown in one place and acted on in another needs one function both call, and a way to hand the
+   computed value from one to the other** (`case_flow(walks=…)`), or the page and the run can disagree within one
+   request (L-109).
+3. **L-089 recurrence: an edit and its verifying run in one message raced twice in this session** (a vitest run and a
+   pytest run each saw the file before or after the edit by chance). One step per message, re-run alone.
+4. **Regenerating golden fixtures with the write flag rewrites every recorded fixture's timestamps and ids**: restore
+   the files whose only change is those values, so the diff shows only the new contract.
+
+### 6.11 Notes for 57-11..57-13
+
+- **57-11 (pages):**
+  - The Regression page reads `walkPlan` (routes as full strips from `steps`, `covers` for what each route adds,
+    `coverage` meters, `uncovered` with `UNCOVERED_REASONS`, `ride_along`, `ineligible_marked`, `schedule` → the walk's
+    schedule link or "New schedule" with `?target=regression_walk&app=<uuid>`) and *Run walk* → `runWalk` (409
+    `{detail, problems}` not ready; 400 `{detail, problems}` no route). The Phase 51 suite stays in its side card
+    (`GET …/regression`, unchanged).
+  - The *Last run* picker: `runs?kind=walk` and `runs/{key}/steps` (instance keys `WALK.<n>`; a route row has
+    `case_key` null and no `step_kind`, so it is not in `steps`).
+  - Home's regression badge and `RegressionService.summary` read the suite only; decide whether a walk shows there.
+  - Show at marking time that a navigation case must end on its own state's screen (§6.9 item 5).
+- **57-12 (acceptance):** run §6.8 (A9 / review proof 4); settle review m1 (§6.9 item 3) with the user; note the
+  retry cost (§6.9 item 6).
+- **57-13 (release):** genesis-docs writes the ADR-087 amendment (`regression_walk` target, one per app per type) and
+  ADR-096's walk clause; vendor playwright-appian 0.4.0 (walks need `waitForScreen`); one CI-image run (L-112).
+
+### 6.12 Code-map changes (bible/03, for genesis-docs)
+
+- `testexec/planner.py`: + `usable_transitions`, `_transition_step`, `Walk` (`slot`), `walk`, `walk_plan`,
+  `WALK_KEY`, `UNCOVERED_REASONS`, `RIDE_ALONG_ORDER`.
+- `testexec/route_service.py`: + `read_plan_graph` (module level; `RouteService.graph` delegates), `as_routed_plan`,
+  `RouteService.walk_plan`, `_marked`.
+- `testexec/routed.py`: `_INSTANCE_RE` takes `WALK.<n>`; ride-along `ride`/`after` in `instance_spec_ts` and
+  `SUPPORT_TS` (`isInfrastructure`, `RouteRun.after`).
+- `testexec/graph_adapter.py`: `record_evidence(source=)`, `data_key_of(source=)`, `graph_rows` with a scenario-less
+  plan, + `walk_route_rows`.
+- `testexec/execution_service.py`: + `start_walk`, `orchestrate_walk`, `_route_grep`; `_launch` walk branch.
+- `testexec/finalizer.py`: walk branch in `_graph_rows`; `_existing` keeps scenario-less rows.
+- `kb/testexec_store.py`: `VALID_EXECUTION_KINDS` + `walk`, `WALK_EXECUTION_KIND`; scenario-less walk rows.
+- `kb/testdesign.py`: `_case_flow` instance method with `walks=`, + `_walk`; `case_flow(walks=)`.
+- `kb/flow_model.py`: `ride_along_eligibility(on_walk=)`.
+- `api/testflow.py`: the walk-plan and walk-run routes; `api/testing.py`: `not_implemented_yet` removed.
+- `runtime/schedule_store.py`: `regression_walk`, `APP_TEST_TARGETS`, `regression_for(target_type=)`;
+  `runtime/schedule_targets.py`: `_regression_walk`; `testexec/regression_service.regression_pointer(target_type=)`.
+- Web: `types/testing.ts` (`WalkRoute`, `WalkPlan`, `WalkRunResult`, `UNCOVERED_REASONS`), `types/schedules.ts`,
+  `features/schedules/*` (the walk target), `features/testing/{ExecutionsView, ExecutionPage}`; fixtures
+  `testing/walk-plan.json`, `schedules/schedule-regression-walk.json`; `testing/error-not-implemented.json` removed.
 
 ## Context manifest
 
