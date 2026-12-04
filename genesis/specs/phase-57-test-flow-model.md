@@ -84,6 +84,7 @@ maintaining the model, which Genesis avoids by deriving the model from **recordi
 | D39 | `KB_FORMAT_VERSION` stays 1; the stubs arrive by a full sync per application (release notes + deploy step); a "KB has no URL stubs — run a full sync" warning on capture and the Flow map keeps the gap visible. |
 | D40 | State assertions are a labelled literal map (`{label: check}`); the reader indexes the labels; inspector and capture review show them; built in 57-07 as an amendment to the 57-05 contract, m0031 and the 57-06 inspector field. |
 | D41 | A walk route may hand back to a role it already used (a D22 session boundary on the same data, not a D17 reset); it still never takes the same transition twice (57-10 review m1). |
+| D42 | Home's regression badge shows the latest walk when the app has one, else the Phase 51 suite; `GET /applications` `regression` gains `source`. Built in 57-11. |
 
 Defaults confirmed by the user (57-01 §5 closing exchange, 2026-12-02): story verification writes check-only case
 scripts and runs through the planner; apwt trace v2 is additive (new minor); the parser stores record-type, site and

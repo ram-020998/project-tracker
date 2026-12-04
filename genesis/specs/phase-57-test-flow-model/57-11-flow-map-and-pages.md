@@ -94,8 +94,11 @@
     row has `case_key` null and no `step_kind`, so it is not in `steps`).
   - The case page tells the person, when marking a **navigation** case for regression, that it must end on its own
     state's screen or it reads as state corruption.
-  - Home's regression badge reads the Phase 51 suite only; whether a walk shows there is asked of the user before
-    57-11 builds it.
+  - **Home's regression badge (D42):** the app card shows the latest walk when the app has one, else the Phase 51
+    suite. Backend: `api/applications` / `app_signals` picks the newest `walk` execution, else the newest `regression`
+    one, and adds `source: "walk" | "suite"` (get = list, L-039; keep the fixed query count, 56-05 §4). Web: `AppCard`
+    labels the badge "Regression walk" or "Regression suite"; update the type, the fixture from a real response
+    (L-011) and the test.
 - **From 57-09 As built (§6.8, §6.11):**
   - the case page shows `target_screen`;
   - Workbench Verification shows the bind rows (`bindings.json`, `authored.json` `unbound`) and the stored `refused`
@@ -137,6 +140,6 @@ areas    = ["web-shell", "browser-testing", "web-runs"]
 adrs     = ["ADR-027", "ADR-049", "ADR-055", "ADR-071", "ADR-093"]
 lessons  = ["L-011", "L-014", "L-015", "L-034", "L-067", "L-069", "L-089", "L-090", "L-122", "L-123"]
 docs     = ["tracker:specs/phase-57-test-flow-model/57-03-mockups.md", "tracker:specs/phase-57-test-flow-model/57-06-http-api.md"]
-code     = ["genesis/web/src/features/testing/**", "genesis/web/src/features/test-design/**", "genesis/web/src/features/workbench/Verification*.tsx", "genesis/web/src/app/router.tsx", "genesis/web/src/types/testing.ts", "genesis/web/src/lib/api/testing.ts"]
+code     = ["genesis/web/src/features/testing/**", "genesis/web/src/features/test-design/**", "genesis/web/src/features/workbench/Verification*.tsx", "genesis/web/src/features/applications/**", "genesis/web/src/app/router.tsx", "genesis/web/src/types/testing.ts", "genesis/web/src/lib/api/testing.ts", "genesis/genesis/api/applications.py"]
 upstream = ["57-03", "57-06", "57-07", "57-08", "57-09", "57-10"]
 ```
