@@ -83,6 +83,7 @@ maintaining the model, which Genesis avoids by deriving the model from **recordi
 | D38 | No restart of main or userb until the 57-13 release (they run from the shared editable dev venv); m0031 may be amended until then; an unavoidable restart is asked first and freezes m0031 (later changes → m0032). |
 | D39 | `KB_FORMAT_VERSION` stays 1; the stubs arrive by a full sync per application (release notes + deploy step); a "KB has no URL stubs — run a full sync" warning on capture and the Flow map keeps the gap visible. |
 | D40 | State assertions are a labelled literal map (`{label: check}`); the reader indexes the labels; inspector and capture review show them; built in 57-07 as an amendment to the 57-05 contract, m0031 and the 57-06 inspector field. |
+| D41 | A walk route may hand back to a role it already used (a D22 session boundary on the same data, not a D17 reset); it still never takes the same transition twice (57-10 review m1). |
 
 Defaults confirmed by the user (57-01 §5 closing exchange, 2026-12-02): story verification writes check-only case
 scripts and runs through the planner; apwt trace v2 is additive (new minor); the parser stores record-type, site and
@@ -152,7 +153,7 @@ the other rows, so a defect stops acceptance early.
 | 57-07 | genesis (`testexec/recording.py`, `testexec/proposals.py`, `capture_finalizer`), genesis-workflows (`workflows/action-capture/`, `skills/genesis-test-authoring/`) | Recording builds the model — **BUILT** (genesis `1a588e03`, `a3120a3e`, `48f22de9`, `9ecda79a`, `aa099eeb`, `2c513d16`, `1b7e4c92`; genesis-workflows `6ffe6b3`, `4b7e2ce` — action-capture 0.4.0, genesis-test-authoring 0.4.0; local; review SHIP at re-review; D40 built; m0031 amended) |
 | 57-08 | genesis (`testexec/planner*.py`, `testexec/generator.py`, `testexec/` orchestrator + result model) | Planner + execution — **BUILT** (genesis `8d0eb929`, `e4c8db77`, `fb426a92`, `e9e64e34`, `ebc2d943`, local; review SHIP at round 2; m0031 amended with the result columns); **open:** the §6 live proof (57-08 §8.9), needs a headed recording by the user |
 | 57-09 | genesis-workflows (`workflows/test-design-analysis/`, `workflows/story-verification/`), genesis (`kb/testdesign.py`, `chat/story_verification_finalizer.py`) | Test Design + story verification — **BUILT** (genesis `ebc2d943..7a2f9578`; genesis-workflows `4b7e2ce..4499b7d` — test-design-analysis 0.3.0, story-verification 0.3.0, genesis-test-authoring 0.5.0; local; review SHIP at round 3) |
-| 57-10 | genesis (`testexec/` regression, `kb/` regression, schedules) | Regression walk + ride-along — **BUILT** (genesis `ff1d5a3d`, `edf15942`, `8c5d6fe7`, local; review SHIP; no 501 left); open: review m1 (role hand-back in a walk route) |
+| 57-10 | genesis (`testexec/` regression, `kb/` regression, schedules) | Regression walk + ride-along — **BUILT** (genesis `ff1d5a3d`, `edf15942`, `8c5d6fe7`, local; review SHIP; no 501 left); open: the D41 fix (role hand-back in a walk route, review m1) |
 | 57-11 | genesis (`web/src/features/testing/**`, `features/test-design/**`, `features/workbench/Verification*`) | Flow map + pages |
 | 57-12 | all | Review + gates + live acceptance |
 | 57-13 | playwright-appian, genesis, genesis-workflows, project-tracker | Release + write-back |
