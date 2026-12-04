@@ -69,7 +69,14 @@
 - **Regression page:** coverage meters (states %, transitions %), the walk's routes as **full strips** with per-step
   outcomes (D35), Not covered and Not planned lists, marked cases with where they ride along and their result, the
   legacy Phase 51 suite in a side card; *Run walk*; schedule link.
-- **Capture review (D34):** screen and state proposals beside actions, each state with its assertion labels (D40); per card the agent's New / Reuse, *Marked by
+- **Capture review (D34):** screen and state proposals beside actions, each state with its assertion labels (D40).
+  **Inputs from 57-07 As built (§7.11, §7.14):** draw screen proposals (`CaptureStateProposal`: check labels,
+  `fingerprint`, `observed_view_tabs`, `resolved`) and **graph captures** (`GraphProposal`: merge `{from, into,
+  touches}`, split `{state, new_state, move}`, deprecate `{state|null}`), which the Proposals panel shows today only
+  as generic rows; each flag carries `detail` and its resolutions take `{choice, …params}` per the §7.11 table,
+  including the build's extra kind `unsettled_mark` → *confirm state*; a `flag_open` 409 may have stored re-checked
+  flags (refetch: `row_version` moved); show the capture's `warnings` (D39 `kb_stubs_missing`). State checks are one
+  line each (57-07 B2). Per card: the agent's New / Reuse, *Marked by
   you*, route-verified, details, then Check / Program flag / Note rows; each flag kind shows its resolution; **Accept
   stays off until every flag on the card is resolved, Accept all is off while any is open**; no accept-anyway.
 - **Results everywhere** (Workbench Verification, run detail of a test execution, scenario last result): the six

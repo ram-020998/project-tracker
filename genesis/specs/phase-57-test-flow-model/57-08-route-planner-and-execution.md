@@ -74,6 +74,13 @@ The plan is deterministic for the same index and inputs (tested); it is stored a
 
 ## 3b. Record from here (D11, D23, D29; moved from 57-07)
 
+- **Inputs from 57-07 As built (§7.14):** `capture_checks.start_state_problem(trace, screens)` already refuses, at Stop,
+  a v2 trace whose `landmarks.start` does not match its `start_state`'s screen; 57-08 replaces the `from_state` 501
+  and passes `--start-state`. Capture evidence uses `source='capture'` and `data_key='capture:<id>'` (one per capture,
+  so capture arrivals alone never verify a fingerprint); **routed runs must use their own instance data keys**, which
+  is what lets two routed arrivals with different data verify a screen (D21). A state with checks gets only screen
+  arrivals from a capture replay; a routed checkpoint that runs the checks records the state arrival.
+
 - `POST …/recordings` with `from_state` (57-06): the planner finds the route from the role's start state to the state
   (§2 step 4), the generator emits the route module and the expected fingerprint, and Genesis starts
   `apwt record start --detach --json --browser chromium --state <saved login> --url <start page> --route <module>
