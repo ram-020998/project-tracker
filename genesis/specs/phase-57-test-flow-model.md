@@ -134,7 +134,9 @@ genesis + genesis-workflows) → S7 = 57-08 (planner, execution) → S8 = 57-09 
 (release, then docs). One at a time where they share a checkout; 57-04 (playwright-appian) may overlap 57-03. Every
 intermediate commit keeps the gates green. Each sub-phase's As built is folded into the later sub-specs before they
 are built. **Fleet rule (D38):** no restart of main or userb until the release; every sub-phase's dev and review
-sessions use their own port and a store copy.
+sessions use their own port and a store copy. **Live proofs before 57-09 (user, 2026-12-04):** the 57-04 headed
+toolbar check and the 57-08 §6 branch proof run together in one genesis-dev session with the user, on a store copy at
+:8792, before 57-09 starts; their results go into 57-04 §6 and 57-08 §8.
 
 ## 7. Sub-phase ledger
 
