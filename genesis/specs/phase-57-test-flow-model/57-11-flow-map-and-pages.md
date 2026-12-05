@@ -152,7 +152,7 @@ readers; document what was chosen in As built.
 
 ## 5. As built
 
-> **Status:** BUILT 2026-12-05 (genesis-dev): §0–§4 done, gates green, committed locally in genesis (10 commits over
+> **Status:** BUILT 2026-12-05 (genesis-dev): §0–§4 done, gates green, committed locally in genesis (12 commits over
 > base `71d020df`, not pushed or tagged). Review: see "Review" below. The first session stopped after §1's read
 > surface; this session finished the rest (the partial As built and its resume note are replaced by this one).
 
@@ -170,6 +170,8 @@ readers; document what was chosen in As built.
 | `9d6f276e` | web/static |
 | `8cd49e48` | `START` moved to `flow/meta` so the page chunk does not pull the layout module |
 | `703d305e` | web/static |
+| `0b32dd9d` | review round 1: M1, m1, m2, m3, n3, n4, n5 (below) |
+| `ab39cf6b` | web/static |
 
 Each bundle commit was checked in its own later call with `git show --stat <sha> -- web/static`; after the last one a
 fresh `npm run build`, then in a separate call `git status --short --untracked-files=all` was empty (L-089).
@@ -212,8 +214,9 @@ fresh `npm run build`, then in a separate call `git status --short --untracked-f
   reserves each label's space, including room for one overlay badge.
 - **P4/D32:** nothing to draw differently; the capture review shows `fingerprint_differs` with its resolutions.
 - **P5/D33:** the Plan panel warns when a mutating case runs on a fixture.
-- **P6/D34:** Accept off until every blocking flag on the card has a complete resolution; Accept all and Apply off
-  while any is open; no accept-anyway; an unknown kind blocks.
+- **P6/D34:** Accept on a card is off until every blocking flag on it has a complete resolution; Accept all is off
+  while any blocking flag is open; Apply decisions is off while an *accepted* proposal has one open (the server's
+  `flag_open` rule); no accept-anyway; an unknown kind blocks.
 - **P7/D35:** *Last run* has a run picker over `runs` (pack and scenario runs, newest selected); outcomes per route
   step on edges, the worst per state, the cause in the inspector.
 - **P8:** route strips are full (start pill to end), per-step outcomes, wrapping.
@@ -232,7 +235,7 @@ fresh `npm run build`, then in a separate call `git status --short --untracked-f
 | | entry `index-*.js` | elkjs | @xyflow/react |
 |---|---:|---|---|
 | before (`71d020df`) | 4,422,263 B | in the entry | in the entry |
-| after (`703d305e`) | **2,722,706 B** (−1.70 MB, −38 %) | `layout-*.js` 1,440,922 B (lazy) | a 123,289 B lazy chunk |
+| after (`ab39cf6b`) | **2,722,693 B** (−1.70 MB, −38 %) | `layout-*.js` 1,440,922 B (lazy) | a 123,289 B lazy chunk |
 
 `FlowMapPage` 41 KB and `FlowCanvas` 19 KB are their own chunks, as is `RunDetailPage` (94 KB). The 57-03 premise
 named only `RunDetailPage`; `WorkflowDetail` (through `RunGraph`) and the Business Map canvases were the other eager
@@ -323,7 +326,7 @@ loaded at a time (the landing has no states).
   The `verification.json` and `verification-cancelled.json` fixtures gained only `bindings: null`; regenerated
   volatile values were not taken.
 - **Gates at `703d305e`:** web `npm run lint` 0 errors / 20 warnings (the baseline), `typecheck` clean, `npm test`
-  **1376 passed (103 files)**; `npm run build` with web/static committed and verified. Backend `pytest` **2767
+  **1376 passed (103 files)** (1380 after the review fixes); `npm run build` with web/static committed and verified. Backend `pytest` **2767
   passed / 4 skipped / 1 deselected**: the deselected test is the pre-existing `test_server_readiness_probe` hang.
   `ruff check genesis` is clean. `ruff check tests` reports 5 F811 findings in `test_capture_apply.py`; they exist at
   the base too and that file is untouched.
@@ -386,7 +389,32 @@ No ADR deviation. Choices and limits the user should know:
 
 ### Review
 
-*(filled after genesis-review; see below)*
+`reviews/57-11-review.md`.
+- **Round 1 (base `71d020df`, head `703d305e`): NEEDS_CHANGES.**
+  - **M1:** a re-run's Verification view showed the previous run's binding rows (the stage copy was read first and
+    kept across a re-run).
+  - **m1:** a state's worst run outcome could show a later step's cause.
+  - **m2:** Add to regression could leave an empty pack, or a duplicate, after a failed add.
+  - **m3:** the binding rows had no real-shape fixture.
+  - Nits: n1 entry size, n2 As built P6 wording, n3 the probe's console filter too wide, n4 Escape only on the
+    canvas, n5 `e.message`.
+- **Fixed in `0b32dd9d` / `ab39cf6b`:**
+  - **M1:** `start()` drops the stage copy on a re-run, and `_bindings` reads the bound run first. The new test
+    fails on the old code (mutation-checked).
+  - **m1:** the cause comes from the step that set the worst outcome (test).
+  - **m2:** the created pack is kept for the retry (test, mutation-checked).
+  - **m3:** `verification-bindings.json` is recorded from a real `check_bindings`, and the web contract pins every
+    row key.
+  - **n3:** only stubbed `/api` 404s are dropped. The rerun gives 46 entries, all clean, 0 errors.
+  - **n4:** Escape closes the inspector from inside it, but not from a portalled dialog (test).
+  - **n5:** the save error reads `detailOf`.
+  - **n1 / n2:** corrected above. The entry is 2,722,693 B at `ab39cf6b`; P6 now says what the code does.
+- Gates after the fixes:
+  - web: lint 0 errors / 20 warnings, typecheck clean, vitest **1380 passed (103 files)**;
+  - backend: the touched suites (story verification, verification flow, test-design API, verification apply) 103
+    passed, `ruff check genesis` clean;
+  - bundle: web/static committed, and a fresh build left the tree clean.
+- **Round 2:** see below.
 
 ## Context manifest
 
