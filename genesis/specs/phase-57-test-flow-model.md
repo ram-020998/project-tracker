@@ -89,6 +89,7 @@ maintaining the model, which Genesis avoids by deriving the model from **recordi
 | D44 | No mockup round for the pack screens: 57-11 builds them from 57-03's approved patterns; the user judges them at 57-12; any redesign is a later phase. |
 | D45 | `flows/propose` takes ordered via states; the cheapest route per leg, joined into one route; on the Flow map the person adds the waypoints (e.g. submitted, approved) before *Add to regression* (57-14 review M1). |
 | D46 | A case's effect is shown on the case page, not edited there; it lives in the case script (D13) and the page links to the script (57-11). |
+| D47 | Main is restarted on the unreleased code before 57-12 (userb still not): m0031 is frozen, later schema changes go into m0032; v30 backups in `~/genesis-backups/pre-57-main-restart/`; story verification and routed features stay refused on main until the release. Amends D38. |
 
 Defaults confirmed by the user (57-01 §5 closing exchange, 2026-12-02): story verification writes check-only case
 scripts and runs through the planner; apwt trace v2 is additive (new minor); the parser stores record-type, site and
@@ -140,8 +141,9 @@ genesis + genesis-workflows) → S7 = 57-08 (planner, execution) → S8 = 57-09 
 57-10 (regression walk) → S9b = 57-14 (regression packs, D43) → S10 = 57-11 (Flow map and pages) → S11 = 57-12 (review + live acceptance) → S12 = 57-13
 (release, then docs). One at a time where they share a checkout; 57-04 (playwright-appian) may overlap 57-03. Every
 intermediate commit keeps the gates green. Each sub-phase's As built is folded into the later sub-specs before they
-are built. **Fleet rule (D38):** no restart of main or userb until the release; every sub-phase's dev and review
-sessions use their own port and a store copy. **Live proofs deferred to 57-12 (user, 2026-12-04):** the 57-04 headed
+are built. **Fleet rule (D38, amended by D47):** userb is not restarted until the release; main runs the unreleased code from
+2026-12-05 and m0031 is frozen (later schema changes → m0032); every sub-phase's dev and review sessions use their own
+port and a store copy. **Live proofs deferred to 57-12 (user, 2026-12-04):** the 57-04 headed
 toolbar check and the 57-08 §6 branch proof run in 57-12's live acceptance (A2 and A6), not before 57-09. Accepted
 risk: an engine defect found there is fixed late, across 57-08, 57-10 and 57-11; 57-12 runs A2 and A6 **first**, before
 the other rows, so a defect stops acceptance early.
