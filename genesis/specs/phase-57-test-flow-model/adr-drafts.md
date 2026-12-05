@@ -62,8 +62,10 @@
     instance key = route + resolved inputs + fixture keys + role context + declared dependencies; fixtures discovered
     and validated before every run.
   - **Roles (D22):** a role change is a session boundary; the next role starts from its start state.
-  - **Regression (D8, D9, D18, D19):** a practical, low-cost route set covering every eligible state and transition;
-    a case marked *regression* rides along only when its state is on a walked route, it needs no extra data and its
+  - **Regression (D8, D9, D18, D19, D43):** a person selects regression **flows** — ordered routes from a role's start
+    state to an end state, proposed by Genesis and confirmed by the person — and groups them into regression **packs**
+    (many per application, usually happy paths); a pack run executes each flow as one instance on one request; a case
+    marked *regression* rides along only when its state is on a flow of the pack, it needs no extra data and its
     declared effect is read-only or navigation.
   - **Orchestrator (D24):** one orchestrator with a legacy adapter (today's path, frozen) and a graph adapter, one
     result model.

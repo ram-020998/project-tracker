@@ -85,6 +85,7 @@ maintaining the model, which Genesis avoids by deriving the model from **recordi
 | D40 | State assertions are a labelled literal map (`{label: check}`); the reader indexes the labels; inspector and capture review show them; built in 57-07 as an amendment to the 57-05 contract, m0031 and the 57-06 inspector field. |
 | D41 | A walk route may hand back to a role it already used (a D22 session boundary on the same data, not a D17 reset); it still never takes the same transition twice (57-10 review m1). Refined: no empty session; after a hand-back the role may only head for a state it could not reach before the hand-off, then the route ends (else the safe pre-D41 fallback); the walk's request cost correct or plainly labelled. |
 | D42 | Home's regression badge shows the latest walk when the app has one, else the Phase 51 suite; `GET /applications` `regression` gains `source`. Built in 57-11. |
+| D43 | Regression runs person-selected flows grouped into regression packs (many per app, mostly happy paths), not a walk of the whole graph. A flow = an ordered route on one request, proposed by Genesis from a chosen end state on the Flow map and confirmed by the person. Built in 57-14 before 57-11; refines D8/D18 for regression, supersedes D41's guard; Home's badge reads the newest pack run. |
 
 Defaults confirmed by the user (57-01 §5 closing exchange, 2026-12-02): story verification writes check-only case
 scripts and runs through the planner; apwt trace v2 is additive (new minor); the parser stores record-type, site and
@@ -116,6 +117,7 @@ amendments; one coordinated release with migration m0031.
 | Route planner and execution engine: data instances, fixtures, routed generator and route modules, checkpoints, Blocked propagation, outcome model, orchestrator + adapters, Record from here (D29) | 57-08 |
 | Test Design (screen-first, target screen) and story verification (binding, check-only scripts, Unverified) | 57-09 |
 | Regression walk: coverage planner, ride-along, regression marks, schedules | 57-10 |
+| Regression packs: person-selected flows, propose from an end state, validation, pack runs, pack schedules (D43; reworks 57-10's route choice) | 57-14 |
 | Flow map and page changes (web) | 57-11 |
 | Review, hardening, live acceptance | 57-12 |
 | Release + docs write-back | 57-13 |
@@ -132,7 +134,7 @@ S1 = 57-02 (probe; **gate**: nothing is built on the fingerprint recipe until it
 genesis-spec with the evidence) → S2 = 57-03 (mockups; **gate**: user verdict folded into 57-11 and 57-06) → S3 = 57-04
 (playwright-appian) → S4 = 57-05 (model, index, migration) → S5 = 57-06 (API contract first) → S6 = 57-07 (recording,
 genesis + genesis-workflows) → S7 = 57-08 (planner, execution) → S8 = 57-09 (Test Design, story verification) → S9 =
-57-10 (regression walk) → S10 = 57-11 (Flow map and pages) → S11 = 57-12 (review + live acceptance) → S12 = 57-13
+57-10 (regression walk) → S9b = 57-14 (regression packs, D43) → S10 = 57-11 (Flow map and pages) → S11 = 57-12 (review + live acceptance) → S12 = 57-13
 (release, then docs). One at a time where they share a checkout; 57-04 (playwright-appian) may overlap 57-03. Every
 intermediate commit keeps the gates green. Each sub-phase's As built is folded into the later sub-specs before they
 are built. **Fleet rule (D38):** no restart of main or userb until the release; every sub-phase's dev and review
@@ -156,6 +158,7 @@ the other rows, so a defect stops acceptance early.
 | 57-09 | genesis-workflows (`workflows/test-design-analysis/`, `workflows/story-verification/`), genesis (`kb/testdesign.py`, `chat/story_verification_finalizer.py`) | Test Design + story verification — **BUILT** (genesis `ebc2d943..7a2f9578`; genesis-workflows `4b7e2ce..4499b7d` — test-design-analysis 0.3.0, story-verification 0.3.0, genesis-test-authoring 0.5.0; local; review SHIP at round 3) |
 | 57-10 | genesis (`testexec/` regression, `kb/` regression, schedules) | Regression walk + ride-along — **BUILT** (genesis `ff1d5a3d`, `edf15942`, `8c5d6fe7`, local; review SHIP; no 501 left); D41 fix `b572ddce`, `844fb980`, `51db7566` (review SHIP round 2; two questions for the user, As built §6.13) |
 | 57-11 | genesis (`web/src/features/testing/**`, `features/test-design/**`, `features/workbench/Verification*`) | Flow map + pages |
+| 57-14 | genesis (`testexec/`, `kb/`, `api/testflow.py`, schedules, m0031 amendment, web types) | Regression packs (D43): built after 57-10, **before 57-11** |
 | 57-12 | all | Review + gates + live acceptance |
 | 57-13 | playwright-appian, genesis, genesis-workflows, project-tracker | Release + write-back |
 

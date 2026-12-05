@@ -85,7 +85,15 @@
   stays off until every flag on the card is resolved, Accept all is off while any is open**; no accept-anyway.
 - **Results everywhere** (Workbench Verification, run detail of a test execution, scenario last result): the six
   outcomes with their cause, per route step where a route exists; Blocked shows the failing step; Unverified shows why.
-- **From 57-10 As built (§6.9, §6.11):**
+- **From 57-10 As built (§6.9, §6.11) — superseded in part by D43 / 57-14 (read 57-14's As built first):**
+  - The **Regression page** lists the app's **regression packs** (57-14 §7): per pack its flows as full strips, request
+    cost (one per flow), coverage as information (never failures), ride-along and ineligible marked cases, its schedule
+    (or "New schedule" for `regression_pack`), *Run pack*, create/rename/retire pack, remove/reorder a flow; a broken or
+    stale flow shows its reason. The Phase 51 suite stays in its side card.
+  - **Flow map: *Add to regression*** on a state (D43 option a): propose the route (`flows/propose`), show it on the
+    map with per-step alternatives, let the person adjust and confirm, pick or create the pack. A **Regression coverage**
+    overlay per pack (a pack picker), replacing the whole-graph coverage overlay.
+  - The 57-10 walk-plan view below is replaced by the pack views.
   - The Regression page reads `walkPlan`: routes as full strips from `steps`, `covers` (what each route adds),
     `coverage` meters, `uncovered` with `UNCOVERED_REASONS`, `ride_along`, `ineligible_marked`, and `schedule` (the
     walk's schedule link, or "New schedule" with `?target=regression_walk&app=<uuid>`). *Run walk* → `runWalk` (409
@@ -94,9 +102,8 @@
     row has `case_key` null and no `step_kind`, so it is not in `steps`).
   - The case page tells the person, when marking a **navigation** case for regression, that it must end on its own
     state's screen or it reads as state corruption.
-  - **Home's regression badge (D42):** the app card shows the latest walk when the app has one, else the Phase 51
-    suite. Backend: `api/applications` / `app_signals` picks the newest `walk` execution, else the newest `regression`
-    one, and adds `source: "walk" | "suite"` (get = list, L-039; keep the fixed query count, 56-05 §4). Web: `AppCard`
+  - **Home's regression badge (D42, D43):** the app card shows the newest regression-pack run when the app has one,
+    else the Phase 51 suite. Backend: `api/applications` / `app_signals` picks it and adds `source: "pack" | "suite"` (get = list, L-039; keep the fixed query count, 56-05 §4). Web: `AppCard`
     labels the badge "Regression walk" or "Regression suite"; update the type, the fixture from a real response
     (L-011) and the test.
 - **From 57-09 As built (§6.8, §6.11):**
@@ -141,5 +148,5 @@ adrs     = ["ADR-027", "ADR-049", "ADR-055", "ADR-071", "ADR-093"]
 lessons  = ["L-011", "L-014", "L-015", "L-034", "L-067", "L-069", "L-089", "L-090", "L-122", "L-123"]
 docs     = ["tracker:specs/phase-57-test-flow-model/57-03-mockups.md", "tracker:specs/phase-57-test-flow-model/57-06-http-api.md"]
 code     = ["genesis/web/src/features/testing/**", "genesis/web/src/features/test-design/**", "genesis/web/src/features/workbench/Verification*.tsx", "genesis/web/src/features/applications/**", "genesis/web/src/app/router.tsx", "genesis/web/src/types/testing.ts", "genesis/web/src/lib/api/testing.ts", "genesis/genesis/api/applications.py"]
-upstream = ["57-03", "57-06", "57-07", "57-08", "57-09", "57-10"]
+upstream = ["57-03", "57-06", "57-07", "57-08", "57-09", "57-10", "57-14"]
 ```
