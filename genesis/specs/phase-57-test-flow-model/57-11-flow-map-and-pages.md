@@ -94,6 +94,9 @@
     map with per-step alternatives, let the person adjust and confirm, pick or create the pack. A **Regression coverage**
     overlay per pack (a pack picker), replacing the whole-graph coverage overlay.
   - The 57-10 walk-plan view below is replaced by the pack views.
+  - **No mockup for these pack screens (D44):** build them from 57-03's approved patterns (route strips, coverage
+    meters, the inspector, badges, the overlay control), probe them like every other view (L-090), and list the
+    design choices made in As built so the user can judge them at 57-12. A redesign, if any, is a later phase.
   - The Regression page reads `walkPlan`: routes as full strips from `steps`, `covers` (what each route adds),
     `coverage` meters, `uncovered` with `UNCOVERED_REASONS`, `ride_along`, `ineligible_marked`, and `schedule` (the
     walk's schedule link, or "New schedule" with `?target=regression_walk&app=<uuid>`). *Run walk* → `runWalk` (409
