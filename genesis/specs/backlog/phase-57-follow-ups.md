@@ -65,3 +65,16 @@ and cannot tell a return that needs the earlier role's data from another branch 
 
 A per-transition marker ("needs the output of …", the counterpart of D36's missing "creates" marker) would let the walk
 route a return through the earlier data only, and make `request_cost` exact. Needs a findings decision first.
+
+## 7. Execution statuses have no web/backend parity test (57-12 part 1 re-review; pre-existing)
+
+The web copies the execution statuses by hand, and nothing compares them with `VALID_EXECUTION_STATUSES`. Phase 57 did
+not add an execution status (Unverified and Stale results read as execution `blocked`, 57-08 §8.4), so this is a
+pre-existing gap of the L-122 kind, not a Phase 57 regression. Fix: write the list into `outcomes.json` from the backend
+test, derive the web type from a const array, and compare both ways in `phase57-contract.ts`, as 57-12's fix did for
+execution kinds and schedule target types.
+
+## 8. The executions-list fixture holds only an adhoc row (57-12 part 1 re-review)
+
+`web/src/test/fixtures/testing/executions*.json` lists one adhoc execution. Record it again from a real response that
+also holds a scenario run and a `regression_pack` run (L-011), so the list view's contract covers every kind.
