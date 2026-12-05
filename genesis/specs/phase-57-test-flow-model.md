@@ -83,7 +83,7 @@ maintaining the model, which Genesis avoids by deriving the model from **recordi
 | D38 | No restart of main or userb until the 57-13 release (they run from the shared editable dev venv); m0031 may be amended until then; an unavoidable restart is asked first and freezes m0031 (later changes → m0032). |
 | D39 | `KB_FORMAT_VERSION` stays 1; the stubs arrive by a full sync per application (release notes + deploy step); a "KB has no URL stubs — run a full sync" warning on capture and the Flow map keeps the gap visible. |
 | D40 | State assertions are a labelled literal map (`{label: check}`); the reader indexes the labels; inspector and capture review show them; built in 57-07 as an amendment to the 57-05 contract, m0031 and the 57-06 inspector field. |
-| D41 | A walk route may hand back to a role it already used (a D22 session boundary on the same data, not a D17 reset); it still never takes the same transition twice (57-10 review m1). |
+| D41 | A walk route may hand back to a role it already used (a D22 session boundary on the same data, not a D17 reset); it still never takes the same transition twice (57-10 review m1). Refined: no empty session; after a hand-back the role may only head for a state it could not reach before the hand-off, then the route ends (else the safe pre-D41 fallback); the walk's request cost correct or plainly labelled. |
 | D42 | Home's regression badge shows the latest walk when the app has one, else the Phase 51 suite; `GET /applications` `regression` gains `source`. Built in 57-11. |
 
 Defaults confirmed by the user (57-01 §5 closing exchange, 2026-12-02): story verification writes check-only case
