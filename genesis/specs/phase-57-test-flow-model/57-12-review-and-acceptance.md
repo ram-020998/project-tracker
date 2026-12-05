@@ -71,6 +71,30 @@ online backup (L-125); the fleet is not restarted. Proofs 3 and 4 of the review 
 
 *(genesis-review fills: report path, verdict per round, acceptance results with run ids.)*
 
+- **Report:** `reviews/57-12-review.md`.
+- **Part 1, round 1 (2026-12-05), review + gates: SHIP (code level).** Bases: genesis `017349c7` (= `44e48eee~1`),
+  playwright-appian `38f87fd`, genesis-workflows `43c3f12`. The brief's `4b7e2ce~1` = `6ffe6b3` would skip 57-07's
+  feature commit. Heads: `31f1b766`, `408441d`, `4499b7d`. No blocker and no major.
+  - **Minors, to fix before or at 57-13:**
+    - m1: execution kinds and schedule target types have no both-ways web/backend list test; `contract.test.ts:204` is
+      stale. Owner 57-14.
+    - m2: the opt-in L-125 test `test_m0031_on_an_online_backup_of_the_real_store` fails since D47 (main is v31).
+      Owner 57-05.
+    - m3: `adr-drafts.md` drifts from the build: ADR-096 and the ADR-087 amendment still describe the walk; the ADR-084
+      amendment omits Stale, Skipped and the bind gate; ADR-095 says "only indexed"; ADR-096's causes list is short;
+      the ADR-081 amendment does not mention uncommitted routed specs.
+  - **Nit:** n1 (the base note).
+  - **Gates, re-run by the reviewer:**
+    - apwt: lint and typecheck clean, 1498 tests passed.
+    - genesis: 2768 passed, 4 skipped, 1 deselected; ruff clean.
+    - parser: 54 passed, 1 skipped; ruff clean.
+    - web: 0 lint errors, tsc clean, 1381 tests passed, fresh build identical to `web/static`.
+    - genesis-workflows: validate_library 19, validate_skills 5, pytest 721.
+  - **m0031:** run on online-backup copies. userb went v30 → v31 and was idempotent; its schema is identical to main's
+    and a fresh store's.
+  - **L-105:** the scan of 524 committed files found 0 passwords, 0 QA host and 0 usernames.
+- **Part 2 (live acceptance, §3 A1–A22): not run.** The release waits for it (L-111).
+
 ## Context manifest
 
 ```toml

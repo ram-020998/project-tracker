@@ -1,0 +1,280 @@
+# Review 57-12 part 1 — the whole of Phase 57 (genesis-review, 2026-12-05)
+
+Bases and heads (resolved with `git rev-parse`):
+
+| Repo | Base | Head | `genesis-ctx check` |
+|---|---|---|---|
+| genesis | `017349c7` (= `44e48eee~1`) | `31f1b766` | 344 changed files (250 outside `web/static`) |
+| playwright-appian | `38f87fd` | `408441d` | 40 changed files |
+| genesis-workflows | **`43c3f12`** | `4499b7d` | 24 changed files |
+
+The brief's genesis-workflows base `4b7e2ce~1` resolves to `6ffe6b3`, which is the 57-07 feature commit itself
+(action-capture 0.4.0). Diffing from there would skip 57-07's main change, so I used its parent `43c3f12` (the v0.29.0
+release), as the 57-07 As built and the umbrella ledger imply.
+
+What this phase does: it builds a flow model of each application (screens, workflow states and transitions) from
+recordings. The model's facts live in the test workspace files and genesis.db indexes them. Cases bind to states,
+and a program planner runs them on planned routes with the outcomes Passed, Failed, Blocked, Unverified, Stale and
+Skipped. Regression runs person-selected flows grouped into packs, which replace 57-10's coverage walk (D43). Test
+Design becomes screen-first, story verification binds cases to states, and the web gains the Flow map and its pages.
+
+This is part 1 only: the independent review and the gates. **Live acceptance (§3, A1–A22) has not been run.** The
+release must wait for it (L-111).
+
+## Checklist
+
+All three checks list almost every ADR and lesson, because the diff touches every area (`web/static` alone maps to
+web-shell, web-runs, chat and others). I answer the lines that this phase's code reaches with evidence, then the rest
+as a group.
+
+### ADRs (genesis, playwright-appian, genesis-workflows)
+
+- [OK] ADR-081 (one home for test code, program-only executions). Screens, `from`/`to`, `at`/`effect`/`data` and
+  fixtures live in the workspace files. m0031's tables are an index written only by `FlowIndexStore.replace` from the
+  scanner (`m0031_test_flow.py:3-8`). `test_files_to_index_to_files_round_trip` (`tests/test_flow_index.py:193`)
+  checks files → index → files. No route writes a graph fact. Merge, split and deprecate go through
+  `POST …/graph-proposals`, which creates a reviewable `graph` capture (`api/testflow.py:187-200`). D46: the case page
+  shows the effect and links to the script (`CaseFlowSection.tsx:99-106`). Routed specs are generated into the run's
+  checkout and never committed (57-08 decision 2; the 57-08 reviewer placed this inside ADR-081 (5)).
+- [OK] ADR-082 (QA only, as test users). Pack runs, routed runs and fixture checks check readiness before they queue
+  or launch (`execution_service.py:366`, `:453`, `fixture_check.py:73-81`). The scan below found no QA host
+  and no test username in any committed file.
+- [OK] ADR-083 (credentials never reach an agent). The story-verification author reads `inputs/flow-graph.json`,
+  which holds graph data only. Passwords reach only the Playwright child (`runner.py:120`). Route steps never fill a
+  password, because login is the saved storage state.
+- [OK] ADR-084 and its amendment. `verification_verdict` (`testexec/verification_flow.py:234-256`) gives
+  `failed` → Implementation only for a Failed case. Blocked, Unverified, Stale and Skipped with nothing Failed give
+  `blocked`, which goes to the gate.
+- [OK] ADR-078 and its amendment. test-design-analysis 0.3.0 refuses new cases and `e2e-N` refs in `v_scenarios`
+  (`workflows/test-design-analysis/graph.py:1511`, `:1737`). Packs are retired, not deleted (`api/testflow.py:337`).
+- [OK] ADR-079 / L-095. A target screen from a workflow or from the case page resolves each object against the KB
+  (`kb/testdesign.py` `_design_target_screen`; `api/testdesign.py:367`).
+- [OK] ADR-087. The `regression_pack` target allows at most one schedule per pack, checked inside BEGIN IMMEDIATE
+  (`runtime/schedule_store.py:213-232`). The suite rule still counts only `regression` targets. A `blocked`
+  execution does not count toward the auto-pause (`runtime/scheduler.py:68`). The amendment's text is still the
+  walk's (m3).
+- [OK] ADR-050. Graph lifecycle moves go through `GRAPH_TRANSITIONS` and `LifecycleService` (`kb/flow_lifecycle.py:1-8`).
+- [OK] ADR-072. `RP-` and `RF-` keys come from `kb_sequences` inside the create transaction (`kb/testdesign.py:81-88`,
+  `kb/regression_packs.py:122`, `:231`).
+- [OK] ADR-028 / ADR-031 / ADR-033. Every new route is under `/api`. `test_no_chat_mcp_server_names_a_flow_route`
+  (`tests/test_flow_api.py`) keeps the routes out of chat.
+- [OK] ADR-036 / ADR-037. The parser change is a three-line allowlist that stores URL stubs, which are metadata
+  (`genesis_appian_parser/api.py`). No SAIL is stored.
+- [OK] ADR-011 / ADR-089 / ADR-094 / ADR-006 / ADR-019 / ADR-012 (genesis-workflows). `validate_library` passed for 19
+  workflows: reliability lint, META↔yaml, skills declarations, catalog and pins. The bind gate is the standard
+  escalation gate with a *Leave unbound* extra. The trace helpers are copied into the workflow so that `graph.py`
+  stays standalone.
+- [OK] ADR-093 / ADR-027. ESLint has 0 errors, so the native-control guard holds. vitest includes jest-axe.
+- [N/A] Every other ADR on the three lists (001–010, 013–018, 020–027, 029–030, 032, 034–035, 038–049, 051–071, 073–077,
+  080, 085, 086, 088, 090–092). Those lines come from areas that only the rebuilt bundle or untouched layers map to.
+  This phase adds no Hub, collaboration, memory, chat-mode, KB-sync, report-origin or Kiro-engine code. ADR-090:
+  `run-detail/graph/layout.ts` and `ElkEdge.tsx` changed only to share the layout with the Flow map, and the run-detail
+  tests pass.
+
+### Lessons
+
+- [OK] L-094 / L-122 (every consumer, lists tested both ways). Outcomes, causes, statuses, eligibility reasons, flow
+  statuses, flow issue kinds and capture flag kinds each have one backend list
+  (`kb/result_outcomes.py:14-15`, `kb/flow_model.py:765`, `kb/testexec_store.py`). That list is written into
+  `outcomes.json` and asserted equal by `test_the_outcome_lists_have_one_home_written_for_the_web`
+  (`tests/test_flow_api.py:648`). The web compares the same file with its own lists
+  (`features/testing/phase57-contract.ts:312-318`). Web label maps are `Record<…>` over those types
+  (`flow/meta.ts:36,50,110`, `logic.ts:115`), so tsc fails when one is missing. **Gap:** execution kinds and schedule
+  target types have no both-ways test (m1).
+- [OK] L-109. The fingerprint is read only by apwt (`src/fingerprint/read.ts`, `model.ts`). Routed specs and the
+  fixture check import `waitForScreen` from playwright-appian (`testexec/routed.py:274`, `:598`). Screen fingerprints
+  in proposals must be copied from a trace read: the workflow's `fingerprint_from_read` (`action-capture/graph.py:950`)
+  checks this, and a person's landmark must come from the same read (`capture_apply.py:44-55`).
+- [OK] L-103. Transitions cascade from actions and setups, and bindings cascade from case scripts
+  (`m0031_test_flow.py:114-152`). `test_index_rows_cascade_with_their_catalog_source` (`tests/test_flow_migration.py:113`)
+  covers it.
+- [OK] L-102 / L-125 (m0031 as finally amended). m0031 only adds tables and columns, is forward-only and has no down.
+  Its last change is `0055f7d2` (2026-12-05 12:48), before main's restart (backups 21:45, D47). I ran it myself on
+  online-backup copies, never a file copy: userb v30 → `migrate` applied `[31]`, a second `migrate` applied `[]`,
+  `integrity_check` ok and `foreign_key_check` 0 rows. The migrated userb copy, main's copy (migrated by the D47
+  restart) and a fresh store have identical schemas: 165 objects, and the only two differences are LangGraph's
+  `checkpoints`/`writes`, which the saver creates and no migration owns. The opt-in real-store test is stale since
+  D47 (m2).
+- [OK] L-105 / L-129 (secrets in evidence). I read both fleet instances' test-user passwords in-process, without
+  printing them, and ran `runner.secret_files` (raw, JSON, `\u`-JSON, HTML/XML forms; zips and the report's embedded
+  zip opened) plus a base64 check over 524 files. Those are every file added or modified in the three repos since
+  their bases, plus the whole phase-57 tracker folder. Result: **0 hits**. The QA host and the test usernames appear
+  in 0 committed files. The committed screenshots are 57-03 mockups and the 57-11 stubbed-API probe; none comes from
+  QA. Data-bearing dialog titles in the 57-02 reads are hashed (`h:…`).
+- [OK] L-101. No new `npx` call lacks `--no-install` (diff grep over genesis and genesis-workflows: 0).
+- [OK] L-104 / L-107 / L-108. A fixture check registers its pid dir for reaping (`api/testflow.py:233`) and removes
+  saved logins and the checkout in a `finally` (`fixture_check.py:120-123`). A queued pack run that cannot launch ends
+  `error` through the CAS `_fail` (`execution_service.py:419-428`).
+- [OK] L-091. Pack and flow creation, `rewrite_end_states` and the per-pack schedule check take the write lock first.
+- [OK] L-124. A pack run names its pack in the durable `regression_pack_id` column, which the busy check and
+  `last_run` read.
+- [OK] L-096. The literal `regression/flows/propose` is registered beside `{flow_id}` routes that take only
+  PATCH/DELETE. `test_flow_api` asserts that `PATCH …/propose` is 405/422.
+- [OK] L-128. Fixture keys match `^[a-z0-9][a-z0-9-]*$` (`kb/flow_model.py:40`). The check route accepts only a
+  key already in the index (`api/testflow.py:217`).
+- [OK] L-015. The main chunk is `index-Jjv7NqHR.js`, 2,722,693 B, and holds no elkjs (`org.eclipse.elk`) or React
+  Flow (`react-flow__`) strings.
+- [OK] L-011 / L-039. The new fixtures are recorded from real responses (57-06, 57-14 reviews). The pack list and get
+  share one builder.
+- [OK] L-106. The bind gate's prompt is built from the binding rows (57-09).
+- [OK] L-110. Pack runs never promote actions: `_promote_actions` roots on passed scenarios only, and a pack run has
+  none (`testexec/finalizer.py:246-256`). This is the conservative reading of D28.
+- [OK] L-112. The new genesis tests that need node skip without it (the `installed` fixture,
+  `tests/test_testexec_library.py:77`), so the python:3.13 CI image will skip them. The CI-image run itself is 57-13's.
+- [OK] L-042 / L-115 (genesis-workflows). Agents read their inputs as files. `validate_skills` passed for 5 skills
+  with a strict front-matter check.
+- [N/A] L-057 / L-033 / L-119 / L-056. Pins (genesis-workflows still on `genesis.git@v0.85.0`), vendoring apwt 0.4.0
+  and the tag all belong to the 57-13 release.
+- [N/A] Every other lesson on the three lists (L-001–L-093 not named above, L-097–L-100, L-113, L-114, L-116–L-118,
+  L-120, L-121, L-123, L-126, L-127, L-130–L-133). Those areas are not reached: no SSE, no ACP/v3 engine, no
+  memory, no fork, no Hub, and no new startup sweep.
+
+### Gates (each re-run by me)
+
+| Gate | Result |
+|---|---|
+| playwright-appian `npm run lint` | eslint `--max-warnings 0` clean, prettier clean |
+| playwright-appian `npm run typecheck` | clean (both tsconfigs) |
+| playwright-appian `npm test` | **102 files / 1498 passed** |
+| genesis `ruff check genesis` | All checks passed |
+| genesis `pytest -q --deselect tests/test_config.py::test_server_readiness_probe` | **2768 passed, 4 skipped, 1 deselected** (20 min 10 s) |
+| parser `ruff check .` / `pytest` | clean / **54 passed, 1 skipped** |
+| web `npm run lint` | 0 errors, 20 warnings (the known react-refresh / exhaustive-deps ones) |
+| web `npm run typecheck` | clean |
+| web `npm test` | **103 files / 1381 passed** |
+| web fresh build `npx vite build --outDir /tmp/57-12-static` then `diff -r` against `web/static` | **identical** |
+| genesis-workflows `ci/validate_library.py` (genesis venv) | PASSED, 19 workflows |
+| genesis-workflows `ci/validate_skills.py` | PASSED, 5 skills |
+| genesis-workflows `pytest -q workflows --ignore=workflows/_fixtures` (genesis venv) | **721 passed** |
+
+The genesis-core and kiro-agent-sdk packages are unchanged since the base, so I did not re-run them. CI was not run
+and nothing was pushed.
+
+## The ten review points (57-12 §1) and the extra checks
+
+1. **Identity (D2, D4): OK.** A new screen whose required fingerprint equals a stored one is flagged
+   `matches_existing_screen`, and a reuse whose fingerprint differs is flagged `fingerprint_differs`
+   (`testexec/capture_checks.py` `check_proposals`). Names are labels only. apwt's R1 replaces the segment after
+   record, start-process, action and task with `<id>` (`src/fingerprint/model.ts:80-93`). Its negative corpus
+   (`tests/fingerprint/model.test.ts:270`) and Genesis's scrub guard keep data out. There is one page reader (above,
+   L-109).
+2. **Files are the one home (D13): OK.** See the ADR-081 and L-103 lines. Every mutating route in `api/testflow.py`,
+   `api/testing.py` and `api/testdesign.py` writes either code (library saves and case scripts, which are the files),
+   a reviewable proposal, or a catalog row that holds a person's choice (packs, flows, `regression_marked`, target
+   screens; D43 (9)).
+3. **Lifecycle (D21): OK.** `verified_by` needs two passing arrivals with different known `data_key`s
+   (`kb/flow_lifecycle.py:33-36`). A fixture instance's data key is the same on every run, so it never verifies alone.
+   `route_floor` returns `unverified` for any accepted element (`:73-80`). Planning uses accepted and verified only
+   (`GRAPH_PLANNABLE`).
+4. **Execution (D17, D24): OK.** A failed transition or checkpoint Blocks the rest of the route with a distinct cause
+   (`testexec/routed.py:414-455`: `assertion`, `infrastructure`, `state_corruption`, `fixture`). No agent runs at run
+   time; story verification's triage runs after the run, as ADR-084 already allows. The Phase 51 generator goldens
+   (`tests/fixtures/testexec/generated*`, `tests/test_testexec_generator.py`) are unchanged since the base and still
+   pass, so the legacy output is byte-identical. `test_a_scenario_with_no_bound_case_is_unchanged_by_the_orchestrator`
+   (`tests/test_testexec_orchestrator.py:174`) covers the split. One result model serves both adapters
+   (`result_outcome`).
+5. **Outcomes everywhere (L-094, L-122): OK for the six outcomes,** with the m1 gap for execution kinds and schedule
+   targets. I checked 57-08 §8.5's consumers and the ones 57-14 added: Home's `regression.source`
+   (`kb/app_signals.py`, `app-signals.ts` `regressionLabel`), the executions filter and labels
+   (`ExecutionsView.tsx:24-29`), the schedule wizard, detail and logic (`regression_pack`), and the scheduler outcome map.
+6. **Ride-along (D9, D19): OK.** `ride_along_eligibility` refuses `mutating`, then any effect not read-only or
+   navigation (so `unknown`), then data, fixtures, `depends_on`, and anything not on a valid flow
+   (`kb/flow_model.py:780-807`). After a ride-along case, the screen is checked again. A mismatch is
+   `state_corruption` and stops the route (`routed.py:427-440`). A ride-along assertion failure does not stop it.
+7. **Fixtures (D20): OK.** A missing fixture, a stale one or one with several roots is refused with cause `fixture`
+   (`testexec/planner.py:322-332`). A failed fixture step Blocks with cause `fixture` (`routed.py:455`). A fixture check
+   that fails with no cause stores `fixture` (`fixture_check.py:116-117`).
+8. **Safety: OK.** See ADR-082/083, L-101, L-104, L-105 and L-107 above. The toolbar's bypass and positive corpora
+   pass (`tests/recorder/toolbar.test.ts:184`, `:219`).
+9. **Test Design / verification (57-09): OK.** There is no `e2e-N` (point 9 evidence above). Target screens keep a
+   UUID only when the KB confirms it (L-095). The verification mapping sends Blocked, Unverified, Stale and Skipped to
+   the gate (`verification_flow.py:251-253`).
+10. **ADR drafts: they drift from what was built.** See m3.
+
+- **D43 / D45: OK.** A flow is stored only from the steps the person confirms: `add_flow` stores the client's list
+  only when it is valid now and never reorders it (`api/testflow.py:345-353`). `flows/propose` takes ordered `via`
+  states (`:303-315`), and the dialog sends them (`AddToRegressionDialog.tsx:34,65`). A merge or split rewrites flow
+  end states in the same apply (`testexec/proposals.py:455-479`). **No coverage-walk path is left:** `git grep -i walk`
+  over `genesis/`, `web/src` (outside `/dev`), `tests` and the three changed workflows finds only two comments, both
+  saying the walk was replaced (`planner.py:52`, `schedule_store.py:45`).
+- **D46: OK** (`CaseFlowSection.tsx:99-106`; no API writes `effect`).
+- **No 501 or `not_implemented` anywhere: OK.** `git grep -E "\b501\b|not_implemented|notImplemented"` over genesis
+  `genesis/`, `web/src`, `tests`, genesis-workflows `workflows`/`skills` and playwright-appian `src` gives 0 hits.
+  The only `NotImplementedError` is LangGraph's, named in a `runtime/checkpoint.py` comment.
+
+## Findings
+
+### Blockers
+
+None.
+
+### Majors
+
+None.
+
+### Minors
+
+- m1 **Execution kinds and schedule target types are not tested both ways against the backend**
+  (`web/src/types/testing.ts:455`, `web/src/features/schedules/wizard-model.ts:13`,
+  `web/src/features/testing/contract.test.ts:204`; owner 57-14, on 57-06's contract). What: the backend's lists are
+  `VALID_EXECUTION_KINDS` (`kb/testexec_store.py:63`) and `TARGET_TYPES` (`runtime/schedule_store.py:46`). The web
+  copies them by hand as the `ExecutionKind` and `TargetType` unions. `contract.test.ts`'s `row()` still accepts only
+  the four Phase 51 kinds. Problem: adding a sixth execution kind or a fifth target type to the backend passes every
+  test, while the web filter, labels and wizard silently lack it. This is the L-122 case, and the outcome lists right
+  beside them already avoid it. Also, an executions-list fixture can never carry a `regression_pack` row, because
+  `row()` would refuse it, so the list's pack-row shape is unchecked. Fix: in
+  `test_the_outcome_lists_have_one_home_written_for_the_web`, add `execution_kinds` and `schedule_target_types` to
+  `outcomes.json`. Export const arrays beside the two unions, assert them equal in `phase57-contract.ts`, and use the
+  array in `row()`. If skipped: the next kind or target can be missed silently.
+- m2 **The opt-in L-125 migration test fails since D47** (`tests/test_flow_migration.py:185`, `:213`; owner 57-05).
+  What: `test_m0031_on_an_online_backup_of_the_real_store` backs up `~/.genesis/genesis.db` read-only and asserts that
+  it is at v30. Problem: main is at v31 since the D47 restart, so `GENESIS_M0031_REAL_COPY=1 pytest … -k real_store`
+  fails with "the real store is at v31". I ran it: 1 failed. It only opened the store read-only. The one store left
+  at v30 is userb's, which this test cannot reach. Fix: take the store path from the variable
+  (`GENESIS_M0031_REAL_COPY=<path>`), and when the copy is already at v31, assert that `migrate` applies `[]` and that
+  the schema equals a fresh store's (what I checked by hand above). If skipped: the documented L-125 proof cannot be
+  re-run before the release, and 57-13's own check would fail if it tries.
+- m3 **The ADR drafts do not match what was built** (`adr-drafts.md`; owner 57-14 for regression, 57-08/57-09 for
+  the rest; filed by genesis-docs at 57-13). What and fix, line by line:
+  - `:44`, `:49` ADR-096 is still titled and ruled as "the regression walk". It should say regression packs of
+    person-confirmed flows (D43), proposed through ordered via states (D45). Each flow is one instance on one request.
+    A broken or stale flow reads Blocked/Stale with its reason, and a merge or split rewrites flow end states.
+  - `:97`, `:100` The ADR-087 amendment still says "regression walk". It should be the `regression_pack` target, at
+    most one schedule per pack, beside the suite's one per application.
+  - `:92` The ADR-084 amendment names Blocked and Unverified. The code also sends Stale and Skipped to the gate
+    (`verification_flow.py:251-253`). It should also name the bind gate and its *Leave unbound* answer (57-09).
+  - `:13`, `:35` ADR-095 says genesis.db "only indexes" the files. The DB also holds program-owned evidence,
+    lifecycle and provenance (`kb_test_graph_evidence`), observed view tabs, and a person's selections (packs, flows,
+    `regression_marked`, target screens), as m0031's own docstring says.
+  - `:56-58` ADR-096's causes list omits `prerequisite` and `unbound` (`kb/result_outcomes.py:15`).
+  - `:82-86` The ADR-081 amendment should state that routed specs are generated into the run's checkout and never
+    committed. ADR-081 (2) says generated specs are committed (57-08 decision 2).
+
+  57-13 §3 (lines 51-53) and 57-14 §10.14 already plan the first two. The other four are not written down anywhere.
+  If skipped: Genesis files non-negotiable rules that contradict the code.
+
+### Nits
+
+- n1 The brief's genesis-workflows base `4b7e2ce~1` skips the 57-07 feature commit (see the header). The ledger
+  (umbrella §7) lists `6ffe6b3, 4b7e2ce` for 57-07, so 57-13's release notes should diff from `43c3f12`.
+
+## Not checked
+
+- **Live acceptance, all of §3 (A1–A22).** This includes the deferred proofs: the 57-04 headed toolbar check (A2), the
+  57-08 branch proof (A6) and the 57-14 pack proof (A9). It is part 2 of 57-12.
+- The real-browser width and theme probe of the §2 pages (A12; 57-11 decision 6). Only jsdom and jest-axe cover them.
+- The CI-image run (L-112): 57-13's, by the brief.
+- Visual content of the 134 committed screenshots. By folder they are 57-03 mockups and the 57-11 stubbed-API probe
+  (no QA). Image content cannot be text-scanned.
+- QA data other than passwords, the QA host and the test usernames. "QA data" has no defined needle, so I spot-checked
+  that the 57-02 reads hash data-bearing titles.
+- A line-by-line re-read of every sub-spec diff. Twelve per-sub-spec reviews, all ending SHIP, covered that depth. I
+  read the cross-cutting paths above, the call sites they touch, and m0031 in full.
+- userb (:8761) runs the shared editable venv at v30 without a restart (D38/D47). A worker it spawns imports the new
+  code. This is accepted, and nothing in part 1 touched it.
+
+## Verdict: SHIP
+
+There are no blockers and no majors, and every gate is green as re-run above. Fix m1–m3 before or at 57-13: m1 and
+m2 each with a test, and m3 in `adr-drafts.md` before filing. This SHIP is for code review and gates only. **Live
+acceptance (§3) is still open, and the release waits for it (L-111).**
