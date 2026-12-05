@@ -187,3 +187,165 @@ Gates are green and the rules hold, but two majors remain:
 - M2 needs a Stale not-run flow test.
 
 m1 and m2 are small and should go in the same round.
+
+## Round 2 — 33ce1536..b7be40c6 (genesis-review, 2026-12-05)
+
+Commits reviewed: `f209d16c` (fixes for round-1 M2, m1, m2, n1, n2), `ee386e56` (`web/static` rebuilt for `f209d16c`
+only) and `b7be40c6` (D45, via states). All three are on `master`; HEAD = `b7be40c6`, tree clean. Diff read:
+`git diff 33ce1536..b7be40c6` without `web/static`, 13 files.
+
+What this round does: it closes round 1's findings, and it builds D45, the user's answer to M1. `POST
+…/regression/flows/propose` now takes `via`, a list of states in order. `planner.propose_flow` runs the 57-08 Dijkstra
+one leg at a time (`@start` → via₁ → … → end). Each leg starts from the node where the previous leg arrived, and the
+legs are joined and validated as one flow. A leg with no route gives a 400 that names the leg. Without `via`, the
+result is the old single-leg proposal with the old messages.
+
+### Checklist (`genesis-ctx check --since 33ce1536 --repo genesis`: 84 files, 142 lines)
+
+Most of the 84 files are the `ee386e56` bundle. ADR and lesson lines that come only from the bundle's areas are N/A,
+as in round 1.
+
+- [OK] ADR-081 / ADR-082: no change to execution, storage or the QA rule. `propose` is a read and writes nothing
+  (`pack_service.propose`).
+- [OK] ADR-028: the route is unchanged under `/api`. The web client adds `via?` to the body only
+  (`lib/api/testing.ts:197`).
+- [OK] ADR-031/033: no chat surface changed. `test_no_chat_mcp_server_names_a_flow_route` passes.
+- [OK] ADR-093: the wizard fix reuses `FieldMessage` (`ScheduleWizardPage.tsx:306`). Lint shows 0 errors.
+- [N/A] All other ADRs on the list. This round touches only the planner, the pack service, one route body, web
+  types, a fixture and one wizard line.
+- [OK] L-011: I regenerated the fixtures on a copy (`/tmp/57-14-rev2-fx`, `GENESIS_WRITE_CONTRACT_FIXTURES=1`,
+  `test_every_flow_route_answers_and_pins_its_contract_fixture`). The new `regression-flow-proposal.json` is
+  byte-identical to the committed file. `regression-flow.json` differs only in `created_at`/`updated_at`. The web
+  check pins `via` (`phase57-contract.ts:285-291`, `PROPOSAL` has `via: true`) and now requires at least one
+  alternative to be shape-checked.
+- [OK] L-039: list = get is unchanged. `pack_row` is the same function as `_pack`, renamed.
+- [OK] L-094: the callers of `propose_flow` are `pack_service.propose` only, and the callers of `_pack`/`pack_row` are
+  `pack_service` and `api/testflow.py:384` (grep over `genesis`, `web/src` and `genesis-workflows`). genesis-workflows
+  does not use the planner, so its gates are N/A.
+- [OK] L-096: no route was added or reordered.
+- [OK] L-110: the dev's `run2.py` (3) and `run3.py` (5) mutations ran on `/tmp/57-14-mut` copies. I ran 8 of my own on
+  `git archive b7be40c6` (`/tmp/57-14-rev2-mut/run.py`, `results.txt`):
+  - 6 were killed: w2 hand-off from @start, w3 cost of the last leg only, w4 origin overwritten per leg, w5 no stale
+    fallback, w7 via states not pre-checked, w8 via not echoed.
+  - w6 (the `_node_order` tie-break dropped) is an equivalent mutant. `flow_roles` is sorted (`planner.py:523`), so
+    `goals` is already in node order and `min` is stable.
+  - w1 survived; see R2-m1.
+- [OK] L-122: no new outcome or issue kind.
+- [OK] L-089: `ee386e56` holds only `web/static` (71 files). `b7be40c6` holds no `web/static` file. A fresh `npx vite
+  build --outDir /tmp/57-14-rev2-static` is identical to `web/static` at HEAD (`diff -r`, no output).
+
+### Round-1 findings
+
+- M1 → D45: **resolved** (details below).
+- M2: **resolved.** The new test `test_a_stale_flow_is_reported_stale_and_never_run_and_the_execution_reads_blocked`
+  (`test_testexec_orchestrator.py:334`) makes `update-details` stale. It asserts that `not_run` holds `RF-000002`
+  with status `stale`, that no spec file is generated for it, and that after the real `RunManager._finalize` the flow
+  row is `("stale", "stale", None)` with "stale" in `error_text` and the execution is `blocked`. The dev's `r-M2`
+  mutant is killed.
+- m1: **resolved.** The two-role case was added to `test_each_alternative_keeps_the_route_connected`
+  (`test_testexec_planner.py:367-379`). The approver's `ACT-000008` is not offered, and every splice validates with
+  `["officer"]`. The dev's `r-m1` mutant is killed.
+- m2: **resolved.** `<FieldMessage text={errors["target.pack_id"]} />` is at `ScheduleWizardPage.tsx:306`. The vitest
+  "a pack schedule the server refuses on its pack shows why on the configure step" checks a 422 on `target.pack_id`
+  and shows the text on Configure.
+- m3: no change was asked; the note for 57-11 is kept in §10.14.
+- n1: **resolved.** `planner.py:594-596` reports `role_path` for a second session in a role-less app. The test at
+  `test_testexec_planner.py:427-430` gives `broken` with `["role_path"]`.
+- n2: **resolved** as `RegressionPackService.pack_row`.
+- n3: **resolved.** §10 is written.
+
+### D45 against §3
+
+- **Legs, each from where the last arrived:** `planner.py:719-737`. `targets = [*via, end_state]`. Each leg runs
+  `_Paths(edges_ok, sources)` and takes `goal = min(goals, (d, _node_order))`. Then `sources = (goal,)` and the
+  edges are joined, so the next leg starts from the arrived (state, role).
+- **No empty session across legs:** hand-off edges are dropped only at `@start` nodes (`allowed`, `:714-716`). A leg
+  goal is never `@start`, because `@start` is refused as a target at `:703`. The last edge into a non-start state is
+  therefore a transition, so a hand-off at the next leg's start always follows an action. The joined list is then
+  checked by `validate_flow` (D41 rule), and w2 is killed.
+- **Determinism:** `test_the_proposal_is_deterministic` now runs 20 shuffles with `via` (`:312-318`).
+- **400 naming the leg:**
+  - The prefix is `leg N (<from> → <to>): ` (`leg_name`, `:700-701`). Not-a-state and not-plannable are checked up
+    front for every target (`:703-711`), and stale-only and unreachable are checked per leg (`:723-729`).
+  - `FlowProposalError` maps to 400 (`api/testflow.py:277`).
+  - Tests: `test_a_via_leg_with_no_route_is_named_with_its_reason` covers unreachable leg 2, unknown leg 1,
+    deprecated leg 1 with a role, and unknown leg 2. `test_flow_api.py:217-220` checks the 400 over HTTP.
+- **Without via, unchanged:** `leg_name` is `""` and `frm` applies to leg 1 only, so the old messages are byte-equal.
+  The existing parametrized `test_a_proposal_with_no_route_says_why` passes unchanged (w5 is killed there).
+- **Alternatives unchanged:** `step_alternatives` is not touched. The proposal fixture now carries one alternative
+  (`setup:DS-000001` replacing `[0, 1]`).
+- **The required tests:**
+  - `test_via_states_make_the_approve_happy_path_one_flow_and_without_via_the_cheapest_route_stays`
+    (`test_testexec_planner.py:258`). `via=[summary:submitted, tasks:approved]` gives ACT-1, 2, 3, 7, 8, 9 as one
+    flow. It asserts role path `officer → approver → officer`, `valid` with no issues, two hand-offs at `@start`,
+    `cost` 10, and `request_cost` 1 through `pack_plan`.
+  - The same test checks that without `via` the result is `[ACT-000009]` with role path `[officer]`, as before.
+  - Over HTTP, `test_flow_api.py:204-206` asserts the cheapest route without `via` and `via == []`.
+
+### Gates (rerun by me)
+
+- [OK] genesis pytest in the repo at HEAD `b7be40c6`, read-only (`-p no:cacheprovider --deselect
+  tests/test_config.py::test_server_readiness_probe`): **2765 passed, 4 skipped, 1 deselected** in 17m11s. This
+  matches the dev's claim, and the tree stayed clean.
+  - A run on the `git archive` copy gives 2745 passed, 21 skipped and 3 failed. All three failures are
+    `test_platform_packages.py::test_library_installed_from_this_repo`, and the extra skips are git-only tests: both
+    come from the copy not being the install origin and having no `.git`. The total, 2769, is the same.
+- [OK] Focused 11 files on the copy: 387 passed, 1 skipped (round 1: 384 passed; plus the 3 new tests).
+- [OK] `ruff check genesis` and the three changed test files: all checks passed.
+- [OK] web on the copy: `npm run typecheck` clean; `npm run lint` 0 errors, 20 warnings (baseline); `npx vitest run`
+  **95 files, 1311 tests passed**.
+- [OK] stale bundle: identical (see L-089).
+
+### Findings
+
+#### Blockers
+None.
+
+#### Majors
+None.
+
+#### Minors
+- R2-m1 **No test fails when the next leg may start as a role other than the one that arrived**
+  (`planner.py:737` `sources = (goal,)`).
+  - What the code does: it is right. The next leg continues from the arrived (state, role).
+  - Problem: my mutant w1 (`sources = every role at the via state that leg 1's search reached`) survives all 94 tests
+    of the planner, flow API, pack and orchestrator files.
+  - Concrete case (`/tmp/57-14-rev2-mut/w1_case.py`): take the approval graph and add an approver path `tasks:approve
+    → tasks:review → tasks:check → summary:submitted` and an approver transition `summary:submitted →
+    tasks:approved`. Then propose `via=[summary:submitted, tasks:approved]`.
+    - At HEAD the result is ACT 1, 2, 3, 7, 8, 9: `valid`, officer → approver → officer, cost 10.
+    - Under w1 it is ACT 1, 2, 3, 13, 9: `broken` with `[role_path, role]`, cost 7. The approver's step is joined
+      straight after the officer's, with no hand-off.
+  - This is the D45 rule "each leg from the node the previous leg arrived at", and the dev's v2 mutant (restart at
+    `@start`) does not cover it.
+  - Fix: add the graph above as a case in `test_via_states_make_the_approve_happy_path…`, asserting `valid` and the
+    six keys.
+  - If skipped: a refactor that "frees" the leg start would propose broken flows whenever a via state is shared by
+    two roles. The proposal is validated, so it would show `broken` and not run silently, but the person could not
+    build that flow by proposal.
+
+#### Nits
+- R2-n1 Stale docstrings: the `planner.py` module docstring (`:46`), `FlowProposalError` (`:517`, "the end state is
+  unknown…") and `pack_service.py:5-6` still describe a single-target proposal. Add "through the `via` states".
+- R2-n2 As built §10.14 (57-12) still says "Record the user's M1 decision". The decision is already recorded as D45 in
+  57-01-findings. Replace it with "A9 uses `via` (D45), §10.11 step 4".
+
+### As built §10 accuracy
+
+Checked against the code and my runs:
+- The status line, the §10.1 commits, §10.4's via bullets, §10.6's propose row and §10.10's tests, mutations
+  (14 + 5) and gate numbers (2765/4/1; 95/1311) are accurate.
+- §10.11 step 4 uses `via` and notes the no-via result.
+- §10.12 item 12 records the per-leg greedy choice. That matches D45 ("the cheapest route for each leg").
+- Only R2-n2 is stale.
+
+### Not checked
+- The §9 / §10.11 live proof and any live acceptance: deferred to 57-12 (A9), not run, as instructed.
+- D38: main (:8760) and userb (:8761) were not restarted, and `~/.genesis` and the userb store were not touched.
+- The wizard refusal message in a real browser and both themes: checked by vitest only.
+
+### Verdict: SHIP
+
+No blockers or majors remain, and every gate is green and reproduced. D45 is built as §3 says, and the required
+happy-path and no-via tests are present. R2-m1, a one-case test, and the two nits can go in with 57-11 or as a small
+follow-up commit before 57-13.

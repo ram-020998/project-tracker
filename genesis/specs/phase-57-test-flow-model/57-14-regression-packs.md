@@ -104,8 +104,9 @@ check passes on the approved request; a second pack holding the Cancel flow runs
 (main :8760, userb :8761) was not restarted (D38). Before amending m0031, both stores were checked read-only
 (`sqlite3` URI `mode=ro&immutable=1`, `SELECT max(version) FROM schema_migrations`): main 30, userb 30. The §9 proof is
 deferred to 57-12 (A9); its exact steps are in §10.11.)*
-**Status: built; review round 1 NEEDS_CHANGES (`reviews/57-14-review.md`). M2, m1, m2, n1 and n2 are fixed in
-`f209d16c`. M1 is open for the user (§10.12). No re-review yet.**
+**Status: built; review round 1 NEEDS_CHANGES (`reviews/57-14-review.md`): M2, m1, m2, n1, n2 fixed in `f209d16c`;
+M1 settled by the user as D45 (via states) and built in `b7be40c6` (§10.4). Review round 2 (`33ce1536..b7be40c6`):
+**SHIP**; its R2-m1 and R2-n1 done in `71d020df`, R2-n2 here.**
 
 ### 10.1 Commits (genesis `master`, local, not pushed)
 
@@ -115,6 +116,8 @@ deferred to 57-12 (A9); its exact steps are in §10.11.)*
 | `33ce1536` | `web/static` rebuilt for `0055f7d2` (72 files). Checked with `git show --stat` after the build had exited; a second fresh build left `web/static` unchanged |
 | `f209d16c` | Review M2, m1, m2, n1, n2 (below) |
 | `ee386e56` | `web/static` rebuilt for `f209d16c` (71 files) |
+| `71d020df` | Review round 2 R2-m1 (a via state both roles reach: the next leg continues as the role that arrived; mutation-checked) and R2-n1 (docstrings). Test and docstrings only: the planner, flow API, pack and orchestrator files 94 passed, ruff clean; no full run after it |
+| `b7be40c6` | D45 (review M1): `propose` takes `via` states, one leg at a time joined into one route; web types, client, contract check and the proposal fixture. `web/static` unchanged (types only; a fresh build left it as committed) |
 
 project-tracker: this As built and `reviews/57-14-review.md`.
 
@@ -178,9 +181,18 @@ project-tracker: this As built and `reviews/57-14-review.md`.
   shortest splice). Every splice validates (tested on one-role and two-role graphs).
 - `POST …/flows/propose` with `steps` (and `role_path`) reads a person's adjusted list as it is (never refused), with
   each step's alternatives. This is how the client re-validates after an adjust.
-- **Limit (review M1, open):** the cheapest route skips the work an end state depends on. The graph has no "needs the
-  output of" relation, so the proposal for *see the approved result* is the officer opening it directly. Alternatives
-  only swap or shorten. See §10.12.
+- **Via states (D45, review M1):** `propose_flow(graph, end_state, role=None, via=())`. The targets are `[*via,
+  end_state]`, one leg each (`@start` → via₁ → … → end):
+  - each leg is the same Dijkstra (no hand-off from `@start`, hand-backs allowed) from the node the previous leg
+    arrived at, and takes its cheapest arrival (distance, then node order); the legs' edges are joined into one route
+    and validated as one flow. A leg always ends on a transition, so the next leg's first hand-off follows an action:
+    no empty session across legs either;
+  - deterministic (20 shuffles with `via` give the same JSON); `cost` = the legs' sum; the response echoes `via`;
+  - a leg with no route raises `FlowProposalError` naming it: `leg N (<from> → <to>): <why>` (not a state;
+    deprecated / not plannable, "a flow passes only at an accepted or verified state"; stale only; unreachable), 400;
+  - **without `via`** the result is the one-leg cheapest route as before, with the old messages. On the approval
+    graph that is still the officer opening the result directly; the graph cannot say the result needs the approval,
+    so the person names those states (tested both ways). Per-step alternatives are unchanged.
 
 ### 10.5 Running a pack (§5) as built
 
@@ -226,7 +238,7 @@ project-tracker: this As built and `reviews/57-14-review.md`.
 | `GET …/regression/packs/{pack_id}` | the list item (the same builder, L-039) + `flows: [{id, key, name, pack_id, end_state, steps: [{index, transition, from, to, role, lifecycle, label, handoff}], role_path, status, reason, issues, floor, position, row_version, created_at, updated_at}]`, `ride_along: [{case_id, case_key, state, flow, step_index}]`, `ineligible_marked: [{case_id, case_key, reason}]` |
 | `PATCH …/regression/packs/{pack_id}` `{row_version, name?, description?, position?}` | the list item |
 | `POST …/regression/packs/{pack_id}/retire` `{row_version}` | the list item (retire, not delete) |
-| `POST …/regression/flows/propose` `{end_state, role?, steps?, role_path?}` | `{status, reason, issues, steps: [step + alternatives: [{transition, from, to, role, lifecycle, label, replaces}]], role_path, states, floor, end_state, role, cost}`; 400 with no route |
+| `POST …/regression/flows/propose` `{end_state, via?: [state…] (≤ 20), role?, steps?, role_path?}` | `{status, reason, issues, steps: [step + alternatives: [{transition, from, to, role, lifecycle, label, replaces}]], role_path, states, floor, end_state, via, role, cost}`; 400 `{detail: "leg N (from → to): why"}` when a leg has no route (`via` with `steps`: echoed, not used) |
 | `POST …/regression/packs/{pack_id}/flows` `{name, end_state, steps, role_path?}` | 201, the flow; 400 `{detail, issues}` when not valid now |
 | `PATCH …/regression/flows/{flow_id}` `{row_version, name?, position?, end_state?, steps?, role_path?}` | the flow; 400 `{detail, issues}` |
 | `DELETE …/regression/flows/{flow_id}?row_version=` | 204 |
@@ -299,12 +311,15 @@ project-tracker: this As built and `reviews/57-14-review.md`.
 ### 10.10 Tests, gates and review
 
 - **New or rewritten tests:**
-  - `test_testexec_planner.py`: the walk section was replaced by 12 tests and a 13-row validation table: propose
-    (cheapest, hand-back with no empty session, determinism, five no-route reasons), alternatives that keep the route
+  - `test_testexec_planner.py`: the walk section was replaced by 14 tests and a 13-row validation table: propose
+    (cheapest, hand-back with no empty session, determinism with and without `via`, five no-route reasons; D45: the
+    approve happy path through `via [submitted, approved]` is one flow, officer → approver → officer, and without
+    `via` the cheapest route stays; every failing leg named), alternatives that keep the route
     connected (one and two roles), every issue kind, role path read or asked, a role-less app, a repeated
     transition, ride-along placement and order, the floor and coverage.
   - `test_regression_packs.py` (new): keys under the lock, CAS and retired freeze, the end-state rewrite.
-  - `test_flow_api.py`: every pack route with its fixture, list = get, eligibility on a valid flow of an active pack
+  - `test_flow_api.py`: every pack route with its fixture (the proposal fixture passes a via state, so it carries an
+    alternative), the cheapest route without `via`, a failing leg's 400, list = get, eligibility on a valid flow of an active pack
     (and lost when the flow goes stale or the pack is retired), validation on write and on read, route order, the
     merge/split/deprecate rewrites, and `outcomes.json`.
   - `test_testexec_orchestrator.py`: a pack run through the real `RunManager._finalize` (two flows, a ride-along, a
@@ -320,16 +335,25 @@ project-tracker: this As built and `reviews/57-14-review.md`.
   retired pack's schedule running; the busy check per app instead of per pack (running and queued); a split moving
   every end state; no rewrite on merge; the suite before the pack on Home; a stale not-run flow read as Blocked; an
   alternative of any role; a role-less second session. The reviewer ran 12 of its own on `git archive 33ce1536`; its
-  two survivors became M2 and m1, now killed.
+  two survivors became M2 and m1, now killed. D45 (`run3.py`): 5 more, 5 killed — `via` ignored; each leg restarting
+  at `@start` instead of where the last arrived; `via` out of order; a leg's name dropped from the error; the API
+  dropping `via`.
 - **Gates:**
   - Baseline at `51db7566`: pytest **2740 passed, 4 skipped, 1 deselected**.
   - At `33ce1536` (dev and reviewer): **2762 passed, 4 skipped, 1 deselected**.
   - At `ee386e56` (after the review fixes): **2763 passed, 4 skipped, 1 deselected** (18m14s).
+  - At `b7be40c6`: **2765 passed, 4 skipped, 1 deselected** (17m55s); web lint 0 errors / 20 warnings, typecheck clean, vitest 95 files / 1311.
   - `ruff check genesis` clean.
   - Web: lint 0 errors / 20 warnings (baseline), typecheck clean, vitest **95 files / 1311** passed; each bundle
     commit was followed by a fresh build that changed nothing.
 - **Review** (`reviews/57-14-review.md`, round 1 on `33ce1536`): **NEEDS_CHANGES**.
-  - M1, propose cannot reach a dependent end state: **open, for the user** (§10.12).
+  - M1, propose cannot reach a dependent end state: settled by the user as **D45** (option a, via states), built in
+    `b7be40c6` (§10.4).
+- **Review round 2** (same report, "## Round 2", on `33ce1536..b7be40c6`): **SHIP**. Every round-1 finding resolved;
+  D45 matches §3; the reviewer reproduced 2765 / 4 / 1, web 95 / 1311 and an identical bundle, and ran 8 mutations of
+  its own (6 killed, 1 equivalent, 1 survivor → R2-m1). R2-m1 (no test for "the next leg starts as the role that
+  arrived") and R2-n1 (three stale docstrings) are done in `71d020df` (the reviewer's case as a test; the mutation
+  "a next leg may start as any role" now fails it). R2-n2 (this As built's 57-12 note) is fixed below.
   - M2, no test for a stale not-run flow: fixed.
   - m1, alternatives' role filter untested: fixed.
   - m2, the wizard showed no message on `target.pack_id`: fixed.
@@ -355,11 +379,10 @@ routes are gone.
    their roles.
 4. **Pack A, the approve happy path, one flow.**
    - `POST …/testing/regression/packs {"name": "Approve"}`.
-   - `POST …/regression/flows/propose {"end_state": "<result screen>:approved"}`. Because of M1, the proposal is
-     probably the officer opening the result directly. Adjust by sending the full step list
-     `{"end_state": …, "steps": [create, fill, submit, open task, approve, open result], "role_path": ["officer",
-     "approver", "officer"]}` to the same route. Expect `status: valid`, two hand-offs at `@start`, no issue.
-     **If the user picks an M1 fix first, use it here instead.**
+   - `POST …/regression/flows/propose {"end_state": "<result screen>:approved", "via": ["<summary>:submitted",
+     "<task screen>:approved"]}` (D45). Expect one route create → fill → submit → open task → approve → open result,
+     `role_path` officer → approver → officer, two hand-offs at `@start`, `status: valid`, no issue. (Without `via`
+     the proposal is the officer opening the result directly: note it, do not add it.)
    - `POST …/regression/packs/<A>/flows` with that list → 201 `RF-…`.
    - The Cancel branch is **not** in pack A.
 5. **Pack B, the Cancel flow:** propose to *cancelled* (create → fill → Cancel); add it to pack B.
@@ -403,15 +426,10 @@ routes are gone.
 11. **The service calls `ensure_current` on every call**, besides the API's `_current`, so direct callers (the
     scheduler, tests) validate against HEAD too.
 
-**Open for the user (review M1).** The cheapest route cannot see that *approved* needs the approver to approve, and
-*see the result* needs both. A proposal can therefore pass in the graph and test nothing: the officer opens the result
-directly. The options:
-- (a) `propose` takes an ordered `via: [state…]` (each leg the cheapest continuation, same rules). This is the
-  reviewer's and the dev's choice: small, deterministic and visible to the person.
-- (b) `propose` extends a given step prefix to the end state.
-- (c) Keep it as built and let the person type or edit the full list (57-11's editor sends `steps`).
-Whichever is chosen, 57-11's *Add to regression* must not offer a bare proposal as the happy path without showing
-its steps.
+12. **Review M1 → D45 (user, 2026-12-05): via states.** Each leg takes its cheapest arrival on its own (not one
+    search over all legs, as D45 asks); a leg whose cheapest arrival leaves a later leg with no route reports that
+    later leg, and adding a via state is the person's way out. Without `via` the old single-leg proposal and its
+    messages are kept on purpose, so the behaviour is explicit.
 
 ### 10.13 Lesson candidates
 
@@ -434,15 +452,17 @@ its steps.
     `retirePack` and `updatePack`.
   - The Flow map's *Add to regression* on an end state calls `proposeFlow`. It shows the steps with `role_path`
     (roles can repeat), offers each step's `alternatives` (splice by `replaces`), re-reads with `proposeFlow({…,
-    steps, role_path})`, and adds with `addFlow` (400 `FlowInvalidBody`: show `issues` by `index`). Do not present a
-    bare proposal as a happy path (M1).
+    steps, role_path})`, and adds with `addFlow` (400 `FlowInvalidBody`: show `issues` by `index`).
+  - D45: after the end state the person adds the states the flow must pass, in order (`proposeFlow({end_state, via})`);
+    a 400 names the leg (`leg N (from → to): …`), so show which via state to change. Without via states the
+    proposal is the plain cheapest route; say so before the person adds it.
   - A pack schedule: link `/schedules/new?target=regression_pack&app=<uuid>&pack=<id>` (the wizard summary shows
     `#<id>` until the name is passed).
   - Last run picker: `runs?kind=pack`, instance keys `RF-<n>`; a flow row has `case_key` null and no `step_kind`.
   - `AppCard` may show `regression.source`. Coverage is information, never a failure.
   - Keep calling `_flow_current` before case reads (review m3).
-- **57-12 (acceptance):** run §10.11 (A9); it replaces 57-10 §6.8. Record the user's M1 decision. 57-10 §6.13's two
-  questions are void for regression (no walk).
+- **57-12 (acceptance):** run §10.11 (A9); it replaces 57-10 §6.8. A9 builds the approve flow with `via` (D45),
+  §10.11 step 4. 57-10 §6.13's two questions are void for regression (no walk).
 - **57-13 (release):** genesis-docs writes:
   - the ADR-087 amendment (target `regression_pack`, one per pack; `regression_walk` never shipped);
   - D43 into ADR-096 (replacing the walk clause);
@@ -470,18 +490,9 @@ its steps.
 - Web: `types/testing.ts` (the pack types), `types/schedules.ts`, `types/applications.ts`, `lib/api/testing.ts`,
   `features/schedules/*`. Fixtures `testing/regression-*.json`, `schedules/schedule-regression-pack.json`.
 
-### Resume note (2026-12-05)
+### Resume note
 
-- **Done:** everything in §1–§8; review round 1 fixes except M1; the As built.
-- **Next:**
-  1. The user decides M1 (§10.12: a, b or c).
-  2. Implement it if (a) or (b), with a proposal-level test of submit → approve → see as one flow, and mutation-check
-     it.
-  3. Spawn `genesis-review` for round 2 on base `33ce1536` (or `51db7566`) through the new HEAD, and record its
-     verdict here.
-  4. After any M1 change, run the full gates again (last full run: `ee386e56`, 2763 passed / 4 skipped / 1
-     deselected).
-- **Open problems:** none besides M1.
+None: 57-14 is complete (see the status line and §10.10).
 
 ## Context manifest
 
