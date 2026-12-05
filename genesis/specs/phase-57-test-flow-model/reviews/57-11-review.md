@@ -215,3 +215,79 @@ None.
 
 Fix M1 (unlink the stage's `bindings.json` on a re-run, or read the bound run first, plus a re-run test). m1–m3 should
 be fixed in the same pass; the nits are optional.
+
+---
+
+# Round 2 — base 703d305e, head ab39cf6b (genesis-review, 2026-12-05)
+
+Resolved `ab39cf6b` = `ab39cf6b3885…` = HEAD of `master`; the tree is clean. There are two commits over `703d305e`:
+`0b32dd9d` (15 source files, +168/−26) and `ab39cf6b` (`git show --name-only`: `web/static` only, L-089). Over
+`71d020df` the non-static diff is now 67 files; the only change since round 1 is these two commits, so the
+regression check is the full gates below plus a read of every hunk in `703d305e..ab39cf6b`.
+
+## The fixes, checked
+
+- **M1: fixed.** `start()` unlinks `stage_dir/BINDINGS` in the re-run branch, right after `reset_for_rerun`
+  (`verification_service.py:202-204`). `_bindings` now reads the bound run's `artifacts_dir` first and the stage copy
+  second (`:398-399`). I checked the window between start and the new run: `reset_for_rerun` sets `run_id=NULL`
+  (`kb/story_stages.py:225`), so a queued re-run has `rec=None` (`verification_service.py:369-371`), the stage copy is
+  gone, and the view returns `None`, not run 1's rows. The workflow writes the rows list itself
+  (`genesis-workflows/workflows/story-verification/graph.py:895`, `extra["bindings"] = bindings["rows"]`), which is
+  what `_bindings` parses. The new test `test_a_rerun_never_shows_the_previous_runs_binding_rows` checks both halves:
+  the `not (dest / "bindings.json").exists()` assertion fails without the unlink, and the "a stray stage copy loses"
+  assertion fails without the reordering. So it would fail on the round-1 service either way.
+- **m1: fixed.** `runOverlay` sets the cause only when `worse(before, outcome)` changed the state's outcome
+  (`derive.ts:84-89`). The new test (Failed/`assertion` then Unverified/`unbound`) asserts Failed + `assertion`.
+  `unbound` is a real cause (`types/testing.ts:467-468`). See n7 for a tie case.
+- **m2: fixed.** `setPackId(String(id))` after `createPack` (`AddToRegressionDialog.tsx:73-76`). `chosenPack` is
+  `packId || …` (`:54`), so the retry posts to the created id even before the packs refetch lists it. The test
+  "a failed add after creating a new pack reuses that pack on retry" asserts `creates === 1`, `adds === 2` and
+  `params.id === "42"` on the second add.
+- **m3: fixed.** `record("verification-bindings", out["rows"], every=True)` in
+  `test_bindings_agree_disagree_and_unbound_on_the_real_index` compares the real `check_bindings` rows with the fixture
+  row by row (`contract_fixtures.shape(every=True)`). `VER_BINDING` is an `Exact<VerificationBinding>` with all ten
+  keys, and the check also asserts each `kind` is a `BindingKind`. The three array fields are now required.
+  `verification.test.tsx` builds its rows from the fixture. A rename of `nearest_state` now fails both the backend
+  test and the web contract test.
+- **n3: fixed.** The console filter drops only "Failed to load resource" whose location URL path starts with `/api/`
+  (`phase57-product.mjs:289-295`). The rerun is in `/tmp/genesis-probes/57-11-final2/result.json` (20:42): 46
+  results, `errors: []`, `leaked: []`. See n6: the committed evidence is still the pre-fix run.
+- **n4: fixed.** The inspector dock handles Escape unless the target is inside a dialog, menu, listbox or Radix popper
+  (`FlowMapPage.tsx:249-256`). The test "Escape inside the inspector closes it (review n4)" focuses the Close button
+  and presses Escape.
+- **n5: fixed.** `CaseFlowSection.tsx:47` uses `detailOf(e)`.
+- **n1/n2: fixed.** The committed entry `web/static/assets/index-CgZIOz4i.js` is **2,722,693 B**, as As built says.
+  P6 now matches the code.
+
+## Gates (run by me at ab39cf6b)
+- [OK] `npm run lint`: 0 errors, 20 warnings (the baseline).
+- [OK] `npm run typecheck`: clean.
+- [OK] `npx vitest run`: **103 files, 1380 passed** (round 1: 1376; +4 new tests).
+- [OK] `npx vite build --outDir /tmp/57-11-r2-static`, then `diff -rq … web/static`: identical; `git status` clean.
+- [OK] `ruff check genesis`: all checks passed.
+- [OK] pytest of the four touched suites: **103 passed**.
+- [OK] full pytest `-k "not test_server_readiness_probe"`: **2768 passed, 4 skipped, 1 deselected** (17 min 41 s;
+  round 1: 2767 + the new M1 test). The round-1 timing flake did not recur.
+
+## New findings
+
+### Blockers / Majors / Minors
+None.
+
+### Nits
+- n6 `evidence/57-11/probe.log` and `result.json` are still the 19:57 run with the old console filter. The n3 rerun
+  that backs "46 entries, all clean" exists only in `/tmp/genesis-probes/57-11-final2/`, which does not survive a
+  reboot. Copy its `result.json` (and a log) into `evidence/57-11/`, or cite the path in As built.
+- n7 `runOverlay` keeps the first step's cause on a tie. Case: two Failed steps land on one state, the first with no
+  cause and the second with `assertion`. The state reads Failed with no cause. Optional fix: also set the cause when
+  `step.outcome === now` and the stored cause is null.
+
+## Not checked (unchanged from round 1)
+- The look in a real browser on the fleet (D38: not opened, not restarted); the §2 pages in a real browser; the
+  keyboard model with a screen reader; D34 resolutions against real landmarks; layout time on a real graph. These are
+  57-12 live acceptance.
+
+## Verdict: SHIP
+
+Every round-1 finding is fixed with a test that fails on the old code, and the full gates are green. n6 and n7 are
+optional.

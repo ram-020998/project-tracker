@@ -18,7 +18,7 @@
      "label_hits": [],
      "group_cards_in_view": 3,
      "route_steps_in_view": 0,
-     "layout_ms": 52
+     "layout_ms": 59
     }
    ],
    "tailwind_ok": true
@@ -41,7 +41,7 @@
      "label_hits": [],
      "group_cards_in_view": 1,
      "route_steps_in_view": 0,
-     "layout_ms": 42
+     "layout_ms": 45
     }
    ],
    "tailwind_ok": true
@@ -64,7 +64,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 55
+     "layout_ms": 49
     }
    ],
    "tailwind_ok": true
@@ -87,7 +87,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 47
+     "layout_ms": 52
     }
    ],
    "tailwind_ok": true
@@ -110,7 +110,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 50
+     "layout_ms": 55
     }
    ],
    "tailwind_ok": true
@@ -133,7 +133,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 5,
-     "layout_ms": 92
+     "layout_ms": 80
     }
    ],
    "tailwind_ok": true
@@ -202,7 +202,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 47
+     "layout_ms": 53
     }
    ],
    "tailwind_ok": true
@@ -225,7 +225,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 52
+     "layout_ms": 57
     }
    ],
    "tailwind_ok": true
@@ -248,7 +248,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 49
+     "layout_ms": 44
     }
    ],
    "tailwind_ok": true
@@ -271,7 +271,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 49
+     "layout_ms": 45
     }
    ],
    "tailwind_ok": true
@@ -294,7 +294,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 5,
-     "layout_ms": 83
+     "layout_ms": 77
     }
    ],
    "tailwind_ok": true
@@ -325,7 +325,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 47
+     "layout_ms": 55
     }
    ],
    "tailwind_ok": true
@@ -348,7 +348,7 @@
      "label_hits": [],
      "group_cards_in_view": 2,
      "route_steps_in_view": 0,
-     "layout_ms": 41
+     "layout_ms": 47
     }
    ],
    "tailwind_ok": true
@@ -371,7 +371,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 198
+     "layout_ms": 210
     }
    ],
    "tailwind_ok": true
@@ -394,7 +394,7 @@
      "label_hits": [],
      "group_cards_in_view": 4,
      "route_steps_in_view": 0,
-     "layout_ms": 61
+     "layout_ms": 67
     }
    ],
    "tailwind_ok": true
@@ -417,7 +417,7 @@
      "label_hits": [],
      "group_cards_in_view": 1,
      "route_steps_in_view": 0,
-     "layout_ms": 49
+     "layout_ms": 44
     }
    ],
    "tailwind_ok": true
@@ -440,7 +440,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 49
+     "layout_ms": 42
     }
    ],
    "tailwind_ok": true
@@ -463,7 +463,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 48
+     "layout_ms": 53
     }
    ],
    "tailwind_ok": true
@@ -486,7 +486,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 60
+     "layout_ms": 48
     }
    ],
    "tailwind_ok": true
@@ -509,7 +509,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 5,
-     "layout_ms": 85
+     "layout_ms": 84
     }
    ],
    "tailwind_ok": true
@@ -532,7 +532,7 @@
      "label_hits": [],
      "group_cards_in_view": 3,
      "route_steps_in_view": 0,
-     "layout_ms": 58
+     "layout_ms": 61
     }
    ],
    "tailwind_ok": true
@@ -555,7 +555,7 @@
      "label_hits": [],
      "group_cards_in_view": 1,
      "route_steps_in_view": 0,
-     "layout_ms": 46
+     "layout_ms": 49
     }
    ],
    "tailwind_ok": true
@@ -578,7 +578,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 62
+     "layout_ms": 49
     }
    ],
    "tailwind_ok": true
@@ -601,7 +601,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 50
+     "layout_ms": 47
     }
    ],
    "tailwind_ok": true
@@ -624,7 +624,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 57
+     "layout_ms": 38
     }
    ],
    "tailwind_ok": true
@@ -647,7 +647,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 5,
-     "layout_ms": 85
+     "layout_ms": 79
     }
    ],
    "tailwind_ok": true
@@ -670,7 +670,7 @@
      "label_hits": [],
      "group_cards_in_view": 4,
      "route_steps_in_view": 0,
-     "layout_ms": 60
+     "layout_ms": 62
     }
    ],
    "tailwind_ok": true
@@ -693,7 +693,7 @@
      "label_hits": [],
      "group_cards_in_view": 1,
      "route_steps_in_view": 0,
-     "layout_ms": 55
+     "layout_ms": 60
     }
    ],
    "tailwind_ok": true
@@ -716,7 +716,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 54
+     "layout_ms": 51
     }
    ],
    "tailwind_ok": true
@@ -739,7 +739,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 43
+     "layout_ms": 52
     }
    ],
    "tailwind_ok": true
@@ -762,7 +762,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 52
+     "layout_ms": 47
     }
    ],
    "tailwind_ok": true
@@ -785,7 +785,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 43
+     "layout_ms": 54
     }
    ],
    "tailwind_ok": true
@@ -808,7 +808,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 5,
-     "layout_ms": 83
+     "layout_ms": 86
     }
    ],
    "tailwind_ok": true
@@ -839,7 +839,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 57
+     "layout_ms": 48
     }
    ],
    "tailwind_ok": true
@@ -862,7 +862,7 @@
      "label_hits": [],
      "group_cards_in_view": 2,
      "route_steps_in_view": 0,
-     "layout_ms": 39
+     "layout_ms": 47
     }
    ],
    "tailwind_ok": true
@@ -885,7 +885,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 199
+     "layout_ms": 200
     }
    ],
    "tailwind_ok": true
@@ -908,7 +908,7 @@
      "label_hits": [],
      "group_cards_in_view": 4,
      "route_steps_in_view": 0,
-     "layout_ms": 55
+     "layout_ms": 66
     }
    ],
    "tailwind_ok": true
@@ -931,7 +931,7 @@
      "label_hits": [],
      "group_cards_in_view": 1,
      "route_steps_in_view": 0,
-     "layout_ms": 56
+     "layout_ms": 50
     }
    ],
    "tailwind_ok": true
@@ -954,7 +954,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 44
+     "layout_ms": 62
     }
    ],
    "tailwind_ok": true
@@ -977,7 +977,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 56
+     "layout_ms": 46
     }
    ],
    "tailwind_ok": true
@@ -1000,7 +1000,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 0,
-     "layout_ms": 40
+     "layout_ms": 48
     }
    ],
    "tailwind_ok": true
@@ -1023,7 +1023,7 @@
      "label_hits": [],
      "group_cards_in_view": 0,
      "route_steps_in_view": 5,
-     "layout_ms": 85
+     "layout_ms": 86
     }
    ],
    "tailwind_ok": true

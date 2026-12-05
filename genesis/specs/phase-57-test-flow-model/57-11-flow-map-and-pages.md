@@ -152,8 +152,8 @@ readers; document what was chosen in As built.
 
 ## 5. As built
 
-> **Status:** BUILT 2026-12-05 (genesis-dev): §0–§4 done, gates green, committed locally in genesis (12 commits over
-> base `71d020df`, not pushed or tagged). Review: see "Review" below. The first session stopped after §1's read
+> **Status:** BUILT 2026-12-05 (genesis-dev): §0–§4 done, gates green, review **SHIP** (round 2), committed locally in
+> genesis (14 commits over base `71d020df`, not pushed or tagged). Review: see "Review" below. The first session stopped after §1's read
 > surface; this session finished the rest (the partial As built and its resume note are replaced by this one).
 
 ### Commits (genesis, local; base `71d020df`)
@@ -172,6 +172,8 @@ readers; document what was chosen in As built.
 | `703d305e` | web/static |
 | `0b32dd9d` | review round 1: M1, m1, m2, m3, n3, n4, n5 (below) |
 | `ab39cf6b` | web/static |
+| `19156a3d` | review round 2 n7: on a tie, a later step's cause fills a missing one |
+| `31f1b766` | web/static |
 
 Each bundle commit was checked in its own later call with `git show --stat <sha> -- web/static`; after the last one a
 fresh `npm run build`, then in a separate call `git status --short --untracked-files=all` was empty (L-089).
@@ -235,7 +237,7 @@ fresh `npm run build`, then in a separate call `git status --short --untracked-f
 | | entry `index-*.js` | elkjs | @xyflow/react |
 |---|---:|---|---|
 | before (`71d020df`) | 4,422,263 B | in the entry | in the entry |
-| after (`ab39cf6b`) | **2,722,693 B** (−1.70 MB, −38 %) | `layout-*.js` 1,440,922 B (lazy) | a 123,289 B lazy chunk |
+| after (`31f1b766`) | **2,722,693 B** (−1.70 MB, −38 %) | `layout-*.js` 1,440,922 B (lazy) | a 123,289 B lazy chunk |
 
 `FlowMapPage` 41 KB and `FlowCanvas` 19 KB are their own chunks, as is `RunDetailPage` (94 KB). The 57-03 premise
 named only `RunDetailPage`; `WorkflowDetail` (through `RunGraph`) and the Business Map canvases were the other eager
@@ -269,8 +271,10 @@ route overlays, List, zoomed out, and a large landing and large group. It checks
 fixtures and a synthetic stub graph, and an unknown `/api` path gets a 404. Nothing reaches `:8760` or `:8761`
 (D38), so no store copy was needed. Vite ran on its own port, 5179, after checking it was free with `lsof`.
 
-**Final run: 50 entries, all clean; 0 page or console errors; 0 unstubbed paths.** Evidence is in
-`evidence/57-11/` (46 screenshots, `result.json`, `probe.log`, two large-graph shots). Earlier runs found five
+**Final run: 46 matrix entries all clean, plus the 640- and 960-state runs: 0 page or console errors and 0 unstubbed
+paths.** The final run used the review's stricter console filter (n3) and came after the review fixes. Evidence is in
+`evidence/57-11/`: 46 screenshots, `result.json`, `probe.log` with the large-graph lines appended, and two
+large-graph shots. Earlier runs found five
 problems, all fixed in `493a7b0a`:
 - an opened group opened on empty space, with no neighbour in view;
 - a long group opened centred on empty height;
@@ -414,7 +418,12 @@ No ADR deviation. Choices and limits the user should know:
   - backend: the touched suites (story verification, verification flow, test-design API, verification apply) 103
     passed, `ruff check genesis` clean;
   - bundle: web/static committed, and a fresh build left the tree clean.
-- **Round 2:** see below.
+- **Round 2 (head `ab39cf6b`): SHIP.** The reviewer re-ran every gate, including a full pytest run (**2768
+  passed / 4 skipped / 1 deselected**). It found two optional nits, both done:
+  - **n6:** the evidence now holds the final probe run (46 entries, all clean, made with the stricter filter);
+  - **n7:** on a tie, a later step's cause fills a state's missing cause (test).
+- **After n7:** web vitest **1381 passed (103 files)**; web/static rebuilt in `31f1b766`, checked with `git show
+  --stat`, and a fresh build left the tree clean.
 
 ## Context manifest
 
