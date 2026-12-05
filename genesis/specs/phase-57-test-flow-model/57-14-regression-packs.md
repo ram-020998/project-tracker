@@ -98,8 +98,388 @@ check passes on the approved request; a second pack holding the Cancel flow runs
 
 ## 10. As built
 
-*(genesis-dev fills: commits, schema, API as built, what was removed from 57-10, decisions, lesson candidates, notes for
-57-11..57-13.)*
+*(genesis-dev, 2026-12-05. Base: genesis `master` `51db7566`. No version bump, tag or push (57-13 releases). The fleet
+(main :8760, userb :8761) was not restarted (D38). Before amending m0031, both stores were checked read-only
+(`sqlite3` URI `mode=ro&immutable=1`, `SELECT max(version) FROM schema_migrations`): main 30, userb 30. The §9 proof is
+deferred to 57-12 (A9); its exact steps are in §10.11.)*
+**Status: built; review round 1 NEEDS_CHANGES (`reviews/57-14-review.md`). M2, m1, m2, n1 and n2 are fixed in
+`f209d16c`. M1 is open for the user (§10.12). No re-review yet.**
+
+### 10.1 Commits (genesis `master`, local, not pushed)
+
+| Commit | What |
+|---|---|
+| `0055f7d2` | Packs and flows (schema, store, planner, service, runs, API, schedules, Home source), 57-10's walk removed, web types/client/schedule target, fixtures, tests |
+| `33ce1536` | `web/static` rebuilt for `0055f7d2` (72 files). Checked with `git show --stat` after the build had exited; a second fresh build left `web/static` unchanged |
+| `f209d16c` | Review M2, m1, m2, n1, n2 (below) |
+| `ee386e56` | `web/static` rebuilt for `f209d16c` (71 files) |
+
+project-tracker: this As built and `reviews/57-14-review.md`.
+
+### 10.2 Schema (m0031 amended, D38; still v31)
+
+- `kb_regression_packs`: `id, app_uuid (→ kb_applications, CASCADE), key UNIQUE (RP-<6>), name, description, position,
+  retired_at, created_at, updated_at, row_version`.
+- `kb_regression_flows`: `id, app_uuid (CASCADE), pack_id (→ packs, CASCADE), key UNIQUE (RF-<6>), name, end_state,
+  steps_json (transition keys in order), role_path_json, position, created_at, updated_at, row_version`. Steps hold no
+  foreign key into the derived index on purpose: a removed transition reads broken on every read, never shortened.
+- `kb_test_executions.regression_pack_id` (→ packs, `ON DELETE SET NULL`): the pack a run ran. Its last run and its
+  schedule's busy check read this durable column (L-124).
+- Additive only (`CREATE … IF NOT EXISTS`, `ADD COLUMN`), so no rebuild (L-102). Tests: `test_flow_migration` (fresh
+  v31, v30→v31 keeps every row with the new column NULL, cascades with the app, SET NULL).
+
+### 10.3 The model as built
+
+- **Store** `kb/regression_packs.py` (`RegressionPackStore`):
+  - Keys come from `kb_sequences` (`regression_pack`, `regression_flow`) after `BEGIN IMMEDIATE` in the create
+    transaction (L-091). Eight parallel creates got eight distinct keys and positions; a deleted flow's key is never
+    reused.
+  - Every update is a CAS on `row_version` (`StaleWriteError` → 409 `stale_write`).
+  - Packs are retired, never deleted. A retired pack refuses rename, adding or editing a flow and removing a flow
+    (`ConflictError` → 409). Its flows stay readable.
+  - `rewrite_end_states(app, renames, only_last=)`: see "Graph edits" below.
+- **Graph edits** (`proposals._apply_graph` → `_rewrite_flows`). Merge, split and deprecate never change transition
+  keys, so what an apply rewrites is a flow's `end_state`:
+  - merge: every flow ending at `from` now ends at `into`;
+  - split: only a flow whose last step moved follows the new state;
+  - a flow the edit cut (a split moving one of two consecutive steps, or a deprecated state) is left as it is. It
+    reads broken with its reason (`disconnected`, `unusable_transition`).
+  - The rewrite runs in its own transaction right after the files' commit and re-index. A failure is logged and the
+    flow then reads broken (`wrong_end`). Tested on the real apply path (`test_flow_api` merge, split and deprecate).
+- **Validation** (`planner.validate_flow`) runs on every write (`RegressionPackService.add_flow/update_flow` store only a
+  `valid` flow, else 400 `{detail, issues}`) and on every read (each flow DTO is validated now):
+  - Sessions: a step after the first that leaves `@start` opens the next session. A hand-off lands on the role's start
+    state and no transition ends there, so every session has at least one action (D41 no empty session).
+  - `role_path`: one role per session. When it is not given, each session's role is read from its steps (one role,
+    or the app's only role); with several roles and none named, `role_path` is an issue. A next session must be
+    another role's. Review n1: an app with no roles has one session.
+  - Issue kinds, in check order (`FLOW_ISSUE_KINDS`): `no_steps`, `unknown_transition`, `unusable_transition`,
+    `not_from_start`, `disconnected`, `role`, `role_path`, `unknown_end_state`, `unusable_end_state`, `wrong_end`.
+    Each issue is `{kind, index, severity: blocking|stale, message}`.
+  - Status (`FLOW_STATUSES`): `broken` with any blocking issue, `stale` when only stale elements stand in the way,
+    else `valid`. `reason` = the first blocking issue's message. `floor` = `unverified` when an accepted element is
+    on a valid flow (D21).
+  - A person may repeat a transition: D43 removes the walk's no-backtracking rule, so 57-10 §6.13 limit 1 is one flow.
+
+### 10.4 Propose (§3) as built
+
+- `planner.propose_flow(graph, end_state, role=None)`:
+  - It runs the 57-08 `_Graph`/`_Paths` Dijkstra over (state, role): a transition costs 1, a hand-off `HANDOFF_COST`
+    (2). Hand-off edges are dropped at `@start`, so no session is empty. A hand-back to a used role is allowed (D41).
+  - It starts from `(@start, role)`, or from every role's start when no role is given. It picks the cheapest goal by
+    (distance, node order) and is deterministic: 20 shuffles of transitions, states and roles give the same JSON.
+  - No route → `FlowProposalError` → 400 naming why: not a state, deprecated/not plannable, stale only (revalidate),
+    unreachable, or an unknown role.
+- `step_alternatives` returns, per step, every other plannable transition into the same state. It must leave the
+  session's start or a state an earlier step of the same session reached, and keep the session's role (review m1).
+  Each alternative carries `replaces: [first, last]` for the client's splice, and the latest origin wins (the
+  shortest splice). Every splice validates (tested on one-role and two-role graphs).
+- `POST …/flows/propose` with `steps` (and `role_path`) reads a person's adjusted list as it is (never refused), with
+  each step's alternatives. This is how the client re-validates after an adjust.
+- **Limit (review M1, open):** the cheapest route skips the work an end state depends on. The graph has no "needs the
+  output of" relation, so the proposal for *see the approved result* is the officer opening it directly. Alternatives
+  only swap or shorten. See §10.12.
+
+### 10.5 Running a pack (§5) as built
+
+- `TestExecutionService.start_pack(app, pack_id)`:
+  - Refusals: no workspace → `ExecutionError`; a retired or unknown pack → `ExecutionError`, 400 at the API (the API
+    checks 404 first); no valid flow → `ExecutionError` naming each flow and its reason; readiness and the 0.4.0 apwt
+    gate → `ExecutionNotReady` (409).
+  - Then it queues one execution of kind **`regression_pack`** (renamed from `walk`, not aliased) with
+    `regression_pack_id` and `selection.pack = {id, key, name, flows, not_run}`, and pumps.
+  - It returns the execution plus `request_cost`, `ride_along`, `ineligible_marked` and `not_run`.
+- `_launch` re-plans from HEAD through `orchestrate_pack(app, ex.regression_pack_id)`. A pack row that is gone (SET
+  NULL) or retired fails the launch with the reason.
+- Each valid flow is one routed instance keyed by its flow key **`RF-<n>`** (`routed._INSTANCE_RE` =
+  `^(?:TS-\d+\.\d+|RF-\d+)$`; the project is `route:RF-…` and the tag `@route-RF-…`). It runs through 57-10's
+  runner: `RouteRun`, step documents, ride-along slots with the after-check.
+  - Evidence is `source='pack'`, with data key `pack:<TE>:<RF>`.
+  - `pack_flow_rows` writes one flow row per flow (`scenario_id` NULL, `scenario_key` = `instance_key` = the flow key)
+    before its step rows. The post-run floor (57-08 §8.4) is unchanged.
+  - A flow that did not run writes its row alone: Blocked (cause `prerequisite`) when broken, Stale (no cause) when
+    stale, with its reason as `error_text` (review M2: tested end to end, and the execution then reads `blocked`).
+- `ExecutionStore.finish` accepts a scenario-less row only for a `regression_pack` execution with a key matching
+  `RF-\d+` (inside its transaction). `create` requires `pack_id` for this kind only, and the pack must belong to the
+  same app.
+- **Ride-along (D9):**
+  - A marked case is eligible when a valid flow of an **active** pack arrives on its state as its role
+    (`pack_service.regression_routes` → `FlowRoutes.slot`, read by `TestDesignStore._case_flow`).
+  - A pack's view and run place a case only on that pack's own flows, at its first slot: read-only cases before
+    navigation cases, then by key. A case therefore rides once per pack, on the first flow that passes its state.
+  - A case that is eligible through another pack is in neither `ride_along` nor `ineligible_marked` of this pack.
+  - The reason `not-on-walk` is now **`not-on-regression-flow`** in the backend (`flow_model.ELIGIBILITY_REASONS`),
+    the web (`ELIGIBILITY_REASONS`) and `outcomes.json`.
+- **Request cost** = the number of valid flows. **Coverage** = the plannable states and transitions the valid flows
+  pass, out of the app's plannable totals, shown as information only (`planner.flow_coverage`).
+- `GLOBAL_TIMEOUT_S["regression_pack"]` = 7200. The detail titles a flow row "Regression flow RF-… <name>", and
+  `scenario_count` = flows run plus flows reported.
+
+### 10.6 API as built (amends 57-06; `base` = `/api/applications/{app_uuid}/testing`)
+
+| Route | As built |
+|---|---|
+| `GET …/regression/packs` | `{packs: [{id, key, name, description, position, retired_at, row_version, created_at, updated_at, flow_count, request_cost, coverage: {states, transitions: {covered, total}}, last_run: {key, status, started_at, finished_at, created_at} \| null, schedule: {id, summary, next_run} \| null, issues: [{flow_id, flow_key, status, reason}]}]}` (active first, then position) |
+| `POST …/regression/packs` `{name, description?}` | 201, the list item |
+| `GET …/regression/packs/{pack_id}` | the list item (the same builder, L-039) + `flows: [{id, key, name, pack_id, end_state, steps: [{index, transition, from, to, role, lifecycle, label, handoff}], role_path, status, reason, issues, floor, position, row_version, created_at, updated_at}]`, `ride_along: [{case_id, case_key, state, flow, step_index}]`, `ineligible_marked: [{case_id, case_key, reason}]` |
+| `PATCH …/regression/packs/{pack_id}` `{row_version, name?, description?, position?}` | the list item |
+| `POST …/regression/packs/{pack_id}/retire` `{row_version}` | the list item (retire, not delete) |
+| `POST …/regression/flows/propose` `{end_state, role?, steps?, role_path?}` | `{status, reason, issues, steps: [step + alternatives: [{transition, from, to, role, lifecycle, label, replaces}]], role_path, states, floor, end_state, role, cost}`; 400 with no route |
+| `POST …/regression/packs/{pack_id}/flows` `{name, end_state, steps, role_path?}` | 201, the flow; 400 `{detail, issues}` when not valid now |
+| `PATCH …/regression/flows/{flow_id}` `{row_version, name?, position?, end_state?, steps?, role_path?}` | the flow; 400 `{detail, issues}` |
+| `DELETE …/regression/flows/{flow_id}?row_version=` | 204 |
+| `POST …/regression/packs/{pack_id}/run` | the execution + `request_cost, ride_along, ineligible_marked, not_run`; 409 `{detail, problems}` not ready; 400 `{detail, problems}` no valid flow or retired; 404 |
+| `GET …/runs?kind=pack\|scenario`, `runs/{key}/steps` | `kind` `pack` = `regression_pack` executions; instance keys `RF-<n>` |
+
+- Errors: 404 for an unknown pack or flow of this app; 409 `{detail: {error: "stale_write", expected, actual}}`; 409
+  for a retired pack; 409/503 when the index cannot be read (as every flow read).
+- Every read and write calls `ensure_current` first (`RegressionPackService._graph`).
+- Route order is shown by behaviour (L-096): POST `flows/propose` answers with alternatives, and PATCH on that literal
+  path is 405/422, never a flow. The route sweep: 21 flow routes are declared and every one is called.
+- Web types: `RegressionPack`, `RegressionPackDetail`, `RegressionFlow`, `FlowStep`, `FlowProposal`,
+  `FlowAlternative`, `FlowIssue`, `FlowInvalidBody`, `RideAlong`, `PackRunResult`, `Coverage`, `FLOW_STATUSES`,
+  `FLOW_ISSUE_KINDS`; `ExecutionRow.regression_pack_id`; `RunKind` = `pack | scenario`.
+- Client: `testingApi.packs/pack/createPack/updatePack/retirePack/proposeFlow/addFlow/updateFlow/removeFlow/runPack`.
+- Golden fixtures from real responses (L-011): `testing/regression-pack-created`, `-flow-proposal`, `-flow`,
+  `-flow-invalid`, `-packs`, `-pack` (with a ride-along and a schedule), `-pack-run` (`start_pack`'s body, which the
+  route returns unchanged), and `schedules/schedule-regression-pack`.
+  - The older execution fixtures (8 files) and `applications/application(s).json` got only the new key
+    (`regression_pack_id: null`, `source: "suite"`), added in the recorder's own format. The backend `record()`
+    shape check passes on them.
+
+### 10.7 Schedules and Home (§8) as built
+
+- **Target** `{type: "regression_pack", app_uuid, pack_id}` replaces `regression_walk`.
+  - `validate_target` requires `pack_id` to be a whole number ≥ 1; `regression_walk` is now an unknown type (400).
+  - `_one_regression_per_app` allows one schedule per pack (`json_extract(target_json, '$.pack_id')`) inside the
+    write's `BEGIN IMMEDIATE`. A suite schedule stays one per app.
+  - The routes refuse a pack of another app or a retired pack (422 `target.pack_id`) and name it
+    (`pack_key`, `pack_name`, null when gone).
+  - `ScheduleStore.pack_schedule_for(pack_id)` and `regression_service.pack_pointer` give the pack's `schedule`.
+- **Handler** `schedule_targets._regression_pack` decides from the row and durable tables only (L-124). It is skipped
+  when test execution is not wired, the app is not tracked, the pack is gone or retired, or a run of **that pack**
+  (by `regression_pack_id`) is queued or running. Then `start_pack`: `ExecutionNotReady` → skipped, `ExecutionError` →
+  failed, else `Started(execution_key)`.
+- **Web schedules:** the wizard has no walk tile and no pack tile. A pack schedule starts from
+  `/schedules/new?target=regression_pack&app=<uuid>&pack=<id>`, and Edit round-trips it. The detail page shows Type
+  "Regression pack" and Pack. `targetLabel`, `matchesSearch` and `resultHref` know the type. Review m2: a refusal on
+  `target.pack_id` is shown on Configure.
+- **Home:** 57-11 has not built the badge source, so the backend does it. `app_signals.regression` = the newest
+  `regression_pack` execution in `REGRESSION_STATUSES` when the app has one, at any age, else the newest suite run.
+  It is shaped `{status, at, source: "pack" | "suite"}` in one query (the fixed query count holds), and the web
+  `RegressionSignal.source` mirrors it. `AppCard` does not show `source` yet (57-11).
+
+### 10.8 What left 57-10 (§6)
+
+- **Removed:**
+  - planner: `walk`, `Walk`, `walk_plan`, `_uncovered`, `UNCOVERED_REASONS`, `WALK_KEY`;
+  - `RouteService.walk_plan`; `TestExecutionService.start_walk`/`orchestrate_walk`;
+  - the kind `walk` and `WALK_EXECUTION_KIND`; the arrival source `walk`;
+  - the routes `GET …/regression/walk-plan` and `POST …/regression/walk/run` (removed, not 410);
+  - the target `regression_walk` and its handler; `regression_for(target_type=)`;
+  - web: `WalkPlan`, `WalkRoute`, `WalkRunResult`, `UNCOVERED_REASONS`, `walkPlan`/`runWalk` and the wizard tile;
+  - fixtures `testing/walk-plan.json` (deleted) and `schedules/schedule-regression-walk.json` (replaced).
+- **Kept:** `HANDOFF_COST`, the Dijkstra (`_Graph`, `_Paths`), `usable_transitions`, `_transition_step`, the
+  ride-along slot logic (now `FlowRoutes.slot`), the flow rows (`walk_route_rows` → `pack_flow_rows`), `RouteRun`
+  with ride-along and after-check, `as_routed_plan` (for packs), `RouteService._marked`, the execution-kind plumbing.
+
+### 10.9 Consumers touched (L-094)
+
+| Side | Consumer | Now |
+|---|---|---|
+| Writer | `RegressionPackStore` · `RegressionPackService` (writes validated) · `start_pack` · `_launch` (pack branch) · `finalizer._graph_rows` → `pack_flow_rows` → `ExecutionStore.finish` · `record_evidence(source='pack')` · `proposals._rewrite_flows` | write packs, flows, pack runs, their rows and evidence |
+| Backend, updated | `ExecutionStore` (`VALID_EXECUTION_KINDS`, `PACK_EXECUTION_KIND`, `create(pack_id=)`, `by_status`/`latest(pack_id=)`, `_result_row`, `finish`) · `flow_store.ARRIVAL_SOURCES` · `flow_model` (`ELIGIBILITY_REASONS`, `ride_along_eligibility(on_flow=)`) · `TestDesignStore.case_flow(flow_routes=)`/`_case_flow`/`_regression_routes` · `route_service` (`as_routed_plan`, imports) · `routed._INSTANCE_RE` · `execution_service` (`GLOBAL_TIMEOUT_S`, `packs`, `_routed_problems`, `detail`, `_summary`) · `api/testflow` (routes, `RUN_KINDS`, `_RUN_TITLES`) · `schedule_store` · `schedule_targets` · `schedule_routes` (`_names`, `_target`, `_check_regression`) · `scheduler` docstring · `regression_service` (`regression_pointer`, `pack_pointer`) · `app_signals` · docstrings in `api/app.py`, `api/testdesign.py`, `flow_lifecycle.py` | learn packs |
+| Backend, unchanged and right | `ExecutionStore.results`/`step_outcomes` (a step's parent is its flow row by `scenario_key`) · `case_history` and the case `last_result` · `scheduler._EXECUTION_OUTCOME` · schedule history credits · `finalizer._promote_actions` · `_automation` · `prunable` · the `test-execution` workflow · `RegressionService` (suite only, D12) · `services/testimpact` · story verification (`verification`) | — |
+| Web, updated | `types/testing.ts` · `types/schedules.ts` · `types/applications.ts` · `lib/api/testing.ts` · `ExecutionsView` (`KIND_LABEL`, the kind filter) · `ExecutionPage` (comment) · `features/schedules/{wizard-model, logic, ScheduleWizardPage, ScheduleDetailPage}` · `phase57-contract.ts` · `contract.test.ts` · `phase54-` and `phase56-contract.test.ts` · `outcomes.json` · `dev/mockups/phase56` (type + one assertion) | typed and shown |
+| Web, not yet a consumer | the Regression page, the Flow map's *Add to regression*, the Last run picker over pack runs, `AppCard` showing `source`, a pack picker in the wizard | 57-11 |
+| Event kinds | none added (L-005) | — |
+
+### 10.10 Tests, gates and review
+
+- **New or rewritten tests:**
+  - `test_testexec_planner.py`: the walk section was replaced by 12 tests and a 13-row validation table: propose
+    (cheapest, hand-back with no empty session, determinism, five no-route reasons), alternatives that keep the route
+    connected (one and two roles), every issue kind, role path read or asked, a role-less app, a repeated
+    transition, ride-along placement and order, the floor and coverage.
+  - `test_regression_packs.py` (new): keys under the lock, CAS and retired freeze, the end-state rewrite.
+  - `test_flow_api.py`: every pack route with its fixture, list = get, eligibility on a valid flow of an active pack
+    (and lost when the flow goes stale or the pack is retired), validation on write and on read, route order, the
+    merge/split/deprecate rewrites, and `outcomes.json`.
+  - `test_testexec_orchestrator.py`: a pack run through the real `RunManager._finalize` (two flows, a ride-along, a
+    broken transition Blocking only its flow, a broken flow reported Blocked), a stale flow reported Stale (M2), and
+    the refusals.
+  - Also: `test_scheduler.py` (the handler, one per pack); `test_schedules_api.py` (the target and its fixture, 409,
+    422, the old type refused); `test_testexec_store.py`; `test_flow_migration.py`; `test_phase56_api.py` (Home
+    source); `test_testexec_routed.py` (`RF-` keys, golden regenerated); `test_flow_index.py` (source `pack`); web
+    `schedules.test.tsx` (+3).
+- **Mutation checks (L-110)**, each on its own copy of the package under `/tmp/57-14-mut` (never `git checkout`;
+  scripts `run.py`, `run2.py`): 14 mutations, 14 killed. They cover: the connection check; the hand-off from
+  `@start`; one schedule per pack; retired packs or invalid flows carrying riders; a broken flow skipped silently; a
+  retired pack's schedule running; the busy check per app instead of per pack (running and queued); a split moving
+  every end state; no rewrite on merge; the suite before the pack on Home; a stale not-run flow read as Blocked; an
+  alternative of any role; a role-less second session. The reviewer ran 12 of its own on `git archive 33ce1536`; its
+  two survivors became M2 and m1, now killed.
+- **Gates:**
+  - Baseline at `51db7566`: pytest **2740 passed, 4 skipped, 1 deselected**.
+  - At `33ce1536` (dev and reviewer): **2762 passed, 4 skipped, 1 deselected**.
+  - At `ee386e56` (after the review fixes): **2763 passed, 4 skipped, 1 deselected** (18m14s).
+  - `ruff check genesis` clean.
+  - Web: lint 0 errors / 20 warnings (baseline), typecheck clean, vitest **95 files / 1311** passed; each bundle
+    commit was followed by a fresh build that changed nothing.
+- **Review** (`reviews/57-14-review.md`, round 1 on `33ce1536`): **NEEDS_CHANGES**.
+  - M1, propose cannot reach a dependent end state: **open, for the user** (§10.12).
+  - M2, no test for a stale not-run flow: fixed.
+  - m1, alternatives' role filter untested: fixed.
+  - m2, the wizard showed no message on `target.pack_id`: fixed.
+  - m3, the case DTO needs `ensure_current` before it reads: no change; a note for 57-11.
+  - n1, role-less second session: fixed. n2, the private `_pack`: now `pack_row`.
+  - n3, this As built: written.
+
+### 10.11 The §9 proof — deferred to 57-12 (A9), exact steps
+
+On QA only, as the app's test users (ADR-082); the fleet is untouched (D38). This replaces 57-10 §6.8, whose walk
+routes are gone.
+
+1. **Store copy and own port:** as 57-08 §8.9 step 1. Make a fresh online backup (`sqlite3 ~/.genesis/genesis.db
+   ".backup ~/.genesis-57-08/genesis.db"`, L-125), run `genesis serve --port 8792` with `GENESIS_STATE_DIR` on the
+   copy, and check the port first (`lsof -nP -iTCP:8792 -sTCP:LISTEN`). The copy migrates to v31 with the amended
+   m0031 (no old v31 copy exists, reviewer). Install genesis-workflows `master`'s `test-execution` and
+   `action-capture` on :8792.
+2. **apwt 0.4.0 in the workspace copy:** 57-08 §8.9 step 2 (never commit the tarball to genesis).
+3. **The graph, two roles** (headed recording, 57-07). As the officer: create → fill (mark *filled*) → Submit (mark
+   *submitted*); from *filled*, Record from here → Cancel (mark *cancelled*). As the approver: open the task (mark
+   *task*) → Approve (mark *approved*). As the officer: open the record from the list (mark *result:approved*). Apply
+   each capture. Check `GET http://127.0.0.1:8792/api/applications/<app>/testing/flow-graph`: the transitions and
+   their roles.
+4. **Pack A, the approve happy path, one flow.**
+   - `POST …/testing/regression/packs {"name": "Approve"}`.
+   - `POST …/regression/flows/propose {"end_state": "<result screen>:approved"}`. Because of M1, the proposal is
+     probably the officer opening the result directly. Adjust by sending the full step list
+     `{"end_state": …, "steps": [create, fill, submit, open task, approve, open result], "role_path": ["officer",
+     "approver", "officer"]}` to the same route. Expect `status: valid`, two hand-offs at `@start`, no issue.
+     **If the user picks an M1 fix first, use it here instead.**
+   - `POST …/regression/packs/<A>/flows` with that list → 201 `RF-…`.
+   - The Cancel branch is **not** in pack A.
+5. **Pack B, the Cancel flow:** propose to *cancelled* (create → fill → Cancel); add it to pack B.
+6. **Run A:** `POST …/regression/packs/<A>/run` (Run is the approval). Expect `request_cost` 1 and one instance
+   `RF-…`. Wait for `GET …/testing/executions/<TE>` to end. Expect one request (one record created on QA), the
+   approver's step on that same record, and the officer's final checkpoint passing on the approved request (Passed,
+   or Unverified on accepted elements, D21). Read `GET …/testing/runs?kind=pack` and `runs/<TE>/steps`: instance key
+   `RF-…`, `role_path` officer → approver → officer.
+7. **Run B:** `POST …/regression/packs/<B>/run`. Expect its own new request (a second record); A's record is
+   untouched.
+8. **A broken flow:** in the workspace copy, retire or edit the Cancel action so its transition leaves the index, and
+   commit. `GET …/regression/packs/<B>` shows the flow `broken` with its reason. Run B → 400 "has no valid flow". Add
+   a valid flow to B and run again: the broken flow's row is Blocked (`prerequisite`) with its reason, and the valid
+   one runs.
+9. **Evidence and clean-up:** keep the execution keys and the pack JSON. Scrub report folders (L-105). Check that no
+   browser is left (`ps -A -ww | grep -c ms-playwright`, L-104/L-107). Stop :8792 and delete the store copy (it holds
+   secrets).
+
+### 10.12 Decisions and deviations
+
+- **No ADR deviation.** Program only (ADR-081); QA only, with Run as the approval (ADR-082); one schedule model, with
+  the target amendment written at write-back (ADR-087); retire, not delete (ADR-078 style).
+
+1. **The kind is renamed, not aliased:** `walk` → `regression_pack`, the runs-list kind `pack`, the evidence source
+   `pack`. Nothing had shipped, and one name per concept is simpler than an alias.
+2. **A flow's instance key is its flow key `RF-<n>` with no `.n` suffix.** A flow belongs to one pack and runs once
+   per pack run, so its key is unique in an execution.
+3. **A flow's status is computed on every read, never stored.** It always describes HEAD and needs no stale stored
+   flag. What a graph edit rewrites is the end state, because steps are transition keys and those never change.
+4. **The write path stores only `valid` flows; a stale route is refused too.** A person adds what can run now.
+5. **`role_path` is stored and checked against the sessions.** The steps imply where sessions start; the path says
+   who runs a session whose steps name no role.
+6. **Alternatives are broader than parallel edges:** a span may be replaced by one transition from an earlier state
+   of the same session (for example a data setup for its actions). They still cannot add steps (M1).
+7. **Propose with `steps`** re-reads an adjusted list (never 400) so the client can show issues while editing.
+8. **A pack-run execution names its pack in a column** (`regression_pack_id`), not only in `selection`. The handler's
+   busy check and `last_run` read a durable column (L-124), and `set_running` replaces `selection` at launch.
+9. **Home: a pack run of any age wins over a newer suite run.** D43 (12) reads "when the app has one".
+10. **The wizard got the minimum for the new target** (display, edit, deep link, the refusal message), not a pack
+    picker: the views are 57-11's.
+11. **The service calls `ensure_current` on every call**, besides the API's `_current`, so direct callers (the
+    scheduler, tests) validate against HEAD too.
+
+**Open for the user (review M1).** The cheapest route cannot see that *approved* needs the approver to approve, and
+*see the result* needs both. A proposal can therefore pass in the graph and test nothing: the officer opens the result
+directly. The options:
+- (a) `propose` takes an ordered `via: [state…]` (each leg the cheapest continuation, same rules). This is the
+  reviewer's and the dev's choice: small, deterministic and visible to the person.
+- (b) `propose` extends a given step prefix to the end state.
+- (c) Keep it as built and let the person type or edit the full list (57-11's editor sends `steps`).
+Whichever is chosen, 57-11's *Add to regression* must not offer a bare proposal as the happy path without showing
+its steps.
+
+### 10.13 Lesson candidates
+
+1. **A loop that restores fixtures whose diff is "only timestamps" must compare with HEAD, not the index.** A
+   `git mv` staged the old walk content under the new name, so `git checkout -- <file>` put the walk fixture back over
+   the regenerated pack one. The web contract test caught it.
+2. **Adding a column to a table served as `dict(row)` changes every fixture of that DTO** (8 execution fixtures here).
+   Insert the key with a load → insert → dump in the recorder's own format (asserted byte-equal before the edit)
+   rather than regenerating. Regenerating churned ids, commits and times, and broke web tests that pin fixture values.
+3. **A cheapest-path proposal over a graph without data dependencies proposes routes that skip the work the end state
+   needs.** This is the D41b problem in another form: before offering "the cheapest route" as a test, check it on a
+   flow whose end state depends on another role (review M1).
+4. **In this agent shell a `run_in_background` command was killed at the tool's timeout.** A detached `nohup … &`
+   survived, and `ps` confirmed it. The first baseline died at 7 % without any message.
+
+### 10.14 Notes for 57-11..57-13
+
+- **57-11 (pages):**
+  - The Regression page reads `packs`, `pack`, `runPack` (409 `{detail, problems}`, 400 `{detail, problems}`),
+    `retirePack` and `updatePack`.
+  - The Flow map's *Add to regression* on an end state calls `proposeFlow`. It shows the steps with `role_path`
+    (roles can repeat), offers each step's `alternatives` (splice by `replaces`), re-reads with `proposeFlow({…,
+    steps, role_path})`, and adds with `addFlow` (400 `FlowInvalidBody`: show `issues` by `index`). Do not present a
+    bare proposal as a happy path (M1).
+  - A pack schedule: link `/schedules/new?target=regression_pack&app=<uuid>&pack=<id>` (the wizard summary shows
+    `#<id>` until the name is passed).
+  - Last run picker: `runs?kind=pack`, instance keys `RF-<n>`; a flow row has `case_key` null and no `step_kind`.
+  - `AppCard` may show `regression.source`. Coverage is information, never a failure.
+  - Keep calling `_flow_current` before case reads (review m3).
+- **57-12 (acceptance):** run §10.11 (A9); it replaces 57-10 §6.8. Record the user's M1 decision. 57-10 §6.13's two
+  questions are void for regression (no walk).
+- **57-13 (release):** genesis-docs writes:
+  - the ADR-087 amendment (target `regression_pack`, one per pack; `regression_walk` never shipped);
+  - D43 into ADR-096 (replacing the walk clause);
+  - m0031 now holds packs (D38).
+  Vendor playwright-appian 0.4.0 and give it one CI-image run (L-112).
+
+### 10.15 Code-map changes (bible/03, for genesis-docs)
+
+- `kb/regression_packs.py` (new): `RegressionPackStore`, `PackError`, `PackNotFound`, `FLOW_KEY_PATTERN`.
+- `testexec/pack_service.py` (new): `RegressionPackService` (`list`, `get`, `propose`, `create_pack`, `update_pack`,
+  `retire_pack`, `add_flow`, `update_flow`, `delete_flow`, `run_plan`, `pack_row`), `regression_routes`, `validated`,
+  `FlowInvalid`.
+- `testexec/planner.py`: − the walk; + `FLOW_STATUSES`, `FLOW_ISSUE_KINDS`, `FlowProposalError`, `flow_roles`,
+  `validate_flow`, `step_alternatives`, `propose_flow`, `FlowRoutes` (`slot`), `flow_routes`, `flow_coverage`,
+  `pack_plan`.
+- `testexec/execution_service.py`: `packs`, `orchestrate_pack`, `start_pack`; `_launch` pack branch.
+- `testexec/graph_adapter.py`: `pack_flow_rows` (was `walk_route_rows`, + `not_run` rows).
+- `testexec/proposals.py`: `_rewrite_flows`. `testexec/routed.py`: `_INSTANCE_RE` takes `RF-<n>`.
+- `testexec/route_service.py`: `as_routed_plan` for packs; `walk_plan` removed.
+- `kb/testexec_store.py`: `regression_pack` kind and `PACK_EXECUTION_KIND`; `create(pack_id=)`; pack filters.
+- `kb/flow_model.py`: `not-on-regression-flow`, `ride_along_eligibility(on_flow=)`.
+- `kb/testdesign.py`: `case_flow(flow_routes=)`, `_regression_routes`. `kb/app_signals.py`: `regression.source`.
+- `api/testflow.py`: the pack routes. `runtime/schedule_store.py`: `regression_pack`, `pack_schedule_for`.
+- `runtime/schedule_targets.py`: `_regression_pack`. `testexec/regression_service.py`: `pack_pointer`.
+- Web: `types/testing.ts` (the pack types), `types/schedules.ts`, `types/applications.ts`, `lib/api/testing.ts`,
+  `features/schedules/*`. Fixtures `testing/regression-*.json`, `schedules/schedule-regression-pack.json`.
+
+### Resume note (2026-12-05)
+
+- **Done:** everything in §1–§8; review round 1 fixes except M1; the As built.
+- **Next:**
+  1. The user decides M1 (§10.12: a, b or c).
+  2. Implement it if (a) or (b), with a proposal-level test of submit → approve → see as one flow, and mutation-check
+     it.
+  3. Spawn `genesis-review` for round 2 on base `33ce1536` (or `51db7566`) through the new HEAD, and record its
+     verdict here.
+  4. After any M1 change, run the full gates again (last full run: `ee386e56`, 2763 passed / 4 skipped / 1
+     deselected).
+- **Open problems:** none besides M1.
 
 ## Context manifest
 

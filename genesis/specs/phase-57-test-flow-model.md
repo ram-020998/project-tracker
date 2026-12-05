@@ -159,7 +159,7 @@ the other rows, so a defect stops acceptance early.
 | 57-09 | genesis-workflows (`workflows/test-design-analysis/`, `workflows/story-verification/`), genesis (`kb/testdesign.py`, `chat/story_verification_finalizer.py`) | Test Design + story verification — **BUILT** (genesis `ebc2d943..7a2f9578`; genesis-workflows `4b7e2ce..4499b7d` — test-design-analysis 0.3.0, story-verification 0.3.0, genesis-test-authoring 0.5.0; local; review SHIP at round 3) |
 | 57-10 | genesis (`testexec/` regression, `kb/` regression, schedules) | Regression walk + ride-along — **BUILT** (genesis `ff1d5a3d`, `edf15942`, `8c5d6fe7`, local; review SHIP; no 501 left); D41 fix `b572ddce`, `844fb980`, `51db7566` (review SHIP round 2; two questions for the user, As built §6.13) |
 | 57-11 | genesis (`web/src/features/testing/**`, `features/test-design/**`, `features/workbench/Verification*`) | Flow map + pages |
-| 57-14 | genesis (`testexec/`, `kb/`, `api/testflow.py`, schedules, m0031 amendment, web types) | Regression packs (D43): built after 57-10, **before 57-11** |
+| 57-14 | genesis (`testexec/`, `kb/`, `api/testflow.py`, schedules, m0031 amendment, web types) | Regression packs (D43) — **BUILT** (genesis `0055f7d2`, `33ce1536`, `f209d16c`, `ee386e56`, local); review round 1 NEEDS_CHANGES, all fixed but M1 (propose cannot reach a dependent end state), open for the user (As built §10.12) |
 | 57-12 | all | Review + gates + live acceptance |
 | 57-13 | playwright-appian, genesis, genesis-workflows, project-tracker | Release + write-back |
 
