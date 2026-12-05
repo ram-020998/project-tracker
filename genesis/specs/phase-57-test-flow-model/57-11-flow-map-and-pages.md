@@ -97,6 +97,14 @@
     takes part; Genesis never adds steps silently. A **Regression coverage**
     overlay per pack (a pack picker), replacing the whole-graph coverage overlay.
   - The 57-10 walk-plan view below is replaced by the pack views.
+  - **Inputs from 57-14 As built (§10.14):** after the end state the person adds via states in order and the page calls
+    `proposeFlow({end_state, via})`; a 400 names the failing leg (`leg N (from → to): why`), so show which via state to
+    change; say plainly when a proposal has no via states (it is just the cheapest route); alternatives apply by
+    splicing on `replaces`; `addFlow` returns `FlowInvalidBody` issues keyed by step index; a pack schedule starts from
+    `/schedules/new?target=regression_pack&app=<uuid>&pack=<id>` (the Schedules page has no pack picker yet — add it);
+    the *Last run* picker lists pack runs with `runs?kind=pack`, instance keys `RF-<n>`; `AppCard` shows
+    `regression.source` ("pack" | "suite", D42/D43); keep calling `_flow_current` before reading cases (57-14 review
+    m3).
   - **No mockup for these pack screens (D44):** build them from 57-03's approved patterns (route strips, coverage
     meters, the inspector, badges, the overlay control), probe them like every other view (L-090), and list the
     design choices made in As built so the user can judge them at 57-12. A redesign, if any, is a later phase.
