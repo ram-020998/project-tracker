@@ -90,8 +90,11 @@
     cost (one per flow), coverage as information (never failures), ride-along and ineligible marked cases, its schedule
     (or "New schedule" for `regression_pack`), *Run pack*, create/rename/retire pack, remove/reorder a flow; a broken or
     stale flow shows its reason. The Phase 51 suite stays in its side card.
-  - **Flow map: *Add to regression*** on a state (D43 option a): propose the route (`flows/propose`), show it on the
-    map with per-step alternatives, let the person adjust and confirm, pick or create the pack. A **Regression coverage**
+  - **Flow map: *Add to regression*** on a state (D43 option a, D45): the person picks the end state, then may add the
+    states the flow must pass through, in order (e.g. *submitted*, *approved*); propose the route (`flows/propose` with
+    `via`), show it on the map with per-step alternatives, let the person adjust and confirm, pick or create the pack.
+    The proposal shows its role path plainly (e.g. "Officer only"), so the person sees at a glance when no other role
+    takes part; Genesis never adds steps silently. A **Regression coverage**
     overlay per pack (a pack picker), replacing the whole-graph coverage overlay.
   - The 57-10 walk-plan view below is replaced by the pack views.
   - **No mockup for these pack screens (D44):** build them from 57-03's approved patterns (route strips, coverage

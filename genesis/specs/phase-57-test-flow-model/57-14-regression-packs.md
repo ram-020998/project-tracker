@@ -29,9 +29,11 @@ alike in the graph. The user's model removes the guess: **regression runs only f
 
 ## 3. Proposing a flow (option a)
 
-- `POST …/testing/regression/flows/propose {end_state, role?}` → the cheapest route from a role's `@start` to the state
-  (57-08 planner Dijkstra over (state, role), `HANDOFF_COST`, plannable elements only, no empty session), returned as
-  `{steps, role_path, states, issues}`. Deterministic. No route → 400 with the reason (unreachable, blocked, stale).
+- `POST …/testing/regression/flows/propose {end_state, via?: [states in order], role?}` → the cheapest route from a
+  role's `@start` through each via state in order to the end state, one leg at a time (D45), joined into one route
+  (57-08 planner Dijkstra over (state, role), `HANDOFF_COST`, plannable elements only, hand-backs allowed, no empty
+  session), returned as `{steps, role_path, states, issues}`. Deterministic. No route for a leg → 400 naming the leg and
+  the reason (unreachable, blocked, stale).
 - The person confirms or adjusts: **adjust** = pick an alternative incoming transition at any step from the graph (the
   API returns, per step, the alternatives that keep the route connected). Genesis validates the final list.
 - `POST …/regression/packs/{pack}/flows {name, end_state, steps}` stores it after validation (§4).

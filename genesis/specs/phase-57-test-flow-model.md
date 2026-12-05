@@ -87,6 +87,7 @@ maintaining the model, which Genesis avoids by deriving the model from **recordi
 | D42 | Home's regression badge shows the latest walk when the app has one, else the Phase 51 suite; `GET /applications` `regression` gains `source`. Built in 57-11. |
 | D43 | Regression runs person-selected flows grouped into regression packs (many per app, mostly happy paths), not a walk of the whole graph. A flow = an ordered route on one request, proposed by Genesis from a chosen end state on the Flow map and confirmed by the person. Built in 57-14 before 57-11; refines D8/D18 for regression, supersedes D41's guard; Home's badge reads the newest pack run. |
 | D44 | No mockup round for the pack screens: 57-11 builds them from 57-03's approved patterns; the user judges them at 57-12; any redesign is a later phase. |
+| D45 | `flows/propose` takes ordered via states; the cheapest route per leg, joined into one route; on the Flow map the person adds the waypoints (e.g. submitted, approved) before *Add to regression* (57-14 review M1). |
 
 Defaults confirmed by the user (57-01 §5 closing exchange, 2026-12-02): story verification writes check-only case
 scripts and runs through the planner; apwt trace v2 is additive (new minor); the parser stores record-type, site and
