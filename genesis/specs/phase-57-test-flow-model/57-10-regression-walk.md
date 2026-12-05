@@ -59,7 +59,8 @@ ride-along assertion failure continues, a state corruption stops; schedule targe
 *(genesis-dev, 2026-12-04. Base: genesis `master` `7a2f9578`. No version bump, tag or push: the release is 57-13.
 No schema change (m0031 untouched), so no DB check was needed; the fleet (main :8760, userb :8761) was not restarted
 (D38). The §4 proof on QA is deferred to 57-12 by the user's decision; its steps are in §6.8.)*
-**Status: built, review SHIP (`reviews/57-10-review.md`); §4 proof open (57-12); review m1 open for the user (§6.9).**
+**Status: built, review SHIP (`reviews/57-10-review.md`); §4 proof open (57-12); review m1 settled by D41, fixed in
+§6.13 (review SHIP round 2, `reviews/57-10-d41-review.md`), two questions open for the user (§6.13).**
 
 ### 6.1 Commits (genesis `master`, local, not pushed)
 
@@ -284,6 +285,7 @@ the store copy, the proof-only playwright-appian 0.4.0 and the recorded branchin
   where the officer's later view may also need the approved data. Against it: D17's "a branch never reuses another
   branch's instance" (a hand-back lets one route walk into another branch of the first role). Either way the change is
   one clause (`seen_roles` in `walk`) plus the `…_never_back` test. Left as built; to settle in 57-12.
+  **Settled by D41 (user, 2026-12-04) and fixed: §6.13.**
 4. **Uncovered reasons** are four (`stale` split from `broken`); totals count eligible elements only, so an eligible
   but unreachable element lowers coverage below 100 %.
 5. **Ride-along runtime**: read-only before navigation at one checkpoint; the after-check is the fingerprint only;
@@ -348,6 +350,100 @@ the store copy, the proof-only playwright-appian 0.4.0 and the recorded branchin
 - Web: `types/testing.ts` (`WalkRoute`, `WalkPlan`, `WalkRunResult`, `UNCOVERED_REASONS`), `types/schedules.ts`,
   `features/schedules/*` (the walk target), `features/testing/{ExecutionsView, ExecutionPage}`; fixtures
   `testing/walk-plan.json`, `schedules/schedule-regression-walk.json`; `testing/error-not-implemented.json` removed.
+
+### 6.13 D41 fix (follow-up, genesis-dev, 2026-12-04/05)
+
+*(Base: genesis `8c5d6fe7`. No version bump, tag or push; fleet untouched (D38). Code review only; the live proof
+stays 57-12's §6.8.)*
+
+**Commits (genesis `master`, local):**
+
+| Commit | What |
+|---|---|
+| `b572ddce` | `planner.walk` drops the `seen_roles` clause: an extension may hand back to a role already on the route. It still never re-takes a transition on the route, and a hand-off still costs `HANDOFF_COST` and lands at the role's start state (D22). Adds the no-idle-session rule (below) |
+| `844fb980` | Review round 1 M1/m2: the no-idle-session rule kept, its limit pinned in a test, the comments corrected; a walk's `request_cost` described as one per route, not an upper bound (planner, `web/src/types/testing.ts`) |
+| `51db7566` | Review round 2 R2-m1/R2-m2: comment wording (a branch-isolation breach, not a "reset"; not covered by D41) and a second known-limit test |
+
+project-tracker: this section, the umbrella's 57-10 row, `reviews/57-10-d41-review.md` (rounds 1–2),
+`backlog/phase-57-follow-ups.md` §6.
+
+**The rule as built** (`planner.walk`, the extension's allowed edges): a transition already on the route is excluded;
+a hand-off is allowed to any other role, also back to one already used, **except from a role's start state**. A
+hand-off always lands on `(@start, role)`, and no transition ends at `@start` (the reader and validation refuse it,
+both blocking; reviewer, `flow_model.py:436`, `:624`), so this means exactly "no two hand-offs in a row": every
+session in a route takes at least one action. The first leg of a route (the base Dijkstra) is unchanged.
+
+- **Why the extra rule:** without it, the 57-10 fixture workspace's walk (roles buyer and vendor, the vendor has no
+  transitions) became one route `buyer → vendor (no action) → buyer`: DS-000001, ACT-000003 (submit), then
+  ACT-000001, 2, 4, 5 (open the update branch) on the evaluation just submitted. `test_flow_api`'s walk plan and the
+  orchestrator walk test failed. That runs one branch on another branch's data, which D17's branch isolation forbids
+  (reviewer, round 2: a branch-isolation breach, not a D17 reset, since the data is not fresh). D41 itself says a
+  hand-back is "not a branch".
+- **The reviewer's round-1 recommendation was to drop the rule; round 2 withdrew that** after reproducing the fixture
+  result: when the rule fails, the walk falls back to the pre-D41 result (an extra route on fresh data, which D17
+  allows); without it, the walk merges branches onto one instance (which D17 forbids).
+
+**Tests** (`tests/test_testexec_planner.py`):
+- `test_a_walk_route_hands_back_to_a_role_it_already_used_on_the_same_data` replaces `…_never_back`: submit (officer)
+  → approve (approver) → see the result (officer) is **one** route, role path `[officer, approver, officer]`, both
+  hand-offs at `@start`, `result:approved` covered, `request_cost` 1, nothing uncovered.
+- `test_a_walk_route_never_opens_a_session_that_takes_no_action`: the 57-10 shape above stays three routes.
+- `test_known_limit_a_hand_back_spent_on_another_branch_leaves_see_result_on_fresh_data`: review round-1 M1.
+- `test_known_limit_a_hand_back_after_the_other_role_acts_may_run_another_branch_on_the_same_data`: review R2-m2.
+- `test_the_walk_is_deterministic` also shuffles the hand-back graph's transitions and roles (20 times).
+- `test_a_walk_route_never_re_takes_its_own_transitions_in_a_cycle` unchanged and green.
+- **Mutation checks (L-110), on copies of the package under `/tmp/d41-mut`, never `git checkout`:** with the old
+  `seen_roles` rule, the hand-back test and the round-1 known-limit test fail (2 failed / 19 passed). With no
+  idle-session rule, the never-idle test and the same known-limit test fail (2 failed / 19 passed). The reviewer
+  repeated both on its own copies.
+- **Gates:** genesis `pytest -q` at `844fb980` (the code of `51db7566`; 51db7566 changes comments and adds one test):
+  **2739 passed, 4 skipped, 1 deselected** (`test_config.py::test_server_readiness_probe`, the known hang); at
+  `51db7566` the planner file 22 passed and the planner, flow API, orchestrator, routed and scheduler suites 162
+  passed; `ruff check genesis` clean. Web (a comment in `types/testing.ts`): lint 0 errors / 20 warnings (baseline),
+  typecheck clean, vitest 95 files / 1304; `npm run build` left `web/static` unchanged (`git status` clean after the
+  build had exited), so no bundle commit. The walk-plan fixture (`testing/walk-plan.json`) is unchanged.
+- **Review:** `reviews/57-10-d41-review.md`. Round 1 (`b572ddce`) NEEDS_CHANGES (M1 the extra rule, m1 the re-used
+  transition limit, m2 `request_cost`); round 2 (`844fb980`) **SHIP**, with R2-m1/R2-m2 comment fixes and R2-n1
+  (backlog wording), all done in `51db7566` and the backlog.
+
+**Step 5: were post-hand-back states reported unreachable under the old rule? No.** On the submit → approve →
+see-result graph the old rule gave `WALK.1 [officer, approver]` ACT-1, 2, 3, 7, 8 and `WALK.2 [officer]` ACT-9, with
+`uncovered` empty and `request_cost` 2. A route's first leg uses the unrestricted base Dijkstra, in which every
+`(@start, role)` is a zero-cost source, and a hand-back lands on that same node, so any state reachable after a
+hand-back is also reachable by a new route. The old rule's cost was one extra route per such flow, **on fresh data
+that no approver had approved**, so on QA the see-result step would most likely have failed or blocked falsely.
+D41's reason "may be unreachable" does not hold in this model; the extra request and the wrong data do. Verified by
+the reviewer on its own copy of the old planner.
+
+**Known limits** (backlog `phase-57-follow-ups.md` §6; the fix is a "needs the output of" marker on a transition):
+1. A return path that re-uses a transition from the role's earlier path (the 57-10 review m1 example: the officer's
+   `@start → list:open` before and after the approval) is still a second route on fresh data, since a route never
+   takes a transition twice. The reviewer's 57-10 m1 prediction of one route was wrong (round 1 m1).
+2. After the other role acts, a hand-back may run the role's other branch on the same data (the second known-limit
+   test: setup → submit → approver acts → the officer's cancel on the submitted record). The no-idle-session rule
+   cannot see it.
+3. When the role's other branch sorts first, the hand-back is spent on it and the step that needs the earlier data
+   runs on fresh data again (the first known-limit test; which branch wins depends on action-key order).
+- So a walk's `request_cost` is one per route, not an upper bound (`planner.walk_plan`, `types/testing.ts`).
+
+**Open for the user (from review round 2):**
+1. Keep the no-idle-session rule? The dev and the reviewer recommend yes (the conservative failure).
+2. Accept limits 2 and 3 as known limits of D41 until the marker exists? If yes, D41's text ("not a branch") needs an
+   amendment by genesis-spec; it is unchanged in `57-01-findings.md`.
+
+**Lesson candidates:**
+1. When a proposed fix rests on a claim about the model ("may be unreachable"), probe the old code for that claim
+   first: here nothing was unreachable and the real defect was the data the extra route ran on.
+2. A reviewer's recommended option is worth one trial run against the existing fixtures before choosing: dropping the
+   rule looked right on the new tests and failed two older ones that carried the shape it was guarding against.
+
+**Notes for 57-11..57-13:** 57-11's Regression page shows routes with hand-backs (`role_path` can repeat a role) and
+should not call the walk's `request_cost` an upper bound. 57-12: §6.8's proof graph has one role, so D41 does not change it; a hand-back route needs a two-role flow (e.g. an
+approver's task) to be seen live. Record the user's answers to the two questions.
+57-13: genesis-docs folds D41 (and any amendment) into ADR-096's walk clause.
+
+**Code-map changes:** `testexec/planner.py` `walk`: the extension's allowed edges (no `seen_roles`; no hand-off from a
+start state); `walk_plan`: the `request_cost` comment.
 
 ## Context manifest
 

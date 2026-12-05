@@ -48,3 +48,20 @@ Verification: {refused}"), add a vitest with an axe check, rebuild and commit `w
 `tests/test_run_liveness.py::test_live_reconnect_that_missed_nothing_gets_no_resync` failed once in a full genesis run
 during 57-09 (`[] == ['run.final']`), passed 5/5 alone and with its file, and passed in the reviewer's full run. No
 57-09 commit touches `genesis/runs` or the routes. Give the test a deterministic wait for the `run.final` frame.
+
+## 6. A "needs the output of" marker on a transition (57-10 D41 follow-up, review m1)
+
+D41 lets a walk route hand back to a role it already used, but the walk still never takes the same transition twice
+and cannot tell a return that needs the earlier role's data from another branch of that role. Three limits follow:
+- a return path that re-uses a transition from the role's earlier path (e.g. the officer's `@start → list:open` before
+  and after the approver acts) is a second route on fresh data, not a hand-back;
+- after the other role acts, a hand-back may run the role's other branch on the same data. Harmless when it is a read
+  (the officer's list page); a false result when it is a mutating alternative (cancel or update on the record just
+  submitted), pinned by `test_known_limit_a_hand_back_after_the_other_role_acts_may_run_another_branch_on_the_same_data`.
+  So a walk's `request_cost` is one per route, not an upper bound;
+- a walk session must act (no two hand-offs in a row, 57-10 As built §6.13), so when the role's other branch takes the
+  hand-back first, the step that needs the earlier data (see the approved result) is its own route on fresh data
+  again (pinned by `test_known_limit_a_hand_back_spent_on_another_branch_leaves_see_result_on_fresh_data`).
+
+A per-transition marker ("needs the output of …", the counterpart of D36's missing "creates" marker) would let the walk
+route a return through the earlier data only, and make `request_cost` exact. Needs a findings decision first.
