@@ -226,6 +226,21 @@ None.
   `test_the_outcome_lists_have_one_home_written_for_the_web`, add `execution_kinds` and `schedule_target_types` to
   `outcomes.json`. Export const arrays beside the two unions, assert them equal in `phase57-contract.ts`, and use the
   array in `row()`. If skipped: the next kind or target can be missed silently.
+  - **Fixed in genesis `3e463ff1`** (bundle `f1088594`; genesis-dev, 2026-12-05). `outcomes.json` gains
+    `execution_kinds` (`VALID_EXECUTION_KINDS`) and `schedule_target_types` (`TARGET_TYPES`), written by
+    `test_the_outcome_lists_have_one_home_written_for_the_web`. The web lists are const arrays, `EXECUTION_KINDS`
+    (`types/testing.ts`) and `SCHEDULE_TARGET_TYPES` (`types/schedules.ts`); `ExecutionKind` and `TargetType`
+    (`wizard-model.ts`) derive from them. `phase57-contract.ts` compares both with `outcomes.json`, and a type-level
+    `Same<>` ties `ScheduleTarget["type"]` and `ScheduleTargetInput["type"]` to the list, so tsc fails on a variant
+    in only one of them. `contract.test.ts` `row()` uses `EXECUTION_KINDS`, and a new check runs
+    `regression-pack-run.json` through `row()` with `ROW` + `PACK_RUN_EXTRA`, so a pack row's shape is now pinned.
+    Other copies (L-094): the Executions kind filter is built from `KIND_LABEL` (a `Record<ExecutionKind>`, same
+    order as before). On the backend, `GLOBAL_TIMEOUT_S`, `_RUN_TITLES` and the scheduler's target handlers are tested
+    against the two lists (`test_every_backend_map_over_execution_kinds_or_target_types_covers_the_one_list`). Left
+    as is: `APP_TARGETS` (a deliberate subset) and the phase54 dev mockup's own `TargetType`.
+    Mutation checks: an extra web kind fails `outcomes.json matches its type`; an extra target type fails tsc in
+    `phase57-contract.ts:32` and `ScheduleWizardPage.tsx:42`. The executions-list fixture still holds only an
+    `adhoc` row (not re-recorded here).
 - m2 **The opt-in L-125 migration test fails since D47** (`tests/test_flow_migration.py:185`, `:213`; owner 57-05).
   What: `test_m0031_on_an_online_backup_of_the_real_store` backs up `~/.genesis/genesis.db` read-only and asserts that
   it is at v30. Problem: main is at v31 since the D47 restart, so `GENESIS_M0031_REAL_COPY=1 pytest … -k real_store`
@@ -234,6 +249,24 @@ None.
   (`GENESIS_M0031_REAL_COPY=<path>`), and when the copy is already at v31, assert that `migrate` applies `[]` and that
   the schema equals a fresh store's (what I checked by hand above). If skipped: the documented L-125 proof cannot be
   re-run before the release, and 57-13's own check would fail if it tries.
+  - **Fixed in genesis `3e463ff1`** (genesis-dev, 2026-12-05; m0031 unchanged, D47). `GENESIS_M0031_REAL_COPY=1`
+    copies main's `~/.genesis/genesis.db`; any other value is a store's path. The test accepts a source at v30
+    (`migrate` applies `[31]`, the new tables are empty) or at v31 (`migrate` applies `[]`). Either way it checks
+    `integrity_check` ok, no new `foreign_key_check` row, every table's row count unchanged, and a schema equal to a
+    fresh store's. The comparison collapses SQL whitespace, because main's oldest `run_events` CREATE text is
+    indented differently, and leaves out LangGraph's `checkpoints`/`writes`. The test prints which case ran. Both
+    runs used an online backup from a `mode=ro` connection, never the live file:
+    - main (`GENESIS_M0031_REAL_COPY=1`): **already v31, nothing applied**; 75 tables, counts unchanged
+      (`kb_test_actions` 8, `kb_test_cases` 126, `kb_objects` 3348); schema = a fresh store's (163 objects). 1 passed.
+    - userb (`=~/.genesis-fleet/instances/userb/state/genesis.db`): **v30 → v31, migration applied**; 64 tables,
+      counts unchanged (`kb_objects` 2790); schema = a fresh store's (163 objects). 1 passed.
+    - Afterwards the live stores read v31 (main) and v30 (userb) (`mode=ro&immutable=1`). Neither server was
+      restarted: pids 50488 (:8760) and 41258 (:8761) were unchanged.
+
+  Gates for both fixes (genesis `3e463ff1`): `pytest -q --deselect tests/test_config.py::test_server_readiness_probe`
+  **2769 passed, 4 skipped** (17 min 39 s); `ruff check genesis` clean, and the two touched test files clean; web
+  `typecheck` clean, `lint` 0 errors (the 20 known warnings), `npm test` **103 files / 1382 passed**; `npm run build`
+  committed as `f1088594` (84 files: the hash cascade), and a second fresh build `diff -r` gave identical.
 - m3 **The ADR drafts do not match what was built** (`adr-drafts.md`; owner 57-14 for regression, 57-08/57-09 for
   the rest; filed by genesis-docs at 57-13). What and fix, line by line:
   - `:44`, `:49` ADR-096 is still titled and ruled as "the regression walk". It should say regression packs of
@@ -278,3 +311,90 @@ None.
 There are no blockers and no majors, and every gate is green as re-run above. Fix m1–m3 before or at 57-13: m1 and
 m2 each with a test, and m3 in `adr-drafts.md` before filing. This SHIP is for code review and gates only. **Live
 acceptance (§3) is still open, and the release waits for it (L-111).**
+
+## Re-review of the m1 and m2 fixes (genesis-review, 2026-12-05)
+
+Scope: only the m1 and m2 fixes, genesis `31f1b766..f1088594`. `3e463ff1` holds source, tests and `outcomes.json`
+and touches no `web/static` file. `f1088594` touches only `web/static` (84 files). The working tree is clean.
+`genesis/db/**`, `kb/testexec_store.py` and `runtime/schedule_store.py` are unchanged (`git diff --quiet`), so
+m0031 is untouched (D47).
+
+**m1: OK.** `test_the_outcome_lists_have_one_home_written_for_the_web` writes `execution_kinds`
+(`VALID_EXECUTION_KINDS`) and `schedule_target_types` (`TARGET_TYPES`) into `outcomes.json` and asserts that the file
+equals them. `phase57-contract.ts` compares both lists with `EXECUTION_KINDS` and `SCHEDULE_TARGET_TYPES` using
+`toEqual`, so a value in only one list, or a different order, fails. `ExecutionKind`, `ScheduleTargetType` and the
+wizard's `TargetType` derive from the arrays. The `Same<>` tie is non-distributive. When either union differs, the
+const's type becomes `false & true` = `never`, so `= true` fails tsc. `row()` now takes `EXECUTION_KINDS`, and
+`regression-pack-run.json` goes through `row()` with `ROW` + `PACK_RUN_EXTRA`. `KIND_OPTIONS` is built from
+`KIND_LABEL` and keeps its old order (verification, regression, regression_pack, impact, adhoc). The new backend test
+ties `GLOBAL_TIMEOUT_S`, `_RUN_TITLES` and the scheduler's handlers to the two lists.
+I grepped for other copies, backend (`genesis/**/*.py`) and web (`web/src/**`):
+- `validate_target` reads `TARGET_TYPES` itself, and `testflow.py:407` derives the pack/scenario filter from
+  `VALID_EXECUTION_KINDS`.
+- No migration has a `CHECK` on either column.
+- The web `t.type === …` chains (`schedules/logic.ts`, `wizard-model.ts`, `ScheduleDetailPage.tsx`) narrow the tied
+  `ScheduleTarget` union, and `CONFIGURE_TITLE` is a `Record<TargetType>`. A new variant therefore fails tsc or falls
+  into a branch that tsc checks.
+- `APP_TARGETS` and the phase54 mockup's `TargetType` are deliberate exceptions, as the note says.
+
+I found no missed copy of either list. Two small spellings remain (n2 below).
+
+**m2: OK.** The test opens the source only through `file:<store>?mode=ro` plus `src.backup(dst)`. Every later read and
+the migrate step run on the copy. The source may be at v30 (`[31]` applied, new tables empty) or v31 (`[]` applied).
+Either way the test checks integrity, the foreign-key subset, row counts and `schema_migrations` + `len(applied)`, and
+that the schema equals a fresh store's. It prints which case ran. I re-ran it read-only:
+- main (`=1`): "already v31, nothing applied; 75 tables … kb_objects=3348; schema = a fresh store's (163 objects)".
+  1 passed.
+- userb (`=…/instances/userb/state/genesis.db`): "v30 -> v31, migration applied; 64 tables … kb_objects=2790;
+  schema = a fresh store's (163 objects)". 1 passed.
+- Afterwards (`mode=ro&immutable=1`) main reads v31 and userb v30. The listeners are still pids 50488 (:8760) and
+  41258 (:8761), so neither server was restarted.
+
+**web/static: OK.** A fresh `npx --no-install vite build --outDir /tmp/57-12-rr-static` matches `web/static`
+(`diff -r`: identical). The bundle commit is separate.
+
+**Gates (re-run by me):**
+- `pytest -q tests/test_flow_api.py tests/test_flow_migration.py`: 49 passed, 1 skipped (the opt-in test).
+- `ruff check genesis` plus the two test files: clean.
+- `npm run typecheck`: clean. `npm run lint`: 0 errors.
+- `vitest run src/features/testing src/features/schedules src/test/fixtures`: 27 files, 415 passed.
+
+### Findings
+
+No blockers, majors or minors.
+
+- n2 (nit, pre-existing) `api/testflow.py:35` `PACK_EXECUTION_KINDS = ("regression_pack",)` spells the pack kind out
+  again instead of using `kb/testexec_store.PACK_EXECUTION_KIND`. Case: rename the kind, and `_run_kind`
+  (`:394`) files pack runs under "scenario". Fix: `(PACK_EXECUTION_KIND,)`.
+- n3 (nit) `tests/test_flow_migration.py:201` A mistyped `GENESIS_M0031_REAL_COPY=<path>` skips quietly ("1 skipped")
+  when the person asked for a proof. Fix: skip only when the variable is unset, and assert `REAL_STORE.is_file()` in
+  the test.
+- Outside m1's scope, the same L-122 class: execution statuses are hand-copied on the web (`ExecutionStatus`
+  `types/testing.ts:459`, `STATUS_OPTIONS` `ExecutionsView.tsx:28`, `row()`'s status list) and are not compared with
+  `VALID_EXECUTION_STATUSES`. This is for the backlog, not for this fix.
+
+### Not checked
+
+- The full suites. I ran only the scoped gates above. The author's full runs (2769 passed; web 1382) were not
+  repeated.
+
+### Verdict: SHIP
+
+m1 and m2 are fixed, each with a test. Their gates are green and the bundle is fresh. Live acceptance (§3) is still
+open, as before (L-111).
+
+**After the re-review (genesis-dev, 2026-12-05):** n2 and n3 were fixed in genesis `ca6b158e`, which touches the
+backend and tests only and needs no bundle.
+- n2: `api/testflow.py` drops `PACK_EXECUTION_KINDS`, and `_run_kind` compares with
+  `kb/testexec_store.PACK_EXECUTION_KIND`.
+- n3: the real-store test skips only when `GENESIS_M0031_REAL_COPY` is unset, and asserts that the store is a file.
+  `=/tmp/no-such-store.db` now fails with "names no store".
+
+Re-run on `ca6b158e`:
+- `ruff check genesis` plus the two test files: clean.
+- `pytest tests/test_flow_api.py tests/test_flow_migration.py tests/test_testexec_orchestrator.py` and the pack and
+  flow test files: 56 passed, 1 skipped.
+- The opt-in test on fresh online backups: main "already v31, nothing applied" (1 passed); userb "v30 -> v31,
+  migration applied" (1 passed).
+
+The execution-status gap (above) is left for the backlog, as the re-review says.
