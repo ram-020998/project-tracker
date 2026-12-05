@@ -1,9 +1,7 @@
 # 57-11 — The Flow map and the page changes (web)
 
-> **Status:** SPEC-DRAFTED 2026-12-02; 57-03 verdict folded in 2026-12-03 (D31–D36). **PARTIAL build 2026-12-05**
-> (genesis-dev): §1 Flow map read/inspect/overlay surface + the L-015 lazy split shipped green and committed locally;
-> the rest (inspector proposal actions, Add to regression, Scenario-route overlay, all of §2, the §4 probes, review)
-> is open — see §5 As built + the §6 Resume note. Repo: genesis
+> **Status:** SPEC-DRAFTED 2026-12-02; 57-03 verdict folded in 2026-12-03 (D31–D36). **BUILT 2026-12-05**
+> (genesis-dev; see §5 As built). Repo: genesis
 > (`web/src/features/testing/**`, `web/src/features/test-design/**`, `web/src/features/workbench/Verification*.tsx`,
 > `web/src/app/router.tsx`, `web/src/types/testing.ts`). Parent: `specs/phase-57-test-flow-model.md`. Built by
 > **genesis-dev** (skill `genesis-web-dev`) after 57-10, to the design the user approved in 57-03 (route
@@ -154,160 +152,241 @@ readers; document what was chosen in As built.
 
 ## 5. As built
 
-> **Status:** PARTIAL — first increment shipped (the Flow map read/inspect/overlay surface + the L-015 lazy split),
-> gates green, committed locally in genesis; NOT yet reviewed. The remaining scope (the inspector's proposal actions,
-> Add to regression, the Scenario-route overlay, all of §2, and the §4 probes) is in the **Resume note** below for a
-> fresh session. genesis-dev stopped at a clean boundary near the context budget (role prompt step 7).
+> **Status:** BUILT 2026-12-05 (genesis-dev): §0–§4 done, gates green, committed locally in genesis (10 commits over
+> base `71d020df`, not pushed or tagged). Review: see "Review" below. The first session stopped after §1's read
+> surface; this session finished the rest (the partial As built and its resume note are replaced by this one).
 
-### Commits (genesis, local, not pushed or tagged; base `71d020df`)
+### Commits (genesis, local; base `71d020df`)
 
 | commit | what |
 |---|---|
-| (1) foundation | `features/testing/flow/` pure layer: `meta.ts` (contract-aligned labelled metadata), `badges.tsx`, `layout.ts` (`layoutFlowGraph` — elkjs from `FlowGraph`), `overlay.ts` + `derive.ts` (overlay looks + folds), `logic.test.ts` (13) |
-| (2) feature + lazy split | `hooks.ts`, `Inspector.tsx`, `FlowCanvas.tsx`, `FlowMapPage.tsx`, `FlowCanvas.test.tsx` (4), `FlowMapPage.test.tsx` (4); the lazy routes (`router.tsx`), the nav entry (`TestingTab.tsx`, `paths.ts`), the query keys (`keys.ts`), the Business Map canvas lazy-load (`BusinessMap.tsx`); `web/static` rebuilt |
+| `07ddce7a` | `features/testing/flow/` pure layer: contract metadata, badges, `layoutFlowGraph` (ELK from `FlowGraph`), overlay + derive folds |
+| `b791cf54` | the Flow map page, canvas and inspector; lazy `RunDetailPage` / `WorkflowDetail` / Business Map canvases (L-015); web/static |
+| `b1b4c025` | inspector proposal dialogs, Add to regression, Scenario route (+ `GET /applications/{app}/test-scenarios`), keyboard model, List view, Home pack label |
+| `e31442d0` | web/static |
+| `5123ec5c` | §2: scenario Plan panel, case flow section, regression packs, schedule pack picker |
+| `34724e7e` | §2: capture review flags + resolutions; Verification bind rows + refused (+ `bindings` on the view); results everywhere |
+| `493a7b0a` | §4 product probe and the opening-view fixes it found |
+| `9d6f276e` | web/static |
+| `8cd49e48` | `START` moved to `flow/meta` so the page chunk does not pull the layout module |
+| `703d305e` | web/static |
 
-Each commit's `web/static` was checked in a later, separate call: a fresh `npm run build` then an empty
-`git status --short --untracked-files=all` (L-089).
+Each bundle commit was checked in its own later call with `git show --stat <sha> -- web/static`; after the last one a
+fresh `npm run build`, then in a separate call `git status --short --untracked-files=all` was empty (L-089).
 
-### Route and components
-- Route **`/applications/:appUuid/testing/flow-map`** (chosen per §1), a `React.lazy` entry in `router.tsx`; reached
-  from a **Flow map** button in the Testing tab header (`TestingTab.tsx`, `flowMapPath`). Old `?tab=testing` links
-  still resolve (the tab is untouched).
-- `features/testing/flow/`: `meta.ts`, `badges.tsx`, `layout.ts`, `overlay.ts`, `derive.ts`, `hooks.ts`,
-  `Inspector.tsx`, `FlowCanvas.tsx` (its own lazy chunk), `FlowMapPage.tsx`, three test files.
-- The server already slices one group into view and merges leaving transitions into `group_edges` (57-06), so the
-  client lays out directly from `FlowGraph` — the mockup's client-side `visibleGraph` fold is not needed.
+### Routes and components
 
-### What is built (§1, read-only surface)
-- B's application overview landing (`flow-graph?group=app`) → opening a group into A's layered canvas with the
-  neighbours as dimmed cards and the `@start` pill (D31); breadcrumb, in-view search, minimap, zoom.
-- Level of detail (L-034): far/mid/near by zoom; the overlay's outcome/coverage icon at the far level; never
-  fit-everything (landing fits at the 0.55 floor, an opened group opens at its left at zoom 0.8).
-- Word-bearing badges (D36, L-123): lifecycle, route-verified, issues (severity-driven), case/regression counts.
-- Inspector (D40): from `GET states/{ref}` + the screen read — fingerprint in words + KB objects, assertion labels
-  or the route-verified sentence, cases with Regression + effect, transitions, provenance.
-- Execution overlay (one `SegmentedControl`): None · **Regression coverage** (pack picker, per-pack, D43) · **Last
-  run** (run picker over `runs`, per route step, D35). Legend + distinct line pattern per outcome.
-- 409 `index_stale` / 503 `index_unavailable` → a Re-index banner calling `reindexFlow` (L-109).
+- **`/applications/:appUuid/testing/flow-map`** (lazy), reached from a *Flow map* button in the Testing tab header
+  (`paths.flowMapPath`); `?scenario=<id>` opens the Scenario route overlay (the scenario page's *Show on Flow map*).
+  Old `?tab=testing&view=…` links are unchanged.
+- `web/src/features/testing/flow/`: `meta.ts` (labels for every lifecycle, outcome, cause, effect, issue kind,
+  ineligibility reason, flow status; `START`), `badges.tsx`, `layout.ts` (`layoutFlowGraph`), `overlay.ts`,
+  `derive.ts` (route / coverage / run overlays, plannable sets, `groupOfState`), `flow-logic.ts` (splice an
+  alternative, the failing leg, role path in words, per-step flow outcomes, plan steps, the pack schedule link),
+  `capture-flags.ts` (flag rules), `hooks.ts`, `FlowMapPage.tsx` (+ the `FlowList` fallback), `FlowCanvas.tsx` (lazy),
+  `Inspector.tsx`, `ProposalActions.tsx`, `AddToRegressionDialog.tsx`, `RouteStrip.tsx`, `PlanPanel.tsx`,
+  `CaseFlowSection.tsx`, `PacksSection.tsx`, `CaptureDetails.tsx`, `BindingsCard.tsx`, and 9 test files.
+- Changed: `app/router.tsx` (lazy routes), `applications/business-map/BusinessMap.tsx` (lazy canvases),
+  `applications/AppCard.tsx` + `app-signals.ts` (`regressionLabel`), `testing/TestingTab.tsx`, `RecordDialog.tsx`
+  (`fromState`), `ProposalsReview.tsx`, `CapturesPanel.tsx`, `RegressionView.tsx`, `ExecutionPage.tsx`,
+  `AutomationBadge.tsx` (`LastResult`), `logic.ts` (`captureWarningsOf`), `test-design/TestScenarioPage.tsx`,
+  `TestCasePage.tsx`, `workbench/VerificationSection.tsx`, `schedules/ScheduleWizardPage.tsx`, `lib/api/testing.ts`
+  (`appScenarios`, typed `graphProposal`), `lib/query/keys.ts`, `types/testing.ts` (`VerificationView.bindings`,
+  `result.refused`/`sent_back`, `VerificationBinding`).
+- Backend (small): `GET /applications/{app}/test-scenarios` (`TestDesignStore.scenarios_for_app`, the one
+  `scenario_dto` builder, L-039); `StoryVerificationService.view` returns `bindings` (stage folder, else the bound
+  run's folder; non-object rows dropped, L-023); the finalizer copies `bindings.json` (`BINDINGS` beside `AUTHORED` in
+  `testexec/verification.py`). The D42/D43 Home badge backend (`source: "pack" | "suite"`, a pack run wins) was
+  already built by 57-14; 57-11 only labels it.
 
-### Chunk sizes (L-015) — the heavy libraries left the entry chunk
-`RunDetailPage`, `WorkflowDetail` and the Flow map are now `React.lazy`, and the Business Map's two canvases
-lazy-load inside `BusinessMap`. **The 57-03 premise was incomplete:** it named only `RunDetailPage`, but
-`WorkflowDetail` (via `RunGraph`) and the Business Map canvases were the other eager importers of elkjs /
-`@xyflow/react`. Making only `RunDetailPage` lazy dropped the entry chunk by ~95 KB (RunDetailPage's own code) and
-left both libraries in it; making all three lazy evicts them.
+### The verdict as applied (57-03 P1–P12, D31–D36, D40–D45)
 
-| | entry `index-*.js` (bytes) | where elkjs / @xyflow live |
-|---|---:|---|
-| before (v0.85.0 / base `71d020df`) | 4,422,263 | both in the entry chunk |
-| after | **2,666,586** (−1,755,677, ~40%) | elkjs → `layout-*.js` (1,440,922, lazy); @xyflow/react → a 123,288-byte lazy chunk; `RunDetailPage`/`WorkflowDetail`/`FlowMapPage`/`FlowCanvas` their own chunks |
+- **P1/D31:** the landing is B's overview (`flow-graph?group=app&depth=1`: one card per group with screens, states,
+  cases, regression and problem counts; merged edges labelled by count). A card opens that group in A's layered
+  canvas (group › screen › state, labelled orthogonal edges, back-edges pre-reversed, L-067) with the other groups
+  as **dimmed** cards. An opened group opens at **0.7 with its leading neighbour card at the left edge**; with no
+  leading neighbour it opens at 0.8 on the start pill. *Application overview* (breadcrumb and button) returns.
+- **P2/P3/D31 level of detail:** ≥ 0.7 full badges and labels; 0.45–0.7 icons, with labels kept only on route
+  steps, outcomes, overlay marks and the overview's counts; < 0.45 names only, with the overlay's outcome or
+  coverage icon in place of the lifecycle icon. Never fit-everything; every automatic fit stops at 0.55. ELK
+  reserves each label's space, including room for one overlay badge.
+- **P4/D32:** nothing to draw differently; the capture review shows `fingerprint_differs` with its resolutions.
+- **P5/D33:** the Plan panel warns when a mutating case runs on a fixture.
+- **P6/D34:** Accept off until every blocking flag on the card has a complete resolution; Accept all and Apply off
+  while any is open; no accept-anyway; an unknown kind blocks.
+- **P7/D35:** *Last run* has a run picker over `runs` (pack and scenario runs, newest selected); outcomes per route
+  step on edges, the worst per state, the cause in the inspector.
+- **P8:** route strips are full (start pill to end), per-step outcomes, wrapping.
+- **P9:** not 57-11's (57-04).
+- **P10/D36:** badges with icon and word everywhere (lifecycle, outcome, route-verified, issue, effect, counts).
+- **P11:** the inspector stays docked (360 px) on the route overlay; the route fit stops at 0.55.
+- **P12:** card secondary text stays small; details are in the inspector.
+- **D36 cost:** "up to N requests" (the planner's upper bound, 57-08).
+- **D40:** assertion labels in the inspector and the capture review (one *Check* line each).
+- **D42/D43:** Home badge "Regression pack …" / "Regression suite …"; packs on the Regression page; per-pack
+  coverage overlay with a pack picker (it replaces the whole-graph coverage overlay); schedules target one pack.
+- **D45:** Add to regression takes via states in order and names the failing leg's via state.
 
-### Keyboard model (checked, §3)
-- The current keyboard path is the **toolbar**: the breadcrumb buttons, the search box (type → the match list is
-  reachable, Enter/click selects a state and docks the inspector), the overlay `SegmentedControl` and the pack/run
-  `Select`s — all native-focusable shared controls, tab-order correct, inspector Close focusable.
-- React Flow's **node-level** keyboard (tab through nodes, Enter to open the inspector, Escape to close, arrow-key
-  panning) is React Flow's default and was **not** wired or audited this session, and there is **no list fallback of
-  the visible level for screen readers** yet. Both are in the Resume note (a §3 requirement still open). The canvas
-  itself passes jest-axe on the rendered map.
+### Chunk sizes (L-015)
 
-### Tests / gates
-- `features/testing/flow/` 20: `logic.test.ts` 13 (metadata completeness, distinct outcome icons, plannable sets,
-  start roles, route/coverage/run derivation, overlay looks per mode); `FlowCanvas.test.tsx` 4 (real React Flow +
-  elkjs in jsdom — overview group cards + open, opened group's state cards + `@start` + dimmed neighbour + select,
-  the run overlay's outcome on an edge; jest-axe on each, `fireEvent.click` to avoid d3-zoom's jsdom crash, 30 s
-  timeouts); `FlowMapPage.test.tsx` 4 (mocked canvas + MSW — overview + axe, the 409 Re-index banner, inspector on
-  select, the Last-run picker).
-- Full web suite **1331 passed** (98 files; 1256 at v0.85.0). `tsc` clean, `eslint` 0 errors / 20 warnings
-  (baseline). `npm run build` ran; `web/static` committed and verified empty against a fresh build (L-089).
+| | entry `index-*.js` | elkjs | @xyflow/react |
+|---|---:|---|---|
+| before (`71d020df`) | 4,422,263 B | in the entry | in the entry |
+| after (`703d305e`) | **2,722,706 B** (−1.70 MB, −38 %) | `layout-*.js` 1,440,922 B (lazy) | a 123,289 B lazy chunk |
+
+`FlowMapPage` 41 KB and `FlowCanvas` 19 KB are their own chunks, as is `RunDetailPage` (94 KB). The 57-03 premise
+named only `RunDetailPage`; `WorkflowDetail` (through `RunGraph`) and the Business Map canvases were the other eager
+importers. Making only `RunDetailPage` lazy removed 95 KB and left both libraries in the entry chunk.
+
+### Keyboard model and screen-reader fallback (§3)
+
+- **Tab** moves through the cards: state cards and collapsed group cards are React Flow nodes rendered as
+  `role="button"`, named by their words ("State Filled, Accepted, route-verified, 1 cases, Failed", "Open group
+  Request: 2 screens, …"). Screen containers, the start pill and edges are not focusable, so Tab does not stop on
+  them.
+- **Enter / Space** on a state card opens the inspector; on a group card, opens the group.
+- **Escape** closes the inspector. **Arrow keys** pan 80 px when the canvas region itself has focus (it is a named,
+  focusable `region` with a hidden description of these keys).
+- The toolbar (breadcrumb, search, Map/List, overlay, pickers) uses native-focusable shared controls.
+- **List view** (a Map/List segmented control): the visible level as plain lists, with the same words as the cards.
+  It lists each screen's states (button → inspector) with lifecycle, step, outcome, coverage, issues and counts, plus
+  the other groups (button → open). This is the screen-reader fallback; jest-axe covers it.
+
+### Probes (§4, L-090)
+
+`scripts/probes/phase57-product.mjs` ports the mockup probe's checks to the product page. It runs at 1280 / 1440 /
+1920 px in light and dark on 10 cases: landing, an opened group, the same with the inspector, the run / coverage /
+route overlays, List, zoomed out, and a large landing and large group. It checks:
+- the opening zoom against the 0.55 floor, and that the opening view shows at least one card;
+- card overlaps, edges through cards, and edge labels over cards;
+- the leading neighbour in view, and route steps in view;
+- sideways scroll, wrapped buttons, that Tailwind resolved, the theme class, and page and console errors.
+
+**No backend is involved.** Every `/api` request is answered in the browser by `page.route`, from the recorded
+fixtures and a synthetic stub graph, and an unknown `/api` path gets a 404. Nothing reaches `:8760` or `:8761`
+(D38), so no store copy was needed. Vite ran on its own port, 5179, after checking it was free with `lsof`.
+
+**Final run: 50 entries, all clean; 0 page or console errors; 0 unstubbed paths.** Evidence is in
+`evidence/57-11/` (46 screenshots, `result.json`, `probe.log`, two large-graph shots). Earlier runs found five
+problems, all fixed in `493a7b0a`:
+- an opened group opened on empty space, with no neighbour in view;
+- a long group opened centred on empty height;
+- the landing centred with both ends cut off;
+- an outcome badge widened an edge label over a card;
+- count labels disappeared below 0.7.
+
+**Layout time on a large graph.** No real application has a flow index yet: the fleet is at DB v30, without m0031.
+So the probe pads one record type to several hundred stub states with loops and role changes. Measured in Chromium:
+
+| states | ELK layout |
+|---:|---:|
+| 320 | 198–199 ms |
+| 640 | 348–378 ms |
+| 960 | 558–567 ms |
+
+All are under ~1 s, so the layout stays on the main thread and the level loaded is not cut. One level is still
+loaded at a time (the landing has no states).
+
+### D44: design choices for the pack screens (no mockup; the user judges them at 57-12)
+
+1. The Regression page leads with **Regression packs** in the main column. The Phase 51 suite keeps running beside
+   them: its *Latest result* card sits in a side column with a link to its scenarios, and its member grid stays
+   below under "Phase 51 regression suite". The grid is too wide for a side card.
+2. **One card per pack**, collapsible; the first opens by default. The header shows the key, the flow count,
+   "N requests per run", "N flows not runnable", the last run (key, status, time), the schedule link or *New
+   schedule*, rename, retire and *Run pack*.
+3. Each flow is a **full RouteStrip** (start pill → every step), with its name, key, a status badge with a word
+   (valid / stale / broken) and the role path in words ("Buyer only"). The strip shows the **last pack run's outcome
+   per route step** and ride-along cases as "TC-… rides along" on their step. A not-valid flow says why and what its
+   run reads (Blocked / Stale).
+4. **Coverage meters** (states %, transitions %) carry "covered of total" and the line "Coverage is information, not
+   a failure".
+5. **Add to regression is a dialog from the inspector**, not an on-map edit mode. The via states are an ordered list
+   (reorder, remove) with a searchable state picker. When no via state is named, the dialog says the result is just
+   the cheapest route. The proposed route is a strip; alternatives are one *Use another way…* `Select` per step that
+   has them; the pack and flow name are chosen last. The proposal is not drawn on the map itself: the strip shows
+   the same route in words, and the map's Regression coverage overlay shows it once the flow is added.
+6. **Reorder and remove a flow** use up/down and a confirmed remove, as the suite grid does.
+7. The **schedule pack picker** is a radio card per live pack, inside the wizard's application step. A pack with
+   another schedule is disabled with "Already scheduled: <summary>".
+
+### Tests and gates
+
+- New web tests (flow/): logic 13, FlowCanvas 4 (real React Flow + elkjs: overview, opened group, run overlay, the
+  keyboard model), FlowMapPage 8 (landing depth, 409 Re-index, inspector, Last-run picker, List + axe, app-wide
+  search, `?scenario=` deep link), actions 12 (Merge / Split / Deprecate / Record from here / Add to regression
+  against recorded fixtures, axe on the dialogs), plan 3, case 5, packs 6, capture 8. Also updated: home (pack vs
+  suite), regression (packs read), schedules (pack picker), verification (+2: refused, bind rows), executions
+  (+1: outcome, cause, route steps), test-design contract (app-scenarios), testing contract (bindings).
+- Backend tests: `test_app_scenarios_lists_every_live_scenario_of_the_app` (fixture `testdesign/app-scenarios.json`
+  from a real response) and `test_the_view_shows_the_binding_rows_while_running_and_after_the_finalizer_copies_them`.
+  The `verification.json` and `verification-cancelled.json` fixtures gained only `bindings: null`; regenerated
+  volatile values were not taken.
+- **Gates at `703d305e`:** web `npm run lint` 0 errors / 20 warnings (the baseline), `typecheck` clean, `npm test`
+  **1376 passed (103 files)**; `npm run build` with web/static committed and verified. Backend `pytest` **2767
+  passed / 4 skipped / 1 deselected**: the deselected test is the pre-existing `test_server_readiness_probe` hang.
+  `ruff check genesis` is clean. `ruff check tests` reports 5 F811 findings in `test_capture_apply.py`; they exist at
+  the base too and that file is untouched.
 
 ### Decisions / deviations
-1. **No ADR deviation.** Scope was cut for the session boundary, not the design.
-2. **L-015 finding (lesson candidate):** evicting elkjs/@xyflow needed `WorkflowDetail` and the Business Map lazy
-   too, not just `RunDetailPage`. "Make page X lazy to shrink the bundle" must first grep *every* eager importer of
-   the heavy library, not trust one named culprit (cf. L-094: reach everything you grep).
-2. **Built from `FlowGraph`, not a ported client fold.** Since 57-06 computes the visible slice server-side, the
-   product layout reads `FlowGraph.{groups,screens,states,transitions,group_edges}` directly; the mockup's
-   `visibleGraph`/`indexModel`/client `coverage` folds are not reproduced.
-3. **Edge labels use the target state's name** (single transition) / "N transitions" (merged group edge): the
-   `flow-graph` transition DTO carries no human action name, only `action_key`. A name would need a 57-06 addition.
-4. **Overlay this increment = None / Regression coverage / Last run.** The **Scenario-route** overlay is deferred:
-   it needs an app-wide scenario list source for the picker (none exists in `testingApi` today) plus the plan fetch
-   (`routeOverlay` is already written and tested in `derive.ts`, ready to wire).
-5. **`fireEvent.click` for node/card clicks in tests** (as the 57-03 mockup test does): `userEvent`'s full pointer
-   sequence triggers React Flow's d3-zoom `mousedown`, which reads `event.view.document` (null in jsdom) and throws.
+
+No ADR deviation. Choices and limits the user should know:
+1. **The case page's effect is shown, not edited.** D19/D13 keep it in the case script and no API writes it. A
+   `Select` would have to rewrite code from the UI, so the page shows the declared effect with *Change it in the
+   script*. A program-owned effect writer (like `screen_file_text`) is a backlog item if the user wants the `Select`.
+2. **A small backend read was added:** `GET /applications/{app}/test-scenarios`, for the Scenario route picker; no
+   app-wide scenario list existed. The Verification view also gained `bindings`.
+3. **Edge labels name the target state** ("→ Submitted" style). The flow-graph transition DTO carries no action
+   name, only `action_key`.
+4. **Route steps on the execution page are labelled by transition key**, because `runs/{key}/steps` carries no
+   label. Links to each failed route step's screenshots and traces (backlog §2) are **not** built: the step rows carry
+   no attachments. The scenario-level attachments still show.
+5. **The probe stubs the API in the browser** instead of running Genesis on a store copy. No store has a flow index
+   yet (fleet at v30), and this keeps the fleet out of reach entirely (D38). It is a geometry and layout probe of
+   the real product code, not live acceptance.
+6. **Not probed in a real browser:** the §2 pages (Regression packs, Plan panel, case section, capture review,
+   Verification, Schedules, execution page). jsdom tests and jest-axe cover them, but no layout was measured.
+   57-12 should add them to the probe.
+7. The opened group shows its neighbours as dimmed cards; clicking one opens it (D31).
 
 ### Lesson candidates
-- L-015 finding above (every eager importer, not one named page).
-- React Flow + jsdom: click nodes with `fireEvent.click`, never `userEvent.click` (d3-zoom crash); give such tests a
-  long per-test timeout (elkjs layout + axe exceed the 5 s default).
 
-### Notes for 57-12 (review/acceptance) and 57-13 (release)
-- The §4 probes are **not run** yet (Resume note): the ported geometry probe (1280/1440/1920, light+dark, L-090) and
-  the large-graph layout-time probe on a store copy (D38: own free port via `lsof`, never 8790; `sqlite3 .backup`,
-  L-125). 57-12's acceptance should include them.
-- Live acceptance needs a real recorded application's graph (the QA env), not covered by the jsdom tests.
+1. **"Make page X lazy" needs every eager importer of the heavy library found first.** 57-03 blamed only
+   `RunDetailPage`; `WorkflowDetail` and the Business Map also pulled in elkjs and @xyflow/react. Check the built
+   chunks for the library's own strings, not the entry chunk's size.
+2. **React Flow in jsdom:** click nodes with `fireEvent.click`, never `userEvent.click` (d3-zoom reads
+   `event.view.document`, which is null there), and give such tests long timeouts.
+3. **A query keyed by the view you open needs `keepPreviousData`.** Otherwise `isLoading` swaps the whole page for
+   a skeleton on every navigation and unmounts the toolbar. A deep-link test found it.
+4. **An overlay fold should read the plan's own `from` / `to`,** not the currently loaded graph slice, or a route
+   outside the slice numbers nothing.
+5. **A Playwright `**/api/**` route glob also matches Vite modules under `/src/lib/api/`.** Route on
+   `url.pathname.startsWith("/api/")`.
+6. **Probe "a card is in the opening view", not only "zoom ≥ floor".** A long group passed the zoom check while
+   showing empty space.
 
-## 6. Resume note (for a fresh genesis-dev session)
+### Notes for 57-12 (review / acceptance) and 57-13 (release)
 
-**Done:** §1 Flow map read/inspect/overlay surface + the L-015 lazy split, green and committed (2 commits on genesis
-over base `71d020df`). Start a fresh session; load `genesis-ctx pack 57-11` and read this As built.
+- Live acceptance needs a real recorded application's graph on QA. It should cover:
+  - the bind gate's Record from here (opens a real recorder, 57-08);
+  - a Merge / Split / Deprecate proposal through the Library's review and apply;
+  - Add to regression through via states, then *Run pack* and the per-step strip;
+  - the D34 resolutions against real `detail` values (landmarks from a real trace read);
+  - the keyboard model in a real browser with a screen reader.
+- Extend `phase57-product.mjs` to the §2 pages (see decision 6).
+- Release: genesis web + the two backend reads; no migration (m0031 is 57-05's; D38 still applies to the fleet).
 
-**Next, in rough priority order:**
-1. **Inspector proposal actions + Add to regression (the interactive core of §1).**
-   - *Record from here* (inspector + unbound cases + the bind gate): a Genesis confirm dialog → `startRecording({role,
-     intent, from_state})` (57-08); handle the 409 (apwt < 0.4.0). Add to `Inspector.tsx`.
-   - *Merge / Split / Deprecate*: Genesis confirm dialogs that POST `graphProposal({kind, …})` (57-07 §5); each
-     "creates a proposal", nothing edits files (D13). Show the proposal in the Library's Proposals panel.
-   - *Add to regression* (D43 option a / D45): on a state → pick the end state, add **via** states in order →
-     `proposeFlow({end_state, via})`; render the proposed route on the map with per-step **alternatives** (splice on
-     `replaces`), the role path plainly ("Officer only"), a 400 names the failing leg; then `addFlow(packId, …)` or
-     create a pack. The role path and alternatives shapes are in `types/testing.ts` (`FlowProposal`, `FlowAlternative`).
-2. **Scenario-route overlay:** wire the already-tested `routeOverlay` in `derive.ts`; needs an app-wide scenario
-   picker source (add a 57-06 list or reuse the regression suite's `scenarios`), then `scenarioPlan(id)`.
-3. **§2 pages (each its own commit; patterns approved in 57-03, probe per L-090):**
-   - **Scenario Plan panel** (`TestScenarioPage`): `scenarioPlan` — "up to N requests" (D36), instances/values/
-     fixtures/route strips, unbound with *Record from <nearest state>*, not-plannable, legacy, the fixture table, the
-     D33 mutating-on-fixture warning; *Show on Flow map*.
-   - **Case page** (`TestCasePage`): binding (bound/unbound/legacy), editable `target_screen` (D11), effect `Select`,
-     route values, the Regression switch + eligibility line (D9), the navigation-case note (must end on its own
-     state's screen).
-   - **Regression page** (`RegressionView`): packs as full strips (D43/D44 — no mockup, build from 57-03 patterns and
-     list the choices in As built), coverage as information, request cost (one/flow), ride-along + ineligible marked,
-     Run pack, create/rename/retire pack, remove/reorder flows, a broken/stale flow's reason, the schedule link
-     (`/schedules/new?target=regression_pack&app=&pack=`), the Phase 51 suite in the side card.
-   - **Schedules wizard** (`ScheduleWizardPage`): add a pack picker for `target=regression_pack` (57-14 §10.14).
-   - **Capture review** (`ProposalsReview.tsx`): screen/state proposals with assertion labels (D40), graph captures
-     (`GraphProposal`), per-flag `detail` + resolutions (the §7.11 table incl. `unsettled_mark`), Accept off while any
-     flag is open, `kb_stubs_missing` warnings, the `flag_open` 409 refetch (`row_version` moved).
-   - **Workbench Verification** (`workbench/VerificationSection.tsx`): bind rows, the stored `refused` reason
-     (R2-m1: `refused?: string` on the result type, one line under the Result badge, a vitest + axe), *Record from the
-     nearest known state* on unbound cases.
-   - **Results everywhere:** the six outcomes with their cause per route step (Verification, execution run detail,
-     scenario last result). `OutcomeBadge` + `CAUSE_LABEL` are ready in `flow/meta.ts`.
-   - **Home card (D42/D43)** — the one backend bit: `api/applications` / `app_signals.regression` picks the newest
-     `regression_pack` run else the suite and adds `source: "pack"|"suite"` (get = list, L-039; keep the fixed query
-     count, 56-05 §4); `AppCard` labels "Regression pack"/"Regression suite"; update the type + a real-response fixture
-     (L-011) + the test. (Backend pytest + ruff apply here.)
-4. **§3 keyboard model + list fallback:** wire React Flow node focus (tab/Enter/Escape/arrows) OR document the chosen
-   model, and add a screen-reader list of the visible level. Keep jest-axe on every new/changed view.
-5. **§4 probes:** port `scripts/probes/phase57-mockups.mjs` to the product page (1280/1440/1920, light+dark, L-090);
-   a large-graph layout-time probe on a `sqlite3 .backup` copy on your own free port (D38; never 8790, L-125); if
-   layout > ~1 s move it off the main thread or cut the level, and say which.
-6. **Review:** spawn `genesis-review` with sub-spec 57-11 and base `71d020df`; fix to SHIP.
+### Code-map changes
 
-**Open problems / gotchas:**
-- `flow-graph` transitions carry no action name (only `action_key`) — edge labels use the target state name; a name
-  needs a 57-06 addition if the user wants it.
-- React Flow + jsdom: use `fireEvent.click` on nodes, long per-test timeouts (see the test files).
-- Keep `*-subtle` tokens only (no opacity-on-var, L-123) and shared/ui only (ADR-093, no `Button asChild` incl. Radix
-  triggers, L-069) — the committed code follows this; hold the line in the proposal dialogs.
+- `web/src/features/testing/flow/`: the product Flow map and its shared test-page components (above).
+- `scripts/probes/phase57-product.mjs`: the product Flow map probe (API stubbed in the browser).
+- `genesis/api/testdesign.py`: `GET /applications/{app}/test-scenarios`.
+- `genesis/testexec/verification_service.py`: the view's `bindings`.
+- `testexec/verification.py`: `BINDINGS`.
 
-*(Original §5 placeholder preserved below for reference.)*
+### Review
 
-### (original placeholder)
-*(genesis-dev fills: commits, routes, components, the verdict as applied, chunk sizes before/after, the keyboard model,
-layout-time numbers, decisions, notes for 57-12's probes.)*
+*(filled after genesis-review; see below)*
 
 ## Context manifest
 
