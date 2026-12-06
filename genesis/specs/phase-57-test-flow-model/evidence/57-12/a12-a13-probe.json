@@ -1,0 +1,17 @@
+{
+  "rows": "A12 (width/theme, L-090) + A13 (performance, L-015)",
+  "probe": "node scripts/probes/phase57-product.mjs --port 5179 --out /tmp/57-12/a12 (Vite from web/ at genesis ca6b158e; every /api answered in-browser from the recorded fixtures + a synthetic graph; no server touched)",
+  "a12_result": {"entries": 46, "widths": [1280, 1440, 1920], "themes": ["light", "dark"],
+                 "pages": ["flow-landing", "flow-group", "flow-group-first", "flow-group-inspector", "flow-run-overlay",
+                           "flow-coverage-overlay", "flow-route-overlay", "flow-list", "flow-zoomed-out",
+                           "flow-large-landing", "flow-large-group"],
+                 "all_clean": true, "page_or_console_errors": 0, "unstubbed_api_paths": 0,
+                 "checks": "opening zoom ≥ 0.55 floor (zoomed-out excepted), no card overlaps, no edge through a card, no label over a card, no page sideways scroll, no clipped or wrapped controls, theme class, Tailwind class resolves"},
+  "a12_limits": ["the fixtures keep every landing group in the opened-group answer, so F3 (the real crash on opening a group) is invisible to this probe",
+                 "not covered by the probe, MANUAL for the user at 1280/1440/1920 in light and dark: scenario plan, case page, regression packs page, capture review, Verification section (story page), Schedules pack picker, execution page"],
+  "a13": {"large_graph": "synthetic, --states 320 (default) in one record type",
+          "first_level_layout_ms": 40, "large_group_layout_ms": 195,
+          "main_chunk": "assets/index-BkK1MkNO.js (the only script in index.html): 0 occurrences of elkjs/ElkNode/xyflow/react-flow__; @xyflow/react lives in the lazy chunk index-G8bWrI4o.js listed only in __vite__mapDeps (L-015 PASS)",
+          "limit": "measured in the probe browser on this machine with a stubbed graph, not a ≥150-state index on the copy; interactivity not timed beyond layout"},
+  "processes_left": "none (vite and chromium reaped by the probe)"
+}

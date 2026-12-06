@@ -1,0 +1,30 @@
+{
+  "row": "A9 (proof 4, D43), adapted by the user: the approve flow is a document-upload task (officer assigns, contracting-specialist completes, officer sees it completed)",
+  "recordings": {"R1": "capture 11 (officer, from evaluation-created:submitted)", "R2": "capture 13 (specialist, Accept: replay could not go green alone, F8)",
+                 "R3": "capture 14 (officer, from the site home)"},
+  "propose": {
+    "with_via": {"end_state": "evaluation-tasks-completed:task-completed",
+                 "via": ["evaluation-created:submitted", "evaluation-summary:task-assigned", "my-activities:task-done"],
+                 "status": "valid", "role_path": ["contracting-officer", "contracting-specialist", "contracting-officer"],
+                 "steps": 20, "handoffs_at_start": ["step 9 (specialist)", "step 15 (officer)"], "issues": []},
+    "without_via": {"status": "valid", "role_path": ["contracting-officer"], "steps": 5,
+                    "note": "the officer opens the result directly, as 57-14 §10.11 predicted (D45); not added"},
+    "cancel": {"end_state": "my-activities:home", "via": ["create-evaluation-form:filled"], "status": "valid", "steps": 3}},
+  "packs": {"RP-000002 Task completion": {"flow": "RF-000001", "request_cost": 1, "coverage": {"states": "17/18", "transitions": "18/19"}},
+            "RP-000003 Cancel": {"flow": "RF-000002", "request_cost": 1, "coverage": {"states": "3/18", "transitions": "3/19"}}},
+  "marks": {"TC-000001": {"effect": "read-only", "at": "evaluation-created:submitted", "eligibility": "eligible at evaluation-created:submitted"},
+            "TC-000003": {"effect": "mutating", "at": "create-evaluation-form:filled", "eligibility": "ineligible: effect-mutating"}},
+  "run_A": {"execution": "TE-000016", "kind": "regression_pack", "status": "failed", "instances": 1,
+            "steps": {"0-2 create/fill/submit": "passed", "3 TC-000001 (ride-along)": "passed (no extra request)",
+                      "4-6 list/search/open": "passed", "7-9 add task": "unverified (accepted elements)",
+                      "10 ACT-000017 specialist search tasks (hand-off at @start)": "unverified: the task named after THIS run's PIID was found, so ctx.data crossed the role change (D22)",
+                      "11 ACT-000018 open task": "failed, cause state_corruption: 'not on task-details-form: heading, timeout differ'",
+                      "12-20": "blocked (prerequisite)"}},
+  "finding_F9": {
+    "severity": "major", "owner": "57-07 capture checks + 57-08 checkpoints (D4, D21)",
+    "case": "screens/task-details-form.ts fingerprint landmarks headings = [the recorded evaluation's 8-digit PIID]; screens/upload-documents-form.ts headings = ['Upload Document(s) | <PIID>']; evaluation-tasks(-completed) sections carry counts ('Outstanding (1)', 'Completed (1)')",
+    "cause": "the capture copies landmarks from ONE read, and a data-bearing heading (a typed value: the PIID the person entered) is kept; D4 drops data signals only after two arrivals with different data, but the routed checkpoint already requires the stored landmarks, so the first routed run fails at that screen and can never record the second arrival",
+    "smallest_fix": "the capture check flags (or drops) a landmark that contains a value typed or produced in the recording (the trace has it) or digits-only text, and the skill says so; or the checkpoint matches an unverified screen on required signals only; regression fixture: a dialog heading carrying the record's PIID"},
+  "qa_data": "TE-000016: 1 evaluation + 1 task (open, not completed)",
+  "status": "A9 partial: proposal with via, packs, eligibility and the ride-along PASS; the cross-role pack run FAILED on F9 (the hand-off itself worked)"
+}

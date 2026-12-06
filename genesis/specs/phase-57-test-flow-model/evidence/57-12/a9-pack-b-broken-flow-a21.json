@@ -1,0 +1,18 @@
+{
+  "row": "A9 (continued) + A21",
+  "pack_B_run": {"execution": "TE-000018", "pack": "RP-000003", "flow": "RF-000002", "status": "passed",
+                 "steps": {"ACT-000010": "passed", "ACT-000011": "passed", "ACT-000013 (Cancel)": "passed"},
+                 "note": "its own instance (Cancel saves nothing on QA); pack A's evaluation untouched"},
+  "broken_flow": {"retire": "POST …/testing/actions/ACT-000013/transition {action: retire} → 200, status retired (ever_referenced false: a route use is not a reference)",
+                  "pack_B_read": {"RF-000002": "broken", "issues": ["unknown_transition step 3: action:ACT-000013 is not a transition of the flow graph", "unusable_end_state my-activities:home"]},
+                  "run_with_only_broken": {"http": 400, "detail": "regression pack RP-000003 has no valid flow"},
+                  "added_valid_flow": "RF-000004 @start → evaluations-list:list (ACT-000023)",
+                  "run": {"execution": "TE-000019", "status": "blocked",
+                          "RF-000004": "passed", "RF-000002": "blocked, cause prerequisite, error names the retired transition"}},
+  "retry_cost": "TE-000016's failing flow RF-000001 ran 2 attempts (ADR-081 one retry): a failing flow costs 2 requests (2 evaluations + 2 tasks on QA); the ride-along re-run case did not occur (TC-000001 passed)",
+  "other_pack_seen": "RP-000001 'Test' (copied from main, created 2026-12-05) got flow RF-000003 and run TE-000017 (passed) during this session from the UI by the user",
+  "a21_api": {"GET /applications": {"regression": {"status": "blocked", "source": "pack", "at": "TE-000019 finish"}},
+              "GET /applications/{app}": "application.regression equals the list (L-039)",
+              "suite_only_app": "NOT RUN: the copy tracks one application only"},
+  "qa_data": "TE-000018, TE-000019: none (Cancel / list only)"
+}
