@@ -1,0 +1,19 @@
+{
+  "row": "A2 part 1 = 57-04 §6.12 steps 1-5 (headed toolbar check by the user)",
+  "date": "2026-12-06",
+  "qa": "merge-assist-dev (user sign-off: temporary QA, ADR-082 deviation)",
+  "session": "program-opened by scripts/probes/phase57_session.py state --role contracting-officer on the store copy; credentials only in that subprocess",
+  "recorder": "apwt 0.4.0 proof build (/tmp/57-12/apwt, main 408441d), headed chromium-1217, record start --state",
+  "result_lines": {"TOTAL_ACTIONS": 11, "PAGES": 3, "SCHEMA_ERRORS": 0, "STOP_REASON": "requested", "MARKS": 2, "LANDMARKS": 5},
+  "schema_version": "playwright_appian.trace.v2",
+  "actions_in_order": ["click", "navigate", "click", "click", "navigate", "click",
+                       "set_value (dialog Update Details, date field)", "click (dialog)", "click (dialog)",
+                       "click (button, dialog)", "submit (dialog)"],
+  "input_entries_for_typed_field": 1,
+  "key_entries": 0,
+  "toolbar_references_in_trace": 0,
+  "marks": [{"name": "details-typed", "via": "toolbar Mark state + name field + Enter", "after_action": 7, "overlay": "Update Details"},
+            {"name": "mark 2", "via": "Option+Shift+M (default name)", "after_action": 8, "overlay": "Update Details"}],
+  "saved_on_qa": "nothing (dialog cancelled)",
+  "verdict": "PASS: one input entry for the typed field, no key entry, 2 marks, no toolbar event in the trace"
+}

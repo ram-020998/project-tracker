@@ -1,0 +1,29 @@
+{
+  "finding": "F1 (major, owner 57-07: genesis-workflows action-capture 0.4.0)",
+  "row": "A2 part 2 / A20 (first real segment turn on a v2 recording with marks)",
+  "run": "r-dea17633d5c9 (action-capture 0.4.0 on :8792, store copy)",
+  "status": "awaiting_input:gate (escalate) after 3 segment attempts",
+  "recording": {"role": "contracting-officer", "marks": ["form-open", "filled", "submitted"], "via": "toolbar",
+                "qa_writes": "1 evaluation created by the person's Submit"},
+  "segment_credits_metered": {"attempt_1": 2.662, "attempt_3": 2.383, "attempt_2": "see run events"},
+  "validator_v_segment": {
+    "attempt_1": ["S1..S3: key '' (no screen key)", "marks 0-2 in no state", "P1-P3 from/to not a proposed or stored state"],
+    "attempt_2": ["S1..S3 fingerprint has extra keys", "assertions not a map", "marks 0-2 in no state", "P1-P3 from/to not a proposed or stored state"],
+    "attempt_3": ["P1: to 'S2:form-open' is not a proposed or stored state",
+                  "P2: from 'S2:form-open' …", "P2: to 'S2:filled' …", "P3: from 'S2:filled' …",
+                  "P3: to 'S3:submitted' is not a proposed or stored state"]
+  },
+  "attempt_3_proposals": {"screens": [{"id": "S1", "key": "my-activities", "states": ["home"]},
+                                      {"id": "S2", "key": "create-evaluation-form", "states": ["form-open (mark 0)", "filled (mark 1)"]},
+                                      {"id": "S3", "key": "evaluation-created", "states": ["submitted (mark 2)"]}],
+                          "actions": [{"id": "P1", "from": "@start", "to": "S2:form-open"},
+                                      {"id": "P2", "from": "S2:form-open", "to": "S2:filled"},
+                                      {"id": "P3", "from": "S2:filled", "to": "S3:submitted"}],
+                          "defineAction_literals": "the same S-id refs in proposed/actions/evaluations/*.ts"},
+  "cause": {
+    "validator": "graph.py flow_problems builds refs as '<screen key>:<state key>' (create-evaluation-form:form-open); the agent wrote '<proposal id>:<state key>' (S2:form-open) in every attempt",
+    "prompt": "graph.py:1283 tells the agent '<screen>:<state>' on the line right after 'ids S1, S2, …' — ambiguous; the skill (SKILL.md:241) says '<screen key>:<state key>' but the agent followed the prompt",
+    "feedback": "graph.py:1093 'is not a proposed or stored state' never says the ref used a proposal id or which key to use, so retries could not converge"
+  },
+  "smallest_fix": "prompt line: '<screen key>:<state key>' (the screen proposal's key, never its id S1); validator: when a ref's screen part is a proposal id, say so and name the key ('S2 is a proposal id; use create-evaluation-form:form-open'); a regression test with a proposals.json that uses S-id refs (fails today with the unhelpful message)"
+}

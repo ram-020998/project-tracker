@@ -1,0 +1,20 @@
+{
+  "finding": "F2 (major, owner 57-07: genesis testexec/recording.py, the capture launch)",
+  "row": "A2 part 2 / A20, after the gate's Retry with the user's guidance (F1 workaround)",
+  "run": "r-dea17633d5c9, segment attempts 4-6 after the retry",
+  "validator_v_segment_after_retry": [
+    "P1: write from: '@start', to: 'create-evaluation-form:form-open' in defineAction as literals (the code says None → None)",
+    "P2: write from: 'create-evaluation-form:form-open', to: 'create-evaluation-form:filled' … (the code says None → None)",
+    "P3: write from: 'create-evaluation-form:filled', to: 'evaluation-created:submitted' … (the code says None → None)"],
+  "proposals_now": {"P1": ["@start", "create-evaluation-form:form-open"],
+                    "P2": ["create-evaluation-form:form-open", "create-evaluation-form:filled"],
+                    "P3": ["create-evaluation-form:filled", "evaluation-created:submitted"]},
+  "code_literals": "the three proposed/actions/evaluations/*.ts files declare exactly these from/to literals",
+  "cause": {
+    "workspace_lib": "the Evaluation workspace's lib/scan-refs.mjs is the pre-57 helper (sha1 e6cce8daae, no from/to reading); Genesis's template is f2d6bfc3a2 (reads defineAction from/to, scan-refs.mjs:238)",
+    "why_stale": "D47: lib/ is refreshed only by sync_lib, which runs on a library save, create_many (apply) and compose (compose.py:212); the capture launch (recording.py:478-492) exports HEAD to the run's checkout without sync_lib, so v_segment's scanner (checkout/typecheck-ws lib) cannot see from/to",
+    "reach": "every workspace created before Phase 57 (main, userb, every user's machine after the 57-13 release): the first v2 capture fails its check until something else saves the library"
+  },
+  "proof": "the proposed actions scanned in a /tmp copy of typecheck-ws with the template scanner: [@start→create-evaluation-form:form-open, create-evaluation-form:form-open→create-evaluation-form:filled, create-evaluation-form:filled→evaluation-created:submitted]",
+  "smallest_fix": "recording.py: ws.sync_lib(username=…) before commit = ws.head() in the capture launch, as compose.py:212 does (and the Record-from-here launch); regression test: a workspace with the pre-57 lib/ launches a v2 capture and its checkout's lib/ equals the template"
+}

@@ -1,0 +1,11 @@
+{
+  "finding": "F3 (blocker for A5, owner 57-11: genesis web features/testing/flow/FlowCanvas.tsx)",
+  "reported_by": "the user (headed, on :8792), reproduced by the reviewer headless (probe /tmp/57-12/apwt/probe-flowmap-click.mjs, local :8792 only)",
+  "steps": "Testing → Flow map (landing: cards source-selection and source-selection/my-activities) → click the source-selection card",
+  "result": "error boundary 'Something went wrong — Cannot read properties of undefined (reading 'label')' (screenshots 1-landing.png, 2-after-click.png; logs.json)",
+  "api": "GET …/flow-graph?group=site_page:source-selection → 200: groups [site_page:source-selection, screen:create-evaluation-form, screen:evaluation-created]; my-activities is not a neighbour (no edge joins it, flow_views.py:168)",
+  "crash_site": "FlowCanvas-CKinHleG.js 1:13509 = FlowCanvas.tsx:265-267 `const g = groupById.get(b.id)!` … `${g.label}` for a group-card box",
+  "cause": "hooks.ts:41 useFlowGraph keeps the previous data (keepPreviousData), so FlowCanvas stays mounted; when the opened group's graph arrives, the first render pairs the NEW groupById (FlowCanvas.tsx:227) with the OLD `laid` layout state (the landing's boxes, incl. the my-activities card). setLaid(null) runs only in the effect after that render (FlowCanvas.tsx:236), so the nodes memo reads a box whose group is not in the new graph. The same hazard sits on screenByKey.get(…)! and stateByKey.get(…)!. Tests and the 57-11 stubbed-API probe passed because their opened-group fixtures keep every landing group as a neighbour.",
+  "smallest_fix": "keep the graph the layout was made from with the layout (setLaid({graph, l})) and use it only when it is the current graph (or key the canvas by graph.root); regression test: render FlowCanvas with a landing graph, then rerender with an opened-group graph that lacks one landing group — no throw",
+  "related_minor": "D31 says the other groups stay around an opened group as dimmed cards; the API keeps only groups joined by an edge, so an unconnected group (my-activities) vanishes when a group is opened. Confirm the intent (57-11/57-06)."
+}

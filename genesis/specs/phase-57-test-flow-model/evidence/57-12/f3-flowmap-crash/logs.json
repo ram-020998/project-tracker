@@ -1,0 +1,22 @@
+[
+  {
+    "type": "info",
+    "text": "cards named source-selection: 1"
+  },
+  {
+    "type": "error",
+    "text": "TypeError: Cannot read properties of undefined (reading 'label')\n    at http://127.0.0.1:8792/assets/FlowCanvas-CKinHleG.js:1:13509\n    at Array.map (<anonymous>)\n    at http://127.0.0.1:8792/assets/FlowCanvas-CKinHleG.js:1:12473\n    at Object.JK [as useMemo] (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:39:21416)\n    at nn.useMemo (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:10:6253)\n    at nt (http://127.0.0.1:8792/assets/FlowCanvas-CKinHleG.js:1:12451)\n    at DR (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:39:17031)\n    at $T (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:41:3143)\n    at AG (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:41:44880)\n    at SG (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:41:39822)\n    at bme (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:41:39748)\n    at Fk (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:41:39598)\n    at HT (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:41:35960)\n    at IF (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:41:36765)\n    at uf (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:39:3288)\n    at http://127.0.0.1:8792/assets/index-BkK1MkNO.js:41:34286"
+  },
+  {
+    "type": "error",
+    "text": "React Router caught the following error during render TypeError: Cannot read properties of undefined (reading 'label')\n    at http://127.0.0.1:8792/assets/FlowCanvas-CKinHleG.js:1:13509\n    at Array.map (<anonymous>)\n    at http://127.0.0.1:8792/assets/FlowCanvas-CKinHleG.js:1:12473\n    at Object.JK [as useMemo] (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:39:21416)\n    at nn.useMemo (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:10:6253)\n    at nt (http://127.0.0.1:8792/assets/FlowCanvas-CKinHleG.js:1:12451)\n    at DR (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:39:17031)\n    at $T (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:41:3143)\n    at AG (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:41:44880)\n    at SG (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:41:39822)\n    at bme (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:41:39748)\n    at Fk (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:41:39598)\n    at HT (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:41:35960)\n    at IF (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:41:36765)\n    at uf (http://127.0.0.1:8792/assets/index-BkK1MkNO.js:39:3288)\n    at http://127.0.0.1:8792/assets/index-BkK1MkNO.js:41:34286 {componentStack: \n    at nt (http://127.0.0.1:8792/assets/FlowCanva…127.0.0.1:8792/assets/index-BkK1MkNO.js:70:78233)}"
+  },
+  {
+    "type": "info",
+    "text": "url after click: http://127.0.0.1:8792/applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416/testing/flow-map"
+  },
+  {
+    "type": "info",
+    "text": "body: Something went wrong\n\nSomething went wrong\n\nCannot read properties of undefined (reading 'label')\n\nRetry"
+  }
+]

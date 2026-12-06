@@ -93,7 +93,85 @@ online backup (L-125); the fleet is not restarted. Proofs 3 and 4 of the review 
   - **m0031:** run on online-backup copies. userb went v30 → v31 and was idempotent; its schema is identical to main's
     and a fresh store's.
   - **L-105:** the scan of 524 committed files found 0 passwords, 0 QA host and 0 usernames.
-- **Part 2 (live acceptance, §3 A1–A22): not run.** The release waits for it (L-111).
+- **Part 2 (live acceptance, §3 A1–A22): session 1 (2026-12-06), stopped at a clean point (reviewer context).**
+  Evidence: `evidence/57-12/` (signals only; credential scan with self-test: pass, 15 files, 0 hits).
+  - **Setup.** The store copy is `~/.genesis-57-12` (mode 700): `.backup` of main's `genesis.db` (v31, integrity ok)
+    and `memory.db`, rsync of the rest, all schedules off, collaboration master gate unset. The server is
+    `genesis serve` on **:8792** (reports on :8892), genesis `ca6b158e`, started by `/tmp/57-12/start-serve.sh`, log
+    `/tmp/57-12/serve.log`. The fleet was not restarted. Proof-only apwt 0.4.0 is in the copy's workspace (`f107420`,
+    from the scratch build `/tmp/57-12/apwt`). action-capture 0.4.0, test-design-analysis 0.3.0, story-verification
+    0.3.0 and test-execution 0.2.1 are installed on the copy from local genesis-workflows master. The full sync
+    `r-cef26244177e` raised the record types with a `url_stub` from 0 to 66 (`setup.json`).
+  - **QA deviation (user sign-off, 2026-12-06):** the QA host `eng-test-gam-automation-site` has no DNS record. The
+    user relabelled the environments **on main**: MergeAssist Dev became QA and GAM Test became Dev. The copy mirrors
+    this through its API. So acceptance writes test data on `merge-assist-dev`, the KB's source environment. This is
+    an **ADR-082 deviation, accepted as temporary**. The user re-entered the test users' usernames and passwords on the
+    copy (Testing → Setup). **Main must be set back** (Dev = MergeAssist Dev) after acceptance.
+  - **Rows done:**
+    - **A2: PASS with F1, F2.** The 57-04 headed toolbar check passed: 1 input entry, 0 key entries, 2 marks, no toolbar
+      event (also copy to 57-04 §6.6). Capture 8 is applied: 3 marks named as typed, 0 toolbar events, the replay is
+      green (`a2-*.json`).
+    - **A6 (proof 3): PASS.** TS-000026 plans 2 instances and 2 requests. TE-000013 read Unverified / Passed, and
+      TE-000014 Passed / Passed. In TE-000015 the Submit side was broken by a route value: the Fill transition failed,
+      and Submit and TC-000001 read **Blocked (prerequisite)** while the Cancel side passed (`a6-branches-proof3.json`).
+      Deviation: Title and PIID are generated in the action's code, so the break moved one step earlier. Copy to 57-08
+      §8.9.
+    - **A18, partial: the API check passed.** Accept all with an open `indistinguishable_states` flag answered 409
+      `flag_open` and wrote nothing. The UI check passed too: the user saw Accept all disabled and resolved the flag
+      with Merge (capture 10) and Distinct (capture 11). Not run: the two concurrent applies.
+    - **A16, partial: the full-sync half passed.** No `kb_stubs_missing` warning showed after the full sync. Not run in
+      the UI: the warning before the sync (the graph had no screen yet).
+    - **A4, partial: PASS for driving the route.** Record from here drove the route and started on the expected screen
+      three times (captures 9/10 at *filled*, capture 11 at *submitted*). Not run: the refusal on a wrong screen.
+    - **A20: PASS with F1–F8.** Real segment turns on v2 recordings, replay arrivals and the capture review in a real
+      browser (captures 8, 10, 11, 13).
+  - **Findings (all major unless noted; owners in brackets; evidence files named):**
+    - **F1** [57-07] The segment prompt's `'<screen>:<state>'` makes the agent use proposal ids (`S2:…`) in from/to,
+      and the check's message never names the key (`a2-f1-…`).
+    - **F2** [57-07, genesis `recording.py`] The capture launch exports a checkout with the pre-57 `lib/scan-refs.mjs`
+      (no `sync_lib`, unlike `compose.py:212`), so the first v2 capture on every pre-57 workspace fails its check
+      (`a2-f2-…`).
+    - **F3, blocker for A5** [57-11 web] The Flow map crashes on opening a group: a stale layout is paired with the new
+      graph's groups (`FlowCanvas.tsx:265`, `keepPreviousData`). Minor: D31 neighbour cards appear only for groups
+      joined by an edge (`f3-flowmap-crash/`).
+    - **F4** [57-07 prompt/skill] When a mark lands on a stored screen, the agent drops `marks` and proposes screen
+      files or a screen `update`. It recurred in captures 10, 11 and 13 (`a6-f4-…`).
+    - **F5** [57-07 + 57-08 §3b] A Record-from-here capture's replay starts on a blank page, not at the start state,
+      so it fails and relies on the healer (`a6-f5-…`).
+    - **F6** [57-07 + 57-04] A click that opens a new browser tab (*Go to evaluation*) is proposed as a same-page step,
+      the replay cannot follow it, and the healer misdiagnoses it (`a9-f6-…`).
+    - **F7** [57-07] A reused pre-57 action carries from/to in the proposal but not in its code, so after the apply the
+      index silently lacks the transitions (6 unreachable states). Workaround on the copy: ACT-000002/3/4 saved with
+      from/to (`a9-f7-…`).
+    - **F8** [57-07 + 57-08/57-14] A second-role recording (the specialist completing the officer's task) can never
+      replay green alone: there is no data from the first role (`a9-f8-…`).
+    - Observation: a thrown error in a transition is labelled cause `infrastructure` (`routed.py:426`), also for a bad
+      route value.
+  - **A9 adaptation (user, 2026-12-06):** the app has no approval step. The cross-role flow is a document-upload task:
+    the officer creates and submits an evaluation and assigns the task to the contracting-specialist (R1 = capture 11,
+    applied); the specialist completes the task (R2 = capture 13); the officer sees it completed on the evaluation's
+    Tasks tab with the *completed* filter (R3, not recorded yet). The upload file for program runs is
+    `/tmp/57-12/a9-upload.docx`.
+  - **Resume here (session 2):**
+    1. Check that :8792 is still up (`lsof -nP -iTCP:8792 -sTCP:LISTEN`; else `bash /tmp/57-12/start-serve.sh`, which
+       needs the `/tmp/57-12` scratch). Capture 13's run `r-470bb9d7d056` waits at its gate: the replay failed at
+       P1 Search tasks (F8, expected). Recommended answer: **Accept** (its proposals stay Draft), then resolve any flags
+       and apply.
+    2. R3 (officer, Record workflow from the site home): Evaluations → search the PIID → open → Tasks tab → filter
+       completed; mark `task-completed`.
+    3. A9 per 57-14 §10.11 steps 4–8 with D45 `via`: pack A ends at R3's `task-completed`, via
+       `evaluation-created:submitted`, `evaluation-summary:task-assigned` and R2's `task-done` (role_path officer →
+       specialist → officer). Pack B is the Cancel flow (`my-activities:home` via `create-evaluation-form:filled`).
+       Then: ride-along TC-000001 (read-only at *submitted*, mark regression), a mutating marked case (ineligible),
+       retire ACT-000013 for the broken flow, and the retry cost. *Add to regression* goes through the API, because
+       the Flow map crashes (F3). The user approved the runs.
+    4. Then A21 (after A9), A1, A3, A5 (blocked by F3 until fixed), A7, A8, A10, A11, A12 (`phase57-product.mjs` plus
+       a manual list), A13–A15, A17, A19, A22, and the rest of A4, A16 and A18.
+    5. QA data so far: about 9 evaluations, 3 tasks and 1 upload (the user's document) on merge-assist-dev.
+    6. Still to clean up: the saved logins `/tmp/57-12/probe-57-04/state/*.json`, the scratch `/tmp/57-12`, the copy
+       `~/.genesis-57-12` (ask the user; it holds secrets), and setting main's environments back.
+  - **Verdict so far: NEEDS_CHANGES** (F3 blocker; F1, F2 and F4–F8 major). The release waits for the fixes and the
+    rest of part 2 (L-111).
 
 ## Context manifest
 

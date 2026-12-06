@@ -1,0 +1,18 @@
+{
+  "finding": "F8 (major, owner 57-07 + 57-08/57-14: the capture replay of a recording whose data another role's flow creates; D22)",
+  "row": "A9 recording R2 (contracting-specialist: open the task from My activities → Tasks, upload a document, complete)",
+  "capture": 13, "run": "r-470bb9d7d056",
+  "trace": {"schema_version": "playwright_appian.trace.v2", "start_state": null, "pages": 3, "actions": 11,
+            "marks": ["task-done (after action 10, my-activities)"], "note": "the person did not mark task-open",
+            "upload": "set_value on a file_upload with the person's own document path (not printed, kept out of evidence)"},
+  "segment": {"attempts_1_3": ["S2/S3 empty keys, mark 0 in no state, from/to refs to unproposed states",
+                               "screen files proposed (F4 again)"],
+              "user_retry_guidance": "no screen files; task-done marks [0]; search term defaults to String(data.solicitationPiid); file = input filePath default /tmp/57-12/a9-upload.docx",
+              "after_retry": "v_segment ok"},
+  "replay": {"status": "failed", "steps": {"P1 Search tasks": "failed", "P2-P6": "not-run"},
+             "heal": "one heal + one guided restart, then the gate"},
+  "cause": "a capture replays one role alone from a blank page: a second-role step that works on the data a first-role flow created (here the task the officer assigned) has no such data in a standalone replay (ctx.data.solicitationPiid is empty), so it cannot replay green; the healer cannot create the officer's data",
+  "consequence": "every cross-role recording's proposals stay Draft after Accept (status never gates runs); only a routed run of the whole flow (a pack or a scenario) proves them",
+  "smallest_fix": "decide in 57-07/57-08: either the replay of a recording that starts at @start for a role with no data runs the cheapest route that creates its data first (the planner's cross-role route, D41/D45), or the review says 'proved by the first routed run' and the gate does not escalate for it",
+  "qa_data": "R2: the person completed task 42185019 (their own R1 task) with their own document; replay attempts created nothing (P1 failed)"
+}

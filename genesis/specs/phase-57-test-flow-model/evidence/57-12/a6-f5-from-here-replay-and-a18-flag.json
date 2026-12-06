@@ -1,0 +1,17 @@
+{
+  "finding": "F5 (major, owner 57-07 + 57-08 §3b: the action-capture replay of a Record-from-here capture)",
+  "capture": 10, "run": "r-42ed7369f71d",
+  "after_retry": {"segment": "passed v_segment at once (0.58 credits) with the user's guidance (F4)",
+                  "replay_pass_1": "the replay ran the one proposal (Cancel) from a blank signed-in page (My Workspace) and timed out on button 'Cancel': a Record-from-here trace starts on create-evaluation-form:filled, but the replay does not drive the route there first",
+                  "heal": {"mode": "restart", "credits": 1.796,
+                           "guidance_by_heal_agent": "prepend reuse proposals of ACT-000010 and ACT-000011 so the replay reaches the start state"},
+                  "segment_pass_2": {"credits": 1.319, "result": "P1 reuse ACT-000010, P2 reuse ACT-000011, P3 new Cancel"},
+                  "replay_pass_2": {"status": "passed", "arrivals": {"create-evaluation-form:form-open": "here",
+                                    "create-evaluation-form:filled": "here", "my-activities:cancelled": "here"}}},
+  "cause": "the start_state of a v2 trace (57-07 §1) is checked at Stop (start_state_problem) but neither 57-07 nor 57-08 §3b says the capture replay must first run the route to that state; graph.py's replay runs the proposals from a blank page, so every Record-from-here capture fails its first replay and relies on the heal agent to rewrite the split (non-deterministic, ~3 extra credits)",
+  "smallest_fix": "the capture launch passes the route module (or the route's action keys) of from_state to the run, and the replay runs it before the proposals; regression test: a v2 trace with start_state replays without heal",
+  "a18_api": {"call": "POST …/captures/10/apply {accept_all: true} with the open indistinguishable_states flag on S2 (my-activities: cancelled vs home)",
+              "http": 409, "error": "flag_open", "workspace_head_after": "c28d2b5 (unchanged: nothing written)"},
+  "qa_data": "none (Cancel saves nothing)",
+  "credits_capture_10_total_metered": "attempts 1-3 ≈ 1.9+1.9+? , retry 0.58, heal 1.80, pass 2 1.32"
+}

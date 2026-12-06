@@ -315,6 +315,16 @@ project-tracker: this As built and `reviews/57-08-review.md`.
 
 ### 8.9 The §6 live proof — not run
 
+**Run at 57-12 A6 (2026-12-06): PASS.** On a store copy at :8792, with proof-only apwt 0.4.0 and QA =
+merge-assist-dev by the user's sign-off:
+- TS-000026 (TC-000001 at *submitted*, TC-000002 at *home*) planned 2 instances and 2 requests.
+- TE-000013 read Unverified / Passed, and TE-000014 Passed / Passed.
+- TE-000015 had the Submit side broken by a route value. The Fill transition failed; Submit and TC-000001 read
+  Blocked (prerequisite), and the Cancel side passed.
+
+Deviation: the required Title/PIID are generated in the action's code, so the break moved one step earlier. Evidence:
+`evidence/57-12/a6-branches-proof3.json`. The steps below are kept as written.
+
 Not run, for two reasons: the branching flow must be **recorded by a person in the headed recorder** (an agent cannot
 drive it), and it needs playwright-appian ≥ 0.4.0 in a workspace, while Genesis vendors 0.3.1 and the
 playwright-appian source on `main` is still labelled 0.3.1. **57-08 acceptance is open.** The user's steps (QA only;

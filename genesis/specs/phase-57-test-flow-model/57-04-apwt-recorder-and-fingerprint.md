@@ -219,7 +219,7 @@ Credential scan (self-test pass): 0 hits over 327 files (evidence, `src`, `tests
 | 30 arrivals at *Update Details*, `readStable` the only read | **PASS**: 30/30 saw the dialog, 0 unsettled, every one settled on the first pair |
 | Route-driven start to *Update Details* with the dialog open, 3 actions | **PASS**: started with the dialog open; 3 person actions (type, click the second field, Cancel) = 4 entries (`set_value`, `set_value`, `click`, `submit`), all scoped `dialog:Update Details`; v2, `start_state` set, start landmark overlay *Update Details*. Re-run on the fixed code with a full reload after recording: Alt+Shift+M gave 1 mark, no key entry |
 | Refusal with a wrong `--expect` | **PASS**: exit 1, `started: false`, the error names `overlay: expected "Update Name", got "Update Details"`, no trace |
-| Headed manual toolbar check (by the user) | **NOT RUN** — needs the user (steps in the Resume note) |
+| Headed manual toolbar check (by the user) | **PASS** (57-12 A2, 2026-12-06, on a store copy, QA = merge-assist-dev by the user's sign-off): a v2 trace with 11 actions, exactly 1 `set_value` for the typed field (dialog *Update Details*), 0 key entries, 2 marks (toolbar + Option+Shift+M), 0 toolbar events; nothing saved. Evidence `evidence/57-12/a2-57-04-headed-toolbar.json` |
 
 The recorder ran with `--cdp` to a probe-launched headless Chromium so the probe could act as the person; the route,
 check and recording code is the product path. Nothing was saved on QA (every dialog cancelled).

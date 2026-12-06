@@ -1,0 +1,14 @@
+{
+  "finding": "F7 (major, owner 57-07: action-capture's v_segment + apply for a REUSED pre-57 action)",
+  "capture": 11, "apply_commit": "6db02df",
+  "proposals": {"P5": "reuse ACT-000002 Open evaluations: evaluation-created:submitted → evaluations-list:list",
+                "P6": "reuse ACT-000003 Search evaluations: evaluations-list:list → evaluations-list:searched",
+                "P7": "reuse ACT-000004 Open evaluation: evaluations-list:searched → evaluation-summary:summary"},
+  "code": "the three Phase 51 action files declare no from/to (0 literals each); a reuse writes no code",
+  "graph_after_apply": {"transitions": 7, "issues": 6,
+                        "unreachable": ["evaluations-list:list", "evaluations-list:searched", "evaluation-summary:summary",
+                                        "evaluation-summary:task-assigned", "add-task-dialog:open", "add-task-dialog:filled"]},
+  "cause": "graph.py action_flow_code_problems checks from/to literals only for new/updated actions; a reuse proposal may carry from/to its code does not declare, the replay passes (it runs the code, not the index), and apply commits nothing for it, so the index silently lacks the transitions the review showed",
+  "workaround_on_copy": "PUT …/testing/actions/{ACT-000002,3,4} adding the proposed from/to literals (program save: typecheck, checks, commit) → transitions 10, issues 0",
+  "smallest_fix": "v_segment: a reuse whose code does not declare the proposal's from/to must be an 'update' carrying the literals (or the apply writes them as an update); regression fixture: reuse of a legacy action with from/to"
+}

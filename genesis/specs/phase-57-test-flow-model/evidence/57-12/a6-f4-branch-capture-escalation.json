@@ -1,0 +1,23 @@
+{
+  "finding": "F4 (major, owner 57-07: genesis-workflows action-capture 0.4.0 segment prompt / genesis-test-authoring skill)",
+  "row": "A6 step 3 (the Cancel branch by Record from here) / A4 / A20",
+  "capture": 10, "run": "r-42ed7369f71d",
+  "record_from_here": {"start_state": "create-evaluation-form:filled", "route_driven_by_recorder": true,
+                       "trace": {"schema_version": "playwright_appian.trace.v2", "actions": ["click", "click", "navigate"],
+                                 "marks": [{"name": "cancelled", "after_action": 2, "place": "/suite/sites/source-selection/page/my-activities"}],
+                                 "toolbar_references": 0}},
+  "earlier_attempt": "capture 9 (r-abfb916a0949): the person stopped without a mark; the run was cancelled at its first node (no credits), the capture went failed and was discarded",
+  "validator_v_segment": {
+    "attempt_1": "mark 0 ('cancelled') is in no state: every mark the person made is a state",
+    "attempt_2": "mark 0 ('cancelled') is in no state: every mark the person made is a state (1.92 credits)",
+    "attempt_3": "proposed/screens/my-activities.ts is not a proposal's file (1.90 credits)"
+  },
+  "attempt_3_proposals": [
+    {"id": "S1", "match": "reuse", "key": "create-evaluation-form", "states": ["filled (no marks)"]},
+    {"id": "S2", "match": "update (not a screen match value)", "key": "my-activities", "path": "screens/my-activities.ts",
+     "states": ["home (no marks)", "cancelled (no marks)"]},
+    {"id": "P1", "from": "create-evaluation-form:filled", "to": "my-activities:cancelled"}],
+  "cause": "the branch lands on a STORED screen (my-activities) and the person's mark must become a NEW state on it. Neither the segment prompt (graph.py: 'reuse a stored screen … else new; every mark is a state') nor the skill says how to add a new state to a reused screen; the agent dropped marks: [0] twice even with the validator naming the mark, then tried a screen 'update' with a screen file. The prompt's reply line ('how many are reuse / update / new') invites 'update' for screens.",
+  "smallest_fix": "prompt + skill: one sentence and an example for a reused screen that gains a state (match reuse, list the reached stored states and the new ones, a mark's state carries marks: [i]; screens are only reuse or new; never a screen file); the 'mark i is in no state' message names the screen its read matches; a regression fixture: a v2 trace from Record from here whose mark lands on a stored screen",
+  "note": "both real captures so far (8 and 10) needed a gate answer; the segment step is the weakest live part of the phase"
+}

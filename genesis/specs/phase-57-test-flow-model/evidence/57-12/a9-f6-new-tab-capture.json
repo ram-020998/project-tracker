@@ -1,0 +1,23 @@
+{
+  "finding": "F6 (major, owner 57-07 action-capture + 57-04 apwt recorder/replay: a click that opens a new browser tab)",
+  "row": "A9 recording R1 (officer: from evaluation-created:submitted, assign a document-upload task), also A4/A20",
+  "capture": 11, "run": "r-fa769d3414b3",
+  "trace": {"schema_version": "playwright_appian.trace.v2", "start_state": "evaluation-created:submitted", "pages_visited": 5, "actions": 23,
+            "pages": ["0: confirmation — click GO TO EVALUATION (opens the record in a NEW TAB)",
+                      "1: the new tab — record summary (mark 0 'summary' here)",
+                      "2: back on the confirmation tab — click Evaluations",
+                      "3: evaluations list — search by the PIID, open the evaluation",
+                      "4: record summary — Add Task, fill, submit (mark 1 'task-assigned')"]},
+  "segment": {"attempts": 3, "messages": ["attempt 1: screen files proposed", "attempt 2: viewTabs in landmarks, marks 0/1 in no state",
+                                           "attempt 3: marks 0/1 in no state (F4 again)"],
+              "gate_1": "Retry with guidance (marks only), user-approved"},
+  "replay": {"heal_mode_restart_then_patch": "the heal tier prepended create → fill → submit (F5) and replayed; P4 'Go to evaluation from confirmation' failed: the replay stays on the confirmation page because the click opens a new tab",
+             "heal_patch_2_rationale": "misdiagnosed as a timing problem (click again every 3 s, wait 60 s)",
+             "credits_heal": [0.982, 1.824],
+             "gate_2": "awaiting: 'could not be turned into proposals that replay green after one heal and one guided restart'"},
+  "data_identity_D22": {"search": "reused ACT-000003 already searches by ctx.data.solicitationPiid (the create step's output)",
+                        "task_name": "P9 records taskName as the literal PIID of the recorded evaluation: a pack run would name its task after an old evaluation"},
+  "cause": "the recorder records the popup as its own page, but neither the segment prompt nor the replay handles an action whose effect is a new tab; the agent proposed the popup click as a same-page transition; the healer cannot see the tab and guesses timing",
+  "smallest_fix": "apwt/capture: mark an action that opened a popup in the trace (page opener), and the segment rules either follow the popup as the next page or refuse with 'this step opens a new tab; continue in one tab'; a recorder hint to the person; regression fixture: a v2 trace with a popup page",
+  "qa_data": "capture 11: the Record-from-here route (1 evaluation) + the person's task (1 task) + replays (create/submit ~2-3 evaluations, no task: they stop at P4)"
+}
