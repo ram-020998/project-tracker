@@ -78,3 +78,9 @@ execution kinds and schedule target types.
 
 `web/src/test/fixtures/testing/executions*.json` lists one adhoc execution. Record it again from a real response that
 also holds a scenario run and a `regression_pack` run (L-011), so the list view's contract covers every kind.
+
+## 9. Pack coverage overlay on the application overview (57-12 F10; the user's later-phase change)
+
+On the Flow map's application overview, a pack's *Regression coverage* overlay neither opens nor highlights the groups
+its flows pass. The user asked for this as a change in a later phase (not a Phase 57 fix): with a pack picked, the
+overview highlights every group a flow of the pack passes, and opening one shows the pack's route through it.

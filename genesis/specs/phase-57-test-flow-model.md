@@ -92,6 +92,8 @@ maintaining the model, which Genesis avoids by deriving the model from **recordi
 | D47 | Main is restarted on the unreleased code before 57-12 (userb still not): m0031 is frozen, later schema changes go into m0032; v30 backups in `~/genesis-backups/pre-57-main-restart/`; story verification and routed features stay refused on main until the release. Amends D38. |
 | D48 | 57-12 part 2 ran on merge-assist-dev as a temporary, signed-off ADR-082 deviation (the QA host is gone); main's environments must be set back; the release notes state it. |
 | D49 | Story-verification acceptance (A10, the A22 bind gate) moves to a separate phase; Phase 57 ships with those rows not run, said plainly. |
+| D50 | A recording that needs another role's data skips its standalone replay and is proved (verified) by the first routed or pack run; until then routes through it read at best Unverified (57-12 F8). |
+| D51 | A landmark containing a value typed in the same recording is data: dropped from the fingerprint and flagged in review (57-12 F9). |
 
 Defaults confirmed by the user (57-01 §5 closing exchange, 2026-12-02): story verification writes check-only case
 scripts and runs through the planner; apwt trace v2 is additive (new minor); the parser stores record-type, site and
@@ -126,6 +128,7 @@ amendments; one coordinated release with migration m0031.
 | Regression packs: person-selected flows, propose from an end state, validation, pack runs, pack schedules (D43; reworks 57-10's route choice) | 57-14 |
 | Flow map and page changes (web) | 57-11 |
 | Review, hardening, live acceptance | 57-12 |
+| Fixes from live acceptance (F1–F9, D50, D51) | 57-15 |
 | Release + docs write-back | 57-13 |
 
 The logical layers (from the review, 57-01 §6): recording and evidence (57-04, 57-07) → graph intelligence (57-07) →
@@ -166,7 +169,8 @@ the other rows, so a defect stops acceptance early.
 | 57-10 | genesis (`testexec/` regression, `kb/` regression, schedules) | Regression walk + ride-along — **BUILT** (genesis `ff1d5a3d`, `edf15942`, `8c5d6fe7`, local; review SHIP; no 501 left); D41 fix `b572ddce`, `844fb980`, `51db7566` (review SHIP round 2; two questions for the user, As built §6.13) |
 | 57-11 | genesis (`web/src/features/testing/**`, `features/test-design/**`, `features/workbench/Verification*`) | Flow map + pages — **BUILT** (14 genesis commits over `71d020df`, up to `31f1b766`, local; review SHIP at round 2; main chunk 4,422,263 → 2,722,693 B; route `/applications/:appUuid/testing/flow-map`) |
 | 57-14 | genesis (`testexec/`, `kb/`, `api/testflow.py`, schedules, m0031 amendment, web types) | Regression packs (D43, D45 via states) — **BUILT** (genesis `0055f7d2`, `33ce1536`, `f209d16c`, `ee386e56`, `b7be40c6`, `71d020df`, local); review round 2 **SHIP** (`reviews/57-14-review.md`); §9 proof deferred to 57-12 (A9, As built §10.11) |
-| 57-12 | all | Review + gates + live acceptance |
+| 57-12 | all | Review + gates + live acceptance — part 1 SHIP (code + gates); part 2 **NEEDS_CHANGES** (F3 blocker, F1/F2/F4–F9 major; `reviews/57-12-review.md`); re-run after 57-15 |
+| 57-15 | genesis, genesis-workflows (playwright-appian for F6 if needed) | Fixes from live acceptance (F1–F9, D50, D51), then the 57-12 re-run |
 | 57-13 | playwright-appian, genesis, genesis-workflows, project-tracker | Release + write-back |
 
 API sub-spec: **57-06**.
