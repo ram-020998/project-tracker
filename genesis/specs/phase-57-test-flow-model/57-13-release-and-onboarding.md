@@ -25,9 +25,10 @@
    - tag, push on the user's go-ahead; CI green (packages, genesis, frontend, clean-install); force the frontend job
      with a real `web/**` touch if a follow-up tag touches no web file (L-030).
 3. **genesis-workflows v0.30.0:** don't push before genesis v0.86.0 is tagged; pins **and** `registry.json`
-   `genesis_core_version` → `genesis.git@v0.86.0` (L-057); each changed workflow (action-capture 0.4.0,
-   test-design-analysis 0.3.0, story-verification 0.3.0, the genesis-test-authoring skill 0.5.0 as built in 57-07 and
-   57-09) and `skills` declarations current (ADR-094). **Version coupling (57-09 §6.8):** genesis v0.86.0 refuses
+   `genesis_core_version` → `genesis.git@v0.86.0` (L-057); each changed workflow (action-capture 0.5.0,
+   test-design-analysis 0.3.0, story-verification 0.3.0, the genesis-test-authoring skill 0.6.0, as built in 57-07,
+   57-09 and 57-15) and `skills` declarations current (ADR-094); genesis refuses Record from here and the D52 checkbox
+   with action-capture < 0.5.0, so the release notes say to update it with the others. **Version coupling (57-09 §6.8):** genesis v0.86.0 refuses
    story-verification < 0.3.0 (`MIN_WORKFLOW_VERSION`), and the 0.3.0 workflows need genesis ≥ `7a2f9578`; so
    verification is unavailable on a machine between the genesis upgrade and the Catalog update — the release notes say
    to update the workflows straight after upgrading. A run in the `python:3.13`
