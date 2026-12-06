@@ -84,3 +84,25 @@ also holds a scenario run and a `regression_pack` run (L-011), so the list view'
 On the Flow map's application overview, a pack's *Regression coverage* overlay neither opens nor highlights the groups
 its flows pass. The user asked for this as a change in a later phase (not a Phase 57 fix): with a pack picked, the
 overview highlights every group a flow of the pack passes, and opening one shows the pack's route through it.
+
+## 10. Let a verification report escalate at once (57-15 re-review r-m1; genesis-core)
+
+When a Record-from-here replay fails on its route to the start state (57-15 F5), no proposal ran, so a heal or a
+re-segmenting cannot help: the fault is a stored library action or its QA data. action-capture 0.5.0 says so in the
+heal prompt, the gate and Genesis's review, but genesis-core's `attach_healing` still routes any not-ok report to the
+heal agent, and any answer other than `patch` becomes the one restart. So the case costs one heal turn, one `segment`
+re-run and one more QA replay before the gate. Fix: a report flag (e.g. `escalate: true`) that `_pick_verify` routes
+straight to the standard escalation gate (ADR-067, ADR-089), tested through the compiled graph; then set it from
+`verify_report` when `route_failed`.
+
+## 11. An end-to-end test of the 57-15 M1 staleness guard (57-15 re-review r-n2)
+
+`test_f7_review_m1_…` calls `ProposalService._stale_reuses` on the converted shape. An end-to-end variant of
+`test_f7_a_reused_action_without_from_to_…` would pin the wiring too: a v2 capture whose data setup uses a pre-57
+reused action, the action's library file edited after the replay, then apply — the setup stays Draft and `proven` is
+`[]`. The wiring was checked by reading `proposals.py` (apply replaces the converted proposals before `by_id`).
+
+## 12. A chosen option that is also a heading word drops that heading (57-15 review m5, accepted)
+
+D51's typed-value rule matches whole words of ≥ 3 characters, so choosing the option "Open" drops the heading "Open
+items" (the capture review warns). If it bites, limit `select`/`set_value` values to whole-landmark matches.
