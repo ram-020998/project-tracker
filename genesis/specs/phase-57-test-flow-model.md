@@ -90,6 +90,8 @@ maintaining the model, which Genesis avoids by deriving the model from **recordi
 | D45 | `flows/propose` takes ordered via states; the cheapest route per leg, joined into one route; on the Flow map the person adds the waypoints (e.g. submitted, approved) before *Add to regression* (57-14 review M1). |
 | D46 | A case's effect is shown on the case page, not edited there; it lives in the case script (D13) and the page links to the script (57-11). |
 | D47 | Main is restarted on the unreleased code before 57-12 (userb still not): m0031 is frozen, later schema changes go into m0032; v30 backups in `~/genesis-backups/pre-57-main-restart/`; story verification and routed features stay refused on main until the release. Amends D38. |
+| D48 | 57-12 part 2 ran on merge-assist-dev as a temporary, signed-off ADR-082 deviation (the QA host is gone); main's environments must be set back; the release notes state it. |
+| D49 | Story-verification acceptance (A10, the A22 bind gate) moves to a separate phase; Phase 57 ships with those rows not run, said plainly. |
 
 Defaults confirmed by the user (57-01 §5 closing exchange, 2026-12-02): story verification writes check-only case
 scripts and runs through the planner; apwt trace v2 is additive (new minor); the parser stores record-type, site and
