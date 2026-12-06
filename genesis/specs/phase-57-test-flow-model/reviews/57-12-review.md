@@ -398,3 +398,63 @@ Re-run on `ca6b158e`:
   migration applied" (1 passed).
 
 The execution-status gap (above) is left for the backlog, as the re-review says.
+
+## Part 2 — live acceptance (genesis-review with the user, 2026-12-06)
+
+The run is on a store copy at :8792 (genesis `ca6b158e`, proof-only apwt 0.4.0, the master workflows). The fleet was
+not restarted. **QA = merge-assist-dev**, by the user's sign-off, because the QA host has no DNS record: a temporary
+ADR-082 deviation. Every row's result and the rows not run are in 57-12 §4; the evidence is in `evidence/57-12/`.
+
+### Findings
+
+**Blocker**
+- **F3 [57-11]** The Flow map crashes when a group opens, and per the user also on *Application overview* and other
+  interactions. The cause: `keepPreviousData` keeps `FlowCanvas` mounted, and its first render pairs the old `laid`
+  with the new `groupById`, so `FlowCanvas.tsx:265` gets an undefined group.
+  - Case: open the *source-selection* card while *my-activities* is not a neighbour.
+  - Fix: keep the graph a layout was made for, beside the layout, and render only a matching pair. Add a rerender
+    regression test.
+
+**Major**
+- **F1 [57-07]** `graph.py:1283` says `'<screen>:<state>'`, so the agent writes proposal ids (`S2:form-open`), and
+  the message at `:1093` never names the key.
+  - Fix: say "screen key, never its id", name the key in the message, and add a fixture with S-id refs.
+- **F2 [57-07, `recording.py:478-492`]** The capture launch exports HEAD without `sync_lib`, unlike `compose.py:212`.
+  A pre-57 workspace's scanner reads `from`/`to` as `None`, and the first capture fails.
+  - Fix: call `sync_lib` before `head()`, with a test.
+- **F4 [57-07 prompt/skill]** When a mark lands on a stored screen, the agent drops `marks` and proposes screen files
+  or a screen `update`. Seen in captures 10, 11, 13 and 14.
+  - Fix: document a reused screen that gains a state, and add a fixture.
+- **F5 [57-07 + 57-08 §3b]** A Record-from-here replay starts on a blank page instead of at its start state.
+  - Fix: pass the route to the run and replay it first; test it with no heal.
+- **F6 [57-07 + 57-04]** A click that opens a new tab is proposed as a same-page step, the replay cannot follow it,
+  and the healer misdiagnoses it.
+  - Fix: record the opener in the trace, then either follow the new tab or refuse with "stay in one tab".
+- **F7 [57-07]** A reuse whose code does not declare the proposal's `from`/`to` (a pre-57 action, or an action
+  reused from another state) is accepted, and the index silently lacks the transitions: 6 unreachable states after
+  capture 11.
+  - Fix: require an update with the literals.
+- **F8 [57-07 + 57-08/57-14]** A second-role recording cannot replay green on its own, because it has none of the
+  first role's data.
+  - Fix: decide between replaying the cross-role route first and marking it "proved by the first routed run".
+- **F9 [57-07 + 57-08]** A data-bearing heading (a PIID typed in the recording) is kept as a landmark, so the first
+  routed run fails that screen and D4 can never learn that it is data.
+  - Fix: flag or drop landmarks that contain values typed in the recording, or match unverified screens on their
+    required signals only. Add a fixture.
+
+**Minor**
+- **F10 [57-11]** On the application overview, a pack's coverage overlay neither opens nor highlights the groups
+  its flows pass. The user also asked for this as a later-phase change.
+- **F3 note:** D31's dimmed neighbour cards appear only for groups joined by an edge (`flow_views.py:168`).
+- **Observation:** a thrown error in a transition is labelled `infrastructure` (`routed.py:426`), even when the
+  cause is a route value.
+
+### Not checked
+
+Every row and part-row that 57-12 §4 lists as not run, including A10 (backlogged by the user). Also not checked:
+the copy's traces and reports, which are not committed and are deleted with the copy; and CI (57-13).
+
+### Verdict: NEEDS_CHANGES
+
+F3 blocks, and F1, F2 and F4–F9 are major. Proof 3 (A6) passed. Proof 4 (A9) passed except for the cross-role end to
+end (F9). Re-run A2, A4, A5, A9, A18 and A20 after the fixes.

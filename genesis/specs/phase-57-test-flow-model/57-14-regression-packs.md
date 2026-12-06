@@ -363,6 +363,23 @@ project-tracker: this As built and `reviews/57-14-review.md`.
 
 ### 10.11 The §9 proof — deferred to 57-12 (A9), exact steps
 
+**Run at 57-12 A9 (2026-12-06): PARTIAL.** It ran on a store copy at :8792 with QA = merge-assist-dev (the user's
+sign-off), and was adapted by the user because the app has no approval step: the officer assigns a document-upload
+task, the specialist completes it, and the officer sees it completed.
+- **Passed:**
+  - D45 `via`: a valid 20-step route, `role_path` officer → specialist → officer, two hand-offs at `@start`;
+    without `via` it is the officer's direct route.
+  - Packs RP-000002 and RP-000003, `request_cost` 1 each.
+  - The read-only TC-000001 rode along in TE-000016 at no extra request; the mutating TC-000003 is ineligible.
+  - Pack B ran on its own instance (TE-000018).
+  - After retiring ACT-000013: `broken`, 400 "has no valid flow", then Blocked (`prerequisite`) beside a valid flow
+    (TE-000019).
+  - A failing flow costs 2 requests.
+- **Failed:** TE-000016 stopped at the specialist's *open task*, by finding F9: a data-bearing heading in a screen
+  fingerprint. The hand-off itself carried the run's data.
+
+Evidence: `evidence/57-12/a9-*.json`.
+
 On QA only, as the app's test users (ADR-082); the fleet is untouched (D38). This replaces 57-10 §6.8, whose walk
 routes are gone.
 

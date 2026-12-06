@@ -145,33 +145,66 @@ online backup (L-125); the fleet is not restarted. Proofs 3 and 4 of the review 
       from/to (`a9-f7-…`).
     - **F8** [57-07 + 57-08/57-14] A second-role recording (the specialist completing the officer's task) can never
       replay green alone: there is no data from the first role (`a9-f8-…`).
+    - **F9** [57-07 capture checks + 57-08 checkpoints] A data value became part of a screen's identity. The capture
+      kept a data-bearing heading (the evaluation's PIID) as a landmark on *task-details-form* and
+      *upload-documents-form*, so the first routed run fails that screen (`state_corruption`) and can never record the
+      second arrival that D4 needs to drop it (`a9-packs-run-a-f9.json`).
+    - **F10 (minor; also a requested change, D44)** [57-11] On the application overview, choosing a regression-pack
+      coverage overlay neither opens the groups its flows pass nor highlights the paths (the user, A5).
+    - **F3 widened (the user, A5):** the Flow map also breaks on *Application overview* and on other interactions.
     - Observation: a thrown error in a transition is labelled cause `infrastructure` (`routed.py:426`), also for a bad
       route value.
   - **A9 adaptation (user, 2026-12-06):** the app has no approval step. The cross-role flow is a document-upload task:
-    the officer creates and submits an evaluation and assigns the task to the contracting-specialist (R1 = capture 11,
-    applied); the specialist completes the task (R2 = capture 13); the officer sees it completed on the evaluation's
-    Tasks tab with the *completed* filter (R3, not recorded yet). The upload file for program runs is
-    `/tmp/57-12/a9-upload.docx`.
-  - **Resume here (session 2):**
-    1. Check that :8792 is still up (`lsof -nP -iTCP:8792 -sTCP:LISTEN`; else `bash /tmp/57-12/start-serve.sh`, which
-       needs the `/tmp/57-12` scratch). Capture 13's run `r-470bb9d7d056` waits at its gate: the replay failed at
-       P1 Search tasks (F8, expected). Recommended answer: **Accept** (its proposals stay Draft), then resolve any flags
-       and apply.
-    2. R3 (officer, Record workflow from the site home): Evaluations → search the PIID → open → Tasks tab → filter
-       completed; mark `task-completed`.
-    3. A9 per 57-14 §10.11 steps 4–8 with D45 `via`: pack A ends at R3's `task-completed`, via
-       `evaluation-created:submitted`, `evaluation-summary:task-assigned` and R2's `task-done` (role_path officer →
-       specialist → officer). Pack B is the Cancel flow (`my-activities:home` via `create-evaluation-form:filled`).
-       Then: ride-along TC-000001 (read-only at *submitted*, mark regression), a mutating marked case (ineligible),
-       retire ACT-000013 for the broken flow, and the retry cost. *Add to regression* goes through the API, because
-       the Flow map crashes (F3). The user approved the runs.
-    4. Then A21 (after A9), A1, A3, A5 (blocked by F3 until fixed), A7, A8, A10, A11, A12 (`phase57-product.mjs` plus
-       a manual list), A13–A15, A17, A19, A22, and the rest of A4, A16 and A18.
-    5. QA data so far: about 9 evaluations, 3 tasks and 1 upload (the user's document) on merge-assist-dev.
-    6. Still to clean up: the saved logins `/tmp/57-12/probe-57-04/state/*.json`, the scratch `/tmp/57-12`, the copy
-       `~/.genesis-57-12` (ask the user; it holds secrets), and setting main's environments back.
-  - **Verdict so far: NEEDS_CHANGES** (F3 blocker; F1, F2 and F4–F8 major). The release waits for the fixes and the
-    rest of part 2 (L-111).
+    the officer creates and submits an evaluation and assigns the task to the contracting-specialist (R1 = capture 11);
+    the specialist completes it (R2 = capture 13, Accepted as Draft, F8); the officer sees it completed (R3 =
+    capture 14).
+  - **Rows run after session 1 (same day, same server and copy):**
+    - **A9 (proof 4): PARTIAL, FAIL on F9.** Passed:
+      - the flow proposed with via states is valid: 20 steps, `role_path` officer → specialist → officer, two
+        hand-offs at `@start`; without via it is the officer's direct route, as 57-14 predicted;
+      - packs RP-000002 and RP-000003 exist, `request_cost` 1 each;
+      - TC-000001 is eligible and rode along in TE-000016 at no extra request; the mutating TC-000003 is ineligible;
+      - in TE-000016 the specialist's search found the task of *that run's* evaluation (D22 data crossed the roles);
+      - pack B ran on its own instance (TE-000018);
+      - after retiring ACT-000013, pack B shows `broken`, its run is refused with 400 "has no valid flow", and with a
+        valid flow added TE-000019 reads the broken flow Blocked (`prerequisite`);
+      - retry cost: a failing flow runs twice (2 requests).
+      Failed: TE-000016 stopped at the specialist's *open task* (F9). Copied into 57-14 §10.11. Evidence:
+      `a9-packs-run-a-f9.json`, `a9-pack-b-broken-flow-a21.json`.
+    - **A21: PASS.** The Home card shows the pack result labelled regression packs (the user), and the API's
+      `regression.source` is `pack` with the single get matching the list. Not run: an app with only a Phase 51 suite
+      (the copy tracks one app).
+    - **A11: PARTIAL.** TS-000002 and TS-000024 ran on the legacy path (TE-000020) and report Blocked (`prerequisite`)
+      in the new result model. The cause is environment data: DS-000001 picks a user of the old QA. Not shown: that
+      they pass "as before".
+    - **A12: PASS.** The probe gave 46 clean views (3 widths × 2 themes), and the user checked the manual pages. The
+      probe's fixtures cannot show F3.
+    - **A13: PASS with a limit.** A 320-state synthetic graph lays out its first level in 40 ms and a large group in
+      195 ms. elkjs and @xyflow/react are not in the main chunk. The graph was stubbed, not a real index.
+    - **A22: PARTIAL.** A Deprecate went through the Library's review and apply (capture 16), and Merge through a D34
+      flag. Not run: inspector proposals (F3), Split, pack-flow rewrite on merge, the keyboard model with VoiceOver,
+      and the bind gate (backlogged).
+    - **A5: FAIL (F3, F10).** The user's D44 judgement of the pack screens is recorded with F10 and the breakage.
+  - **Rows not run (for the release notes, L-111):**
+    - **A1**: the 57-02 probe plan is bound to records on the old QA host, which has no DNS record.
+    - **A3**: reuse was seen (captures 10, 11, 14) and one flag kind (`indistinguishable_states`); not run: the other
+      flag kinds and the "different screen not merged" case.
+    - **A7, A8, A19**: TS-000005 and TS-000006 have no bound cases, the app has no fixture, and the fill action has no
+      Instructions input.
+    - **A10, and A22's bind gate**: backlogged by the user to a separate story-verification phase.
+    - **A15**: a data-titled dialog was met (F9), and a `/tasks/` URL was not (the task opened as a start-process
+      page); not run: a related action as a page, *Update Evaluation* / TC-000008, a second application.
+    - **A17**: no slow transition was contrived.
+    - **A4, A16, A18 remainders**: listed above.
+    - **A14**: the evidence scan (with self-test) found 0 hits. Traces and reports in the copy were not scanned
+      because they are not committed. The copy will be deleted on the user's word.
+  - **QA data written on merge-assist-dev:** about 13 evaluations, 5 tasks and 1 upload of the user's own document,
+    from the recordings, replays and runs TE-000013..20.
+  - **Clean-up:** see the closing note below.
+  - **Overall verdict (part 2): NEEDS_CHANGES.** F3 is a blocker; F1, F2 and F4–F9 are major; F10 is minor. The
+    proofs held where they could run: proof 3 (A6) passed, and proof 4 (A9) passed except for the cross-role end to
+    end (F9). Once genesis-dev fixes the findings, re-run A2, A4, A5, A9 (cross-role), A18 and A20 on a fixed build.
+    The release waits (L-111).
 
 ## Context manifest
 

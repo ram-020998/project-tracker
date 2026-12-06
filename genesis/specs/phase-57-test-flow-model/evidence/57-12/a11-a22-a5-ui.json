@@ -1,0 +1,19 @@
+{
+  "a11": {"execution": "TE-000020 (adhoc, user-approved)", "scenarios": {"TS-000002": "legacy plan", "TS-000024": "legacy plan (the Phase 51 regression scenario)"},
+          "status": "blocked", "totals": {"blocked": 2, "scenarios": 2, "cases": 3},
+          "cause": "setup DS-000001 (Phase 51, recorded on the old GAM QA): locator.click timeout on the picker item 'Contracting Specialist3', a user of the old QA that does not exist on merge-assist-dev",
+          "result_model": "scenarios Blocked (prerequisite) with the setup's error, cases not-run (prerequisite): the legacy adapter reports through the one result model (D24)",
+          "verdict": "PARTIAL: the legacy path runs and reports in the new model; 'as before' (passing) cannot be shown on the substitute QA (environment data, not a Genesis defect)"},
+  "a22": {"deprecate": {"api": "POST …/graph-proposals {kind: deprecate, element: my-activities:home} → capture 16 (graph, ready, G1)",
+                        "apply": "accept_all → applied; the state reads lifecycle deprecated",
+                        "pack_B_after": {"RF-000002": "broken (retired transition)", "RF-000004": "valid"}},
+          "merge": "done through capture 10's D34 flag resolution (cancelled → home), not as an inspector proposal",
+          "not_run": ["Merge and Split as Flow-map/inspector proposals (the inspector sits behind F3)",
+                      "pack flows rewritten by a merge (57-14)", "the bind gate's Record from here (story verification, backlogged by the user)",
+                      "keyboard model and List view with VoiceOver in a real browser"]},
+  "a5_user": {"pack_screens_D44": "the user: the Flow map page breaks frequently — on Application overview and on random interactions (F3 in both directions)",
+              "requested_change_later_phase": "on the application overview, choosing a regression-pack coverage overlay neither opens the groups the flows pass nor highlights the paths; the person must open each group to see where the flows run",
+              "a12_manual_pages": "the user: scenario plan, case page, regression packs page, capture review, execution page and Schedules pack picker are OK at the three widths in both themes"},
+  "a21_user": "the Evaluation app's Home card shows the pack result labelled as regression packs: correct",
+  "backlogged_by_user": "every live acceptance scenario of story verification (A10, A22's bind-gate Record from here) moves to a separate phase"
+}
