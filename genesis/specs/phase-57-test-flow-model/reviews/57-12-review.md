@@ -458,3 +458,101 @@ the copy's traces and reports, which are not committed and are deleted with the 
 
 F3 blocks, and F1, F2 and F4–F9 are major. Proof 3 (A6) passed. Proof 4 (A9) passed except for the cross-role end to
 end (F9). Re-run A2, A4, A5, A9, A18 and A20 after the fixes.
+
+## Part 3 — re-run on the 57-15 build (genesis-review with the user, 2026-12-07)
+
+Build: genesis `3b75108b`, genesis-workflows `9704c89` (action-capture 0.5.0, genesis-test-authoring 0.6.0),
+playwright-appian `7f43b73` as a proof-only 0.4.0. A fresh store copy `~/.genesis-57-12b` at :8792; the fleet was not
+restarted. QA = merge-assist-dev **on the copy only** (D48 extended by the user). Results per row are in 57-12 §4;
+evidence is in `evidence/57-12/part3/`.
+
+| Row | Result |
+|---|---|
+| A20 | PASS: a real capture with no gate answered |
+| A2 | PASS: 0 key entries, 0 toolbar references, 3 marks; F1, F2, F9 held |
+| A4 | FAIL on P3-F1: the route drive works, the replay spec does not compile; the wrong-screen refusal not run |
+| A18 | PASS: simultaneous applies left one file per screen and blocking flags on the second |
+| A9 | FAIL on P3-F3: stopped by the user before the pack run |
+| A5 | PASS with F10 (minor, backlogged): no crash by mouse or keyboard, every other group dimmed |
+| F6 check | PASS: refused at Stop, opener named, no agent turn |
+| F9 check | PASS: a typed PIID dropped from a heading and flagged |
+
+### Findings
+
+**Major**
+- **P3-F1 [57-15 F5, genesis-workflows `workflows/action-capture/graph.py:638-639`]** The replay spec for Record from
+  here does not compile.
+  - Case: capture 8 (run `r-f663465934c2`) from `create-evaluation:filled`. The route steps were ACT-000010, then
+    ACT-000011. The replay stopped with `SyntaxError … (47:204)`, because `"as object); }});"` is a plain string, not
+    an f-string, so it writes `}}`. No recorded step ran. The healer named the cause twice, then the run escalated
+    (about 4.5 credits), and the user chose Stop.
+  - Why the tests missed it: `test_f5_the_replay_spec_runs_the_start_route_before_the_recording` checks substrings,
+    and `test_f5_…_with_no_heal` stubs the runner. Nothing compiles the spec (L-110).
+  - Fix: `"as object); });"`, and a test that compiles the spec with an action and a setup in the start route, run
+    through the workspace typecheck or Playwright's parser and mutation-checked.
+- **P3-F2 [57-07 capture-apply resolutions]** `reuse_instead` keeps the capture's own state keys.
+  - Case: capture 11 stored the Evaluations list as `list-open`/`searched`; capture 12 recorded the same list as
+    `open`/`filtered`. After `reuse_instead` the one screen holds four states, and the earlier pair has no
+    transition. That gave 2 `unreachable_state` and 8 `indistinguishable_states` issues, all blocking. Blocking
+    issues leave planning (`flow_model.py:46`), so `flows/propose` to `task-assigned` answered "no route". The user
+    repaired it with two Merge proposals from the inspector.
+  - Fix: let `reuse_instead` take a state map (proposal state → stored state) chosen by the person, or have the apply
+    propose a Merge for each new state whose fingerprint equals a stored one. Add a test with two captures of one
+    list under different state keys.
+- **P3-F3 [57-05 model and m0031, with 57-07/57-15 F7, 57-08, 57-14; needs a spec decision]** An action can hold
+  only one `from`, so reusing it from a second starting state erases the first.
+  - Scenario, step by step:
+    1. R1 (capture 12) stores the Evaluations-link click ACT-000002 as `evaluation-created:submitted → evaluations:open`.
+    2. R3 (capture 16) clicks the same link from the officer's home. The agent rightly reuses ACT-000002, with
+       `from: '@start'`.
+    3. The review shows only a `reuse_edge_written` warning, which does not block Accept all.
+    4. Applying would rewrite ACT-000002's one `from` (57-15 F7's "replace"). R1's transition is deleted and
+       *submitted* has no way out.
+    5. The cross-role pack (create, submit, assign, the specialist completes, the officer sees it) can no longer be
+       built.
+    Re-recording R3 another way works only on an app that has a second way in. A state reachable only through a
+    shared link (a site menu, a record link) has no way round it.
+  - Where the limit lives: `defineAction`'s single `from`/`to` literals, read by `lib/scan-refs.mjs`; m0031
+    `kb_test_transitions.action_id INTEGER UNIQUE` (`m0031_test_flow.py:117`); and the per-transition lifecycle and
+    the `action:<key>` flow steps that depend on them. No D-entry argues for one `from`.
+  - Fix:
+    - `from` may list several states, and there is one transition per (action, from) pair, through m0032 (m0031 is
+      frozen, D47; test on online backups of main and userb, L-125);
+    - evidence and lifecycle are kept per pair;
+    - a reuse from a new state adds a pair instead of replacing (this reverses F7's accepted "replace");
+    - flow steps name the pair;
+    - until then, make it a blocking flag.
+    - Regression test: two captures reuse one action from two states, and both flows stay valid.
+  - The 57-15 reviewer and I accepted F7's "replace" in that review. Live use shows it was wrong.
+
+**Minor**
+- **P3-m1 [51-10/51-11, `genesis/api/testing.py` `_call`]** A recording start with a test-user password that QA
+  rejects answers a bare 500 Internal Server Error, because `ApwtLoginFailed` is not mapped. Case: capture 6 (it
+  ended `failed`). Fix: map apwt login errors to 409 with the problem and the Testing → Setup link, and add a test.
+- **F10 [57-11]** It is still present: a pack's coverage overlay neither expands nor highlights its flows' states.
+  It was outside 57-15's scope and is the user's later-phase change (backlog).
+
+**Observation**
+- After a race, the losing apply first answers a bare `stale_write`. The `matches_existing_screen` flag appears only
+  on the person's next apply.
+
+### Confirmed fixed on this build
+
+F1, F2, F3 (by mouse and keyboard, plus the full dimming), F4, F6 (refuse), F7 (pre-57 actions saved with from/to),
+F8/D50 + D52 (replay skipped, entered accepted), F9/D51. Not confirmed: F5 (blocked by P3-F1) and Obs (no transition
+broke during a run).
+
+### Not checked
+
+- A4's refusal on a wrong screen, and its F5 replay (blocked by P3-F1).
+- A9 from the pack run onwards: D50's verification by a pack run, F9 at a real checkpoint, R3, and part 2's
+  ride-along, pack B and broken-flow results.
+- A6 and A12. 57-15 touched code they use (Obs; `FlowCanvas`), but their pass criteria are unaffected, and the
+  mouse pass covered the canvas.
+- The rows part 2 never ran (57-12 §4). CI (57-13).
+- The copy's traces and reports. They are not committed and are deleted with the copy.
+
+### Verdict: NEEDS_CHANGES
+
+P3-F1, P3-F2 and P3-F3 are major. P3-F3 needs a genesis-spec decision on multi-`from` actions (m0032). After the
+fixes, re-run A4 (both halves) and A9 end to end. The release waits (L-111).

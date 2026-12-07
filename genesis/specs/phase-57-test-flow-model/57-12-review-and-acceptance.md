@@ -205,6 +205,96 @@ online backup (L-125); the fleet is not restarted. Proofs 3 and 4 of the review 
     proofs held where they could run: proof 3 (A6) passed, and proof 4 (A9) passed except for the cross-role end to
     end (F9). Once genesis-dev fixes the findings, re-run A2, A4, A5, A9 (cross-role), A18 and A20 on a fixed build.
     The release waits (L-111).
+- **Part 3 (re-run on the 57-15 build, genesis-review with the user, 2026-12-07).** Evidence:
+  `evidence/57-12/part3/` (signals only). Build under test: genesis `3b75108b`, genesis-workflows `9704c89`
+  (action-capture 0.5.0, genesis-test-authoring 0.6.0), playwright-appian `7f43b73` (D-121 `d60354a`) as a proof-only
+  0.4.0. The fleet was not restarted (main pid 50488 :8760, userb pid 41258 :8761); :8790 is another server (pid 23960)
+  and is not used.
+  - **D48 extended to part 3 (the user's sign-off, 2026-12-07):** QA = merge-assist-dev **on the store copy only**, UI
+    test data as the app's test users, never a design object. Main's environments were already set back by the user
+    (MergeAssist Dev = Dev, GAM Test = QA) and are not touched.
+  - **Fresh copy (the user's choice):** part 2's `~/.genesis-57-12` is not reused, because its graph was built by
+    pre-57-15 code. Part 3 uses a fresh copy of main, `~/.genesis-57-12b` (mode 700), and rebuilds the recordings, the
+    A9 packs and the A18 base screen with the user. The user approved deleting `~/.genesis-57-12` and `/tmp/57-12` once
+    the fresh copy passes its integrity check.
+  - **Setup** (`part3/setup.json`): `.backup` of main's `genesis.db` (v31, integrity ok) and `memory.db`, rsync of the
+    rest, schedules already off, collaboration gate unset; the copy's environments re-tagged through its own API (main
+    unchanged). The server is `genesis serve` on **:8792** (reports :8892). The user ran `/tmp/57-12b/install-on-copy.sh`
+    (the reviewer's shell guard refuses writes outside `/tmp`): action-capture 0.5.0, test-design-analysis 0.3.0,
+    story-verification 0.3.0, test-execution 0.2.1 and the skill genesis-test-authoring 0.6.0 from genesis-workflows
+    master `9704c89`, and the proof-only apwt 0.4.0 (scratch build of `7f43b73`, shasum `5b87d7ed…`, never committed to
+    genesis) in the copy's workspace (`a2fdcba`). The old copy and `/tmp/57-12` are deleted. The fresh copy carried
+    main's test-user credentials, which do not sign in on merge-assist-dev; the user re-entered them (P3-m1 below).
+  - **Rows (re-run on the 57-15 build):**
+    - **A20: PASS.** Capture 7 (`r-04f8b4d045c1`) went through with **no gate answered** (part 2 needed two). The
+      program validators refused two segment attempts (D20A defaults; a typecheck error), the first replay failed on
+      QA's duplicate-PIID check and the healer patched P2 correctly; the second replay passed with every arrival `here`.
+      The capture review rendered in the user's browser; Accept all stayed disabled until the `indistinguishable_states`
+      flag was resolved (`part3/a2-a20-record-with-marks.json`).
+    - **A2: PASS.** v2 trace: 10 actions, 3 input entries, **0 key entries, 0 toolbar references**, marks `form-open`,
+      `filled`, `submitted`; no `tabs` (none opened). F1 (screen keys in from/to), F2 (the pre-57 workspace scans) and
+      F9 (no typed value in a landmark) held. The apply left 3 verified transitions.
+    - **A4: FAIL on P3-F1** (stopped; the user chose to skip to the other rows). Record from here drove the route to
+      *filled* by itself (the user saw it), and Genesis wrote the right `start-route.json` (ACT-000010, ACT-000011 with
+      the recorded inputs). But action-capture 0.5.0's replay spec does not compile, so no recorded step ran; the run
+      healed twice and escalated (about 4.5 credits); the user chose Stop (`part3/a4-f1-start-route-syntax.json`).
+      Not run: the refusal on a wrong screen.
+    - **F6 check: PASS.** A recording that went on in a new tab after *Go to evaluation* was refused at Stop, naming
+      the opening click, with no capture run and no agent turn; the trace's `tabs[]` names the opener (D-121)
+      (`part3/f6-stay-in-one-tab.json`).
+    - **A18: PASS.** Captures 11 and 12 both proposed the new screen `evaluation-summary` (and the list screen under two
+      keys). Their applies were sent at the same instant: capture 11 applied; capture 12 got 409 `stale_write` and wrote
+      nothing; its next apply raised blocking `matches_existing_screen` flags on both screens. The workspace kept **one**
+      file per screen. The user resolved them with `reuse_instead` and Distinct and applied (`part3/a18-*.json`). F4
+      (the stored `evaluation-summary` gained `task-assigned` from a mark) and F7 (pre-57 ACT-000002/3/4 saved with
+      from/to, warning in the review) held. This exposed **P3-F2**: the duplicate states cut the planner's routes until
+      the user merged them on the Flow map (two graph proposals, captures 13/14; `part3/a22-merge-after-p3-f2.json`).
+    - **F9 check: PASS.** In R2 the heading *Upload Document(s) | <PIID>* (the PIID typed in the search) was dropped and
+      flagged `landmark_is_typed_value` (`part3/a9-r2-specialist.json`).
+    - **A9 (proof 4): FAIL on P3-F3; stopped by the user.** Passed: R2 recorded with *This flow continues another role's
+      data* (D52) skipped its replay without failing and entered accepted (F8/D50); the cross-role flow with the via
+      state `task-assigned` proposed valid (14 steps, officer → specialist). Failed: R3 (capture 16) reused the
+      Evaluations-link action ACT-000002 from the officer's home, and applying it would erase R1's
+      `submitted → evaluations:open` transition (P3-F3, scenario in `part3/a9-p3-f3-one-from-per-action.json`). Capture
+      16 was discarded. Not run: the pack run, D50's verification by a pack run, F9 at a real checkpoint, R3.
+    - **A5: PASS with F10.** By mouse and keyboard the Flow map did not crash (F3): overview, non-neighbour groups,
+      breadcrumb, search, minimap, level of detail, inspector, List view. Every other group is dimmed when one is open
+      (D31). The overlay and run picker open; Add to regression made a valid flow (RP-000002). The user's D44 judgement:
+      the pack screens are fine, except **F10** (still present, minor, out of 57-15's scope, backlogged): choosing a
+      pack's coverage overlay neither expands nor highlights its flows' states (`part3/a5-flow-map.json`).
+  - **Rows 57-15 changed but not re-run:** A6 (57-15's Obs relabels a thrown transition error `assertion` instead of
+    `infrastructure`; A6 passes on Blocked vs Failed, which Obs does not change); A12 (F3 changed `FlowCanvas`; the
+    user's mouse pass covered it on this build, the width probe was not re-run).
+  - **Findings (part 3; owners in brackets):**
+    - **P3-F1 (major)** [57-15 F5, genesis-workflows action-capture] `graph.py:638-639`: the start-route action line's
+      second half is a plain string, so `"as object); }});"` writes one `}` too many and the replay spec does not
+      compile; every Record from here whose route has an action fails. The F5 tests check substrings and stub the
+      runner. Fix: `"as object); });"` and a test that compiles the spec (mutation-checked).
+    - **P3-F2 (major)** [57-07 capture-apply resolutions] `reuse_instead` keeps the capture's own state keys and offers
+      no mapping onto the stored screen's states, so a second recording through a stored list left 2 unreachable and 8
+      indistinguishable blocking issues, which cut every route past that screen until the person merged by hand. Fix:
+      a state map in `reuse_instead`, or propose Merge for each new state whose fingerprint equals a stored one.
+    - **P3-F3 (major)** [57-05 model + m0031, with 57-07/57-15 F7, 57-08, 57-14; a spec decision] An action declares
+      one `from`, so reusing it from a second starting state replaces the first and cuts a working flow; only a warning
+      shows. Fix: actions may declare several `from` states (one transition per pair, m0032; a reuse adds a pair, F7's
+      "replace" reversed); until then a blocking flag.
+    - **P3-m1 (minor)** [51-10/51-11 recording start, `api/testing.py` `_call`] A wrong test-user password answers a
+      bare 500 Internal Server Error; no apwt error is mapped.
+    - **F10 (minor)** [57-11] still present, backlogged by the user.
+  - **QA data written on merge-assist-dev (part 3):** about 9 evaluations, 2 tasks assigned, 1 task completed with a
+    placeholder upload (`/tmp/57-12b/a9-upload.docx`, none of the user's documents).
+  - **Rows never run (for the release notes, L-111):** part 2's list stands (A1, A3 remainder, A7, A8, A10, A15,
+    A16 UI half, A17, A19, A22 remainders), plus from part 3: A4's wrong-screen refusal and its F5 replay; A9's pack
+    run end to end.
+  - **Overall verdict (part 3): NEEDS_CHANGES.** P3-F1, P3-F2 and P3-F3 are major. A2, A18, A20 and A5 pass, with F3
+    and F1/F2/F4/F6/F7/F8/F9 confirmed on the fixed build. A4 and A9 fail. P3-F3 needs a spec decision (genesis-spec).
+    The release waits (L-111).
+  - **Evidence scan (L-105):** `/tmp/57-12b/scan.py` ran genesis's `runner.secret_files` (raw, JSON, `\u`-JSON,
+    HTML/XML forms, zips opened) over the 13 files this part commits, for both test users' passwords and usernames and
+    the QA host. Self-test: every planted needle found (10/10), a clean file not flagged. Result: **0 hits.**
+  - **Clean-up:** the copy's server (pid 17367) is stopped, and the fleet and :8790 are untouched. No browser or apwt
+    process is left, and no saved login remains: the workspace `.auth/` is empty and git-ignored, and no run folder
+    holds a storage state. `~/.genesis-57-12b` and `/tmp/57-12b` are kept until the user says to delete them.
 
 ## Context manifest
 

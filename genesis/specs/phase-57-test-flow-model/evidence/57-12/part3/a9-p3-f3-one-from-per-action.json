@@ -1,0 +1,44 @@
+{
+  "row": "A9 (regression packs, proof 4): the cross-role flow officer -> specialist -> officer",
+  "date": "2026-12-07",
+  "verdict": "A9 FAIL on P3-F3; A9 stopped by the user (no pack run on this build)",
+  "finding": {
+    "id": "P3-F3", "severity": "major",
+    "owner": "57-05 (the flow model and m0031 index), with 57-07 / 57-15 F7 (capture apply), 57-08 (routes), 57-14 (pack flows); a spec decision for genesis-spec",
+    "title": "An action can declare only one from-state, so reusing it from a second place erases the first",
+    "scenario": [
+      "1. R1 (capture 12, applied): the Contracting Officer creates and submits an evaluation, then clicks the site's Evaluations link, searches, opens the evaluation and assigns its document task to the specialist. The Evaluations-link click is the pre-57 library action ACT-000002 'Open evaluations'. Applying R1 writes into its code: from 'evaluation-created:submitted', to 'evaluations:open'. Route: @start -> create-evaluation:form-open -> filled -> evaluation-created:submitted -[ACT-000002]-> evaluations:open -> filtered -> evaluation-summary:summary-open -> add-task:open -> filled -> evaluation-summary:task-assigned.",
+      "2. R2 (capture 15, applied): the Contracting Specialist completes the task (D52 box ticked).",
+      "3. R3 (capture 16, recorded, not applied): the Contracting Officer starts at the site home and clicks the SAME Evaluations link, then searches, opens the evaluation and sees the completed task. The agent correctly reuses ACT-000002 (same click, same code), with from '@start'.",
+      "4. The review shows only a warning, reuse_edge_written: 'ACT-000002 (P1) declares evaluation-created:submitted -> evaluations:open: accepting it saves the action with from: @start, to: evaluations:open'. Accept all is not blocked.",
+      "5. Applying R3 would rewrite ACT-000002's single from to '@start' (57-15 F7, 'replace a moved transition'). R1's transition submitted -> evaluations:open is deleted; evaluation-created:submitted has no way out.",
+      "6. Consequence: no flow can say 'create -> submit -> open it -> assign its task'. The planner can still reach task-assigned only by going from the officer's home straight to the Evaluations list, without creating the evaluation the rest of the flow needs. A9's pack (create, submit, assign, specialist completes, officer sees it) cannot be built. Re-recording R3 another way only avoids it on an application that happens to have a second way in; an application where a state is reachable only through a shared link (site menu, record link) has no way round it."
+    ],
+    "why_it_is_one_from": [
+      "action file: defineAction({ from: '<screen>:<state>', to: '<screen>:<state>' }) holds one literal each; lib/scan-refs.mjs reads that one pair; F7's flow_model.set_action_edge rewrites that one pair",
+      "index: m0031 kb_test_transitions.action_id INTEGER UNIQUE (genesis/db/migrations/m0031_test_flow.py:117): one transition row per action",
+      "dependants: lifecycle and evidence are per transition; pack flows name steps 'action:ACT-000002', assuming the key names one edge",
+      "no D-entry in 57-01-findings argues for one from; 57-15 §5.5 and reviews/57-15-review.md:45 take it as given"
+    ],
+    "why_two_from_is_right": "a navigation click (site menu, a record link) is the same code from many starting states; one edge per action forces either erasing the earlier start (today) or duplicating library code into a second action",
+    "remedy": [
+      "an action may declare several from-states (from: ['evaluation-created:submitted', '@start']); to stays single; scanner and lib/ types read a list",
+      "m0032 (m0031 is frozen, D47): drop UNIQUE on kb_test_transitions.action_id; one transition row per (action, from) pair; tested on online-backup copies of main (v31) and userb (v30), L-125",
+      "lifecycle and evidence per pair: a new pair enters accepted and its first passing routed or pack run verifies it (D21, D50)",
+      "capture apply: a reuse from a new state ADDS that state to from (review: 'adds a start state'), never replaces; 57-15 F7's accepted 'replace' decision is reversed",
+      "routes and pack flows name the pair (action:ACT-000002@evaluation-created:submitted); a stored bare action:ACT-000002 reads as its one pair",
+      "until then: a reuse whose from differs from the stored one should be a blocking flag, not a warning"
+    ],
+    "regression_test": "two captures reuse the same action from two different states; after both applies the index has both transitions and a flow through each still proposes valid"
+  },
+  "graph_before_r3_apply": {"ACT-000002": "evaluation-created:submitted -> evaluations:open (accepted)",
+                            "cross_role_flow_propose": "valid, 14 steps, role_path officer -> specialist, via evaluation-summary:task-assigned"},
+  "capture_16": {"run": "r-87091edff3d5", "status_when_stopped": "ready, not applied; to be discarded by the user so R1's edge stays",
+                 "other_checks_ok": {"D52": "request other_role_data true; replay skipped for P1-P5; needs_other_role warning",
+                                     "F4": "reuses evaluations and evaluation-summary screens", "gates": 0}},
+  "a9_parts_that_did_run": {
+    "R2_D52_F8": "capture 15: replay skipped, not failed (P1-P5 needs_other_role), verify ok, transitions ACT-000019..23 entered accepted (part3/a9-r2-specialist.json)",
+    "R2_F9": "capture 15: landmark 'Upload Document(s) | <PIID>' dropped with landmark_is_typed_value",
+    "via_states": "flows/propose to my-activities:task-completed via evaluation-summary:task-assigned: valid, 14 steps, officer -> specialist"},
+  "not_run": ["the pack run end to end", "D50 verification of R2's transitions by a pack run", "F9 at a real checkpoint", "R3 / the officer seeing the result", "ride-along, pack B, broken-flow Blocked, retry cost (part 2 passed these)"]
+}

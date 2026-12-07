@@ -1,0 +1,14 @@
+{
+  "check": "F6: a recording that goes on in a new tab is refused at Stop, before any agent turn or QA replay",
+  "date": "2026-12-07", "capture": 10, "role": "contracting-officer",
+  "person_did": "created and submitted an evaluation, clicked Go to evaluation (opens a new tab), clicked inside the new tab, Stop",
+  "trace": {"total_actions": 14, "pages": 4,
+            "tabs": [{"page_index": 1, "opener_index": 0, "opened_after_action": 11}],
+            "note": "D-121 (playwright-appian d60354a): the opener and the opening action are recorded"},
+  "genesis": {"capture_status": "failed", "run_id": null,
+              "shown_to_the_person": "The analysis failed: the recording went on in a new browser tab (opened by click 'GO TO EVALUATION', action 12): Genesis replays one tab only - record again and stay in one tab (open the link in the same tab)",
+              "action_numbering": "opened_after_action 11 is 0-based; the message's 'action 12' is 1-based: the same click"},
+  "agent_turns": 0, "qa_replay": "none", "processes_left": 0,
+  "qa_data": "1 evaluation (the person's Submit)",
+  "verdict": "PASS"
+}

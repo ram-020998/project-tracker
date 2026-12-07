@@ -380,6 +380,22 @@ task, the specialist completes it, and the officer sees it completed.
 
 Evidence: `evidence/57-12/a9-*.json`.
 
+**Re-run at 57-12 part 3 (2026-12-07, the 57-15 build): FAIL on P3-F3; stopped by the user.** Fresh store copy
+`~/.genesis-57-12b` at :8792, QA = merge-assist-dev on the copy only (D48 extended). Same adapted flow (R1 officer
+assigns the document task, R2 specialist completes it, R3 officer sees it).
+- **Passed:**
+  - R2 recorded with *This flow continues another role's data* (D52): its replay was skipped, not failed, and its
+    transitions entered accepted (F8, D50). F9: the heading holding the PIID typed in R2 was dropped and flagged.
+  - D45 `via`: to `my-activities:task-completed` via `evaluation-summary:task-assigned` proposes a valid 14-step
+    route, `role_path` officer → specialist.
+- **Failed:** R3 reused the Evaluations-link action ACT-000002 from the officer's home. An action holds one `from`,
+  so applying R3 would replace R1's `submitted → evaluations:open` and no route could go from *submitted* onward
+  (P3-F3, major, a spec decision). The user discarded R3 and stopped A9.
+- **Not run:** the pack run end to end, D50's verification by a pack run, F9 at a real checkpoint, R3. Part 2's
+  ride-along, pack B, broken-flow and retry-cost results were not re-run.
+
+Evidence: `evidence/57-12/part3/a9-*.json`.
+
 On QA only, as the app's test users (ADR-082); the fleet is untouched (D38). This replaces 57-10 §6.8, whose walk
 routes are gone.
 

@@ -1,0 +1,15 @@
+{
+  "row": "A5: the Flow map by mouse and keyboard with no crash (F3), every other group dimmed when one is open (D31), the overlay, Add to regression, and the user's judgement of the pack screens (D44)",
+  "date": "2026-12-07", "by": "the user, headed, on the copy (:8792)",
+  "graph": {"screens": 8, "states": 14, "transitions": 14, "groups": "officer and specialist screens"},
+  "checks": {
+    "mouse_no_crash_F3": "PASS: landing on Application overview, opening non-neighbour groups, back through the breadcrumb, search, minimap, level of detail, inspector; also the Merge actions earlier (part3/a22-merge-after-p3-f2.json)",
+    "dimmed_groups_D31": "PASS: every other group dimmed around the open one",
+    "keyboard": "PASS: Tab, arrows, Enter, Escape; List view",
+    "overlay": "PASS: overlay and run picker open (no pack run on this copy)",
+    "add_to_regression_D45": "PASS: the user added flows from the Flow map; RP-000002 'Test 02' holds RF-000002 (valid, 7 steps, officer, end add-task:open); RP-000001 'Test' (pack row from main's store) holds RF-000001 (valid, 9 steps, end evaluation-summary:task-assigned)",
+    "pack_screens_D44": "the user: fine, except F10"},
+  "F10_still_present": {"severity": "minor", "owner": "57-11", "status": "out of 57-15's scope by design; the user's later-phase change, backlog",
+                        "what": "choosing a regression pack's coverage overlay neither expands the groups its flows pass nor highlights the flows' states and paths"},
+  "verdict": "PASS (F10 minor, backlogged)"
+}

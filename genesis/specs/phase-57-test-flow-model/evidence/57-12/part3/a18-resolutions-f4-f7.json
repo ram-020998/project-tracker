@@ -1,0 +1,22 @@
+{
+  "rows": "A18 resolutions (D34) on the losing capture + F4 + F7; capture 12 becomes A9's R1",
+  "date": "2026-12-07", "capture": 12, "run": "r-ac128353fac3",
+  "person_chose": {"S3 matches_existing_screen": "reuse_instead (evaluations)", "S3 indistinguishable_states": "distinct",
+                   "S4 matches_existing_screen": "reuse_instead (evaluation-summary)", "S4 indistinguishable_states": "distinct",
+                   "S5 indistinguishable_states": "distinct"},
+  "applied": {"status": "applied", "commit": "5a06900 Apply capture #12",
+              "screen_files": ["add-task.ts", "create-evaluation.ts", "evaluation-created.ts", "evaluation-summary.ts", "evaluations.ts"],
+              "no_second_file": true},
+  "F4": "PASS: the stored evaluation-summary gained the marked state task-assigned; no new screen file, no screen update proposal",
+  "F7": "PASS: ACT-000002/3/4 (pre-57, reuse) now declare from/to; the index has the transitions submitted -> evaluations:open -> evaluations:filtered -> evaluation-summary:summary-open",
+  "F7_lifecycle_note": "those three transitions read accepted, not verified: capture 11's apply had rewritten the files after capture 12's replay ran, so the M1 staleness guard did not count capture 12's replay as evidence (correct, L-110)",
+  "graph_after": {"screens": 5, "states": 11, "transitions": 9,
+                  "new_verified": ["ACT-000016 summary-open -> add-task:open", "ACT-000017 add-task:open -> filled", "ACT-000018 add-task:filled -> evaluation-summary:task-assigned"],
+                  "issues": {"unreachable_state (blocking)": ["evaluations:list-open", "evaluations:searched"],
+                             "indistinguishable_states (blocking)": "8, every pair of {list-open, searched} x {open, filtered}",
+                             "kb_stubs_missing": "warning"}},
+  "finding": {"id": "P3-m2", "severity": "minor", "owner": "57-07 (capture_apply resolutions, 57-07 §7.11)",
+              "what": "reuse_instead renames only the screen part of the proposal's state refs and keeps its own state keys; it offers no mapping onto the stored screen's states. Two recordings of the same list (capture 11: list-open/searched; capture 12: open/filtered) leave four states on one screen, the earlier pair with no transition (2 blocking unreachable_state) and 8 blocking indistinguishable_states",
+              "fix": "reuse_instead takes a state map (proposal state -> stored state, chosen by the person, defaulting by marks/arrival order), or the apply proposes Merge for each new state whose fingerprint equals a stored state's"},
+  "verdict": "A18 resolutions PASS; F4 PASS; F7 PASS; P3-m2 filed"
+}

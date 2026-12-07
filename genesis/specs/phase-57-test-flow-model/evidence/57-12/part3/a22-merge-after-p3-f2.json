@@ -1,0 +1,12 @@
+{
+  "check": "the product's remedy for P3-F2: Merge from the Flow map inspector, through the Library's review and apply (also A22 Merge, F3 by mouse)",
+  "date": "2026-12-07",
+  "before": {"propose_task_assigned": "no route reaches evaluation-summary:task-assigned (blocking issues exclude evaluations:open/filtered from planning, flow_model.py:46, planner.py:179)",
+             "issues": "2 unreachable_state + 8 indistinguishable_states (blocking) on evaluations"},
+  "person_did": "Flow map > Evaluations list: Merge list-open into open, Merge searched into filtered; each graph proposal accepted and applied in the Library",
+  "graph_captures": {"13": "graph, applied", "14": "graph, applied"},
+  "after": {"screens": 5, "states": 9, "transitions": 9, "issues": ["kb_stubs_missing (warning)"],
+            "propose_task_assigned": {"status": "valid", "steps": ["ACT-000010", "ACT-000011", "ACT-000012", "ACT-000002", "ACT-000003", "ACT-000004", "ACT-000016", "ACT-000017", "ACT-000018"]}},
+  "F3": "the user opened the Flow map, the Evaluations group and the inspector by mouse: no crash",
+  "verdict": "Merge from the inspector PASS (A22 part); P3-F2 stands: the person had to repair the graph by hand after a plain second recording"
+}

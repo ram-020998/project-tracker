@@ -1,0 +1,22 @@
+{
+  "row": "A4 Record from here (F5: the replay starts at the start state with no heal)",
+  "date": "2026-12-07", "capture": 8, "run": "r-f663465934c2", "role": "contracting-officer",
+  "from_state": "create-evaluation:filled", "workflow": "action-capture 0.5.0",
+  "start_route_json": [{"kind": "action", "key": "ACT-000010", "path": "actions/evaluations/open-create-evaluation-form.ts"},
+                       {"kind": "action", "key": "ACT-000011", "path": "actions/evaluations/fill-evaluation-details.ts",
+                        "input": "the recorded defaults"}],
+  "replay": {"status": "error", "steps": {"P1 Cancel evaluation form": "not-run"}, "duration_s": 0.7,
+             "error": "SyntaxError: replay-ws/replay/replay.spec.ts: Unexpected token, expected \",\" (47:204)",
+             "offending_line_shape": "await test.step(<label>, async () => { Object.assign(data, ((await actionByKey(route1, \"ACT-000010\")(...) as never)) ?? {}) as object); }});"},
+  "cause": "genesis-workflows workflows/action-capture/graph.py:638-639 (a7fab13): the second half of the action route-step line is a plain string, not an f-string, so \"as object); }});\" writes a literal '}}' - one closing brace too many. The setup route step (:632) is an f-string and is correct.",
+  "why_tests_missed_it": "test_f5_the_replay_spec_runs_the_start_route_before_the_recording asserts substrings only; test_f5_a_record_from_here_replay_starts_at_its_start_state_with_no_heal uses a stubbed runner. No test compiles the generated spec (L-110).",
+  "run": {"nodes": ["generate", "segment", "v_segment", "replay", "v_replay", "replay_route", "heal(restart)", "v_heal", "heal_route",
+                    "segment", "v_segment", "replay", "v_replay", "replay_route", "heal", "v_heal", "heal_route", "escalate"],
+          "credits_metered": {"segment_1": 1.144, "heal_1": 1.347, "segment_2": 1.057, "heal_2": 0.928},
+          "healer_diagnosis": "correct both times: one extra closing brace in the generated start-route steps, from the harness, not from P1",
+          "gate": "escalation (awaiting_input:gate)"},
+  "finding": {"id": "P3-F1", "severity": "major (blocks A4 and every Record from here whose route has an action)",
+              "owner": "57-15 F5 (genesis-workflows action-capture)",
+              "fix": "write \"as object); });\"; add a test that compiles the replay spec with an action + setup start route (workspace typecheck or Playwright's parser), mutation-checked"},
+  "verdict": "A4 stopped on P3-F1"
+}

@@ -1,0 +1,20 @@
+{
+  "row": "A18: two simultaneous applies of the same new screen (two captures) end with one screen and a flag on the second, never two files",
+  "date": "2026-12-07", "captures": {"11": {"run": "r-02cf67b25c68", "new_screens": ["evaluations", "evaluation-summary"]},
+                                     "12": {"run": "r-ac128353fac3", "new_screens": ["evaluations-list", "evaluation-summary", "add-task"]}},
+  "both_ready": {"gates": 0, "replays": "both passed, every arrival here",
+                 "segment_refusals": {"11": "attempt 1: states on reused screens missing (F4 rule)", "12": "attempt 1: D20A defaults"},
+                 "f7": {"11": "the agent proposed update on ACT-000002/3/4 with from/to", "12": "reuse on ACT-000002/3/4; review warns reuse_edge_written x3"}},
+  "person": "Accept all + Distinct for every indistinguishable_states flag (confirmed by the user); sent by /tmp/57-12b/race.py",
+  "race": {"send_skew_ms": 0.0,
+           "11": {"http": 200, "took_s": 3.36, "status": "applied", "commit": "dc22035 Apply capture #11"},
+           "12": {"http": 409, "took_s": 5.74, "body": {"error": "stale_write", "expected": 7, "actual": 11}, "wrote": "nothing"}},
+  "second_apply_by_the_person": {"http": 409, "detail": "2 program flag(s) must be resolved before accepting",
+                                 "stored_flags": {"S3 evaluations-list": ["matches_existing_screen (blocking)", "indistinguishable_states"],
+                                                  "S4 evaluation-summary": ["matches_existing_screen (blocking)", "indistinguishable_states"],
+                                                  "S5 add-task": ["indistinguishable_states"]},
+                                 "wrote": "nothing (workspace HEAD still dc22035)"},
+  "workspace_screens_after": ["create-evaluation.ts", "evaluation-created.ts", "evaluation-summary.ts", "evaluations.ts"],
+  "observation": "the losing apply first answers a bare 409 stale_write; the flag appears only on the next apply, which re-checks against the new index",
+  "verdict": "PASS: one evaluation-summary file, a blocking matches_existing_screen flag on the second capture, never two files"
+}
