@@ -3,7 +3,8 @@
 > **Status:** 📝 BACKLOG (not scheduled). · Created 2026-12-08 from the Phase 57 part-4 planning discussion (the user
 > asked whether an agent could do the acceptance recordings with apwt). · Areas: browser-testing, workflows-library,
 > security. · Repos: playwright-appian (agent mode), genesis (capture intake), genesis-workflows (action-capture).
-> · Depends on: Phase 57 released (apwt v0.4.0 trace v2, the flow model, D53/D54).
+> · Depends on: Phase 57 released (apwt v0.4.0 trace v2, the flow model, D53/D54). · **Open questions for the user:
+> §5, to be answered when this spec starts.**
 
 ## 1. Why
 
@@ -80,15 +81,23 @@ ADR-083 (program-opened, QA-pinned sessions; credentials never reach the agent; 
 (trust is the projected agent), ADR-089 (escalation), L-101 (`npx --no-install`), L-105 (scrub traces and reports),
 L-109 (one fingerprint reader), L-117 (probe the engine with the product's own shapes), D1/D3/D16/D29/D37 of Phase 57.
 
-## 5. Open questions
+## 5. Questions for the user (answer when this spec starts)
 
-1. Is the goal agent-recorded **product** flows (an agent extends the graph), **acceptance automation** (an agent
-   replaces the person in a live pass), or both? Acceptance of the human recorder still needs a person.
-2. Do agent marks need a human confirm before they name a state, or do they enter as agent proposals the person
-   reviews in the capture review, as today?
-3. Which entry point gives an outside agent a signed-in session without credentials, and does that wait for agent
-   isolation (Phase 52, ADR-083)?
-4. Credit cost of an agent recording pass versus a person's few minutes per recording.
+Not answered yet. genesis-spec asks them one at a time at the start of the phase's Q&A and records each answer as a
+decision in the findings.
+
+1. **Goal.** Is the goal agent-recorded **product** flows (an agent extends the graph), **acceptance automation** (an
+   agent replaces the person in a live pass), or both? Acceptance of the human recorder still needs a person.
+2. **Agent marks.** Do agent marks need a human confirm before they name a state, or do they enter as agent
+   proposals the person reviews in the capture review, as today?
+3. **Session for an outside agent.** Which entry point gives an outside agent (a role agent in kiro-cli) a signed-in
+   QA session without credentials, and does that wait for agent isolation (Phase 52, ADR-083)?
+4. **Intake.** Where does an agent capture come from: a workflow step that records (story-verification `explore`, a
+   new "record a flow" workflow), the outside-agent session of question 3, or both (§3.2.1)?
+5. **Typing.** An agent's `fill` is not a person's keystrokes: must the agent trace's input entries match the
+   recorder's shape exactly, or is a marked difference acceptable (§3.2.4)?
+6. **Cost.** What credit cost per agent recording pass is acceptable, compared with a person's few minutes per
+   recording?
 
 ## 6. First step
 
