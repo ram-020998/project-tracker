@@ -27,10 +27,10 @@
    - tag, push on the user's go-ahead; CI green (packages, genesis, frontend, clean-install); force the frontend job
      with a real `web/**` touch if a follow-up tag touches no web file (L-030).
 3. **genesis-workflows v0.30.0:** don't push before genesis v0.86.0 is tagged; pins **and** `registry.json`
-   `genesis_core_version` → `genesis.git@v0.86.0` (L-057); each changed workflow (action-capture 0.6.0,
-   test-design-analysis 0.3.0, story-verification 0.3.0, the genesis-test-authoring skill 0.7.0, as built in 57-07,
-   57-09, 57-15 and 57-16; the dev confirms the final numbers in 57-16 As built) and `skills` declarations current (ADR-094); genesis refuses Record from here and the D52 checkbox
-   with an action-capture older than `ROUTE_WORKFLOW_VERSION` (0.6.0 after 57-16), so the release notes say to update it with the others. **Version coupling (57-09 §6.8):** genesis v0.86.0 refuses
+   `genesis_core_version` → `genesis.git@v0.86.0` (L-057); each changed workflow (action-capture 0.7.0,
+   test-design-analysis 0.3.0, story-verification 0.3.0, the genesis-test-authoring skill 0.8.0, as built in 57-07,
+   57-09, 57-15, 57-16 and 57-17; the final numbers are in 57-17 As built) and `skills` declarations current (ADR-094); genesis refuses Record from here and the D52 checkbox
+   with an action-capture older than its minimum (0.7.0 after 57-17), so the release notes say to update it with the others. **Version coupling (57-09 §6.8):** genesis v0.86.0 refuses
    story-verification < 0.3.0 (`MIN_WORKFLOW_VERSION`), and the 0.3.0 workflows need genesis ≥ `7a2f9578`; so
    verification is unavailable on a machine between the genesis upgrade and the Catalog update — the release notes say
    to update the workflows straight after upgrading. A run in the `python:3.13`
@@ -40,7 +40,8 @@
    KB URL stubs (D39: `KB_FORMAT_VERSION` stays 1; incremental-only schedules never get them otherwise); old tests keep
    running unchanged (D12); name every 57-12 §3 row that did not run (L-111), the D48 acceptance deviation
    (merge-assist-dev as QA, on store copies for parts 3–4) and D49 (story-verification acceptance moved out); D53: an
-   action may now list several start states, and m0032 rewrites stored pack flows and results to the pair keys.
+   action may now list several start states, and m0032 rewrites stored pack flows and results to the pair keys; D56: inputs can take an earlier step's output
+   (proposed at capture), so existing actions keep their recorded values until linked in a capture review.
 6. The replay-spec TypeScript parse test (57-16 P3-F1) skips in the `python:3.13` CI image, which has no node; its
    bracket-balance twin runs there. Run the parse test locally on the release candidate and say in As run where each
    ran (L-112).
@@ -78,5 +79,5 @@ adrs     = ["ADR-019", "ADR-080", "ADR-094"]
 lessons  = ["L-030", "L-033", "L-056", "L-057", "L-089", "L-100", "L-111", "L-112", "L-119"]
 docs     = ["tracker:specs/phase-57-test-flow-model/adr-drafts.md", "tracker:specs/phase-56-ui-modernisation/56-10-release-and-onboarding.md"]
 code     = ["playwright-appian/package.json", "genesis/genesis/testexec/vendor.py", "genesis-workflows/registry.json"]
-upstream = ["57-12", "57-16"]
+upstream = ["57-12", "57-16", "57-17"]
 ```

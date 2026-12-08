@@ -122,3 +122,17 @@ breaks pack flows that use the pair. Needs a genesis-spec decision.
 only at live stored states. Mapping a capture state to "a new state" under the key of a *deprecated* stored state is
 not refused; its marks attach to the deprecated state, and the index then raises `case_on_unusable_state`. Fix: check
 against every stored key and say the state is deprecated. Non-blocking.
+
+## 15. Add a missing upload file from the capture review (57-12 part 4 P4-m3)
+
+A recorded upload replays through `fixture(<name>)` = `<workspace>/tests/resources/<name>`. 57-17 adds a review
+warning naming the file and the folder; adding the file from the review itself (an upload into the workspace,
+committed by Genesis, bounded and sanitized as ADR-035 does for run inputs) is left for later.
+
+## 16. The role agents' shell guard let writes into a store copy through (57-12 part 4 observation; genesis-docs)
+
+genesis-review's shell guard (L-088, `--write-root …/specs --write-root /tmp`) did not refuse `mkdir`, `sqlite3
+.backup`, `rsync` and `chmod` into `~/.genesis-57-12c`, while it refused `cp` into the workspace. The writes were the
+ones the user asked for, but the guard's claim is wider than its mechanism (L-131). For genesis-docs (agent-system):
+add those commands to the guard's write parser with a bypass corpus and a positive corpus, and decide how a live
+acceptance run gets its store-copy root (an explicit `--write-root` for that session).
