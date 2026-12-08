@@ -183,8 +183,8 @@ says it adds a start and R1's transition stays; the cross-role pack run on one r
 pack run; F9 at a real checkpoint; the read-only ride-along; pack B with the Cancel flow on its own request; a broken
 transition Blocks only its flow); **P3-F2** (record a stored list again under different state keys and resolve with the
 suggested map: no duplicate states, routes through it); **A6** (transition keys changed); **A5**'s overlay and run
-picker over pair keys; **A21** (Home badge after the pack run); A12's width probe if time allows. Recommended copy: the
-kept `~/.genesis-57-12b`, re-copied fresh from main if the user prefers; the kept copy proves m0032 on real pack flows.
+picker over pair keys; **A21** (Home badge after the pack run); A12's width probe if time allows. Store: a fresh online
+backup of main (D55; the kept `~/.genesis-57-12b` is gone).
 
 ## 9. As built
 
@@ -310,6 +310,7 @@ Every mutation ran on the working copy, restored from a `/tmp` copy, never with 
   - **`~/.genesis-57-12b` does not exist on this machine** (a search of `~` found no copy), so the run on RP-000002
     and part 3's real flows is **not done**. It is the first thing to do on the part-4 copy:
     `GENESIS_M0032_REAL_COPY=<copy>/genesis.db pytest tests/test_flow_migration_m0032.py -s`.
+  - **Closed by D55 (the user, 2026-12-08):** dropped; part 4 runs on a fresh backup of main at v32.
 - Backup: main at v31 was online-backed-up to `~/Genesis/backups/phase57-16-pre-v32-20261208/genesis.db` (integrity
   ok, v31, 512 runs). Main and userb were not restarted. Main's next restart migrates it to v32 (forward-only), and
   that backup is the way back.
@@ -420,8 +421,8 @@ import-map keys, not transition keys.
 
 ### Notes for the re-run (57-12 part 4)
 
-- Before anything else, run m0032 on the part-4 store copy (`GENESIS_M0032_REAL_COPY=…`). It is the first run on
-  real pack flows (RP-000002); confirm every step is in the pair form.
+- ~~Before anything else, run m0032 on the part-4 store copy.~~ Dropped by D55: the part-4 copy is a fresh backup of
+  main, which holds no flows; flows are built on v32.
 - Install action-capture 0.6.0 and genesis-test-authoring 0.7.0 on the copy. Record from here refuses 0.5.0.
 - A9's R3: the review should say "adds the start state '@start'", and R1's pair should stay `verified`.
 - P3-F2: choose *reuse instead* and check that the map rows are pre-filled.

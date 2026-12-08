@@ -97,6 +97,7 @@ maintaining the model, which Genesis avoids by deriving the model from **recordi
 | D52 | The Record dialog's *This flow continues another role's data* checkbox marks a recording like D50's rule (for a second role that finds the record by search); needs action-capture ≥ 0.5.0. |
 | D53 | An action may start from several states (`from` is one state or a list, `to` stays one); each (action, start) pair is its own transition with its own evidence and lifecycle, keyed `action:ACT-…@<screen>:<state>`; a reuse from a new state adds a start, never replaces (reverses 57-15 F7); m0032 rebuilds `kb_test_transitions` and rewrites stored flow steps (57-12 P3-F3). |
 | D54 | A capture that reuses a stored screen maps each of its states to a stored state or *new state* in the *reuse instead* resolution (pre-filled by Genesis, Accept off until all chosen); the apply rewrites the capture's references to the stored keys (57-12 P3-F2). |
+| D55 | m0032's check on real pack flows is dropped (the only such store is gone; main and userb migrated cleanly on backups and hold no keys); 57-12 part 4 runs on a fresh online backup of main at v32 (57-16 §6). |
 
 Defaults confirmed by the user (57-01 §5 closing exchange, 2026-12-02): story verification writes check-only case
 scripts and runs through the planner; apwt trace v2 is additive (new minor); the parser stores record-type, site and
