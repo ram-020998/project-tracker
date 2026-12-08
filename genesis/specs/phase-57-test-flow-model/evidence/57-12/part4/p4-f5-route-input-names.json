@@ -1,0 +1,41 @@
+{
+ "finding": {
+  "id": "P4-F5",
+  "severity": "major",
+  "filed_at_the_users_request": "2026-12-08",
+  "owner": "57-07 segment prompt + genesis-test-authoring skill (naming), 57-08 routed generator (inputs joined by name only), 57-07 capture review (no warning)",
+  "title": "A route feeds an action's input from earlier outputs only by exact name, and nothing makes a recorded search use the name of the value the route created, so a route searches for an old record",
+  "mechanism": [
+   "1. A route's runtime inputs come from earlier steps' outputs by exact name (routed.py route_module_js inputs(data, given, runtime); the routed scenario spec does the same).",
+   "2. ACT-000011 'Fill evaluation details' (capture 12) returns the new evaluation's PIID as the output solicitationPiid.",
+   "3. ACT-000015 'Search evaluations list' (capture 15) takes the input searchTerm with the recorded default '<an earlier PIID>'.",
+   "4. The names differ, so every route through the list (Record from here, scenario routes, pack flows) searches for the recorded evaluation, not the one the route created.",
+   "5. For A9 the officer would assign the task on the same old evaluation every run, and the cross-role check (D22) would pass on the wrong record."
+  ],
+  "why_nothing_caught_it": "the segment prompt and skill never say that an input taking a value an earlier action produced uses that output's name; no program check looks at route data flow; the capture review shows the input and its default but not that it matches no upstream output; the replay passes because the recorded literal is a real record",
+  "general_case": "any search/open-by-id step recorded after a create step in another capture, in any application",
+  "fix": "a capture-review warning (program code) when an action reachable after another action has a required input with a data-looking recorded default and no upstream output of that name, with a resolution to bind it to an upstream output (rename in the contract); plus one prompt/skill line; test with the part-4 shapes (output solicitationPiid, input searchTerm), mutation-checked"
+ },
+ "workaround_on_copy": {
+  "by": "the reviewer, with the user's OK",
+  "how": "PUT /testing/actions/ACT-000015 (the Library's own save: typecheck, commit): input searchTerm -> solicitationPiid, default kept",
+  "commit": "8627c9d",
+  "save_result": {
+   "http": 200,
+   "demoted": true,
+   "where_used": [],
+   "warnings": []
+  },
+  "lifecycle_after": "action:ACT-000015@evaluations-list:list-open verified -> accepted (D53: a body change resets that pair only; the other 5 pairs stay verified)",
+  "route_after": "flows/propose to evaluations-list:searched still valid (verified x4, accepted x1)"
+ },
+ "results_marked": "A9 runs after this workaround",
+ "correction_after_capture_18": {
+  "what_the_reviewer_found": "the rename alone does not make a route use the created PIID: the planner gives every action step ALL its recorded defaults as fixed inputs (planner._transition_step :431-441, route_service defaults :64-68), and the generators take an earlier output only for an input NOT in those fixed inputs (routed.py :221-224, :581-584, inputs() :387-390). Every input of a v2 action carries a recorded default (the capture's D20A check, graph.py :1213-1217), so no earlier output ever reaches a later input",
+  "evidence": "capture 18's replay spec, step 'Reach evaluations-list:searched: \u2192 searched' calls ACT-000015 with the fixed input {solicitationPiid: <the recorded 8-digit PIID>} (replay-ws/replay/replay.spec.ts:57); its P1 clicks the row link named '<title> - <PIID>' recorded from that same old evaluation and passed, which it could only do on the old evaluation",
+  "consequence": "R1 (capture 18) was recorded and replayed on capture 15's evaluation, not on the one its route created; every route and pack run that searches for or opens a record it created reuses the recorded record; D22's 'finding the data through earlier outputs' never happens for a Phase 57 recorded action",
+  "d20a_reading": "D20 (A): 'a runtime-resolved value comes from an earlier action's output (e.g. the created id)'. The model has a runtime-resolved input (one with no default), but the segment agent is never told to make one, the D20A check demands a default for every recorded input, and the review cannot turn a recorded input into a runtime one",
+  "severity_revised": "blocker (ships a bug: routes silently run on the recorded record, and a run can read Passed on the wrong data)",
+  "fix_revised": "(1) a runtime-resolved input: an input whose recorded value equals an earlier step's output in the same recording (the PIID the fill produced, a label built from it) is proposed with no default and the output's name, by the agent with a program check, or by program code from the trace; (2) the review shows the binding and lets the person set it; (3) tests that a route's later step receives the earlier output (routed and Record from here), mutation-checked"
+ }
+}

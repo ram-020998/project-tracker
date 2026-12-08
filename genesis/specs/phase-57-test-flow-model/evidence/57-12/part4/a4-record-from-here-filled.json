@@ -1,0 +1,20 @@
+{
+  "row": "A4 half 1: Record from here from create-evaluation:filled; the replay starts at the start state with no heal (F5, P3-F1)",
+  "date": "2026-12-08", "capture": 13, "run": "r-a5b97528ec43", "role": "contracting-officer", "workflow": "action-capture 0.6.0",
+  "request": {"from_state": "create-evaluation:filled"},
+  "route_drive": "the recorder drove @start -> form-open -> filled itself (ACT-000010, ACT-000011) and started recording on the open, filled form (the user watched)",
+  "trace": {"schema_version": "playwright_appian.trace.v2", "total_actions": 2, "key_entries": 0, "toolbar_references": 0,
+            "marks": [["cancelled", 1]], "tabs": "absent"},
+  "run": {"nodes": ["generate", "segment", "v_segment", "segment", "v_segment", "replay", "v_replay", "replay_route", "present"],
+          "gates": 0, "heal": "none", "credits_metered": {"segment_1": 1.155, "segment_2": 0.871}, "credits_total": 2.026,
+          "v_segment_refused_once": "S1: states must list the screen's states this recording reached (a program check; the agent's second attempt passed)"},
+  "replay": {"status": "passed", "duration_s": 14.2, "route_failed": null,
+             "actions_in_order": [["ACT-000010", "Open create evaluation form", "passed"], ["ACT-000011", "Fill evaluation details", "passed"], ["ACT-NEW", "Cancel create evaluation", "passed"]],
+             "arrivals": {"create-evaluation:filled": "here", "my-activities:cancelled": "here"}},
+  "p3_f1": "PASS: the replay spec with a start route holding two actions compiled and ran; the route steps ran before the recorded step; no heal",
+  "proposals": {"S1": "create-evaluation (reuse): filled", "S2": "my-activities (reuse): cancelled; flag indistinguishable_states (cancelled, open), blocking",
+                "P1": "new 'Cancel create evaluation' create-evaluation:filled -> my-activities:cancelled"},
+  "warnings": ["kb_stubs_missing"],
+  "qa_data": "none kept: the recording and the replay cancelled their forms (no evaluation submitted)",
+  "verdict": "A4 half 1 PASS"
+}

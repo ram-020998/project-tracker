@@ -1,0 +1,16 @@
+{
+  "row": "A9: pack B with the Cancel flow on its own request; a broken transition affects only its own flow; the retry cost",
+  "date": "2026-12-08", "execution": "TE-000015", "run": "r-2dbe3dcef5f8", "pack": "RP-000002",
+  "break": "ACT-000015 on the copy looks for a field label QA lacks (commit c83c063); RF-000003's last step",
+  "result": {"status": "failed", "totals": {"passed": 1, "failed": 1, "scenarios": 2}, "duration_s": 82,
+             "RF-000002 (Cancel)": {"outcome": "passed", "attempts": 1, "steps": {"ACT-000010@@start": "passed", "ACT-000011@create-evaluation:form-open": "passed", "ACT-000013@create-evaluation:filled": "passed"}, "duration_ms": 11730},
+             "RF-000003 (list)": {"outcome": "failed", "cause": "assertion", "attempts": 2, "duration_ms": 29288, "error": "locator.fill: Timeout 15000ms exceeded.",
+                                  "steps": {"ACT-000010": "passed", "ACT-000011": "passed", "ACT-000012": "passed", "ACT-000014@evaluation-created:submitted": "passed", "ACT-000015@evaluations-list:list-open": "failed (assertion)"}}},
+  "own_request": "PASS: each flow ran as its own instance (pack request_cost 2); the Cancel flow passed untouched by the broken search",
+  "only_its_own_flow": "PASS: only RF-000003 is affected. The broken step is that flow's last step, so no later element exists to read Blocked; the downstream Blocked (prerequisite) case is shown in A6",
+  "retry_cost": "the failing flow ran twice (attempts 2, 29.3 s together vs 11.7 s for the passing flow) and created 2 evaluations on GAM Test; the passing flow ran once",
+  "cause_note": "a missing field (locator timeout) is labelled cause 'assertion' (57-15 Obs relabels a thrown error in a transition from infrastructure to assertion)",
+  "revert": {"how": "POST /testing/actions/ACT-000015/revert {commit: 3ef2d10}", "commit": "0988c27 Revert ACT-000015 to 3ef2d1044d56",
+             "file_vs_3ef2d10": "identical", "lifecycle_after": "action:ACT-000015@evaluations-list:list-open accepted (the break and the revert each reset the pair, D53); every other transition verified"},
+  "qa_data": "Cancel flow: none kept (cancelled); list flow: 2 evaluations (two attempts)"
+}

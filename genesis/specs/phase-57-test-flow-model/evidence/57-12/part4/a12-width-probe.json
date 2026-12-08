@@ -1,0 +1,12 @@
+{
+  "row": "A12 width and theme probe (L-090), if time allowed",
+  "date": "2026-12-08",
+  "how": "/tmp/57-12c/a12.sh: node scripts/probes/phase57-product.mjs --port 5179 --out /tmp/57-12c/a12-probe (genesis 5fda88b1 web/ source in Vite; every /api answered in the browser from the contract fixtures and a synthetic graph; no server touched)",
+  "result": {"views": 46, "widths": [1280, 1440, 1920], "themes": ["light", "dark"], "clean": "all 46", "page_or_console_errors": 0, "unstubbed_api_paths": 0,
+             "large_graph": "320 states: first level 39 ms, a large group 192 ms (layout time the page reports)"},
+  "covered": ["Flow map landing", "a group", "a group's first screen", "the inspector", "the run overlay", "the coverage overlay", "the route overlay", "the List view", "zoomed out", "the large graph"],
+  "not_covered": "the scenario plan, case page, regression packs page, capture review, Verification section, Schedules pack picker and execution page (the probe has no views for them, as in part 2); no real flow index (stub fixtures); the user did not re-check those pages by eye in part 4",
+  "after": {"vite_port_5179": "free", "browsers_left": 0, "genesis_repo": "clean"},
+  "screenshots": "/tmp/57-12c/a12-probe/*.jpg (not committed: synthetic data only, 46 files)",
+  "verdict": "A12 PARTIAL: the Flow map probe is clean on the 57-16 build; the other pages not probed"
+}

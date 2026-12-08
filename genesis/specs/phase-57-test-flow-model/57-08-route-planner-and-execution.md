@@ -325,6 +325,19 @@ merge-assist-dev by the user's sign-off:
 Deviation: the required Title/PIID are generated in the action's code, so the break moved one step earlier. Evidence:
 `evidence/57-12/a6-branches-proof3.json`. The steps below are kept as written.
 
+**Re-run at 57-12 part 4 (2026-12-08, the 57-16 build, transition keys in pair form): PASS.** Store copy
+`~/.genesis-57-12c` at :8792, proof-only apwt 0.4.0, QA = **GAM Test** (the real QA; ADR-082, no deviation).
+- TS-000026 (TC-000004 at `evaluation-created:submitted`, TC-000002 at `my-activities:open`, where Cancel lands)
+  planned 2 instances and 2 requests; each step names its pair (`action:ACT-000012@create-evaluation:filled`,
+  `action:ACT-000013@create-evaluation:filled`).
+- TE-000017: both sides passed (every element was already verified).
+- TE-000018, Submit broken by the route value `ACT-000011.title = ''` in TC-000004 (step 5 as written): Submit failed,
+  TC-000004 read **Blocked (prerequisite)**, the Cancel side passed, and the Submit pair went `stale`. The break hit
+  Submit itself this time (the title is an input).
+- TE-000016 does not count: the reviewer's own TC-000002 check was wrong.
+
+Evidence: `evidence/57-12/part4/a6-branches-proof3.json`.
+
 Not run, for two reasons: the branching flow must be **recorded by a person in the headed recorder** (an agent cannot
 drive it), and it needs playwright-appian ≥ 0.4.0 in a workspace, while Genesis vendors 0.3.1 and the
 playwright-appian source on `main` is still labelled 0.3.1. **57-08 acceptance is open.** The user's steps (QA only;

@@ -1,0 +1,23 @@
+{
+  "row": "A9 R2: the specialist completes the document task, with 'This flow continues another role's data' ticked (D52, F8/D50) + F9",
+  "date": "2026-12-08", "capture": 19, "run": "r-81687b83d1c6", "role": "contracting-specialist",
+  "request": {"other_role_data": true},
+  "trace": {"total_actions": 9, "key_entries": 0, "toolbar_references": 0, "marks": [["task-open", 3], ["task-completed", 8]], "tabs": "absent"},
+  "run": {"nodes": ["generate", "segment", "v_segment", "segment", "v_segment", "replay", "v_replay", "replay_route", "present"], "gates": 0,
+          "credits_metered": [3.31, 1.018], "credits_total": 4.328,
+          "v_segment_refusal_1": "P1/P2/P3 contract inputs need default = the recorded value (D20A)"},
+  "replay": {"status": "skipped", "verify": "ok ('the replay skipped')", "qa_replay": "none"},
+  "warnings": ["kb_stubs_missing", "needs_other_role: P1, P2, P3 replay skipped (not failed); enter as accepted; the first pack or scenario run that passes them verifies them"],
+  "d52_f8": "PASS: skipped, not failed; the review says so plainly",
+  "f9": "PASS by absence: no proposed landmark holds a typed value (task-details keeps the section 'Task Details'; upload-documents has none); no landmark_is_typed_value flag was needed",
+  "proposals": {"S1": "my-activities (reuse): task-completed; flag indistinguishable_states (open, task-completed)",
+                "S2": "task-details (new): task-open", "S3": "upload-documents (new): description-pending",
+                "P1": "new 'Open document task' @start -> task-details:task-open, input taskNumber (recorded)",
+                "P2": "new 'Upload task document' task-open -> upload-documents:description-pending, input fileName (recorded), setInputFiles(fixture(fileName))",
+                "P3": "new 'Confirm document description' -> my-activities:task-completed, input documentDescription (recorded)"},
+  "p4_f5_again": "P1 searches My Tasks for the recorded task number, a number the app generates when the officer adds the task; no earlier step outputs it, so a pack run would look for R2's own (now completed) task",
+  "finding_p4_m3": {"id": "P4-m3", "severity": "minor", "owner": "57-07 capture review / 51 workspace (upload files)",
+                    "what": "a recorded upload replays through fixture(<file name>) = <workspace>/tests/resources/<name> (apwt FIXTURES_DIR default; Genesis sets --upload-root there), but nothing in Genesis puts the uploaded file there, offers to, or warns in the review; with the replay skipped (D52) the gap shows only at the first pack run (apwt's clear 'upload file not found')",
+                    "fix": "a review warning naming the file and the folder, and a way to add the file to the workspace (a commit) from the review; test with a v2 trace holding an upload"},
+  "qa_data": "1 task completed on GAM Test; the upload was one of the user's own documents (its file name is in the trace), not the placeholder"
+}

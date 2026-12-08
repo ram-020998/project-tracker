@@ -398,6 +398,32 @@ assigns the document task, R2 specialist completes it, R3 officer sees it).
 
 Evidence: `evidence/57-12/part3/a9-*.json`.
 
+**Re-run at 57-12 part 4 (2026-12-08, the 57-16 build): PASS under hand edits; the product part FAILS on P4-F5
+(blocker) and P4-F6 (major).** Fresh store copy `~/.genesis-57-12c` at :8792, QA = **GAM Test** (the real QA;
+ADR-082, no deviation). Same adapted flow, built on v32 from an emptied library.
+- **Passed:**
+  - R2 (capture 19) with *This flow continues another role's data*: replay skipped, not failed; entered accepted
+    (D52, F8). F9: no typed value in a landmark.
+  - R3 (capture 21) reusing the Evaluations link ACT-000014 from the officer's home: the review said it adds the start
+    state '@start' and keeps the others; after the apply both pairs are verified (D53; P3-F3 fixed).
+  - D45 `via`: RF-000001 to `evaluation-tasks:task-done` via `evaluation-created:submitted`,
+    `evaluation-summary:task-assigned`, `my-activities:task-completed`: valid, 17 pair-key steps, officer →
+    specialist → officer, both pairs of ACT-000014 in one flow; added from the Flow map to RP-000001, `request_cost` 1.
+  - TE-000013: one request, all 18 steps passed (shown Unverified, D21); the specialist found that run's task and the
+    officer that run's evaluation through the route's data (D22, under the hand edits); D50: R2's transitions verified
+    by the pack run; F9 at the real checkpoints; TC-000001 rode along at no extra request; TC-000003 (mutating)
+    ineligible. TE-000014: Passed.
+  - Pack B (RP-000002: the Cancel flow and a list flow), TE-000015 with the list search broken on the copy: the Cancel
+    flow passed on its own request; only the list flow failed. A failing flow runs twice (retry cost: 2 attempts, 2
+    records).
+- **Under hand edits (P4-F5, P4-F6):** the planner fixes every recorded default as an input, so no route step gets an
+  earlier step's output; on the copy the search, the task lookup and the task name were edited to take route data, and
+  the flow needed `evaluation-created:submitted` as an extra via state, because the cheapest route skipped the create.
+  The product cannot yet build this flow from recordings alone.
+- **Not re-run:** the broken-by-retire path (part 2 passed it).
+
+Evidence: `evidence/57-12/part4/a9-*.json`.
+
 On QA only, as the app's test users (ADR-082); the fleet is untouched (D38). This replaces 57-10 §6.8, whose walk
 routes are gone.
 

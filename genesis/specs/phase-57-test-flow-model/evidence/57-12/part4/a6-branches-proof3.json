@@ -1,0 +1,23 @@
+{
+  "row": "A6 (proof 3, 57-08 §8.9): one case after Submit and one after Cancel plan 2 instances and 2 requests; both pass; a broken Submit makes its case Blocked, not Failed, and the Cancel side still passes. Transition keys are now pair keys (D53)",
+  "date": "2026-12-08", "qa": "GAM Test", "scenario": {"id": 26, "key": "TS-000026", "status": "draft", "feature": "6 Evaluation Instructions"},
+  "cases": {"TC-000004": {"at": "evaluation-created:submitted", "effect": "read-only", "check": "'Evaluation created' visible"},
+            "TC-000002": {"at": "my-activities:open (where Cancel lands)", "effect": "read-only", "check": "'Active Evaluations' visible"},
+            "how": "/tmp/57-12c/cases.py a6 (Genesis's case-script save)"},
+  "plan": {"instance_count": 2, "request_cost": 2,
+           "TS-000026.1": ["action:ACT-000010@@start", "action:ACT-000011@create-evaluation:form-open", "action:ACT-000012@create-evaluation:filled", "TC-000004"],
+           "TS-000026.2": ["action:ACT-000010@@start", "action:ACT-000011@create-evaluation:form-open", "action:ACT-000013@create-evaluation:filled", "TC-000002"],
+           "every_element": "verified"},
+  "runs": {
+    "TE-000016": {"status": "failed", "why": "the reviewer's own TC-000002 check was wrong (expected 'my-activities' in the URL; after Cancel Appian shows My activities at the site root). Every transition passed; TC-000002 failed (assertion) and its instance retried once. Fixed in 756027e", "counts_for_a6": false},
+    "TE-000017": {"status": "passed", "TS-000026.1": "all passed, TC-000004 passed", "TS-000026.2": "all passed, TC-000002 passed", "attempts": 1},
+    "TE-000018": {"break": "TC-000004 data {'ACT-000011.title': ''} (a route value, 57-08 §8.9 step 5; commit 2c031c8); the plan gave the empty title to instance 1 only",
+                  "status": "blocked", "attempts": 2,
+                  "TS-000026.1": {"ACT-000010": "passed", "ACT-000011": "passed", "ACT-000012@create-evaluation:filled": "failed (assertion: the form stayed open)", "TC-000004": "BLOCKED (prerequisite: '→ submitted failed')"},
+                  "TS-000026.2": {"ACT-000010": "passed", "ACT-000011": "passed", "ACT-000013@create-evaluation:filled": "passed", "TC-000002": "passed"},
+                  "lifecycle_after": "action:ACT-000012@create-evaluation:filled -> stale (D21/D53: a pair whose start no longer works goes stale)"}},
+  "restore": {"commit": "99cb4f1 TC-000004 without data", "lifecycle_note": "ACT-000012's pair stays stale until a passing run"},
+  "vs_part_2": "part 2's break moved one step earlier (Title/PIID generated in code); here the empty title reached Submit, so the break hit Submit itself as 57-08 §8.9 describes",
+  "verdict": "A6 PASS (on the pair-key build)",
+  "qa_data": "2 evaluations submitted on GAM Test (TS-000026.1 in TE-000016 and in TE-000017; in TE-000018 Submit failed on both attempts); the Cancel side keeps nothing"
+}

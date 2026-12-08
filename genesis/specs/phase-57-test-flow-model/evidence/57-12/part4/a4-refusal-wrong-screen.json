@@ -1,0 +1,18 @@
+{
+  "row": "A4 half 2: Record from here refuses when the expected screen is wrong",
+  "date": "2026-12-08", "capture": 14, "role": "contracting-officer", "request": {"from_state": "evaluation-created:submitted"},
+  "setup": {"how": "/tmp/57-12c/a4-wrong-screen.sh break (run by the user): one workspace commit e99dbca on the copy changing only screens/evaluation-created.ts's heading 'Evaluation created' -> 'Evaluation created (57-12 refusal probe)', a heading QA never shows",
+            "before": "capture 13 applied (11f211b): Cancel from filled merged into my-activities:open"},
+  "route": "planned @start -> form-open -> filled -> submitted (ACT-000010, ACT-000011, ACT-000012); the intermediate checkpoints are on create-evaluation (unchanged); the last screen is checked by apwt record --expect (routed.py route_module_js)",
+  "result": {"http": "409 (POST /testing/recordings)",
+             "message_shown": "the recording did not start: not at the expected screen evaluation-created:submitted: the page did not settle; timed out after 10000 ms",
+             "capture_status": "failed, with that reason", "trace": "none (captures/14 absent: a refusal leaves no trace, 57-08 §3b)",
+             "run": "none (no agent turn, 0 credits)", "browsers_left": 0, "saved_login": "none (recordings/14/.apwt holds only daemon state and an empty recorder.log)"},
+  "qa_data": "1 evaluation submitted on GAM Test by the route",
+  "verdict": "A4 half 2 PASS (refused before recording, nothing kept), with a minor finding on the message",
+  "finding": {"id": "P4-m1", "severity": "minor", "owner": "playwright-appian 57-04/57-08 (src/fingerprint/read.ts waitForScreen, src/recorder/index.ts describeMissing)",
+              "what": "the refusal names only the LAST read's signals; waitForScreen returns missing = the last iteration's, and its last stable read can be cut short (appianTimeoutMs = the few ms left) or unsettled, so a screen that differs in one heading is reported as 'the page did not settle; timed out', which points the person at slowness instead of the screen file",
+              "case": "this capture: the only difference is the heading; the message never names 'headings'",
+              "fix": "keep the most recent SETTLED read's missing signals and report them with the timeout (e.g. 'headings: expected [...], got [...]; timed out after 10000 ms'); test with a page that shows a different heading, mutation-checked",
+              "control": "the next Record from here from evaluation-created:submitted on the restored file (P3-F2 recording 1) starts normally, so the page does settle there"}
+}

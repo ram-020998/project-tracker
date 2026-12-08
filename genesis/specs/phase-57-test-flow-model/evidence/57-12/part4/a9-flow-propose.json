@@ -1,0 +1,73 @@
+{
+ "row": "A9: the cross-role flow, proposed (flows/propose) before the pack is built",
+ "date": "2026-12-08",
+ "propose_1": {
+  "body": {
+   "end_state": "evaluation-tasks:task-done",
+   "via": [
+    "evaluation-summary:task-assigned",
+    "my-activities:task-completed"
+   ]
+  },
+  "status": "valid",
+  "role_path": [
+   "contracting-officer",
+   "contracting-specialist",
+   "contracting-officer"
+  ],
+  "cost": 18,
+  "problem": "the officer's first leg starts at ACT-000014@@start (home -> Evaluations list -> search) and never creates an evaluation, so ACT-000015's search has no solicitationPiid to search for; the planner reads it as valid"
+ },
+ "finding_p4_f6": {
+  "id": "P4-F6",
+  "severity": "major",
+  "owner": "57-08 planner / 57-14 flows/propose",
+  "what": "the planner picks the cheapest route without asking whether each step's runtime-resolved input (an input with no default, D20 (A)) is produced by an earlier step of the route; with D53's second start on the shared Evaluations link, the cheapest route to task-assigned skips the create steps that produce the PIID, and propose answers valid",
+  "case": "propose_1 above",
+  "why_new_now": "until P4-F5's hand edits every input had a default, so no step ever needed an earlier output; D53 makes shortcuts like this common (a shared link reachable from home)",
+  "fix": "treat an input with no default as a data need: a route is valid only when an earlier step (same instance, any role) outputs that name, and the cheapest-route search includes the producer; test with this graph shape, mutation-checked",
+  "workaround": "add evaluation-created:submitted as the first via state (D45)"
+ },
+ "propose_2": {
+  "body": {
+   "end_state": "evaluation-tasks:task-done",
+   "via": [
+    "evaluation-created:submitted",
+    "evaluation-summary:task-assigned",
+    "my-activities:task-completed"
+   ]
+  },
+  "status": "valid",
+  "role_path": [
+   "contracting-officer",
+   "contracting-specialist",
+   "contracting-officer"
+  ],
+  "cost": 21,
+  "floor": "unverified",
+  "steps": 17,
+  "uses_both_pairs_of_ACT-000014": [
+   "step 3 action:ACT-000014@evaluation-created:submitted",
+   "step 12 action:ACT-000014@@start (the officer's second session)"
+  ],
+  "handoffs": [
+   9,
+   12
+  ]
+ },
+ "ride_along_cases": {
+  "how": "/tmp/57-12c/cases.py a9: PUT /test-cases/<key>/script (Genesis's own save: typecheck + checks + commit) and PUT /test-cases/<id>/regression-mark",
+  "TC-000001": {
+   "at": "evaluation-summary:task-assigned",
+   "effect": "read-only",
+   "commit": "c83bd36",
+   "eligibility_before_the_pack": "not-on-regression-flow"
+  },
+  "TC-000003": {
+   "at": "evaluation-summary:summary-open",
+   "effect": "mutating",
+   "commit": "a8f202b",
+   "eligibility": "ineligible: effect-mutating"
+  }
+ }
+}

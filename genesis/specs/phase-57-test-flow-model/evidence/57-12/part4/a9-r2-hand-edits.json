@@ -1,0 +1,19 @@
+{
+  "row": "A9: the hand edits after R2 (P4-F5 and P4-m3 workarounds; the user chose the task name + the PIID, 2026-12-08)",
+  "date": "2026-12-08",
+  "user_answers": {"own_document_uploaded": "fine (the user)", "search_tasks_matches": "the task name"},
+  "r2_applied": {"capture": 19, "commit": "6963fef", "by": "the user: Distinct on (open, task-completed), Accept all, Apply",
+                 "actions": "ACT-000020 Open document task (@start -> task-details:task-open), ACT-000021 Upload task document, ACT-000022 Confirm document description (-> my-activities:task-completed)"},
+  "hand_edits_on_copy": [
+    {"item": "ACT-000018 Fill task details (officer)", "commit": "9668c0c",
+     "change": "new input solicitationPiid with no default (route data); the task name typed is '<recorded name> <PIID>' and is the output taskName",
+     "contract_after": {"inputs_without_default": ["solicitationPiid"], "outputs": ["taskName"]}},
+    {"item": "ACT-000020 Open document task (specialist)", "commit": "d9a4035",
+     "change": "input taskNumber (recorded) -> taskName with no default (the officer's output, D22 across the roles); search by it and open the first row's link",
+     "contract_after": {"inputs_without_default": ["taskName"]}},
+    {"item": "ACT-000021 Upload task document", "commit": "80f9991", "change": "fileName default -> the placeholder a9-upload.docx (never the user's document)"},
+    {"item": "tests/resources/a9-upload.docx", "how": "/tmp/57-12c/add-upload-fixture.sh, run by the user (the reviewer's shell guard)", "commit": "pending"}],
+  "graph_after": {"transitions": 13, "accepted": ["ACT-000015", "ACT-000016", "ACT-000018", "ACT-000020", "ACT-000021", "ACT-000022"],
+                  "verified": ["ACT-000010", "ACT-000011", "ACT-000012", "ACT-000013", "ACT-000014", "ACT-000017", "ACT-000019"],
+                  "issues": ["kb_stubs_missing (warning)"]}
+}

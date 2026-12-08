@@ -1,0 +1,13 @@
+{
+  "what": "start part 4 from an empty library on the copy (the user's choice, 2026-12-08, after P4-F1 on capture 8)",
+  "why_retire_not_delete": "DELETE of a library item answers 409 'has been used — retire it instead' for any item ever referenced (D16.1, library_service.delete); all 8 pre-57 actions were. Retire is reversible (Restore), and the review refuses a reuse of a retired item, so the segment agent must propose new actions",
+  "retired_on_copy": {
+    "scenarios": ["TS-000002", "TS-000008", "TS-000024 (the Phase 51 legacy scenarios; A11 is not in part 4)"],
+    "setups": ["DS-000001", "DS-000004", "DS-000005 (DS-000002 was already retired)"],
+    "actions": ["ACT-000001", "ACT-000002", "ACT-000003", "ACT-000004", "ACT-000006", "ACT-000007", "ACT-000008", "ACT-000009"],
+    "case_script_removed": "TC-000007 (cases/TC-000007.ts; the case stays, reads not-automated)"},
+  "workspace_commits": ["c3f124d Update Genesis's lib/ helpers (the capture launch's lib sync, F2)", "bb36208 Remove the script of TC-000007"],
+  "after": {"active_actions": 0, "active_setups": 0, "capture_8": "discarded"},
+  "main_changed": false,
+  "consequence_for_the_report": "the rows built on this library ran on an emptied library (a workaround for P4-F1, which stays open: a coarse Phase 57 action recorded without a middle mark leads to the same loss when a later recording marks a state inside it)"
+}

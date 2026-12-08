@@ -1,0 +1,18 @@
+{
+  "rows": "A5 (the Flow map overlay and run picker over pair keys) and A21 (the Home badge after the pack runs)",
+  "date": "2026-12-08",
+  "a21": {"api": {"GET /applications": {"regression": {"status": "failed", "at": "2026-12-08T17:06:14.834410+00:00", "source": "pack"}},
+                  "single_get_matches_list": true,
+                  "which_execution": "TE-000015 (pack B, the newest regression_pack execution; the later TE-000016..18 are ad-hoc scenario runs, which the signal skips)"},
+          "browser": "the user: the Evaluation app's card shows the regression result failed, labelled regression packs",
+          "not_run": "an app with only a Phase 51 suite (the copy tracks one application)",
+          "observation_p4_m4": {"id": "P4-m4", "severity": "minor (spec gap, for genesis-spec)",
+                                "what": "the Application page header's RegressionBadge reads GET /testing/summary, which counts only Phase 51 suite executions (regression_service.summary/latest, kind='regression'); its newest is TE-000011 (error), so the header shows nothing while Home shows the failed pack. D42/D43 (12) cover Home's card only",
+                                "fix": "decide whether the header badge follows D43 (12) like Home; if so, read the same app_signals regression field"},
+          "verdict": "A21 PASS"},
+  "a5": {"api": {"runs_picker": "GET /testing/runs lists TE-000013..15 as kind pack and TE-000016..18 as kind scenario, newest first",
+                 "step_keys": "every transition_id in /runs/<key>/steps for TE-000013..18 is a transition id of the flow graph (pair keys); TE-000013/14 hold both pairs of ACT-000014 (@@start and @evaluation-created:submitted)"},
+         "browser": "the user, by mouse and keyboard: the overlay and the run picker colour the right transitions for TE-000014 (passed path), TE-000015 (the list flow failed at the search) and TE-000018 (Submit failed, Cancel passed); ACT-000014's two pairs each show their own result; no raw '@…' key",
+         "screenshots": "none saved (the user confirmed in words)",
+         "verdict": "A5 PASS (overlay and run picker over pair keys)"}
+}

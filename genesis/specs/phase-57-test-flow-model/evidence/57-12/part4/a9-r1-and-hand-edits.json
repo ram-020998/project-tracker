@@ -1,0 +1,23 @@
+{
+  "row": "A9 R1 (the officer assigns the document task) and the hand edits A9 runs under (P4-F5 workaround, the user's choice (a))",
+  "date": "2026-12-08",
+  "r1": {"capture": 18, "run": "r-4abff2801eaf", "role": "contracting-officer", "request": {"from_state": "evaluations-list:searched"},
+         "before": "capture 17 discarded by the user (run r-a6217e5d89ac)",
+         "trace": {"total_actions": 12, "key_entries": 0, "toolbar_references": 0, "marks": [["summary-open", 1], ["task-assigned", 11]], "tabs": "absent"},
+         "run": {"nodes": ["generate", "segment", "v_segment", "segment", "v_segment", "replay", "v_replay", "replay_route", "present"], "gates": 0,
+                 "credits_metered": [2.236, 1.223], "credits_total": 3.459,
+                 "v_segment_refusal_1": "S1 must list the start state; P1/P3 contract inputs need default = the recorded value (D20A)"},
+         "replay": {"status": "passed", "route": ["ACT-000010", "ACT-000011", "ACT-000012", "ACT-000014", "ACT-000015"], "then": ["P1 Open evaluation from list", "P2 Open add task dialog", "P3 Fill task details", "P4 Submit add task"], "heal": "none"},
+         "proposals": {"S1": "evaluations-list (reuse): searched", "S2": "evaluation-summary (new): summary-open, task-assigned", "S3": "add-task (new): open, filled",
+                       "actions": "ACT-000016 Open evaluation from list, ACT-000017 Open add task dialog, ACT-000018 Fill task details, ACT-000019 Submit add task"},
+         "applied": {"by": "the user: Distinct on both indistinguishable flags, Accept all, Apply", "commit": "e1db706"},
+         "data_note": "recorded and replayed on capture 15's evaluation (the route's search used ACT-000015's fixed recorded PIID, P4-F5), so that evaluation holds 2 tasks assigned to the specialist"},
+  "hand_edits_on_copy": [
+    {"item": "ACT-000015 Search evaluations list", "commit": "8627c9d", "change": "input searchTerm -> solicitationPiid (the name of ACT-000011's output)", "effect": "none on its own (P4-F5: the planner passes every recorded default as a fixed input)"},
+    {"item": "ACT-000015", "commit": "3ef2d10", "change": "solicitationPiid has no recorded default (a runtime-resolved input, D20 (A))", "effect": "routes fill it from the PIID the route's fill step created"},
+    {"item": "ACT-000016 Open evaluation from list", "commit": "5b65825", "change": "no input; clicks the first row's link (was: the row link named '<title> - <PIID>' recorded from capture 15's evaluation)", "effect": "opens the evaluation the route searched for"}],
+  "graph_after": {"transitions": {"verified": ["ACT-000010", "ACT-000011", "ACT-000012", "ACT-000013", "ACT-000014", "ACT-000017", "ACT-000018", "ACT-000019"],
+                                  "accepted (reset by the edits, D53 body hash)": ["ACT-000015", "ACT-000016"]},
+                  "issues": ["kb_stubs_missing (warning)"]},
+  "qa_data": "R1: 1 evaluation created by the route of the recording and 1 by the replay's route; 2 tasks assigned on capture 15's evaluation"
+}

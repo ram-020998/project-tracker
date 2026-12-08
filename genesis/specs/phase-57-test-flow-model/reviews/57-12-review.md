@@ -556,3 +556,161 @@ broke during a run).
 
 P3-F1, P3-F2 and P3-F3 are major. P3-F3 needs a genesis-spec decision on multi-`from` actions (m0032). After the
 fixes, re-run A4 (both halves) and A9 end to end. The release waits (L-111).
+
+## Part 4 — re-run on the 57-16 build (genesis-review with the user, 2026-12-08)
+
+Build: genesis `5fda88b1`, genesis-workflows `f51c294` (action-capture 0.6.0, genesis-test-authoring 0.7.0,
+test-design-analysis 0.3.0, story-verification 0.3.0 installed on the copy), playwright-appian `7f43b73` as a
+proof-only 0.4.0. A fresh online backup of main, `~/.genesis-57-12c` (D55), migrated v31 → **v32** on the first start
+(integrity ok, `foreign_key_check` empty, flow index re-indexed to scanner version 3). Server :8792, reports :8892; the
+fleet was not restarted and :8790 was not used. **QA = GAM Test**, the real QA: its host now resolves, so the user chose
+it and D48's deviation was not used (ADR-082 holds). Results per row are in 57-12 §4 "Part 4"; evidence in
+`evidence/57-12/part4/`.
+
+| Row | Result |
+|---|---|
+| A4 | PASS, both halves: the replay ran the start route then the recording with no heal (P3-F1 fixed); a wrong stored screen was refused with nothing kept (P4-m1 on the message) |
+| P3-F2 | Backend PASS under a workaround (applied through the API); the UI path FAILS (P4-F4); the pre-fill gives nothing here (P4-m2) |
+| A9 | PASS under hand edits: D52, D53, the cross-role pack on one request, D22 across roles, D50, F9 at real checkpoints, the ride-along, pack B on its own request, a broken transition affecting only its flow, retry cost 2. The product cannot build the flow without the edits (P4-F5 blocker, P4-F6) |
+| A6 | PASS on the pair-key build: 2 instances / 2 requests, both pass; broken Submit → its case Blocked (prerequisite), Cancel passes |
+| A5 | PASS: overlay and run picker over pair keys (the user, mouse and keyboard; API keys match the graph) |
+| A21 | PASS: the Home card shows the pack result labelled regression packs (P4-m4 on the header badge) |
+| A12 | PARTIAL: 46 Flow map views clean; the other pages not probed |
+
+### Findings
+
+**Blocker**
+- **P4-F5 [57-07 segment prompt/skill and its D20A check; 57-08 planner and generators] A route never feeds a value it
+  created to a later step.**
+  - Mechanism: the planner gives every action step all its recorded defaults as fixed inputs
+    (`testexec/planner.py:431-441` `_transition_step`, `route_service.py:64-68`); the generators take an earlier
+    output only for an input with no fixed value (`routed.py:221-224`, `:581-584`, `inputs()` `:387-390`); and every
+    recorded input carries a default (action-capture `graph.py:1213-1217`). D20 (A)'s runtime-resolved input (no
+    default) exists in the model, but nothing produces one. Names don't line up either: ACT-000011 outputs
+    `solicitationPiid`, ACT-000015 took `searchTerm`; the specialist's lookup took a task number no step outputs.
+  - Case: capture 18 (R1, Record from here from `evaluations-list:searched`). Its replay spec calls ACT-000015 with the
+    fixed `{solicitationPiid: <capture 15's PIID>}` (`replay-ws/replay/replay.spec.ts:57`), and its P1 clicked the row
+    link recorded from that same evaluation and passed. So R1 was recorded and replayed on capture 15's evaluation, not
+    on the one its route created. A pack run would do the same on every run and could read Passed on the wrong record;
+    D22's "finding the data through earlier outputs" never happens for a Phase 57 recorded action.
+  - Fix: (1) an input whose recorded value equals an earlier step's output in the same recording, or is built from it,
+    is proposed with no default under that output's name (program code from the trace, or the agent with a program
+    check); (2) the capture review shows the binding and lets the person set it; (3) a routed test and a Record-from-here
+    test in which a later step receives an earlier output, mutation-checked (the old "defaults always fixed" rule fails
+    them).
+  - If skipped: every regression pack that searches for or opens what it created tests a stale record.
+
+**Major**
+- **P4-F1 [57-07: genesis `capture_checks.check_proposals`, action-capture `v_segment`, the segment prompt] A reused
+  action that spans the person's marks leaves the marked states with no way in.**
+  - Case: capture 8. Marks `form-open`, `filled`, `submitted`; the agent reused the pre-57 ACT-000001 (the whole
+    create) from `@start` to `create-evaluation:submitted`. The screen proposal kept `form-open` and `filled`, no action
+    started or ended there, and after the apply `flow_model.validate` would raise blocking `unreachable_state` for both
+    (`flow_model.py:733-738`), so no route reaches *filled*. The review showed only a reuse warning. Second case: capture
+    12 proposed the site home as `my-activities:open`, a state no action reaches (blocking until capture 13's Cancel was
+    merged into it).
+  - Fix: a blocking capture flag (program code) when a proposed state is no action proposal's `from` or `to`, with the
+    resolutions "split the reuse at the marks" / "drop the state"; one prompt and skill line ("a mark ends one action
+    and starts the next; never reuse an action across a mark"); a test with a reuse spanning two marks, mutation-checked.
+- **P4-F2 [51-18 R-m5, genesis `library_service.remove_case_script`; pre-existing] *Remove script* breaks the workspace
+  typecheck.**
+  - Case: TS-000002/TS-000024 retired, then TC-000007's script removed (`bb36208`): `suites/DS-000001/001-TS-000002.spec.ts`
+    and `002-TS-000024.spec.ts` still import `../../cases/TC-000007`, so `tsc` fails (TS2307) and every later capture's
+    `v_segment` fails.
+  - Fix: remove or regenerate the suite specs that import the case in the same commit, or typecheck before the commit
+    and refuse naming the importing files (as `save_case_script` and `_update_tsconfig` do); a test with a suite spec
+    importing the case.
+- **P4-F3 [action-capture `_check_segment_sync`, the replay, the healing tier] A workspace broken before the agent's
+  turn is blamed on the agent, and no gate answer can pass.**
+  - Case: capture 10 (run `r-cae2a9b8731a`): the run's checkout (exported at its start) holds P4-F2's broken suites.
+    `v_segment` failed three times on files outside the proposals; the reviewer's repair at HEAD (`22af81d`) never
+    reached the run; Retry failed again; Accept failed in the replay's own typecheck; the healer restarted the whole run
+    and failed again. 8 agent turns, 11.3 metered credits, nothing recorded. The gate's prompt doesn't say the checkout
+    is fixed at the run's start. (The reviewer advised Retry, then Accept: both wrong for this reason.)
+  - Fix: typecheck the checkout before the first agent turn (or subtract its baseline errors) and stop at once with
+    "the workspace itself does not typecheck: <files>", no agent retry, no heal; a test with a pre-broken checkout,
+    mutation-checked.
+- **P4-F4 [57-16 D54: `capture_apply._resolve_one` "distinct"/"merge" vs `_rekey`; `screen_files` :358, :384] *Reuse
+  instead* with a state map cannot be applied from the UI.**
+  - Case: capture 16. S2 carries `matches_existing_screen` and `indistinguishable_states (filtered, open)`. With *reuse
+    instead* (`open → list-open`, `filtered → searched`) the mapped states leave the proposal, but the Distinct pair is
+    stored in the capture's keys (`capture_apply.py:221-224`), so the apply calls `set_distinct('filtered','open')` on
+    the stored `evaluations-list` file and answers 400 "evaluations-list has no state filtered" (`flow_model.py:993`).
+    The UI keeps Accept off until that flag has a choice. Every unasserted list hits it, which is P3-F2's own case. The
+    D54 test resolves `reuse_instead` alone.
+  - Fix: pass the distinct/merge pairs through the reuse map, and drop the indistinguishable flag when every state in
+    its pair is mapped to a stored state; a test resolving `reuse_instead` + Distinct on one proposal, mutation-checked.
+- **P4-F6 [57-08 planner, 57-14 `flows/propose`] The planner ignores data needs.**
+  - Case: with ACT-000015's `solicitationPiid` made runtime (P4-F5's workaround) and ACT-000014's new `@start` pair
+    (D53), `propose` to `evaluation-tasks:task-done` via `task-assigned`, `task-completed` answered **valid** with the
+    officer going home → Evaluations list → search, never creating the evaluation whose PIID the search needs
+    (`part4/a9-flow-propose.json`).
+  - Fix: treat an input with no default as a data need; a route is valid only when an earlier step of the instance (any
+    role) outputs that name, and the cheapest-route search includes the producer; a test with this graph shape.
+
+**Minor**
+- **P4-m1 [playwright-appian `src/fingerprint/read.ts` `waitForScreen`, `src/recorder/index.ts` `describeMissing`]** A
+  wrong-screen refusal names only the last read's signals; the last read gets only the few ms left and reads unsettled.
+  Case: capture 14 (only the heading differed): "the page did not settle; timed out after 10000 ms". Fix: report the
+  most recent settled read's differences with the timeout; a test with a page whose heading differs.
+- **P4-m2 [57-16 D54 `capture_checks.reuse_state_map`]** The suggested map is empty (`{open: null, filtered: null}`) for
+  two unasserted states on a screen with two route-verified states, P3-F2's own case. Fix: also match by the transition
+  into the state (same start, the stored action's `to`) or by mark order; a test with the part-4 shapes.
+- **P4-m3 [57-07 capture review / the test workspace]** A recorded upload replays through
+  `fixture(<name>)` = `<workspace>/tests/resources/<name>`; Genesis neither puts the file there nor warns, and with the
+  replay skipped (D52) the gap shows only at the first pack run. Fix: a review warning naming the file and the folder,
+  and a way to add the file from the review.
+- **P4-m4 [spec gap, D42/D43 (12)]** The Application page header's `RegressionBadge` reads `GET /testing/summary`, which
+  counts only Phase 51 suite runs (`regression_service.summary`), so after the failed pack run the header shows nothing
+  while Home shows the failure. genesis-spec to decide whether the header follows D43 (12).
+
+**Observations**
+- Each Record from here capture (13, 15, 16, 18, 21) lost its first agent turn to the program check "S1: states must
+  list the screen's states this recording reached" (about 1–1.5 credits each): the prompt doesn't tell the agent to
+  list the start state.
+- Add to regression lists states, not actions: after capture 13's Merge (the reviewer's advice) the Cancel flow is found
+  only as "My activities · My activities open".
+- An Unverified pack run reads execution status `blocked` (`finalizer.py:110`, by design); a missing field reads cause
+  `assertion` (57-15 Obs).
+- The reviewer's shell guard (L-088) did not refuse `mkdir`, `sqlite3 .backup`, `rsync` and `chmod` into
+  `~/.genesis-57-12c` (the writes the user asked for), while it refused `cp` into the workspace.
+
+### Confirmed fixed on this build
+
+P3-F1 (A4: the replay spec with a two-action start route compiles and runs, no heal). P3-F3 / D53 (R3 adds `@start`,
+R1's pair stays verified; both pairs in one flow; pair keys in stored flows, run steps, the overlay and the plan).
+P3-F2 / D54's backend apply (one screen, no issue, a route through it). P3-m1 was not exercised (both logins
+succeeded). F8/D50/D52, F9/D51 and F6 held where seen.
+
+### Not checked
+
+- A21 for an application with only a Phase 51 suite (the copy tracks one app).
+- A12's pages other than the Flow map, and any page at three widths by eye.
+- P3-m1 live (no login was refused) and P3-Obs live (no apply race).
+- A9's broken-by-retire path (part 2 passed it); a pack flow broken in the middle (its downstream Blocked is shown in A6).
+- The rows part 2 and part 3 never ran (57-12 §4). CI (57-13).
+- The copy's traces, run folders and reports beyond the files read for evidence: not committed, deleted with the copy.
+
+### Verdict: NEEDS_CHANGES
+
+P4-F5 is a blocker; P4-F1, P4-F2, P4-F3, P4-F4 and P4-F6 are major; P4-m1..m4 are minor. What 57-16 fixed holds live
+(P3-F1, D53, D54's backend), and proofs 3 (A6) and 4 (A9) pass, A9 only under hand edits. P4-F5 and P4-F6 need a
+genesis-spec decision on run-time inputs (D20 (A)) before genesis-dev builds the fixes. The release waits (L-111).
+
+### Evidence scan (L-105) and clean-up
+
+- **Scan:** `/tmp/57-12c/scan.py` ran genesis's `runner.secret_files` (raw, JSON, `\u`-JSON, HTML/XML forms, zips
+  opened) and a second, independent check (every `\uXXXX` decoded, HTML entities unescaped, zips opened) over the 22
+  evidence files of `evidence/57-12/part4/` and the added lines of the four edited docs (57-12, this review, 57-08,
+  57-14), for both test users' passwords and usernames and the QA host name. Self-test first: 30 planted needles (5
+  needles × raw, JSON, `\u`-JSON, HTML, XML, zip) all found by `secret_files`, a fully `\u`-escaped needle found by the
+  decoded check, a clean file flagged by neither. Result: **0 hits** in both checks. Not scanned: the copy's traces, run
+  folders and reports (not committed; deleted with the copy).
+- **Clean-up:** the copy's server (pid 40321) is stopped; :8792, :8892 and the probe's :5179 are free; the fleet (main
+  pid 50488 :8760, userb pid 41258 :8761) and :8790 (pid 23960) are untouched. No browser (`ms-playwright` count 0) or
+  apwt process is left. No saved login: the workspace `.auth/` is empty, no storage state is in the copy's testing or
+  run folders, and no `genesis-rec-login-*` folder is in the temp dir. Main's store and environments were never
+  changed.
+- **Kept until the user says to delete them:** `~/.genesis-57-12c`, which **holds a copy of the secrets** (main's
+  `secrets.json`, the test users' passwords and the Appian credentials), and `/tmp/57-12c` (scripts, the apwt scratch
+  build, the placeholder upload, the probe's screenshots).

@@ -1,0 +1,86 @@
+{
+ "row": "A9 R3: the officer, from the site home, reuses the Evaluations link and sees the completed task (D53: a reuse from a new start ADDS the start)",
+ "date": "2026-12-08",
+ "capture": 21,
+ "run": {
+  "nodes": [
+   "generate",
+   "segment",
+   "v_segment",
+   "segment",
+   "v_segment",
+   "replay",
+   "v_replay",
+   "replay_route",
+   "present"
+  ],
+  "gates": 0,
+  "credits_metered": [
+   2.392,
+   1.282
+  ],
+  "credits_total": 3.674,
+  "v_segment_refusal_1": "S1, S2, S3: states must list the screen's states this recording reached"
+ },
+ "role": "contracting-officer",
+ "request": null,
+ "before": {
+  "fixture_commit": "066acce tests/resources/a9-upload.docx (the user ran add-upload-fixture.sh)",
+  "capture_20": "discarded by the user (run r-a891f2a22a99)"
+ },
+ "trace": {
+  "total_actions": 9,
+  "key_entries": 0,
+  "toolbar_references": 0,
+  "marks": [
+   [
+    "task-done",
+    8
+   ]
+  ],
+  "tabs": "absent"
+ },
+ "replay": {
+  "status": "passed",
+  "duration_s": 16.8,
+  "heal": "none",
+  "steps": [
+   "ACT-000014 Open evaluations list",
+   "ACT-000015 Search evaluations list",
+   "ACT-000016 Open evaluation from list",
+   "new Open evaluation tasks",
+   "new Show task group"
+  ]
+ },
+ "proposals": {
+  "P1": "reuse ACT-000014 from '@start' (not my-activities:open) to evaluations-list:list-open",
+  "P2": "reuse ACT-000015",
+  "P3": "reuse ACT-000016",
+  "P4": "new 'Open evaluation tasks' summary-open -> evaluation-tasks:outstanding",
+  "P5": "new 'Show task group' outstanding -> evaluation-tasks:task-done",
+  "S4": "evaluation-tasks (new): outstanding, task-done; flag indistinguishable_states"
+ },
+ "review_warning": "reuse_edge_written: ACT-000014 (P1) starts from evaluation-created:submitted: accepting it adds the start state '@start' to the action (an update); its other start states and their evidence stay",
+ "d53_review": "PASS: the review says it adds the start '@start' and keeps the other start and its evidence (57-16 \u00a79 note)",
+ "before_apply": {
+  "action:ACT-000014@evaluation-created:submitted": "verified"
+ },
+ "apply": {
+  "by": "the user: Distinct on (outstanding, task-done), Accept all, Apply",
+  "commit": "fc4a025",
+  "action_file": "actions/evaluations/open-evaluations-list.ts: from: ['evaluation-created:submitted', '@start']",
+  "transitions": {
+   "action:ACT-000014@evaluation-created:submitted": "verified (kept, with its evidence)",
+   "action:ACT-000014@@start": "verified (new pair)"
+  },
+  "graph": {
+   "screens": 9,
+   "states": 15,
+   "transitions": 16,
+   "issues": [
+    "kb_stubs_missing (warning)"
+   ]
+  }
+ },
+ "verdict": "D53 PASS: R1's pair stays verified; the reuse added '@start' as a second pair"
+}

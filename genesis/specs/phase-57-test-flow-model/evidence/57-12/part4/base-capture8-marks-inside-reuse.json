@@ -1,0 +1,33 @@
+{
+  "row": "base recording for A4/A6 (A2-like): create an evaluation with 3 marks",
+  "date": "2026-12-08", "capture": 8, "run": "r-4caa159d1c5f", "role": "contracting-officer", "workflow": "action-capture 0.6.0",
+  "qa": "GAM Test (the real QA, ADR-082)",
+  "trace": {"schema_version": "playwright_appian.trace.v2", "total_actions": 10, "pages": 2,
+            "actions": ["click", "navigate", "set_value", "input", "input", "input", "set_value", "set_value", "set_value", "click"],
+            "key_entries": 0, "toolbar_references": 0,
+            "marks": [["form-open", "after action 2"], ["filled", "after action 8"], ["submitted", "after action 9"]],
+            "tabs": "absent"},
+  "run": {"nodes": ["generate", "segment", "v_segment", "replay", "v_replay", "replay_route", "present"],
+          "gates": 0, "segment_credits_metered": 1.492, "validators": {"v_segment": "ok", "v_replay": "ok"},
+          "replay": {"status": "passed", "duration_s": 18.2, "steps": {"P1 Create evaluation": "passed"}, "route_failed": null}},
+  "proposals": {
+    "S1": "screen my-activities (new), state open",
+    "S2": "screen create-evaluation (new), states form-open, filled, submitted; flag indistinguishable_states (filled, form-open), blocking",
+    "P1": "action ACT-000001 'Create evaluation' (pre-57 library action, reuse), from '@start' to 'create-evaluation:submitted'"},
+  "warnings": ["kb_stubs_missing", "reuse_edge_written: ACT-000001 declares no from/to; accepting saves from '@start', to 'create-evaluation:submitted'"],
+  "arrivals": [{"proposal": "P1", "ref": "create-evaluation:submitted", "here": true}],
+  "finding": {
+    "id": "P4-F1", "severity": "major",
+    "title": "A reused action that spans the person's marks leaves the marked states with no transition, and nothing in the review says so",
+    "mechanism": [
+      "1. The person marked three states: form-open (after the Create click), filled (after the last field) and submitted (after Submit).",
+      "2. The segment agent reused the pre-57 action ACT-000001, whose code does the whole create (click, fill, submit), as ONE action from '@start' to 'create-evaluation:submitted'.",
+      "3. The screen proposal still holds the states form-open and filled (marks win), but no action proposal has them as its from or to.",
+      "4. The index makes transitions only from actions' from/to, so after the apply form-open and filled (and my-activities:open) are not reachable: flow_model.validate raises unreachable_state, a BLOCKING issue, and blocking issues leave planning (flow_model.py:63, :733-738).",
+      "5. Consequence: nothing can route to filled. Record from here from filled is refused, and a branch from filled (the Cancel side of A6) cannot be recorded. The review shows only an indistinguishable_states flag and a reuse_edge_written warning, so the person cannot see this before applying."],
+    "why_the_checks_missed_it": "no program check in genesis capture_checks.check_proposals or action-capture v_segment requires each marked state to be some action proposal's from or to; the segment prompt says 'every mark is a state' and 'prefer reusing a catalog item' but never 'a mark ends one action and starts the next'",
+    "part3_contrast": "part 3's capture 7 on the same pre-57 workspace proposed new actions split at the marks (ACT-000010/11/12); the agent's choice varies, and no check holds it",
+    "general_case": "every application whose library has a coarse pre-57 action (a whole create, a whole update) can lose the states a person marks inside it, on any recording",
+    "fix": "a blocking capture flag (program code) when a marked state is no action proposal's from or to, with a resolution 'as new actions split at the marks' or a refusal to v_segment so the agent re-splits; plus one prompt/skill line: 'each mark ends one action and starts the next: never reuse an action across a mark'; test: a reuse proposal spanning two marks is refused, mutation-checked"},
+  "applied": false
+}

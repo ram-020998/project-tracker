@@ -1,0 +1,25 @@
+{
+  "row": "P3-F2 (D54): the Evaluations list recorded twice under different state keys, both from evaluation-created:submitted, neither applied before both were ready",
+  "date": "2026-12-08", "role": "contracting-officer", "workflow": "action-capture 0.6.0",
+  "a4_control": "PASS: both Record from here starts from evaluation-created:submitted (restored file, commit 7d250a2 reverting e99dbca) reached the start state and opened for recording, so the page does settle there and capture 14's 'did not settle' was the misleading message of P4-m1",
+  "captures": {
+    "15": {"run": "r-51c74fee2880", "intent": "Evaluations list A", "marks": [["list-open", 1], ["searched", 3]], "trace": {"total_actions": 4, "key_entries": 0, "toolbar_references": 0},
+           "nodes": ["generate", "segment", "v_segment", "segment", "v_segment", "segment", "v_segment", "replay", "v_replay", "replay_route", "present"],
+           "v_segment_refusals": ["S1: states must list the screen's states this recording reached", "typecheck: TS2339 TextField.isVisible (the agent's own code)"],
+           "credits_metered": [1.449, 0.999, 1.432], "credits_total": 3.88, "gates": 0,
+           "replay": {"status": "passed", "route_then_recording": ["ACT-000010", "ACT-000011", "ACT-000012", "new Open evaluations list", "new Search evaluations list"], "heal": "none"},
+           "arrivals": {"evaluation-created:submitted": "here", "evaluations-list:list-open": "here", "evaluations-list:searched": "here"},
+           "proposals": {"S1": "evaluation-created (reuse): submitted", "S2": "evaluations-list (new): list-open, searched; flag indistinguishable_states",
+                         "P1": "new 'Open evaluations list' submitted -> evaluations-list:list-open", "P2": "new 'Search evaluations list' list-open -> searched"}},
+    "16": {"run": "r-09a591b0ed92", "intent": "Evaluations list B", "marks": [["open", 1], ["filtered", 3]], "trace": {"total_actions": 4, "key_entries": 0, "toolbar_references": 0},
+           "nodes": ["generate", "segment", "v_segment", "segment", "v_segment", "replay", "v_replay", "replay_route", "present"],
+           "v_segment_refusals": ["S1: states must list the screen's states this recording reached"],
+           "credits_metered": [2.04, 1.066], "credits_total": 3.106, "gates": 0,
+           "replay": {"status": "passed", "route_then_recording": ["ACT-000010", "ACT-000011", "ACT-000012", "new Open evaluations page", "new Filter evaluations"], "heal": "none"},
+           "arrivals": {"evaluation-created:submitted": "here", "evaluations:open": "here", "evaluations:filtered": "here"},
+           "proposals": {"S1": "evaluation-created (reuse): submitted", "S2": "evaluations (new): open, filtered; flag indistinguishable_states",
+                         "P1": "new 'Open evaluations page' submitted -> evaluations:open", "P2": "new 'Filter evaluations' open -> filtered"}}},
+  "p3_f1_again": "both replays ran a 3-action start route then the recording, with no heal",
+  "observation": "the same v_segment refusal ('S1: states must list the screen's states this recording reached') hit the first segment turn of all three Record-from-here captures (13, 15, 16): the prompt does not tell the agent that a Record-from-here recording's start screen must list its start state, so one agent turn (about 1-1.5 credits) is spent on it each time",
+  "qa_data": "2 evaluations on GAM Test from the two routes (the replays' routes add 2 more)"
+}

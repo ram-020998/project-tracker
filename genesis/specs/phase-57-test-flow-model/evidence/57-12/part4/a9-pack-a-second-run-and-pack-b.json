@@ -1,0 +1,15 @@
+{
+  "rows": "A9: pack A's second run (Passed); pack B built (the Cancel flow on its own request; a second flow for the broken-transition check)",
+  "date": "2026-12-08",
+  "te_000014": {"pack": "RP-000001", "flow": "RF-000001", "status": "passed", "totals": {"passed": 1, "cases": 1}, "attempts": 1,
+                "TC-000001": "passed (ride-along)", "duration_s": 71,
+                "lifecycle_after": "16 of 16 transitions verified; every state verified except my-activities:open (only pack B reaches it)",
+                "meaning": "D21: the second run with fresh data gave the states their second arrival, so the same flow now reads Passed, never before"},
+  "pack_b": {"id": 2, "key": "RP-000002", "name": "Pack B", "by": "the user from the Flow map", "request_cost": 2,
+             "flows": {"RF-000002": {"name": "My activities · My activities open", "end_state": "my-activities:open", "via": [], "steps": ["action:ACT-000010@@start", "action:ACT-000011@create-evaluation:form-open", "action:ACT-000013@create-evaluation:filled"]},
+                       "RF-000003": {"name": "Evaluations list · searched", "end_state": "evaluations-list:searched", "via": ["evaluation-created:submitted"], "steps": ["action:ACT-000010@@start", "action:ACT-000011@create-evaluation:form-open", "action:ACT-000012@create-evaluation:filled", "action:ACT-000014@evaluation-created:submitted", "action:ACT-000015@evaluations-list:list-open"]}},
+             "ineligible_marked": ["TC-000003 (effect-mutating)"]},
+  "observation_cancel_not_findable": "the user could not find 'cancel' in Add to regression: the dialog lists states only, and capture 13's Merge (the reviewer's advice) turned the mark 'cancelled' into my-activities:open, whose name does not say Cancel; the Cancel flow is the one ending at 'My activities · My activities open'",
+  "break_for_the_next_run": {"how": "Library save of ACT-000015 on the copy: textField('Search Evaluations') -> textField('Search Evaluations (57-12 broken)'), a label QA lacks", "commit": "c83c063",
+                             "affects": "RF-000003 (pack B) and RF-000001 (pack A, not run until the revert)", "revert": "pending"}
+}

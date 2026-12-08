@@ -1,7 +1,7 @@
 # 57-12 — Review, hardening and live acceptance
 
 > **Status:** in progress. Part 1 SHIP; part 2 NEEDS_CHANGES → 57-15; part 3 NEEDS_CHANGES (2026-12-07) → 57-16
-> (D53, D54); part 4 re-runs after 57-16 (57-16 §8). SPEC-DRAFTED 2026-12-02. Repos: all three. Parent: `specs/phase-57-test-flow-model.md`. Run by
+> (D53, D54); part 4 (the re-run after 57-16, 2026-12-08) NEEDS_CHANGES: one blocker (P4-F5), five majors. SPEC-DRAFTED 2026-12-02. Repos: all three. Parent: `specs/phase-57-test-flow-model.md`. Run by
 > **genesis-review** (read-only on code) after 57-02..57-11 are BUILT. Report:
 > `specs/phase-57-test-flow-model/reviews/57-12-review.md` with SHIP / NEEDS_CHANGES. genesis-dev fixes findings (each
 > with a regression test) before the release; the release waits for §3 (L-111).
@@ -296,6 +296,137 @@ online backup (L-125); the fleet is not restarted. Proofs 3 and 4 of the review 
   - **Clean-up:** the copy's server (pid 17367) is stopped, and the fleet and :8790 are untouched. No browser or apwt
     process is left, and no saved login remains: the workspace `.auth/` is empty and git-ignored, and no run folder
     holds a storage state. `~/.genesis-57-12b` and `/tmp/57-12b` are kept until the user says to delete them.
+- **Part 4 (re-run on the 57-16 build, genesis-review with the user, 2026-12-08).** Evidence:
+  `evidence/57-12/part4/` (signals only). Build under test: genesis `5fda88b1`, genesis-workflows `f51c294`
+  (action-capture 0.6.0, genesis-test-authoring 0.7.0, test-design-analysis 0.3.0, story-verification 0.3.0,
+  test-execution 0.2.1 installed on the copy, L-033), playwright-appian `7f43b73` as a proof-only 0.4.0 (shasum
+  `5b87d7ed…`, identical to part 3's; workspace commit `a54b3c9`; never committed to genesis). The fleet was not
+  restarted (main pid 50488 :8760, userb pid 41258 :8761); :8790 (pid 23960) was not used.
+  - **Store (D55):** `~/.genesis-57-12c` (mode 700): `.backup` of main's `genesis.db` (v31, integrity ok; no run
+    active) and `memory.db` (integrity ok), rsync of the rest without `run/`; no schedule enabled; the collaboration
+    gate unset. After the first start: **v32**, `integrity_check` ok, `foreign_key_check` empty, and the flow index
+    re-indexed on the first read (scanner version 2 → 3, `FLOW_INDEX_VERSION` 3). Server: `genesis serve` on
+    **:8792** (reports :8892), pid 40321, `/tmp/57-12c/start-serve.sh`, `GENESIS_ARTIFACTS_DIR` inside the copy.
+    The user ran `/tmp/57-12c/install-on-copy.sh` (the reviewer's shell guard refuses writes outside `/tmp` and
+    `specs/`) (`part4/setup.json`).
+  - **QA (the user, 2026-12-08): GAM Test, the real QA.** Its host now resolves and answers, so D48's deviation was
+    not used: the copy kept main's tagging (MergeAssist Dev = dev, GAM Test = qa) and no environment was changed
+    anywhere. ADR-082 holds for part 4. Both test users signed in on GAM Test with the copied credentials.
+  - **Library reset (the user's choice, after P4-F1):** delete answers 409 for any item ever used (D16.1), so on the
+    copy the 8 pre-57 actions, the setups DS-000001/4/5 and the legacy scenarios TS-000002/8/24 were **retired**, and
+    TC-000007's script removed (it then needed a template script, P4-F2) (`part4/library-reset.json`).
+  - **Rows, in the order run:**
+    - **Base recording (A2-like; not a row):** capture 8 reused the pre-57 whole-create action across the person's
+      marks (**P4-F1**) and was discarded; capture 10 split correctly but escalated three times on a typecheck of
+      files outside its proposals (**P4-F2**, **P4-F3**, 11.3 credits) and was stopped; capture 12 passed (split at
+      the marks, one heal for the duplicate PIID, no gate, 4.06 credits). Its apply gave three **verified**
+      transitions with pair keys (`action:ACT-000010@@start`, …) (`part4/base-*.json`).
+    - **A4: PASS (both halves).** Capture 13, Record from here from `create-evaluation:filled` (the Cancel branch):
+      the replay ran the start route ACT-000010, ACT-000011 then the recorded Cancel, **no heal**, no gate
+      (P3-F1 fixed). Capture 14, from `evaluation-created:submitted` with that screen's stored heading changed on the
+      copy (commit `e99dbca`, reverted `7d250a2`): 409, nothing recorded, no trace, no run, no browser left; minor
+      **P4-m1**: the message says "the page did not settle; timed out" instead of naming the heading. The next two
+      starts from the same state on the restored file opened normally (the control)
+      (`part4/a4-*.json`).
+    - **P3-F2 (D54): backend PASS under a workaround; the UI path FAILS (P4-F4).** Captures 15 (`list-open`/`searched`
+      on `evaluations-list`) and 16 (`open`/`filtered` on `evaluations`), both Record from here from *submitted*.
+      Capture 15 applied; capture 16's apply raised the blocking `matches_existing_screen`. Its rows were pre-filled
+      **new state / new state** (the D54 rule gives nothing here, minor **P4-m2**) and Accept was on with them (a
+      choice, as D54 allows). With *reuse instead* (`open → list-open`, `filtered → searched`) plus Distinct on the
+      screen's `indistinguishable_states` flag, the apply answered 400 "evaluations-list has no state filtered"
+      twice (**P4-F4**). Applied by the reviewer through the API with the map only (the user's OK; P1/P2 rejected as
+      duplicates): commit `9412f43` (the trace only), one list screen with two states, no `unreachable_state` or
+      `indistinguishable_states` issue, and `flows/propose` to `evaluations-list:searched` valid (5 steps)
+      (`part4/p3-f2-*.json`).
+    - **A9 (proof 4): PASS under hand edits (P4-F5 blocker, P4-F6 major).**
+      - Workarounds (the user's choice (a), `part4/a9-r1-and-hand-edits.json`, `a9-r2-hand-edits.json`): ACT-000015
+        search takes `solicitationPiid` with no default; ACT-000016 opens the first row's link; ACT-000018 names the
+        task `<recorded name> <PIID>` and outputs it; ACT-000020 searches My Tasks for that `taskName` (no default);
+        ACT-000021 uploads the placeholder `a9-upload.docx`, committed to `tests/resources/` (P4-m3); the flow got
+        `evaluation-created:submitted` as its first via state (P4-F6).
+      - R1 (capture 18): from `evaluations-list:searched`, assigns the document task; recorded and replayed on
+        capture 15's evaluation, because the route's search used the recorded PIID (how P4-F5 was found).
+      - **R2 (capture 19), D52/F8: PASS.** *This flow continues another role's data* ticked: replay skipped, not
+        failed; the three actions entered accepted; F9: no typed value in a landmark.
+      - **R3 (capture 21), D53: PASS.** Reusing the Evaluations link ACT-000014 from the officer's home, the review
+        said "accepting it adds the start state '@start' to the action (an update); its other start states and their
+        evidence stay". After the apply (`fc4a025`) the file reads `from: ['evaluation-created:submitted', '@start']`
+        and both pairs are **verified**: R1's pair stayed.
+      - **The cross-role pack, one request: PASS.** The user added the flow from the Flow map to RP-000001
+        (RF-000001, 17 pair-key steps, officer → specialist → officer, both pairs of ACT-000014 in one flow,
+        `request_cost` 1). **TE-000013**: all 18 steps passed (shown Unverified, D21; execution status `blocked`, by
+        design); **D22 across roles (under the hand edits)**: the plan fixed no value for the search or the task
+        lookup, and the generated spec fed them from the route (`run.inputs({}, ['solicitationPiid'])`,
+        `['taskName']`); **D50: PASS**, R2's three transitions became verified by this pack run; **F9 at a real
+        checkpoint: PASS** (Task details and the Upload form recognised); **ride-along: PASS**, TC-000001 (read-only)
+        ran at `task-assigned` in the same instance, TC-000003 (mutating) ineligible. **TE-000014**: Passed (fresh
+        data gave the states their second arrival).
+      - **Pack B on its own request; a broken transition affects only its own flow: PASS.** RP-000002 = the Cancel
+        flow (ends at `my-activities:open`, where capture 13's Cancel was merged) and a list flow. With ACT-000015
+        broken on the copy (`c83c063`, reverted `0988c27`), **TE-000015**: the Cancel flow passed in 1 attempt; the
+        list flow failed at the broken search (its last step, cause `assertion`). **Retry cost:** the failing flow ran
+        twice (29.3 s, 2 evaluations); the passing one once.
+      - Evidence: `part4/a9-*.json`.
+    - **A6 (proof 3): PASS on the pair-key build.** TS-000026 (TC-000004 at `evaluation-created:submitted`,
+      TC-000002 at `my-activities:open`) plans 2 instances, `request_cost` 2. **TE-000017**: both passed. **TE-000018**,
+      with TC-000004's data `ACT-000011.title = ''` (a route value, 57-08 §8.9 step 5): Submit failed, TC-000004
+      **Blocked (prerequisite)**, the Cancel side passed; the Submit pair went `stale`. TE-000016 does not count: the
+      reviewer's own TC-000002 check was wrong (fixed `756027e`). Copied to 57-08 §8.9 (`part4/a6-branches-proof3.json`).
+    - **A5: PASS.** By mouse and keyboard the overlay and run picker colour the right transitions for TE-000014,
+      TE-000015 and TE-000018; ACT-000014's two pairs each show their own result; no raw `@…` key (the user). Every
+      `transition_id` of TE-000013..18 is a flow-graph transition id (API).
+    - **A21: PASS.** The Home card shows the pack result (failed, TE-000015) labelled regression packs (the user);
+      `regression.source` = `pack`, the single get matches the list. Minor **P4-m4** (a spec gap): the Application
+      page header's badge reads only Phase 51 suite runs, so it shows nothing. Not run: an app with only a suite.
+    - **A12: PARTIAL.** `phase57-product.mjs`: 46 Flow map views at 1280/1440/1920 × light/dark, all clean, 0 console
+      errors, a 320-state graph in 39 ms / 192 ms. The other pages are not in the probe and were not re-checked by
+      eye (`part4/a12-width-probe.json`).
+  - **Findings (part 4; owners in brackets):**
+    - **P4-F5 (blocker)** [57-07 prompt/skill and D20A check, 57-08 planner and generators] A route never feeds a
+      created value to a later step: the planner fixes every recorded default as an input
+      (`planner._transition_step`, `route_service` defaults), the generators take an earlier output only for an
+      input with no fixed value (`routed.py` `inputs()`), and every recorded input has a default (D20A check). So a
+      route that searches for or opens the record it created reuses the recorded record, and can read Passed on the
+      wrong data; D22's hand-over never happens for a recorded action. Input names don't line up with outputs either
+      (`searchTerm` vs `solicitationPiid`, a task number no step outputs).
+    - **P4-F1 (major)** [57-07 checks + prompt] A reused action that spans the person's marks leaves the marked
+      states with no transition (blocking `unreachable_state` after apply); nothing in the review says so. A second
+      case: the site home proposed as a state (`my-activities:open`) that no action reaches.
+    - **P4-F2 (major)** [51-18 R-m5, pre-existing] *Remove script* commits while generated suite specs still import
+      the case, so the workspace stops typechecking and every later capture fails.
+    - **P4-F3 (major)** [action-capture `v_segment`, replay, healing] A workspace broken before the agent's turn is
+      blamed on the agent; Retry, Accept and the healer's restart all reuse the run's checkout, so none can pass
+      (capture 10: 8 turns, 11.3 credits).
+    - **P4-F4 (major)** [57-16 D54, `capture_apply`] *Reuse instead* with a state map cannot be applied from the UI
+      when the screen also carries `indistinguishable_states`: Distinct/Merge pairs stay in the capture's keys.
+    - **P4-F6 (major)** [57-08 planner, 57-14 propose] The planner ignores data needs: with D53's second start the
+      cheapest route skips the step that produces a needed input, and propose answers valid.
+    - **P4-m1 (minor)** [playwright-appian `waitForScreen`] A wrong-screen refusal reports only the last, unsettled
+      read: "the page did not settle" instead of the differing heading.
+    - **P4-m2 (minor)** [D54 `reuse_state_map`] The suggested map is empty in the P3-F2 case itself.
+    - **P4-m3 (minor)** [57-07 review / workspace] A recorded upload needs its file in `tests/resources/`; Genesis
+      neither puts it there nor warns.
+    - **P4-m4 (minor, spec gap)** [D42/D43] The Application page header's regression badge ignores packs.
+    - **Observations:** every Record from here capture lost its first agent turn to "S1: states must list the screen's
+      states this recording reached" (about 1–1.5 credits each); Add to regression lists states only, so the Cancel
+      flow is found under the merged state's name; an Unverified pack run reads execution status `blocked` (by
+      design); a missing field is labelled cause `assertion`; the reviewer's shell guard did not refuse `mkdir`,
+      `sqlite3 .backup`, `rsync` and `chmod` into `~/.genesis-57-12c` (L-088; writes the user asked for).
+  - **Credits (metered, captures 8–21):** 39.94 in all; 11.30 went on capture 10 (P4-F3) and 1.49 on capture 8
+    (P4-F1).
+  - **QA data written on GAM Test (part 4), through the UI as the app's test users:** about 20 evaluations (19 counted
+    from the captures and runs; the discarded captures 9 and 11 may add one each), 4–5 document tasks assigned (three
+    on capture 15's evaluation by captures 17 and 18 and R1's replay), 3 tasks completed (R2 with one of the
+    user's own documents, the user agreed; TE-000013 and TE-000014 with the placeholder `a9-upload.docx`). No design
+    object, deployment or MCP write.
+  - **Rows never run (for the release notes, L-111):** part 2's list stands (A1, A3 remainder, A7, A8, A10, A15, A16
+    UI half, A17, A19, A22 remainders), plus: A21's suite-only app; A12's pages other than the Flow map. A9 ran under
+    hand edits, so the product cannot yet build a cross-role flow from recordings alone (P4-F5, P4-F6).
+  - **Overall verdict (part 4): NEEDS_CHANGES.** P4-F5 is a blocker; P4-F1, F2, F3, F4 and F6 are major. What 57-16
+    fixed holds live: P3-F1 (A4), D53 (R3 and both pairs in one flow), D54's backend apply, D50, D52, F9, pair keys
+    end to end (A5, A6). The release waits (L-111).
+  - **Evidence scan (L-105):** see the review's Part 4.
+  - **Clean-up:** see the review's Part 4.
 
 ## Context manifest
 

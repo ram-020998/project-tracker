@@ -1,0 +1,21 @@
+{
+  "row": "A9 (proof 4): the cross-role pack run, one request; D50 verification by the pack run; D22 across roles; F9 at real checkpoints; the read-only ride-along",
+  "date": "2026-12-08", "execution": "TE-000013", "run": "r-c3320e86eb00", "pack": "RP-000001", "flow": "RF-000001",
+  "conditions": "under the hand edits of a9-r1-and-hand-edits.json and a9-r2-hand-edits.json (P4-F5 workaround) and the extra via state of a9-flow-propose.json (P4-F6 workaround)",
+  "execution": {"kind": "regression_pack", "env": "GAM Test", "workspace_commit": "78752f3", "apwt": "0.4.0", "playwright": "1.59.1",
+                "status": "blocked", "totals": {"unverified": 1, "scenarios": 1, "cases": 1, "passed": 0, "failed": 0, "blocked": 0},
+                "duration_s": 72, "instances": 1, "requests": 1},
+  "steps": {"count": 18, "raw_status": "all 18 passed (17 transitions + TC-000001), every arrival here, no cause, no retry (attempts 1)",
+            "shown_outcome": "unverified for steps 2-17 and the flow (graph_adapter: a passed step whose elements were not yet proven reads unverified, D21); steps 0-1 passed",
+            "execution_status_note": "finalizer maps any unverified row to the execution status 'blocked' (finalizer.py:110, by design: verification sends both to its gate); the totals keep them apart"},
+  "d22_across_roles": {"result": "PASS (under the hand edits)",
+                       "evidence": "the generated spec calls ACT-000015 with run.inputs({}, ['solicitationPiid']) in both officer sessions and ACT-000020 with run.inputs({}, ['taskName']); the plan fixed no input for them; the specialist's search by the officer's unique task name and the officer's second search by this run's PIID both arrived on the expected screens"},
+  "d50": {"result": "PASS", "before": {"ACT-000020@@start": "accepted", "ACT-000021@task-details:task-open": "accepted", "ACT-000022@upload-documents:description-pending": "accepted"},
+          "after": "all three verified by this pack run; all 16 transitions now verified"},
+  "f9_real_checkpoint": {"result": "PASS", "task-details:task-open": "here", "upload-documents:description-pending": "here", "state_corruption": "none"},
+  "ride_along": {"result": "PASS", "TC-000001": "ran at step 9 (evaluation-summary:task-assigned) in the same instance, passed in 640 ms (shown unverified), no extra request",
+                 "TC-000003": "not run (ineligible: effect-mutating)"},
+  "states_still_accepted": ["evaluation-created:submitted", "my-activities:open", "my-activities:task-completed", "task-details:task-open", "upload-documents:description-pending"],
+  "browsers_left": 0,
+  "qa_data": "1 evaluation created, 1 task assigned and completed by the specialist with the placeholder upload"
+}

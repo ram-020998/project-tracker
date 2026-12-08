@@ -1,0 +1,135 @@
+{
+ "row": "P3-F2 (D54): apply capture 15, then resolve capture 16's matches_existing_screen with reuse_instead and a state map",
+ "date": "2026-12-08",
+ "capture_15": {
+  "applied": true,
+  "resolution": "Distinct on (list-open, searched) (the user)",
+  "stored": "screen evaluations-list: list-open, searched"
+ },
+ "capture_16_flag": {
+  "kind": "matches_existing_screen",
+  "blocks": true,
+  "options": [
+   "reuse_instead",
+   "new_screen_landmark"
+  ],
+  "message": "matches existing screen evaluations-list: reuse it, or keep it new and add a landmark that tells them apart",
+  "detail": {
+   "screen": "evaluations-list",
+   "stored_states": [
+    {
+     "key": "list-open",
+     "has_assertions": false,
+     "distinct_from": [
+      "searched"
+     ]
+    },
+    {
+     "key": "searched",
+     "has_assertions": false,
+     "distinct_from": [
+      "list-open"
+     ]
+    }
+   ],
+   "state_map": {
+    "open": null,
+    "filtered": null
+   }
+  },
+  "also_on_S2": "indistinguishable_states (filtered, open), blocking, options distinct / merge"
+ },
+ "prefill": {
+  "result": "both rows pre-filled 'new state' (null)",
+  "why_by_the_rule": "D54's order: no assertions on either side (no hash match); no stored state with the key 'open' or 'filtered'; the route-verified rule needs exactly one route-verified stored state, and evaluations-list has two (told apart by distinct_from), so both fall through to null",
+  "consequence": "in the very case P3-F2 came from (one list, two unasserted states under other keys) Genesis suggests nothing; a person who keeps the pre-fill re-creates the duplicate states (the D5 indistinguishable flag then blocks, so it is not silent)"
+ },
+ "apply_attempts_by_the_user": [
+  {
+   "http": "409",
+   "why": "flag_open: matches_existing_screen raised at apply (capture 15 had stored the screen)"
+  },
+  {
+   "http": "400",
+   "message": "S2: evaluations-list has no state filtered"
+  },
+  {
+   "decisions_saved": "200"
+  },
+  {
+   "http": "400",
+   "message": "S2: evaluations-list has no state filtered"
+  }
+ ],
+ "mechanism": [
+  "1. reuse_instead with the map renames S2 to the stored screen and REMOVES the mapped states from the proposal (capture_apply._rekey, :127-143).",
+  "2. The Distinct resolution on S2's indistinguishable_states flag stored distinct_pairs [[filtered, open]] in the CAPTURE's keys (capture_apply.py:221-224).",
+  "3. screen_files then calls doc.set_distinct('filtered', 'open') on the STORED evaluations-list file (capture_apply.py:358, :384-385); that file has no state 'filtered', so ScreenFile.state raises 'evaluations-list has no state filtered' (flow_model.py:993) and the apply answers 400.",
+  "4. The UI keeps Accept off until every blocking flag has a choice, so the person must resolve the indistinguishable flag too, and Merge goes through the same unmapped keys."
+ ],
+ "status": "done",
+ "user_answers": {
+  "rows_prefilled_new_state": "yes, both rows showed 'new state'",
+  "accept_on_with_prefill": "yes (a pre-filled 'new state' counts as a choice, as D54 allows)"
+ },
+ "finding_p4_f4": {
+  "id": "P4-F4",
+  "severity": "major",
+  "owner": "57-16 D54 (genesis capture_apply: _resolve_one 'distinct'/'merge' vs _rekey, screen_files :358/:384)",
+  "what": "reuse_instead with a state map cannot be applied from the UI when the same screen proposal also carries indistinguishable_states: the Distinct (or Merge) pair stays in the capture's own keys, which the map removed, so the apply writes set_distinct('filtered','open') into the stored file and answers 400; the UI forces a choice on that flag",
+  "fix": "rewrite distinct/merge pairs through the reuse map (and drop the indistinguishable flag when every state in its pair is mapped to a stored state); a test that resolves reuse_instead + distinct on one proposal, mutation-checked",
+  "missed_by": "test_d54_reusing_a_list_recorded_under_other_state_keys_... resolves reuse_instead alone"
+ },
+ "finding_p4_m2": {
+  "id": "P4-m2",
+  "severity": "minor",
+  "owner": "57-16 D54 (capture_checks.reuse_state_map)",
+  "what": "the suggested map is empty in the P3-F2 case itself (two unasserted states under other keys on a screen with two route-verified states)",
+  "fix": "also match a capture state to the stored state reached by the same transition shape (same from state, the stored action's to), or by mark order; test with the part-4 shapes"
+ },
+ "workaround": {
+  "by": "the reviewer, with the user's OK: POST /testing/captures/16/apply with decisions S1/S2 accept, P1/P2 reject (they duplicate capture 15's actions), and only resolutions.S2.matches_existing_screen = {choice: reuse_instead, screen: evaluations-list, states: {open: list-open, filtered: searched}} (no answer for the indistinguishable flag)",
+  "result": {
+   "http": 200,
+   "commit": "9412f43 Apply capture #16 (only captures/16/trace.json: no screen file changed, no second file)",
+   "apply_warnings": [
+    "evaluations-list:list-open keeps its name 'list-open' (this recording called it 'open')",
+    "evaluations-list:searched keeps its name 'searched' (this recording called it 'filtered')"
+   ]
+  }
+ },
+ "after": {
+  "screens": [
+   "create-evaluation",
+   "evaluation-created",
+   "evaluations-list",
+   "my-activities"
+  ],
+  "no_evaluations_screen": true,
+  "evaluations_list_states": [
+   "list-open (verified)",
+   "searched (verified)"
+  ],
+  "issues": [
+   "kb_stubs_missing (warning) only: no unreachable_state, no indistinguishable_states"
+  ],
+  "my_activities_open": "reachable now through ACT-000013 (capture 13's Cancel merged into it)",
+  "flows_propose": {
+   "end_state": "evaluations-list:searched",
+   "status": "valid",
+   "role_path": [
+    "contracting-officer"
+   ],
+   "cost": 5,
+   "steps": [
+    "action:ACT-000010@@start",
+    "action:ACT-000011@create-evaluation:form-open",
+    "action:ACT-000012@create-evaluation:filled",
+    "action:ACT-000014@evaluation-created:submitted",
+    "action:ACT-000015@evaluations-list:list-open"
+   ]
+  },
+  "integrity_check": "ok"
+ },
+ "verdict": "P3-F2 backend PASS under a workaround (the apply via the API); the UI path FAILS on P4-F4; the pre-fill gives nothing here (P4-m2)"
+}

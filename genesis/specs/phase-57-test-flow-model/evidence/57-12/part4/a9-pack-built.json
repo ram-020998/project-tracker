@@ -1,0 +1,20 @@
+{
+  "row": "A9: the cross-role flow added to a pack from the Flow map (Add to regression on evaluation-tasks:task-done with via states, D45)",
+  "date": "2026-12-08", "by": "the user, in the browser",
+  "pack": {"id": 1, "key": "RP-000001", "name": "Test (the pack main already held, empty until now; the user added the flow to it)",
+           "flow_count": 1, "request_cost": 1, "issues": [],
+           "coverage": {"states": "14 of 15", "transitions": "15 of 16"}},
+  "flow": {"key": "RF-000001", "name": "A9 cross-role", "status": "valid", "end_state": "evaluation-tasks:task-done",
+           "role_path": ["contracting-officer", "contracting-specialist", "contracting-officer"],
+           "steps_stored": 17,
+           "steps_pair_form": ["action:ACT-000010@@start", "action:ACT-000011@create-evaluation:form-open", "action:ACT-000012@create-evaluation:filled",
+                               "action:ACT-000014@evaluation-created:submitted", "action:ACT-000015@evaluations-list:list-open", "action:ACT-000016@evaluations-list:searched",
+                               "action:ACT-000017@evaluation-summary:summary-open", "action:ACT-000018@add-task:open", "action:ACT-000019@add-task:filled",
+                               "action:ACT-000020@@start", "action:ACT-000021@task-details:task-open", "action:ACT-000022@upload-documents:description-pending",
+                               "action:ACT-000014@@start", "action:ACT-000015@evaluations-list:list-open", "action:ACT-000016@evaluations-list:searched",
+                               "action:ACT-000023@evaluation-summary:summary-open", "action:ACT-000024@evaluation-tasks:outstanding"]},
+  "d53": "PASS: stored flow steps name pairs; ACT-000014 appears as both of its pairs in one flow",
+  "ride_along": [{"case": "TC-000001", "state": "evaluation-summary:task-assigned", "flow": "RF-000001", "after_step": 9, "effect": "read-only"}],
+  "ineligible_marked": [{"case": "TC-000003", "reason": "effect-mutating"}],
+  "verdict": "pack built: one request, the read-only marked case rides along, the mutating marked case is ineligible"
+}
