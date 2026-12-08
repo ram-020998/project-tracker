@@ -1,5 +1,7 @@
 # 57-05 — The flow model: workspace contracts, the index (m0031), lifecycle, validation, parser stubs
 
+> **Amended by D53 (57-16):** an action's `from` may be a list; one `kb_test_transitions` row per (action, from),
+> keyed `action:ACT-…@<from>`; m0032 replaces `action_id UNIQUE` with UNIQUE(action_id, from_ref).
 > **Status:** BUILT 2026-12-03 (genesis `e1d8f1d7` + `e5a4df53`, local), review SHIP; see §8. SPEC-DRAFTED 2026-12-02; 57-02 verdict folded in 2026-12-02 (D30: record-type reference, view-stub set, ambiguity check). Repo: genesis (`genesis/testexec/**` incl. the workspace `lib/` templates,
 > `genesis/kb/testexec_store.py`, `genesis/db/migrations/m0031_*`, `packages/genesis-appian-parser/`). Parent:
 > `specs/phase-57-test-flow-model.md`. Built by **genesis-dev** (skills `genesis-backend-dev`, `genesis-db-migration`)

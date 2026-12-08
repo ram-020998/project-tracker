@@ -17,7 +17,8 @@
      here refuse below 0.4.0 (`ROUTED_MIN_APWT`, 57-08);
    - check that `testexec/templates/route-build.mjs` and the other new templates ship as package data in a non-editable
      install (L-048; the clean-install CI job);
-   - migration m0031, DB → v31; tested on a store copy;
+   - migrations m0031 and m0032 (57-16, D53), DB → v32; tested on online-backup store copies (L-125); take an online
+     backup of every fleet store before the restart (main is at v31, userb at v30);
    - bump the app and the three packages to one version (ADR-080), `create_app`, `web/src/version.ts`; `CORE_MAJOR`
      stays 1;
    - `npm run build`, then commit `web/static/` as a separate step (L-089); verify the release commit holds every
@@ -25,10 +26,10 @@
    - tag, push on the user's go-ahead; CI green (packages, genesis, frontend, clean-install); force the frontend job
      with a real `web/**` touch if a follow-up tag touches no web file (L-030).
 3. **genesis-workflows v0.30.0:** don't push before genesis v0.86.0 is tagged; pins **and** `registry.json`
-   `genesis_core_version` → `genesis.git@v0.86.0` (L-057); each changed workflow (action-capture 0.5.0,
-   test-design-analysis 0.3.0, story-verification 0.3.0, the genesis-test-authoring skill 0.6.0, as built in 57-07,
-   57-09 and 57-15) and `skills` declarations current (ADR-094); genesis refuses Record from here and the D52 checkbox
-   with action-capture < 0.5.0, so the release notes say to update it with the others. **Version coupling (57-09 §6.8):** genesis v0.86.0 refuses
+   `genesis_core_version` → `genesis.git@v0.86.0` (L-057); each changed workflow (action-capture 0.6.0,
+   test-design-analysis 0.3.0, story-verification 0.3.0, the genesis-test-authoring skill 0.7.0, as built in 57-07,
+   57-09, 57-15 and 57-16; the dev confirms the final numbers in 57-16 As built) and `skills` declarations current (ADR-094); genesis refuses Record from here and the D52 checkbox
+   with an action-capture older than `ROUTE_WORKFLOW_VERSION` (0.6.0 after 57-16), so the release notes say to update it with the others. **Version coupling (57-09 §6.8):** genesis v0.86.0 refuses
    story-verification < 0.3.0 (`MIN_WORKFLOW_VERSION`), and the 0.3.0 workflows need genesis ≥ `7a2f9578`; so
    verification is unavailable on a machine between the genesis upgrade and the Catalog update — the release notes say
    to update the workflows straight after upgrading. A run in the `python:3.13`
@@ -36,7 +37,9 @@
 4. Never read CI variables through the API (L-100).
 5. Release notes: update workflows from the Catalog (L-033); **run Sync with mode full once per application** for the
    KB URL stubs (D39: `KB_FORMAT_VERSION` stays 1; incremental-only schedules never get them otherwise); old tests keep
-   running unchanged (D12); name every 57-12 §3 row that did not run (L-111).
+   running unchanged (D12); name every 57-12 §3 row that did not run (L-111), the D48 acceptance deviation
+   (merge-assist-dev as QA, on store copies for parts 3–4) and D49 (story-verification acceptance moved out); D53: an
+   action may now list several start states, and m0032 rewrites stored pack flows and results to the pair keys.
 6. Backlog at write-back: `tests/test_config.py::test_server_readiness_probe` hangs when a real docker (Colima) is
    running; it needs a stub or a timeout (57-05 §8.8).
 
@@ -71,5 +74,5 @@ adrs     = ["ADR-019", "ADR-080", "ADR-094"]
 lessons  = ["L-030", "L-033", "L-056", "L-057", "L-089", "L-100", "L-111", "L-112", "L-119"]
 docs     = ["tracker:specs/phase-57-test-flow-model/adr-drafts.md", "tracker:specs/phase-56-ui-modernisation/56-10-release-and-onboarding.md"]
 code     = ["playwright-appian/package.json", "genesis/genesis/testexec/vendor.py", "genesis-workflows/registry.json"]
-upstream = ["57-12"]
+upstream = ["57-12", "57-16"]
 ```

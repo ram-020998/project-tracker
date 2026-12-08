@@ -90,11 +90,13 @@ maintaining the model, which Genesis avoids by deriving the model from **recordi
 | D45 | `flows/propose` takes ordered via states; the cheapest route per leg, joined into one route; on the Flow map the person adds the waypoints (e.g. submitted, approved) before *Add to regression* (57-14 review M1). |
 | D46 | A case's effect is shown on the case page, not edited there; it lives in the case script (D13) and the page links to the script (57-11). |
 | D47 | Main is restarted on the unreleased code before 57-12 (userb still not): m0031 is frozen, later schema changes go into m0032; v30 backups in `~/genesis-backups/pre-57-main-restart/`; story verification and routed features stay refused on main until the release. Amends D38. |
-| D48 | 57-12 part 2 ran on merge-assist-dev as a temporary, signed-off ADR-082 deviation (the QA host is gone); main's environments must be set back; the release notes state it. |
+| D48 | 57-12 part 2 ran on merge-assist-dev as a temporary, signed-off ADR-082 deviation (the QA host is gone); main's environments must be set back; the release notes state it. Extended to part 3 and later re-runs: merge-assist-dev is QA only on a fresh store copy (`~/.genesis-57-12b`), never on main's environments. |
 | D49 | Story-verification acceptance (A10, the A22 bind gate) moves to a separate phase; Phase 57 ships with those rows not run, said plainly. |
 | D50 | A recording that needs another role's data skips its standalone replay and is proved (verified) by the first routed or pack run; until then routes through it read at best Unverified (57-12 F8). |
 | D51 | A landmark containing a value typed in the same recording is data: dropped from the fingerprint and flagged in review (57-12 F9). |
 | D52 | The Record dialog's *This flow continues another role's data* checkbox marks a recording like D50's rule (for a second role that finds the record by search); needs action-capture ≥ 0.5.0. |
+| D53 | An action may start from several states (`from` is one state or a list, `to` stays one); each (action, start) pair is its own transition with its own evidence and lifecycle, keyed `action:ACT-…@<screen>:<state>`; a reuse from a new state adds a start, never replaces (reverses 57-15 F7); m0032 rebuilds `kb_test_transitions` and rewrites stored flow steps (57-12 P3-F3). |
+| D54 | A capture that reuses a stored screen maps each of its states to a stored state or *new state* in the *reuse instead* resolution (pre-filled by Genesis, Accept off until all chosen); the apply rewrites the capture's references to the stored keys (57-12 P3-F2). |
 
 Defaults confirmed by the user (57-01 §5 closing exchange, 2026-12-02): story verification writes check-only case
 scripts and runs through the planner; apwt trace v2 is additive (new minor); the parser stores record-type, site and
@@ -130,6 +132,7 @@ amendments; one coordinated release with migration m0031.
 | Flow map and page changes (web) | 57-11 |
 | Review, hardening, live acceptance | 57-12 |
 | Fixes from live acceptance (F1–F9, D50, D51) | 57-15 |
+| Fixes from acceptance part 3: multi-start actions (D53, m0032), the reuse state map (D54), the replay spec, the login 409 | 57-16 |
 | Release + docs write-back | 57-13 |
 
 The logical layers (from the review, 57-01 §6): recording and evidence (57-04, 57-07) → graph intelligence (57-07) →
@@ -144,7 +147,7 @@ S1 = 57-02 (probe; **gate**: nothing is built on the fingerprint recipe until it
 genesis-spec with the evidence) → S2 = 57-03 (mockups; **gate**: user verdict folded into 57-11 and 57-06) → S3 = 57-04
 (playwright-appian) → S4 = 57-05 (model, index, migration) → S5 = 57-06 (API contract first) → S6 = 57-07 (recording,
 genesis + genesis-workflows) → S7 = 57-08 (planner, execution) → S8 = 57-09 (Test Design, story verification) → S9 =
-57-10 (regression walk) → S9b = 57-14 (regression packs, D43) → S10 = 57-11 (Flow map and pages) → S11 = 57-12 (review + live acceptance) → S12 = 57-13
+57-10 (regression walk) → S9b = 57-14 (regression packs, D43) → S10 = 57-11 (Flow map and pages) → S11 = 57-12 (review + live acceptance; fix rounds 57-15 after part 2 and 57-16 after part 3) → S12 = 57-13
 (release, then docs). One at a time where they share a checkout; 57-04 (playwright-appian) may overlap 57-03. Every
 intermediate commit keeps the gates green. Each sub-phase's As built is folded into the later sub-specs before they
 are built. **Fleet rule (D38, amended by D47):** userb is not restarted until the release; main runs the unreleased code from
@@ -170,8 +173,9 @@ the other rows, so a defect stops acceptance early.
 | 57-10 | genesis (`testexec/` regression, `kb/` regression, schedules) | Regression walk + ride-along — **BUILT** (genesis `ff1d5a3d`, `edf15942`, `8c5d6fe7`, local; review SHIP; no 501 left); D41 fix `b572ddce`, `844fb980`, `51db7566` (review SHIP round 2; two questions for the user, As built §6.13) |
 | 57-11 | genesis (`web/src/features/testing/**`, `features/test-design/**`, `features/workbench/Verification*`) | Flow map + pages — **BUILT** (14 genesis commits over `71d020df`, up to `31f1b766`, local; review SHIP at round 2; main chunk 4,422,263 → 2,722,693 B; route `/applications/:appUuid/testing/flow-map`) |
 | 57-14 | genesis (`testexec/`, `kb/`, `api/testflow.py`, schedules, m0031 amendment, web types) | Regression packs (D43, D45 via states) — **BUILT** (genesis `0055f7d2`, `33ce1536`, `f209d16c`, `ee386e56`, `b7be40c6`, `71d020df`, local); review round 2 **SHIP** (`reviews/57-14-review.md`); §9 proof deferred to 57-12 (A9, As built §10.11) |
-| 57-12 | all | Review + gates + live acceptance — part 1 SHIP (code + gates); part 2 **NEEDS_CHANGES** (F3 blocker, F1/F2/F4–F9 major; `reviews/57-12-review.md`); re-run after 57-15 |
+| 57-12 | all | Review + gates + live acceptance — part 1 SHIP (code + gates); part 2 **NEEDS_CHANGES** (F3 blocker, F1/F2/F4–F9 major; `reviews/57-12-review.md`) → 57-15; part 3 **NEEDS_CHANGES** (P3-F1, P3-F2, P3-F3 major; A2, A18, A20, A5 pass; A4, A9 fail) → 57-16; part 4 after 57-16 |
 | 57-15 | genesis, genesis-workflows (playwright-appian for F6 if needed) | Fixes from live acceptance (F1–F9, D50, D51) — **BUILT** (genesis `50c4ca3b..3b75108b`, genesis-workflows `b282bcf..9704c89` — action-capture 0.5.0, genesis-test-authoring 0.6.0, playwright-appian `d60354a`, `7f43b73`; local; review SHIP; no m0032; D52) — then the 57-12 re-run |
+| 57-16 | genesis (incl. m0032), genesis-workflows | Fixes from 57-12 part 3 (P3-F1, P3-F2/D54, P3-F3/D53, P3-m1) — **SPEC-DRAFTED** 2026-12-07; then 57-12 part 4 |
 | 57-13 | playwright-appian, genesis, genesis-workflows, project-tracker | Release + write-back |
 
 API sub-spec: **57-06**.
@@ -180,7 +184,7 @@ API sub-spec: **57-06**.
 
 One coordinated release (D15) after 57-12 = SHIP with its live acceptance done, in dependency order:
 **playwright-appian v0.4.0** (trace v2 additive; the fingerprint reader) → **genesis v0.86.0** (vendors apwt v0.4.0,
-L-119; migration **m0031**, DB → v31; app + three packages at one shared version, ADR-080; `CORE_MAJOR` stays 1) →
+L-119; migrations **m0031** and **m0032**, DB → v32; app + three packages at one shared version, ADR-080; `CORE_MAJOR` stays 1) →
 **genesis-workflows v0.30.0** (action-capture, test-design-analysis, story-verification, the test-authoring skill;
 pins and `genesis_core_version` → `genesis.git@v0.86.0`, L-057). Versions assume no patch moves a minor first.
 Users update their workflows from the Catalog (L-033) and run a full KB re-sync so the new URL stubs are stored (57-05

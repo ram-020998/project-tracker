@@ -24,6 +24,8 @@ alike in the graph. The user's model removes the guess: **regression runs only f
 - **Storage:** new catalog tables in genesis.db (an m0031 amendment while D38 holds: confirm main and userb are still at
   v30, read-only, first), not files — packs are a person's selection, like scenarios and `regression_marked`. Keys
   allocated inside the create transaction (L-091).
+- **Step keys (D53, 57-16):** a step names its transition pair, `action:ACT-…@<from>` (setups `setup:DS-…`); m0032
+  rewrites flows stored in the old `action:ACT-…` form.
 - **Graph edits:** a merge/split/deprecate apply (57-07 §5) rewrites affected flow step keys in the same apply; a
   retired action or removed transition leaves the flow **broken** with its reason, never silently shortened.
 

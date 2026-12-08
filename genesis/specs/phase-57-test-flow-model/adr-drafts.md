@@ -1,7 +1,7 @@
 # Phase 57 — ADR drafts
 
 > **Status:** PROPOSED 2026-12-02 (genesis-spec, from 57-01 D1–D26); brought in line with the build on 2026-12-05
-> (D27–D47 and the 57-12 part 1 review, finding 3). genesis-docs files them at 57-13 with `genesis-ctx add adr`.
+> (D27–D47 and the 57-12 part 1 review, finding 3); D53 and D54 added on 2026-12-07. genesis-docs files them at 57-13 with `genesis-ctx add adr`.
 > Numbers are provisional: use the next free ids at filing.
 
 ## ADR-095 — The test flow model
@@ -33,7 +33,10 @@
     a state with none is *route-verified*; two indistinguishable states on one screen need a person's confirmation.
   - **Authoring (D1, D3, D11, D16, D23, D29, D34):** the human marks states in the recorded window (wins); the agent
     proposes the rest; Record from here (the recorder drives the route, then records) starts a recording at a known
-    state; edges are (from, action, to), deduplicated across recordings; a capture proposal with an open program flag
+    state; edges are (from, action, to), deduplicated across recordings; an action may start from several states,
+    one transition per (action, from) pair with its own evidence and lifecycle, and a reuse from a new state adds a
+    start, never replaces one (D53, m0032); a capture that reuses a stored screen maps its states onto the stored
+    ones (D54); a capture proposal with an open program flag
     cannot be accepted.
   - **Storage (D13):** declared in the files — `screens/*.ts` (fingerprint + states), action `from`/`to` and input
     defaults, case `at`/`data`/`effect`/`fixtures`/`depends_on`, `fixtures/*.ts`. genesis.db holds (1) the index

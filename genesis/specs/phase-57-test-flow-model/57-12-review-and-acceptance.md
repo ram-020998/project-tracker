@@ -1,6 +1,7 @@
 # 57-12 — Review, hardening and live acceptance
 
-> **Status:** SPEC-DRAFTED 2026-12-02. Repos: all three. Parent: `specs/phase-57-test-flow-model.md`. Run by
+> **Status:** in progress. Part 1 SHIP; part 2 NEEDS_CHANGES → 57-15; part 3 NEEDS_CHANGES (2026-12-07) → 57-16
+> (D53, D54); part 4 re-runs after 57-16 (57-16 §8). SPEC-DRAFTED 2026-12-02. Repos: all three. Parent: `specs/phase-57-test-flow-model.md`. Run by
 > **genesis-review** (read-only on code) after 57-02..57-11 are BUILT. Report:
 > `specs/phase-57-test-flow-model/reviews/57-12-review.md` with SHIP / NEEDS_CHANGES. genesis-dev fixes findings (each
 > with a regression test) before the release; the release waits for §3 (L-111).

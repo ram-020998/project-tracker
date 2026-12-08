@@ -1,7 +1,8 @@
 # 57-15 — Fixes from live acceptance (57-12 part 2)
 
 > **Status:** BUILT (genesis-dev, 2026-12-06): every in-scope fix built and committed locally; review **SHIP**
-> (§5.8). The 57-12 part-3 re-run is next (§4, §5.7).
+> (§5.8). The 57-12 part-3 re-run found P3-F1 in F5's replay spec and reversed F7's "replace" (D53); both are fixed
+> in **57-16**.
 > Repos: genesis (`web/src/features/testing/flow/**`, `testexec/**`, `kb/**`),
 > genesis-workflows (`workflows/action-capture/**`, `skills/genesis-test-authoring/**`), playwright-appian (`src/recorder/**`
 > for F6 only, if needed). Parent: `specs/phase-57-test-flow-model.md`. Built by **genesis-dev** after 57-12 part 2
