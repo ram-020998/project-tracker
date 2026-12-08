@@ -175,7 +175,7 @@ the other rows, so a defect stops acceptance early.
 | 57-14 | genesis (`testexec/`, `kb/`, `api/testflow.py`, schedules, m0031 amendment, web types) | Regression packs (D43, D45 via states) — **BUILT** (genesis `0055f7d2`, `33ce1536`, `f209d16c`, `ee386e56`, `b7be40c6`, `71d020df`, local); review round 2 **SHIP** (`reviews/57-14-review.md`); §9 proof deferred to 57-12 (A9, As built §10.11) |
 | 57-12 | all | Review + gates + live acceptance — part 1 SHIP (code + gates); part 2 **NEEDS_CHANGES** (F3 blocker, F1/F2/F4–F9 major; `reviews/57-12-review.md`) → 57-15; part 3 **NEEDS_CHANGES** (P3-F1, P3-F2, P3-F3 major; A2, A18, A20, A5 pass; A4, A9 fail) → 57-16; part 4 after 57-16 |
 | 57-15 | genesis, genesis-workflows (playwright-appian for F6 if needed) | Fixes from live acceptance (F1–F9, D50, D51) — **BUILT** (genesis `50c4ca3b..3b75108b`, genesis-workflows `b282bcf..9704c89` — action-capture 0.5.0, genesis-test-authoring 0.6.0, playwright-appian `d60354a`, `7f43b73`; local; review SHIP; no m0032; D52) — then the 57-12 re-run |
-| 57-16 | genesis (incl. m0032), genesis-workflows | Fixes from 57-12 part 3 (P3-F1, P3-F2/D54, P3-F3/D53, P3-m1) — **SPEC-DRAFTED** 2026-12-07; then 57-12 part 4 |
+| 57-16 | genesis (incl. m0032), genesis-workflows | Fixes from 57-12 part 3 (P3-F1, P3-F2/D54, P3-F3/D53, P3-m1, P3-Obs) — **BUILT** (genesis `4ea213c5..5fda88b1`, genesis-workflows `bae15f9`, `f51c294` — action-capture 0.6.0, genesis-test-authoring 0.7.0; m0032 → DB v32, `FLOW_INDEX_VERSION` 3; local; review SHIP at round 2) — then 57-12 part 4 |
 | 57-13 | playwright-appian, genesis, genesis-workflows, project-tracker | Release + write-back |
 
 API sub-spec: **57-06**.

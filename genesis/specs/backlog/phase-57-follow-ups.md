@@ -106,3 +106,19 @@ reused action, the action's library file edited after the replay, then apply —
 
 D51's typed-value rule matches whole words of ≥ 3 characters, so choosing the option "Open" drops the heading "Open
 items" (the capture review warns). If it bites, limit `select`/`set_value` values to whole-landmark matches.
+
+## 13. Deprecate one start of an action (57-16 As built decision 2; D53 follow-up)
+
+Since D53 an action may start from several states, but the inspector's Deprecate acts only on a screen or a state
+(`graph_proposal` `deprecate` takes `<screen>` or `<screen>:<state>`). A start that no longer works goes stale, then
+broken, through its evidence, and today the only way to remove it is to edit the action's `from` list in its file.
+A per-pair Deprecate (or "Remove this start") would be a new graph operation: a proposal through the Library's review
+and apply that drops one item from `from`, refuses the last one (deprecate the action instead), and rewrites or
+breaks pack flows that use the pair. Needs a genesis-spec decision.
+
+## 14. A new state under a deprecated stored state's key (57-16 review round 2 n2)
+
+`reuse_map_problems`' check that refuses "a new state" under a key the stored screen already has (review m4) looks
+only at live stored states. Mapping a capture state to "a new state" under the key of a *deprecated* stored state is
+not refused; its marks attach to the deprecated state, and the index then raises `case_on_unusable_state`. Fix: check
+against every stored key and say the state is deprecated. Non-blocking.

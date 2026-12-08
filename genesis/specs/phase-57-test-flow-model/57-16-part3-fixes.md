@@ -1,6 +1,6 @@
 # 57-16 — Fixes from live acceptance part 3: multi-start actions, the reuse state map, the replay spec
 
-> **Status:** SPEC-DRAFTED 2026-12-07 (D53, D54). Repos: genesis (`genesis/kb/flow_*.py`, `genesis/testexec/**`,
+> **Status:** BUILT 2026-12-08 (§9), review SHIP at round 2; 57-12 part 4 is next. SPEC-DRAFTED 2026-12-07 (D53, D54). Repos: genesis (`genesis/kb/flow_*.py`, `genesis/testexec/**`,
 > `genesis/db/migrations/m0032_*`, `genesis/api/testing.py`, `genesis/api/testflow.py`, `web/src/features/testing/**`,
 > `web/src/types/testing.ts`), genesis-workflows (`workflows/action-capture/**`, `skills/genesis-test-authoring/**`).
 > playwright-appian is not touched. Parent: `specs/phase-57-test-flow-model.md`. Built by **genesis-dev** (skills

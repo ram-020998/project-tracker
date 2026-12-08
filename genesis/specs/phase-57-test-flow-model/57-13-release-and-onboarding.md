@@ -18,7 +18,8 @@
    - check that `testexec/templates/route-build.mjs` and the other new templates ship as package data in a non-editable
      install (L-048; the clean-install CI job);
    - migrations m0031 and m0032 (57-16, D53), DB → v32; tested on online-backup store copies (L-125); take an online
-     backup of every fleet store before the restart (main is at v31, userb at v30);
+     backup of every fleet store before the restart (main is at v31, userb at v30; main's v31 backup from 57-16 is
+     `~/Genesis/backups/phase57-16-pre-v32-20261208/genesis.db`, its v30 backup is in `~/genesis-backups/pre-57-main-restart/`);
    - bump the app and the three packages to one version (ADR-080), `create_app`, `web/src/version.ts`; `CORE_MAJOR`
      stays 1;
    - `npm run build`, then commit `web/static/` as a separate step (L-089); verify the release commit holds every
@@ -40,7 +41,10 @@
    running unchanged (D12); name every 57-12 §3 row that did not run (L-111), the D48 acceptance deviation
    (merge-assist-dev as QA, on store copies for parts 3–4) and D49 (story-verification acceptance moved out); D53: an
    action may now list several start states, and m0032 rewrites stored pack flows and results to the pair keys.
-6. Backlog at write-back: `tests/test_config.py::test_server_readiness_probe` hangs when a real docker (Colima) is
+6. The replay-spec TypeScript parse test (57-16 P3-F1) skips in the `python:3.13` CI image, which has no node; its
+   bracket-balance twin runs there. Run the parse test locally on the release candidate and say in As run where each
+   ran (L-112).
+7. Backlog at write-back: `tests/test_config.py::test_server_readiness_probe` hangs when a real docker (Colima) is
    running; it needs a stub or a timeout (57-05 §8.8).
 
 ## 2. Deploy
