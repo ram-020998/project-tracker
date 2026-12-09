@@ -1,7 +1,7 @@
 # 57-12 — Review, hardening and live acceptance
 
 > **Status:** in progress. Part 1 SHIP; part 2 NEEDS_CHANGES → 57-15; part 3 NEEDS_CHANGES (2026-12-07) → 57-16
-> (D53, D54); part 4 (the re-run after 57-16, 2026-12-08) NEEDS_CHANGES: one blocker (P4-F5), five majors → 57-17 (D56–D58); part 5 re-runs after 57-17 (57-17 §8). SPEC-DRAFTED 2026-12-02. Repos: all three. Parent: `specs/phase-57-test-flow-model.md`. Run by
+> (D53, D54); part 4 (the re-run after 57-16, 2026-12-08) NEEDS_CHANGES: one blocker (P4-F5), five majors → 57-17 (D56–D58); part 5 (the re-run after 57-17, 2026-12-09) NEEDS_CHANGES: one blocker (P5-F1, a recording from the site home cannot be applied), one major from code reading (P5-F2). SPEC-DRAFTED 2026-12-02. Repos: all three. Parent: `specs/phase-57-test-flow-model.md`. Run by
 > **genesis-review** (read-only on code) after 57-02..57-11 are BUILT. Report:
 > `specs/phase-57-test-flow-model/reviews/57-12-review.md` with SHIP / NEEDS_CHANGES. genesis-dev fixes findings (each
 > with a regression test) before the release; the release waits for §3 (L-111).
@@ -427,6 +427,65 @@ online backup (L-125); the fleet is not restarted. Proofs 3 and 4 of the review 
     end to end (A5, A6). The release waits (L-111).
   - **Evidence scan (L-105):** see the review's Part 4.
   - **Clean-up:** see the review's Part 4.
+- **Part 5 (re-run on the 57-17 build, genesis-review with the user, 2026-12-09).** Evidence:
+  `evidence/57-12/part5/` (signals only). Build under test: genesis `77a7ae4e`, genesis-workflows `6600998`
+  (action-capture 0.7.0, genesis-test-authoring 0.8.0, test-design-analysis 0.3.0, story-verification 0.3.0 installed
+  on the copy; test-execution 0.2.1 as copied), playwright-appian `65aec75` as a proof-only 0.4.0 (shasum `b8772e00…`,
+  workspace commit `0bb4d06`; never committed to genesis). The fleet was not restarted (main pid 50488 :8760, userb pid
+  41258 :8761); :8790 (pid 23960) was not used.
+  - **Store:** `~/.genesis-57-12d` (mode 700): `.backup` of main's `genesis.db` (v31, integrity ok; no run active)
+    and `memory.db` (integrity ok), rsync of the rest without `run/`; no schedule enabled. After the first start:
+    **v32**, integrity ok, `foreign_key_check` empty; the flow index re-indexed on the first read to **version 4**.
+    Server :8792 (reports :8892), `/tmp/57-12d/start-serve.sh`. *Update testing runtime* clicked first (it was
+    offered for `tsconfig.json`, commit `acf2c72`), then the proof build went in (`part5/setup.json`).
+  - **QA: GAM Test** (ADR-082); no environment changed anywhere.
+  - **Which apwt the recorder runs (row 6's question):** the workspace's own (`integrations/apwt/client.py:123`), so
+    the proof build 0.4.0 from `65aec75` on this copy.
+  - **Rows, in the order run:**
+    - **A9 (row 1): NOT RUN, blocked at the base recording by P5-F1 (blocker).** Capture 8 (the officer from the site
+      home, create with marks `form-open`, `filled`, `submitted`): the agent split the create at the marks (three new
+      actions; the pre-57 ACT-000001 was not reused) and the fill step outputs `solicitationPiid` (`replay-outputs.json`),
+      but every state carries the blocking `state_unreachable` flag, so nothing can be applied. Copied to 57-14 §10.11
+      (`part5/base-capture8-site-home-unreachable.json`).
+    - **P3-F2 through the UI (row 2): NOT RUN** (needs the base flow).
+    - **P4-F1 (row 3): the split PASSES; the flag FAILS (P5-F1).** Twice (the first run and the re-run) the agent split
+      at the marks. The new checks then make the site home unworkable: the workflow wants a state on the home screen
+      and (new) every state to be an action's `from`/`to`, so the first action starts at `my-activities:home`/`open`
+      instead of `@start`; Genesis's new check walks only from `@start` and flags all four states. *Re-run segment*
+      (pressed by the user, run `r-5185c9d3edb7`): the mechanism works (ready → analysing → ready, the guidance in the
+      prompt), the result is the same shape (`part5/base-capture8-rerun-segment.json`). *Drop the state* cannot help
+      (the first action would start from a dropped state). Capture 8 left unapplied.
+    - **P4-F2 / P4-F3 (row 4): PASS.** Remove script on TC-000007's case page (real browser, confirm dialog): one
+      commit `94c93bd` deletes the script and the two suite specs that import it (their scenarios not retired); tsc
+      clean. With a file that does not typecheck committed on the copy (`aa4bb14`, the user's script), Start answered
+      409 "the workspace itself does not typecheck: actions/evaluations/zz-p4f3-broken.ts — …" in 1 s: no capture, no
+      run, no browser, no credits. After the revert (`69d568b`) the user's next Record (capture 10) started normally and
+      was discarded before Stop (no run) (`part5/p4-f2-*.json`, `p4-f3-*.json`).
+    - **D58 (row 5): NOT RUN** (no pack run without the base flow).
+    - **A4's refusal message, P4-m1 (row 6): NOT RUN** (Record from here needs a stored state). Not deferred to
+      57-13: the recorder runs the workspace's proof build, so the next re-run can check it.
+    - **A12 (row 7): NOT RUN** (the probe was not extended: with no flow on the copy the other pages show nothing
+      worth measuring; offered to the user, who did not ask for it).
+  - **Findings (part 5):**
+    - **P5-F1 (blocker)** [57-17 P4-F1: genesis `capture_checks.unreachable_state_flags`; action-capture `v_segment`
+      `unreached_state_problems` with the older "states must list" rule] No recording that starts on the site home can
+      be applied while the home screen has no reachable state: the first recording of every application.
+    - **P5-F2 (major, code reading; not reached live)** [57-17 D56 `capture_checks.input_links`] The capture review
+      offers links only to earlier steps of the same recording, so a second role's recording (R2's task lookup, from
+      `@start`) cannot take the first role's output; part 4 needed that link by hand.
+    - **P5-m1 (minor, doc)** 57-17 As built says the `lib/index.ts` change offers *Update testing runtime*; it does not
+      (`needs_runtime_update` reads only the apwt version and `tsconfig.json`; `lib/` is synced at the first recording,
+      `f6a54e6`). On a workspace with a proof apwt the button is offered and would put 0.3.1 back.
+    - **Nit:** `workspace_problem` typechecks the workspace folder, while its docstring says the exported HEAD.
+  - **Credits (metered):** 11.87: capture 8's first run 5.46, the re-run 6.41; captures 9 and 10 none.
+  - **QA data written on GAM Test (part 5), through the UI as the officer:** 3 evaluations (the person's Submit and one
+    passing replay per run; the failed replays created none). No design object, deployment or MCP write.
+  - **Rows never run (for the release notes, L-111):** part 4's list stands, plus this part's A9, P3-F2 (UI), D58, A4's
+    message and A12's other pages.
+  - **Overall verdict (part 5): NEEDS_CHANGES.** P5-F1 is a blocker. What 57-17 fixed and could be reached holds live:
+    the split at the marks (P4-F1's first case), D56's replay outputs, *Re-run segment*'s mechanism, P4-F2 and P4-F3.
+    The release waits (L-111).
+  - **Evidence scan (L-105) and clean-up:** see the review's Part 5.
 
 ## Context manifest
 

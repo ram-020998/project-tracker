@@ -1,0 +1,35 @@
+{
+  "row": "row 3 (P4-F1): Re-run segment on capture 8, pressed by the user in the browser (flag 'No action reaches a state' -> 'Run the segment again' -> Re-run segment)",
+  "date": "2026-12-09",
+  "capture": 8,
+  "rerun_button": "PASS as a mechanism: the capture went ready -> analysing -> ready with a new run over the same recording; the new segment prompt carries the guidance (2 matches of the guidance text in segment-p1-a1)",
+  "run": {
+    "id": "r-5185c9d3edb7", "workflow": "action-capture 0.7.0", "status": "done",
+    "nodes": ["generate", "segment", "v_segment", "segment", "v_segment", "replay", "v_replay", "replay_route", "heal",
+              "v_heal", "heal_route", "reassemble", "replay", "v_replay", "replay_route", "present"],
+    "gates": 0,
+    "credits_metered": {"segment_1": 2.572, "segment_2": 1.546, "heal": 2.295},
+    "credits_total": 6.413,
+    "v_segment_refusal_1": "S1: states must list the screen's states this recording reached; P2: contract inputs need default = the recorded value (D20A)",
+    "replay": "first failed (duplicate PIID), healed, second passed (17.1 s)"
+  },
+  "proposals": {
+    "S1": "my-activities (new): open",
+    "S2": "create-evaluation (new): form-open, filled; indistinguishable_states",
+    "S3": "evaluation-created (new): submitted",
+    "P1": "new 'Open create evaluation form' my-activities:open -> create-evaluation:form-open",
+    "P2": "new 'Fill evaluation details' form-open -> filled; outputs solicitationPiid, title, evaluationLabel",
+    "P3": "new 'Submit evaluation' filled -> evaluation-created:submitted"
+  },
+  "flags": "state_unreachable on S1 (open), S2 (form-open, filled), S3 (submitted): every state, as before",
+  "probe": {
+    "script": "/tmp/57-12d/probe_unreach.py 8",
+    "as_proposed_P1_from_open": {"S1": ["open"], "S2": ["form-open", "filled"], "S3": ["submitted"]},
+    "P1_from_start_S1_keeps_open": {"S1": ["open"], "S2": [], "S3": []},
+    "P1_from_start_S1_no_state": {"S1": [], "S2": [], "S3": []}
+  },
+  "agent_reasoning_second_pass": "it weighed '@start' and chose 'my-activities:open' because 'Starting at @start would leave the open state unreachable' (quoted from agent.thought; no value in it)",
+  "result": "P5-F1 confirmed: Re-run segment cannot resolve the flag; the same three rules give the same shape (state name 'open' instead of 'home'). Accept stays refused; capture 8 left ready, not applied",
+  "capture_9": "a second recording the user started meanwhile ('Create Evaluation — create evaluation', 4 trace actions: three clicks and a navigate, no marks, no typed value), run r-cca049a1c271 cancelled in segment, 0 credits, discarded; no evaluation created",
+  "qa_data": "1 evaluation by the passing replay (the failed replay created none)"
+}

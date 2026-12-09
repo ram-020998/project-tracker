@@ -424,6 +424,23 @@ ADR-082, no deviation). Same adapted flow, built on v32 from an emptied library.
 
 Evidence: `evidence/57-12/part4/a9-*.json`.
 
+**Re-run at 57-12 part 5 (2026-12-09, the 57-17 build): NOT RUN, blocked at its first recording by P5-F1
+(blocker).** Fresh store copy `~/.genesis-57-12d` at :8792, QA = GAM Test (ADR-082). The base recording (the officer
+from the site home: create with the marks *form-open*, *filled*, *submitted*; capture 8) split correctly at the marks
+and its fill step outputs `solicitationPiid` (D56's replay outputs), but it cannot be applied: Genesis flags every
+state unreachable, and *Re-run segment* gives the same shape. With no base flow, none of R1–R3, the links, the pack
+flow through the create (D57) or the pack runs could be recorded or run.
+- **Why:** action-capture requires a state on every screen the recording passes (the site home included) and, new in
+  0.7.0, that every proposed state is an action's `from` or `to`, so the agent starts the first action at the home
+  state instead of `@start`; Genesis's new check walks only from `@start`, which reaches nothing. Owner 57-17
+  (P4-F1); a genesis-spec decision (the start screen's state counts as `@start`, or the start screen needs no state).
+- **Still open from part 4:** the product has no way to link a value across roles in the capture review (the
+  specialist's task lookup takes the officer's output); the review's link options come only from the same
+  recording's earlier steps (`capture_checks.input_links`). Not exercised live (blocked earlier); recorded for the
+  next re-run.
+
+Evidence: `evidence/57-12/part5/base-capture8-*.json`.
+
 On QA only, as the app's test users (ADR-082); the fleet is untouched (D38). This replaces 57-10 §6.8, whose walk
 routes are gone.
 

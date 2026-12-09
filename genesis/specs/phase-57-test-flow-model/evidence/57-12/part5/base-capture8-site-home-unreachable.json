@@ -1,0 +1,54 @@
+{
+  "row": "A9 base recording (create with three marks, the officer from the site home) = row 3's first live check of P4-F1",
+  "date": "2026-12-09",
+  "capture": 8,
+  "run": {
+    "id": "r-763d854d6aea", "workflow": "action-capture 0.7.0", "status": "done",
+    "nodes": ["generate", "segment", "v_segment", "segment", "v_segment", "replay", "v_replay", "replay_route", "heal",
+              "v_heal", "heal_route", "reassemble", "replay", "v_replay", "replay_route", "present"],
+    "gates": 0,
+    "credits_metered": {"segment_1": 2.225, "segment_2": 1.329, "heal": 1.903},
+    "credits_total": 5.457,
+    "v_segment_refusal_1": "S1: states must list the screen's states this recording reached (graph.py:1174)",
+    "replay_1": "failed at P3: QA refused the recorded Solicitation PIID as already existing",
+    "heal": "patch P2: a fresh PIID per run, output as solicitationPiid (correct)",
+    "replay_2": {"status": "passed", "duration_s": 16.8}
+  },
+  "trace": {"schema_version": "playwright_appian.trace.v2", "total_actions": 13, "key_entries": 0, "toolbar_references": 0,
+            "marks": [["form-open", 2], ["filled", 11], ["submitted", 12]], "tabs": "absent"},
+  "p4_f1_split": "PASS: the agent did not reuse the pre-57 ACT-000001 'Create evaluation' across the marks; it proposed three new actions split at the marks",
+  "proposals": {
+    "S1": "my-activities (new): home",
+    "S2": "create-evaluation (new): form-open, filled; indistinguishable_states (filled, form-open)",
+    "S3": "evaluation-created (new): submitted",
+    "P1": "new 'Start new evaluation' my-activities:home -> create-evaluation:form-open",
+    "P2": "new 'Fill evaluation details' form-open -> filled; outputs solicitationPiid, title, evaluationLabel",
+    "P3": "new 'Submit evaluation form' filled -> evaluation-created:submitted"
+  },
+  "d56_signals": {
+    "replay_outputs_json": "P2 -> {solicitationPiid, title, evaluationLabel} (values not copied here)",
+    "input_links": "P2's six inputs listed with their recorded values, no proposal (no earlier producer: correct)"
+  },
+  "finding": {
+    "id": "P5-F1", "severity": "blocker",
+    "what": "state_unreachable flags EVERY state of capture 8, including form-open, filled and submitted, which P1-P3 visibly reach; Accept is refused",
+    "mechanism": [
+      "1. action-capture v_segment: a screen proposal must list at least one state (graph.py:1172-1174); the site home is a screen the flow passes, so S1 my-activities needs a state",
+      "2. action-capture v_segment 0.7.0 (P4-F1): every state a screen proposal adds must be some action's from or to (unreached_state_problems, graph.py:1252)",
+      "3. so the agent's second pass made P1 start from my-activities:home instead of '@start' (the prompt's '@start' line cannot hold together with 1 and 2)",
+      "4. Genesis's backstop (capture_checks.unreachable_state_flags -> flow_model.reachable_by_role) walks only from '@start'; no edge leads from '@start' to my-activities:home, so nothing downstream is reachable either"
+    ],
+    "probe": {
+      "script": "/tmp/57-12d/probe_unreach.py (the capture's own proposals through unreachable_state_flags, no write)",
+      "as_proposed_P1_from_home": {"S1": ["home"], "S2": ["form-open", "filled"], "S3": ["submitted"]},
+      "P1_from_start_S1_keeps_home": {"S1": ["home"], "S2": [], "S3": []},
+      "P1_from_start_S1_no_state": {"S1": [], "S2": [], "S3": []},
+      "note": "the only shape Genesis accepts (third line) is refused by v_segment rule 1"
+    },
+    "general_case": "every recording that starts on the site home of an application whose graph has no reachable state on the home screen yet: the first recording of every application",
+    "message_problem": "the flag says 'no action reaches create-evaluation:form-open', which reads false (P1 reaches it): it means 'nothing connects it to the start'",
+    "resolutions_offered": ["drop_state", "rerun_segment"],
+    "why_neither_resolves": "Drop the state on S1 leaves P1's from pointing at a dropped state (refused, 57-17 review M1); dropping S2/S3's states drops the recording; Re-run segment runs the same three rules again (expected, not yet observed)"
+  },
+  "qa_data": "2 evaluations on GAM Test (the person's Submit and the passing replay; the failed replay created none)"
+}

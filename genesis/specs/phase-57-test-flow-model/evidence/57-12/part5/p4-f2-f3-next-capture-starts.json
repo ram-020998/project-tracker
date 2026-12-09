@@ -1,0 +1,12 @@
+{
+  "row": "row 4c (P4-F2/F3): after the script removal and the reverted probe, the next capture starts cleanly",
+  "date": "2026-12-09",
+  "restore": {"commit": "69d568b Revert \"57-12 part 5 P4-F3 probe: …\"", "by": "the user, /tmp/57-12d/p4f3-restore.sh",
+              "workspace_tracked_changes": 0},
+  "start": {"capture": 10, "by": "the user, Record in the browser (contracting-officer)",
+            "api": "POST …/testing/recordings 200 (serve.log line 788)", "recorder": "opened; captures/10/trace.json written",
+            "then": "discarded by the user without Stop: POST …/captures/10/discard 200 (line 799)"},
+  "after": {"capture_10": "discarded, no run_id", "runs": "516 (unchanged)", "credits": 0,
+            "browser_or_apwt_processes": 0, "saved_logins_in_workspace_.auth": 0},
+  "result": "PASS: with TC-000007's script removed (94c93bd) and the probe reverted, the workspace typechecks and the next capture starts normally"
+}

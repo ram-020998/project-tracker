@@ -1,0 +1,13 @@
+{
+  "row": "row 4b (P4-F3): a capture is refused at Start on a checkout that does not typecheck, before any run or agent turn",
+  "date": "2026-12-09",
+  "probe_commit": {"sha": "aa4bb14", "by": "the user, /tmp/57-12d/p4f3-break.sh (the reviewer's shell guard refuses writes into the copy's workspace)",
+                   "file": "actions/evaluations/zz-p4f3-broken.ts (one deliberate type error, committed in the COPY's workspace only)"},
+  "request": "POST /api/applications/<app>/testing/recordings {role: contracting-officer, intent: 'P4-F3 probe — a refused start'} (the API the Record dialog calls)",
+  "response": {"status": 409, "time_s": 1.05, "detail": "cannot record yet",
+               "problems": ["the workspace itself does not typecheck: actions/evaluations/zz-p4f3-broken.ts — fix those files (Testing → Library), then record again; a capture's run works on a copy of the workspace, so nothing it does could repair them"]},
+  "after": {"captures_max_id": "9 (unchanged: no capture row)", "runs": "516 (unchanged: no run)", "credits": 0,
+            "recordings_home": "no new folder", "browser_or_apwt_processes": 0, "saved_logins_in_workspace_.auth": 0},
+  "result": "PASS: refused at Start, names the file, no capture, no run, no browser, no credits",
+  "nit": "workspace_problem typechecks the workspace folder (TestWorkspace.typecheck() on ws.root), while the docstring says it is what the run exports (git HEAD); the two differ only for an uncommitted change, which Genesis itself never leaves (recording.py:112-129)"
+}

@@ -714,3 +714,145 @@ genesis-spec decision on run-time inputs (D20 (A)) before genesis-dev builds the
 - **Kept until the user says to delete them:** `~/.genesis-57-12c`, which **holds a copy of the secrets** (main's
   `secrets.json`, the test users' passwords and the Appian credentials), and `/tmp/57-12c` (scripts, the apwt scratch
   build, the placeholder upload, the probe's screenshots).
+
+## Part 5 — re-run on the 57-17 build (genesis-review with the user, 2026-12-09)
+
+Build: genesis `77a7ae4e`, genesis-workflows `6600998` (action-capture 0.7.0, genesis-test-authoring 0.8.0,
+test-design-analysis 0.3.0, story-verification 0.3.0 installed on the copy), playwright-appian `65aec75` as a
+proof-only 0.4.0 (shasum `b8772e00…`). A fresh online backup of main, `~/.genesis-57-12d`: v31 and integrity ok before
+the first start; **v32**, integrity ok, `foreign_key_check` empty and the flow index at **version 4** after it.
+*Update testing runtime* clicked before the proof build went in. Server :8792, reports :8892; the fleet was not
+restarted and :8790 was not used. QA = GAM Test (ADR-082). Results per row are in 57-12 §4 "Part 5"; evidence in
+`evidence/57-12/part5/`.
+
+The recorder runs the workspace's own apwt (`genesis/integrations/apwt/client.py:123`, `ApwtClient.binary` =
+`<workspace>/node_modules/.bin/apwt`), which on this copy is the proof build, so row 6 belongs to this part, not 57-13.
+
+| Row | Result |
+|---|---|
+| 1. A9 end to end | NOT RUN: the base recording (capture 8) cannot be applied (P5-F1) |
+| 2. P3-F2 through the UI | NOT RUN (needs the base flow) |
+| 3. P4-F1 | The split PASSES (twice, the pre-57 whole-create action not reused); the `state_unreachable` flag FAILS: it fires on every state (P5-F1). *Re-run segment* works as a mechanism and gives the same shape |
+| 4. P4-F2, P4-F3 | PASS: Remove script (UI) removes the importing suite specs in the same commit, tsc clean; Start on a non-typechecking checkout → 409 naming the file, nothing started, 0 credits; the next capture starts cleanly |
+| 5. D58 | NOT RUN (no pack run) |
+| 6. A4's message (P4-m1) | NOT RUN (Record from here needs a stored state); checkable on the proof build at the next re-run |
+| 7. A12's other pages | NOT RUN (probe not extended; no flow on the copy) |
+
+### Findings
+
+**Blocker**
+- **P5-F1 [57-17 P4-F1: genesis `testexec/capture_checks.py:331-372` `unreachable_state_flags`; action-capture
+  `graph.py:1252` `unreached_state_problems` with `graph.py:1172-1174`] A recording that starts on the site home
+  cannot be applied while the home screen has no reachable state, i.e. the first recording of every application.**
+  - Mechanism, in order:
+    1. `v_segment` refuses a screen proposal with no state ("states must list the screen's states this recording
+       reached", `graph.py:1174`). The site home is a screen the recording passes, so it gets a state.
+    2. New in 0.7.0: every state a screen proposal adds must be some action or setup proposal's `from` or `to`
+       (`graph.py:1252-1279`).
+    3. The only action touching the home screen is the first one, so the agent starts it at `my-activities:home`
+       (run 1) or `my-activities:open` (the re-run), not at `'@start'` as the prompt says (`graph.py:1531`). The
+       re-run's reasoning: "Starting at '@start' would leave the 'open' state unreachable, so I'll use
+       'my-activities:open'". Its first pass had tried `'@start'` with no home state, and rule 1 refused it.
+    4. Genesis's backstop builds the graph the apply would leave and walks only from `START`
+       (`capture_checks.py:360` → `flow_model.reachable_by_role`, `flow_model.py:686`). Nothing leads from `@start` to
+       the home state, so every new state is flagged, and Accept is refused.
+  - Case: capture 8, both runs (`r-763d854d6aea`, `r-5185c9d3edb7`). The capture's own proposals through
+    `unreachable_state_flags` (`/tmp/57-12d/probe_unreach.py`, read-only):
+
+    | First action starts at | Home screen state | Flagged |
+    |---|---|---|
+    | `my-activities:open` (as proposed) | kept | `open`, `form-open`, `filled`, `submitted` |
+    | `'@start'` | kept | `open` only |
+    | `'@start'` | none | nothing, but rule 1 refuses it |
+
+  - Why no resolution helps: *Drop the state* on the home state leaves the first action starting from a dropped state,
+    which the apply refuses (57-17 review M1); *Re-run segment* runs the same three rules (observed: same shape).
+  - Why it got through: 57-17's tests feed each rule a hand-made proposal set (`test_p4_f1_capture_12_…` has the
+    first action at `'@start'` and the home state unreached). No test runs a site-home recording's proposals through
+    `v_segment` and then Genesis's check, and part 4's capture 12 passed only because neither check existed.
+  - Message: "no action reaches create-evaluation:form-open" reads false (the first action reaches it); it means
+    nothing connects the state to the start.
+  - Fix (a genesis-spec decision): either the state a recording starts on counts as `'@start'` (the first action's
+    `from` may be the start screen's state, and reachability treats it as a start; the Cancel recording that later
+    lands on My activities then reaches the same state), or the start screen needs no state (rule 1 exempts it) and
+    the first action must start at `'@start'`. Both checks must give the same answer (L-109). Regression test: a v2
+    site-home recording's proposals through `v_segment` and Genesis's finalize together, mutation-checked.
+  - If skipped: no application can get its first flow into the graph; every row built on a flow (A9, P3-F2, A4,
+    D58, A5, A6) stays blocked.
+
+**Major**
+- **P5-F2 (code reading; not reached live) [57-17 D56: `testexec/capture_checks.py:667-724` `input_links`,
+  `web/src/features/testing/flow/InputLinks.tsx:25-26`] The capture review cannot link a value across recordings,
+  so a second role's lookup stays fixed.**
+  - Mechanism: a proposal's link options are the start route's outputs (Record from here) and the same recording's
+    earlier proposals (`options[name] = label`, `capture_checks.py:704`). Record from here is single-role
+    (`recording._route_steps`: "a route of role_key alone", `recording.py:331-348`), so a second role's recording
+    (R2: the specialist from `'@start'`, *This flow continues another role's data*) has no producer at all.
+  - Case (part 4's A9 shape): R2's first action looks up the task the officer created. Part 4 hand-edited it to take
+    the officer's `taskName`; in this build the review offers no option, so the pack's specialist step would search
+    for the recorded task, which is part 4's P4-F5 left open across roles. The planner already carries data across
+    hand-offs (57-17 D57 tests); only the capture review cannot write the link.
+  - Fix: offer, for a recording marked as continuing another role's data (or any recording), the outputs of the
+    stored actions that can precede its start on some route (the planner's `step_gives` over the roles); a test with
+    the R1 → R2 shape. Confirm live at the next re-run.
+
+**Minor**
+- **P5-m1 [57-17 As built "What reaches the fleet now"]** It says the `lib/index.ts` change offers *Update testing
+  runtime* on every app. The button is offered only by the apwt version or `tsconfig.json`
+  (`testexec/workspace.py:184-186`); here `tsconfig.json` offered it, and `lib/` reached the workspace through
+  `sync_lib` at capture 8's start (`f6a54e6`). Also: with a proof apwt in the workspace the button is offered again
+  and would put the vendored 0.3.1 back, which Phase 57 then refuses (`routed.route_apwt_problem`). Fix the As built
+  line; say in 57-13's notes that the button must not be pressed on a proof-build workspace.
+
+**Nit**
+- `recording.workspace_problem` (`recording.py:112-129`) typechecks the workspace folder; its docstring says it checks
+  what the run exports (git HEAD). They differ only for an uncommitted change, which Genesis never leaves.
+
+**Observations**
+- Each run lost its first agent turn to `v_segment` (1.33 and 1.55 credits): rule 1 in run 1; rule 1 and the D20A
+  "default = the recorded value" check in the re-run. The first is part of P5-F1.
+- The reviewer's shell guard (L-088) refused `rm -rf ~/.genesis-57-12c` (the user ran the delete script) but did not
+  see the writes inside `bash /tmp/57-12d/make-copy.sh` and `install-on-copy.sh`, which wrote into `~/.genesis-57-12d`
+  as the user asked. Same class as part 4's observation (backlog §16).
+
+### Confirmed on this build
+
+The P4-F1 split at the marks (twice; part 4's capture 8 reused the whole-create action). D56's replay outputs
+(`replay-outputs.json`: the fill step outputs `solicitationPiid`, `title`, `evaluationLabel`) and the input rows in the
+review (P2's six inputs listed, none proposed, correctly: nothing earlier produces them). *Re-run segment*: ready →
+analysing → ready with the guidance in the new prompt. P4-F2 (UI) and P4-F3 (Start). The setup: v32, flow index
+version 4, the 0.7.0 minimum accepted.
+
+### Not checked
+
+- Everything after the base recording: A9 (links from the start route, links set by hand, reused actions' inputs in
+  the review, D57's route through the create, the pack runs), P3-F2's UI path with and without Distinct, P4-m2's
+  pre-fill, P4-m3's upload warning, D58, A4's message, A12's other pages.
+- P4-F3's workflow-side baseline check (Genesis refused first, so no run reached it).
+- P5-F2 live. The rows parts 2–4 never ran. CI (57-13).
+- The copy's traces, run folders and reports beyond the files read for evidence (not committed).
+
+### Verdict: NEEDS_CHANGES
+
+P5-F1 is a blocker: it stops every flow at its first recording, so A9 and the rows after it could not run. P5-F2 is
+major from code reading. What 57-17 fixed and could be reached holds live (the split at the marks, the replay
+outputs, Re-run segment's mechanism, P4-F2, P4-F3). The release waits (L-111).
+
+### Evidence scan (L-105) and clean-up
+
+- **Scan:** `/tmp/57-12d/scan5.py` (part 4's scanner on the new paths) ran genesis's `runner.secret_files` (raw,
+  JSON, `\u`-JSON, HTML/XML forms, zips opened) and the independent decoded check over the 6 evidence files of
+  `evidence/57-12/part5/` and the added lines of the three edited docs (57-12, this review, 57-14), for both test
+  users' passwords and usernames and the QA host name. Self-test first: 30 planted needles (5 × raw, JSON, `\u`-JSON,
+  HTML, XML, zip) all found, a fully `\u`-escaped needle found by the decoded check, a clean file flagged by neither.
+  Result: **0 hits** in both checks. Not scanned: the copy's traces, run folders and reports (not committed).
+- **Clean-up:** the copy's server (pid 76307) is stopped; :8792 and :8892 are free; the fleet (main pid 50488 :8760,
+  userb pid 41258 :8761) and :8790 (pid 23960) are untouched. No browser or apwt process is left. No saved login: the
+  workspace `.auth/` is empty, the recordings' apwt `session.json` files hold no storage state, and no
+  `genesis-rec-login-*` folder is in the temp dir. Main's store, lockfile and environments were never changed.
+- **Part 4's copies deleted** (the user's approval): `~/.genesis-57-12c` and `/tmp/57-12c`, by the user's run of
+  `/tmp/57-12d/delete-part4-copies.sh` (the reviewer's shell guard refused the `rm`).
+- **Kept until the user says otherwise:** `~/.genesis-57-12d`, which **holds a copy of the secrets** (main's
+  `secrets.json`: the test users' passwords and the Appian credentials), with capture 8 left `ready` (unapplied); and
+  `/tmp/57-12d` (scripts, the apwt scratch build, the placeholder upload, headless screenshots, run summaries; no
+  credential).

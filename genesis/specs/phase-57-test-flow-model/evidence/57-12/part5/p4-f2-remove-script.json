@@ -1,0 +1,15 @@
+{
+  "row": "row 4a (P4-F2): Remove script keeps the workspace typechecking",
+  "date": "2026-12-09",
+  "case": "TC-000007 (id 7), whose script suites/DS-000001/001-TS-000002.spec.ts and 002-TS-000024.spec.ts import (TS-000002 and TS-000024 NOT retired: the harder case, unlike part 4)",
+  "before": {"workspace_tsc": "clean (exit 0)", "importers": ["suites/DS-000001/001-TS-000002.spec.ts", "suites/DS-000001/002-TS-000024.spec.ts"]},
+  "how": "the case page in a real browser (headless Playwright, /tmp/57-12d/ui-remove-script.mjs): Remove script -> the confirm dialog -> Remove script",
+  "dialog_text": "Remove the script of TC-000007? Genesis deletes the script in one commit (its history stays in the workspace). The case will read Not automated and its scenarios will not run until it has a script again.",
+  "api": {"DELETE /api/applications/<app>/test-cases/TC-000007/script": 200},
+  "commit": {"sha": "94c93bd", "subject": "Remove the script of TC-000007",
+             "files": ["cases/TC-000007.ts (deleted)", "suites/DS-000001/001-TS-000002.spec.ts (deleted)", "suites/DS-000001/002-TS-000024.spec.ts (deleted)"]},
+  "after": {"workspace_tsc": "clean (exit 0)", "console_errors": 0, "alerts": 0},
+  "screenshots": "/tmp/57-12d/shots/p4f2-remove-tc7-{before,dialog,after}.png (not committed; the case page holds no credential)",
+  "result": "PASS: one commit removes the script and the two suite specs that import it; the workspace still typechecks. 'The next capture starts cleanly' is checked in row 4b after the P4-F3 probe is reverted",
+  "note": "the commit before it, f6a54e6 'Update Genesis's lib/ helpers', is sync_lib at capture 8's start (the lib/index.ts change of 57-17 reached the workspace there, not through Update testing runtime)"
+}
