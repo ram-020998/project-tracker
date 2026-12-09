@@ -1,6 +1,8 @@
 # 57-17 — Fixes from live acceptance part 4: linked inputs, data-aware routes, capture hardening
 
-> **Status:** BUILT 2026-12-09 (§9), review SHIP at round 2; 57-12 part 5 is next. SPEC-DRAFTED 2026-12-08 (D56, D57, D58). Repos: genesis (`genesis/testexec/**`, `genesis/kb/**`,
+> **Status:** BUILT 2026-12-09 (§9), review SHIP at round 2. 57-12 part 5 found P5-F1 (this sub-spec's P4-F1 check walks
+> only from `@start`) and P5-F2; fixed in **57-18**. P5-m1: *Update testing runtime* is offered by `tsconfig.json`, not
+> `lib/index.ts`. SPEC-DRAFTED 2026-12-08 (D56, D57, D58). Repos: genesis (`genesis/testexec/**`, `genesis/kb/**`,
 > `genesis/api/testing.py`, `genesis/api/testflow.py`, the workspace `lib/` templates, `web/src/features/testing/**`,
 > `web/src/types/testing.ts`, the Application page header), genesis-workflows (`workflows/action-capture/**`,
 > `skills/genesis-test-authoring/**`), playwright-appian (`src/fingerprint/read.ts`, `src/recorder/**` for P4-m1 and

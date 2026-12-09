@@ -136,3 +136,11 @@ genesis-review's shell guard (L-088, `--write-root …/specs --write-root /tmp`)
 ones the user asked for, but the guard's claim is wider than its mechanism (L-131). For genesis-docs (agent-system):
 add those commands to the guard's write parser with a bypass corpus and a positive corpus, and decide how a live
 acceptance run gets its store-copy root (an explicit `--write-root` for that session).
+
+## 17. One action whose branches differ by value (D61 option a)
+
+D61 models a value that decides the branch (*Evaluation Method* = Best Value vs LPTA) as one action per value, each
+with the deciding input locked, so the two copies must be kept in step. The cleaner model is one action whose
+transitions differ by an input condition: (action, from, condition) → to, the planner setting the input to the
+condition's value. It changes the transition key again (D53) and needs a schema change, so it was left out of Phase 57.
+Revisit when several branch values per form make the copies costly.

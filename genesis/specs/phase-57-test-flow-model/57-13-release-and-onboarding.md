@@ -17,7 +17,7 @@
      here refuse below 0.4.0 (`ROUTED_MIN_APWT`, 57-08);
    - check that `testexec/templates/route-build.mjs` and the other new templates ship as package data in a non-editable
      install (L-048; the clean-install CI job);
-   - migrations m0031 and m0032 (57-16, D53), DB → v32; tested on online-backup store copies (L-125); take an online
+   - migrations m0031, m0032 (57-16, D53) and m0033 (57-18, D59), DB → v33; tested on online-backup store copies (L-125); take an online
      backup of every fleet store before the restart (main is at v31, userb at v30; main's v31 backup from 57-16 is
      `~/Genesis/backups/phase57-16-pre-v32-20261208/genesis.db`, its v30 backup is in `~/genesis-backups/pre-57-main-restart/`);
    - bump the app and the three packages to one version (ADR-080), `create_app`, `web/src/version.ts`; `CORE_MAJOR`
@@ -27,10 +27,10 @@
    - tag, push on the user's go-ahead; CI green (packages, genesis, frontend, clean-install); force the frontend job
      with a real `web/**` touch if a follow-up tag touches no web file (L-030).
 3. **genesis-workflows v0.30.0:** don't push before genesis v0.86.0 is tagged; pins **and** `registry.json`
-   `genesis_core_version` → `genesis.git@v0.86.0` (L-057); each changed workflow (action-capture 0.7.0,
-   test-design-analysis 0.3.0, story-verification 0.3.0, the genesis-test-authoring skill 0.8.0, as built in 57-07,
-   57-09, 57-15, 57-16 and 57-17; the final numbers are in 57-17 As built) and `skills` declarations current (ADR-094); genesis refuses Record from here and the D52 checkbox
-   with an action-capture older than its minimum (0.7.0 after 57-17), so the release notes say to update it with the others. **Version coupling (57-09 §6.8):** genesis v0.86.0 refuses
+   `genesis_core_version` → `genesis.git@v0.86.0` (L-057); each changed workflow (action-capture, test-design-analysis 0.3.0, story-verification 0.3.0 or its 57-18 patch,
+   the genesis-test-authoring skill, as built in 57-07, 57-09, 57-15..57-19; the final numbers are in 57-19 As
+   built) and `skills` declarations current (ADR-094); genesis refuses Record from here and the D52 checkbox
+   with an action-capture older than its minimum (the final number in 57-19 As built), so the release notes say to update it with the others. **Version coupling (57-09 §6.8):** genesis v0.86.0 refuses
    story-verification < 0.3.0 (`MIN_WORKFLOW_VERSION`), and the 0.3.0 workflows need genesis ≥ `7a2f9578`; so
    verification is unavailable on a machine between the genesis upgrade and the Catalog update — the release notes say
    to update the workflows straight after upgrading. A run in the `python:3.13`
@@ -52,7 +52,8 @@
 
 Never restart while a run is active. Fleet: `gsm provision --all --no-mcp --no-env --force`, then `gsm restart --all`;
 update the workflows from the Catalog on each instance (captures and Record from here refuse action-capture < 0.7.0);
-click *Update testing runtime* on each app (57-17's `lib/index.ts`); the Application header's regression badge is
+click *Update testing runtime* on each app (offered by the template `tsconfig.json` and the apwt version, 57-18 P5-m1;
+never on a workspace still holding a proof apwt build before v0.4.0 is vendored: it would put 0.3.1 back); the Application header's regression badge is
 blank on main and userb from 57-17's `web/static` until this restart (57-17 §9), so check it after;
 check A4's wrong-screen message (P4-m1, D-122) on the vendored apwt v0.4.0 if part 5 could not; run Sync with mode full once per application on each instance
 (D39); check `/openapi.json` `info.version`;
@@ -82,5 +83,5 @@ adrs     = ["ADR-019", "ADR-080", "ADR-094"]
 lessons  = ["L-030", "L-033", "L-056", "L-057", "L-089", "L-100", "L-111", "L-112", "L-119"]
 docs     = ["tracker:specs/phase-57-test-flow-model/adr-drafts.md", "tracker:specs/phase-56-ui-modernisation/56-10-release-and-onboarding.md"]
 code     = ["playwright-appian/package.json", "genesis/genesis/testexec/vendor.py", "genesis-workflows/registry.json"]
-upstream = ["57-12", "57-16", "57-17"]
+upstream = ["57-12", "57-16", "57-17", "57-18", "57-19"]
 ```
