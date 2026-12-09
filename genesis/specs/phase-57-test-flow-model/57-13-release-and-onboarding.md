@@ -51,7 +51,10 @@
 ## 2. Deploy
 
 Never restart while a run is active. Fleet: `gsm provision --all --no-mcp --no-env --force`, then `gsm restart --all`;
-update the workflows from the Catalog on each instance; run Sync with mode full once per application on each instance
+update the workflows from the Catalog on each instance (captures and Record from here refuse action-capture < 0.7.0);
+click *Update testing runtime* on each app (57-17's `lib/index.ts`); the Application header's regression badge is
+blank on main and userb from 57-17's `web/static` until this restart (57-17 §9), so check it after;
+check A4's wrong-screen message (P4-m1, D-122) on the vendored apwt v0.4.0 if part 5 could not; run Sync with mode full once per application on each instance
 (D39); check `/openapi.json` `info.version`;
 open the Flow map on each instance.
 
