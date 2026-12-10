@@ -27,10 +27,10 @@
    - tag, push on the user's go-ahead; CI green (packages, genesis, frontend, clean-install); force the frontend job
      with a real `web/**` touch if a follow-up tag touches no web file (L-030).
 3. **genesis-workflows v0.30.0:** don't push before genesis v0.86.0 is tagged; pins **and** `registry.json`
-   `genesis_core_version` → `genesis.git@v0.86.0` (L-057); each changed workflow (action-capture, test-design-analysis 0.3.0, story-verification 0.3.0 or its 57-18 patch,
+   `genesis_core_version` → `genesis.git@v0.86.0` (L-057); each changed workflow (action-capture 0.9.0, test-design-analysis 0.3.0, story-verification 0.3.0 (not bumped by 57-18),
    the genesis-test-authoring skill, as built in 57-07, 57-09, 57-15..57-19; the final numbers are in 57-19 As
    built) and `skills` declarations current (ADR-094); genesis refuses Record from here and the D52 checkbox
-   with an action-capture older than its minimum (the final number in 57-19 As built), so the release notes say to update it with the others. **Version coupling (57-09 §6.8):** genesis v0.86.0 refuses
+   with an action-capture older than 0.9.0 (57-19), and the skill is genesis-test-authoring 0.10.0, so the release notes say to update it with the others. **Version coupling (57-09 §6.8):** genesis v0.86.0 refuses
    story-verification < 0.3.0 (`MIN_WORKFLOW_VERSION`), and the 0.3.0 workflows need genesis ≥ `7a2f9578`; so
    verification is unavailable on a machine between the genesis upgrade and the Catalog update — the release notes say
    to update the workflows straight after upgrading. A run in the `python:3.13`
@@ -51,7 +51,7 @@
 ## 2. Deploy
 
 Never restart while a run is active. Fleet: `gsm provision --all --no-mcp --no-env --force`, then `gsm restart --all`;
-update the workflows from the Catalog on each instance (captures and Record from here refuse action-capture < 0.8.0,
+update the workflows from the Catalog on each instance (captures and Record from here refuse action-capture < 0.9.0,
 57-18);
 click *Update testing runtime* on each app (offered by the template `tsconfig.json` and the apwt version, 57-18 P5-m1;
 never on a workspace still holding a proof apwt build before v0.4.0 is vendored: it would put 0.3.1 back); the Application header's regression badge is

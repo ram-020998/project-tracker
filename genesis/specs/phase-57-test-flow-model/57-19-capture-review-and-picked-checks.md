@@ -103,7 +103,9 @@
   its *save as new action* resolution writes the copy with the new value locked (57-16).
 - **Use:** the planner always passes the locked value; a case `data` override of a locked input is refused in the plan
   (the step names the input and its locked value); D56 never proposes a link for it; D20 (B)'s instance key includes it
-  as a value.
+  as a value. *Amended 2026-12-10 (As built decision 5, accepted by review and genesis-spec):* a locked value is **not**
+  part of the instance key: no case may override it, so it never separates two instances, and the two branches already
+  plan separately (different actions and transition keys).
 - Tests: the create-evaluation shape (Best Value recorded and marked; a second recording with LPTA → a new action, both
   locked, two states told apart by their checks, two branches in the graph); a case overriding the method refused;
   mutation each.
