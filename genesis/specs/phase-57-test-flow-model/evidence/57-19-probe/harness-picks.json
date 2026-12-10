@@ -1,0 +1,113 @@
+{
+  "origin": "<local>",
+  "picks": [
+    {
+      "kind": "checkbox",
+      "label": "Option Two",
+      "scope": {
+        "type": "section",
+        "label": "Selections"
+      },
+      "state": {
+        "checked": true
+      }
+    },
+    {
+      "kind": "checkbox",
+      "label": "Options",
+      "scope": {
+        "type": "section",
+        "label": "Selections"
+      },
+      "value": [
+        "Option Two"
+      ],
+      "state": {
+        "options": [
+          "Option One",
+          "Option Two"
+        ]
+      }
+    },
+    {
+      "kind": "checkbox",
+      "label": "Is active",
+      "scope": {
+        "type": "section",
+        "label": "Selections"
+      },
+      "state": {
+        "checked": true
+      }
+    },
+    {
+      "kind": "tab",
+      "label": "Overview",
+      "state": {
+        "selected": true
+      }
+    },
+    {
+      "kind": "tab",
+      "label": "Details",
+      "state": {
+        "selected": false
+      }
+    },
+    {
+      "kind": "styled_text",
+      "label": "Notes",
+      "scope": {
+        "type": "section",
+        "label": "Files and Rich Text"
+      },
+      "value": null
+    },
+    {
+      "kind": "time",
+      "label": "Start Time",
+      "scope": {
+        "type": "section",
+        "label": "Pickers and Dates"
+      },
+      "value": null
+    },
+    {
+      "kind": "grid",
+      "label": "Line Items",
+      "scope": {
+        "type": "section",
+        "label": "Grids"
+      },
+      "state": {
+        "editable": true,
+        "rows": 2
+      }
+    },
+    {
+      "kind": "grid",
+      "label": "Products",
+      "scope": {
+        "type": "section",
+        "label": "Product Grid"
+      },
+      "state": {
+        "editable": false,
+        "rows": 5,
+        "selected_rows": 0
+      }
+    },
+    {
+      "kind": "multi_dropdown",
+      "label": "Tags",
+      "scope": {
+        "type": "section",
+        "label": "Selections"
+      },
+      "value": [
+        "Alpha",
+        "Gamma"
+      ]
+    }
+  ]
+}

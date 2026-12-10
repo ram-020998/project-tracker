@@ -1,0 +1,292 @@
+{
+  "home": {
+    "url": "https://<qa-host>/suite/sites/source-selection",
+    "picks": [
+      {
+        "kind": "button",
+        "label": "Create new evaluation",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "kind": "button",
+        "label": "Mark Complete",
+        "scope": {
+          "type": "section",
+          "label": "Tasks"
+        },
+        "state": {
+          "enabled": false
+        }
+      },
+      {
+        "kind": "link",
+        "label": "Evaluations"
+      },
+      {
+        "kind": "grid",
+        "label": "My Tasks",
+        "scope": {
+          "type": "section",
+          "label": "Tasks"
+        },
+        "state": {
+          "editable": false,
+          "rows": 10,
+          "selected_rows": 0
+        }
+      },
+      {
+        "kind": "multi_dropdown",
+        "label": "Task Type",
+        "scope": {
+          "type": "section",
+          "label": "Tasks"
+        },
+        "value": []
+      },
+      {
+        "kind": "dropdown",
+        "label": "Assignee",
+        "scope": {
+          "type": "section",
+          "label": "Tasks"
+        },
+        "value": "Assigned to me"
+      },
+      {
+        "kind": "section",
+        "label": "Active Evaluations"
+      },
+      {
+        "kind": "card",
+        "label": "04112601 04112601 Due Date",
+        "scope": {
+          "type": "section",
+          "label": "Active Evaluations"
+        }
+      }
+    ]
+  },
+  "form": {
+    "url": "https://<qa-host>/suite/sites/source-selection/page/my-activities/start-process/AWH3V0dmLI9W8TLriCHrlLSJQFPP7e2XsFUUoANOfULNJut1N5jSDTB6aJCUf99B0gUbqdXO-I?parameters=c88da5bb-6386-49b7-8c96-77f777935dd0",
+    "instrument": "A - Blanket Purchase Agreement (BPA)",
+    "options": [
+      "Select an Instrument Type",
+      "A - Blanket Purchase Agreement (BPA)",
+      "A - BPA under Federal Supply Schedule (FSS)",
+      "C - Contract (Definitive)",
+      "D - Government Wide Acquisition Contract (GWAC)",
+      "D - Indefinite Delivery Definite Quantity (IDDQ)",
+      "D - Indefinite Delivery Indefinite Quantity (IDIQ)",
+      "D - Requirements",
+      "F - BPA Call",
+      "F - Delivery Order (DO)",
+      "F - Task Order (TO)",
+      "G - Basic Ordering Agreement (BOA)",
+      "H - Agreement including Basic and Loan (excluding BPA, BOA, and Lease)",
+      "L - Lease Agreement",
+      "P - Purchase Order (PO)",
+      "Y - Imprest Fund"
+    ],
+    "picks": [
+      {
+        "kind": "text_input",
+        "label": "Title",
+        "scope": {
+          "type": "section",
+          "label": "Details"
+        },
+        "value": "Probe 57-19 arrival one"
+      },
+      {
+        "kind": "text_input",
+        "label": "Description",
+        "scope": {
+          "type": "section",
+          "label": "Details"
+        },
+        "value": "Probe description one"
+      },
+      {
+        "kind": "date",
+        "label": "Start Date",
+        "scope": {
+          "type": "section",
+          "label": "Details"
+        },
+        "value": "12/10/2026"
+      },
+      {
+        "kind": "date",
+        "label": "Due Date",
+        "scope": {
+          "type": "section",
+          "label": "Details"
+        },
+        "value": null
+      },
+      {
+        "kind": "radio",
+        "label": "Evaluation Method",
+        "scope": {
+          "type": "section",
+          "label": "Details"
+        },
+        "value": "Best Value",
+        "state": {
+          "options": [
+            "Lowest Price Technically Acceptable",
+            "Best Value"
+          ]
+        }
+      },
+      {
+        "kind": "radio",
+        "label": "Mask Evaluators during Evaluation",
+        "scope": {
+          "type": "section",
+          "label": "Personnel"
+        },
+        "value": "No",
+        "state": {
+          "options": [
+            "Yes",
+            "No"
+          ]
+        }
+      },
+      {
+        "kind": "dropdown",
+        "label": "Instrument Type",
+        "scope": {
+          "type": "section",
+          "label": "Details"
+        },
+        "value": "A - Blanket Purchase Agreement (BPA)"
+      },
+      {
+        "kind": "picker",
+        "label": "Contracting Officer",
+        "scope": {
+          "type": "section",
+          "label": "Personnel"
+        },
+        "value": [
+          "contracting officer1"
+        ]
+      },
+      {
+        "kind": "picker",
+        "label": "Contract Specialist",
+        "scope": {
+          "type": "section",
+          "label": "Personnel"
+        },
+        "value": []
+      },
+      {
+        "kind": "file_upload",
+        "label": "Reference Documents",
+        "scope": {
+          "type": "section",
+          "label": "Details"
+        },
+        "value": []
+      },
+      {
+        "kind": "button",
+        "label": "Create",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "kind": "section",
+        "label": "Details"
+      },
+      {
+        "kind": "element",
+        "label": null,
+        "text": "Create Evaluation"
+      }
+    ]
+  },
+  "list": {
+    "url": "https://<qa-host>/suite/sites/source-selection/page/evaluations",
+    "picks": [
+      {
+        "kind": "grid",
+        "label": "Evaluations",
+        "state": {
+          "editable": false,
+          "rows": 25
+        }
+      },
+      {
+        "kind": "multi_dropdown",
+        "label": "Status",
+        "value": []
+      }
+    ]
+  },
+  "record": {
+    "url": "https://<qa-host>/suite/sites/source-selection/page/evaluations/record/AWH3V0dmLI9W8TLriCHrlLSUwFPP7e2XsFUUoANPfQefyDNiQWe6SyfJbOUDShrYaOpk7TocAdF1Yk4GmqNI_Xv45Oeqt_qPLE0QP8aWo5TD51ATD8avFZNIyGN0Tls4xmolMsI/view/summary",
+    "picks": [
+      {
+        "kind": "element",
+        "label": null,
+        "text": "OppId06112026 10:031 | Check Evaluation"
+      },
+      {
+        "kind": "link",
+        "label": "Update Details"
+      },
+      {
+        "kind": "section",
+        "label": "Details"
+      },
+      {
+        "kind": "card",
+        "label": "expand LPTA-1 Lowest Price Technically Acceptable"
+      }
+    ]
+  },
+  "dialog": {
+    "url": "https://<qa-host>/suite/sites/source-selection/page/evaluations/record/AWH3V0dmLI9W8TLriCHrlLSUwFPP7e2XsFUUoANPfQefyDNiQWe6SyfJbOUDShrYaOpk7TocAdF1Yk4GmqNI_Xv45Oeqt_qPLE0QP8aWo5TD51ATD8avFZNIyGN0Tls4xmolMsI/view/summary",
+    "name": "Update Details",
+    "picks": [
+      {
+        "kind": "radio",
+        "label": "Evaluation Method",
+        "scope": {
+          "type": "dialog",
+          "label": "Update Details"
+        },
+        "value": "Lowest Price Technically Acceptable",
+        "state": {
+          "options": [
+            "Lowest Price Technically Acceptable",
+            "Best Value"
+          ]
+        }
+      },
+      {
+        "kind": "date",
+        "label": "Start Date",
+        "scope": {
+          "type": "dialog",
+          "label": "Update Details"
+        },
+        "value": "06/11/2026"
+      }
+    ],
+    "box": {
+      "x": 100,
+      "y": 180,
+      "width": 1200,
+      "height": 640
+    }
+  }
+}

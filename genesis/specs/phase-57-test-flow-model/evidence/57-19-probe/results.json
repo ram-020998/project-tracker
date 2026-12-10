@@ -1,0 +1,429 @@
+[
+  {
+    "screen": "home",
+    "arrival": "second",
+    "label": "Create new evaluation is shown and enabled",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "home",
+    "arrival": "second",
+    "label": "Mark Complete is disabled",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "home",
+    "arrival": "second",
+    "label": "Evaluations is shown",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "home",
+    "arrival": "second",
+    "label": "My Tasks has rows",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "home",
+    "arrival": "second",
+    "label": "Task Type has no value",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "home",
+    "arrival": "second",
+    "label": "Assignee is Assigned to me",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "home",
+    "arrival": "second",
+    "label": "shows the section Active Evaluations",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "home",
+    "arrival": "second",
+    "label": "04112601 04112601 Due Date is shown",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "record",
+    "arrival": "negative (the home)",
+    "label": "shows 'OppId06112026 10:031 | Check Evaluation'",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m"
+  },
+  {
+    "screen": "record",
+    "arrival": "negative (the home)",
+    "label": "Update Details is shown",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+  },
+  {
+    "screen": "record",
+    "arrival": "negative (the home)",
+    "label": "shows the section Details",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: Timeout 4000ms exceeded while waiting on the predicate"
+  },
+  {
+    "screen": "record",
+    "arrival": "negative (the home)",
+    "label": "expand LPTA-1 Lowest Price Technically Acceptable is shown",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+  },
+  {
+    "screen": "record",
+    "arrival": "negative (the home)",
+    "label": "shows '{solicitationPiid} | {title}' [bound]",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m"
+  },
+  {
+    "screen": "form",
+    "arrival": "second",
+    "label": "Title has a value",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "form",
+    "arrival": "second",
+    "label": "Description has a value",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "form",
+    "arrival": "second",
+    "label": "Start Date has a value",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "form",
+    "arrival": "second",
+    "label": "Due Date is empty",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "form",
+    "arrival": "second",
+    "label": "Evaluation Method is Best Value",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "form",
+    "arrival": "second",
+    "label": "Mask Evaluators during Evaluation is No",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "form",
+    "arrival": "second",
+    "label": "Instrument Type is A - Blanket Purchase Agreement (BPA)",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "form",
+    "arrival": "second",
+    "label": "Contracting Officer has a value",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "form",
+    "arrival": "second",
+    "label": "Contract Specialist is empty",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "form",
+    "arrival": "second",
+    "label": "Reference Documents is empty",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "form",
+    "arrival": "second",
+    "label": "Create is shown and enabled",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "form",
+    "arrival": "second",
+    "label": "shows the section Details",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "form",
+    "arrival": "second",
+    "label": "shows 'Create Evaluation'",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "home",
+    "arrival": "negative (the form)",
+    "label": "Create new evaluation is shown and enabled",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+  },
+  {
+    "screen": "home",
+    "arrival": "negative (the form)",
+    "label": "Mark Complete is disabled",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: Timeout 4000ms exceeded while waiting on the predicate"
+  },
+  {
+    "screen": "home",
+    "arrival": "negative (the form)",
+    "label": "Evaluations is shown",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "home",
+    "arrival": "negative (the form)",
+    "label": "My Tasks has rows",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+  },
+  {
+    "screen": "home",
+    "arrival": "negative (the form)",
+    "label": "Task Type has no value",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: Timeout 4000ms exceeded while waiting on the predicate"
+  },
+  {
+    "screen": "home",
+    "arrival": "negative (the form)",
+    "label": "Assignee is Assigned to me",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: Timeout 4000ms exceeded while waiting on the predicate"
+  },
+  {
+    "screen": "home",
+    "arrival": "negative (the form)",
+    "label": "shows the section Active Evaluations",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: Timeout 4000ms exceeded while waiting on the predicate"
+  },
+  {
+    "screen": "home",
+    "arrival": "negative (the form)",
+    "label": "04112601 04112601 Due Date is shown",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+  },
+  {
+    "screen": "form",
+    "arrival": "negative",
+    "label": "Title has a value",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+  },
+  {
+    "screen": "form",
+    "arrival": "negative",
+    "label": "Description has a value",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+  },
+  {
+    "screen": "form",
+    "arrival": "negative",
+    "label": "Start Date has a value",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+  },
+  {
+    "screen": "form",
+    "arrival": "negative",
+    "label": "Due Date is empty",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "form",
+    "arrival": "negative",
+    "label": "Evaluation Method is Best Value",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+  },
+  {
+    "screen": "form",
+    "arrival": "negative",
+    "label": "Mask Evaluators during Evaluation is No",
+    "expect": "pass",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+  },
+  {
+    "screen": "form",
+    "arrival": "negative",
+    "label": "Instrument Type is A - Blanket Purchase Agreement (BPA)",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+  },
+  {
+    "screen": "form",
+    "arrival": "negative",
+    "label": "Contracting Officer has a value",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+  },
+  {
+    "screen": "form",
+    "arrival": "negative",
+    "label": "Contract Specialist is empty",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "form",
+    "arrival": "negative",
+    "label": "Reference Documents is empty",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "form",
+    "arrival": "negative",
+    "label": "Create is shown and enabled",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "form",
+    "arrival": "negative",
+    "label": "shows the section Details",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "form",
+    "arrival": "negative",
+    "label": "shows 'Create Evaluation'",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "list",
+    "arrival": "second",
+    "label": "Evaluations has rows",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "list",
+    "arrival": "second",
+    "label": "Status has no value",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "list",
+    "arrival": "negative (a status chosen)",
+    "label": "Evaluations has rows",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "list",
+    "arrival": "negative (a status chosen)",
+    "label": "Status has no value",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+  },
+  {
+    "screen": "record",
+    "arrival": "second (another record)",
+    "label": "shows 'OppId06112026 10:031 | Check Evaluation'",
+    "expect": "fail",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m"
+  },
+  {
+    "screen": "record",
+    "arrival": "second (another record)",
+    "label": "Update Details is shown",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "record",
+    "arrival": "second (another record)",
+    "label": "shows the section Details",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "record",
+    "arrival": "second (another record)",
+    "label": "expand LPTA-1 Lowest Price Technically Acceptable is shown",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "record",
+    "arrival": "second (another record)",
+    "label": "shows '{solicitationPiid} | {title}' [bound]",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "dialog",
+    "arrival": "second (another record)",
+    "label": "Evaluation Method is Lowest Price Technically Acceptable",
+    "expect": "pass",
+    "got": "pass"
+  },
+  {
+    "screen": "dialog",
+    "arrival": "second (another record)",
+    "label": "Start Date has a value",
+    "expect": "pass",
+    "got": "pass"
+  }
+]

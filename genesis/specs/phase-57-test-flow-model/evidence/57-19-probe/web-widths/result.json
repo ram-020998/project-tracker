@@ -1,0 +1,562 @@
+{
+ "results": {
+  "capture-review-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 3,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 49
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "capture-review-state-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 3,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 48
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "capture-review-text-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 3,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 49
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "capture-review-action-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 3,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 52
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "library-review-rows-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true
+  },
+  "capture-review-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 3,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 51
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "capture-review-state-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 3,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 48
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "capture-review-text-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 3,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 51
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "capture-review-action-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 3,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 50
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "library-review-rows-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true
+  },
+  "capture-review-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 4,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 50
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "capture-review-state-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 4,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 48
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "capture-review-action-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 4,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 48
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "library-review-rows-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true
+  },
+  "capture-review-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 3,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 50
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "capture-review-state-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 3,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 53
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "capture-review-text-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 3,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 48
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "capture-review-action-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 3,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 50
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "library-review-rows-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true
+  },
+  "capture-review-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 3,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 50
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "capture-review-state-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 3,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 50
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "capture-review-text-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 3,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 51
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "capture-review-action-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 3,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 48
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "library-review-rows-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true
+  },
+  "capture-review-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 4,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 52
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "capture-review-state-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 4,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 52
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "capture-review-action-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 4,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 50
+    }
+   ],
+   "tailwind_ok": true
+  },
+  "library-review-rows-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true
+  }
+ },
+ "errors": [],
+ "leaked": [
+  "http://localhost:5179/api/applications/app-probe/sync-status"
+ ]
+}

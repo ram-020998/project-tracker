@@ -1,0 +1,106 @@
+[
+  {
+    "arrival": "/filled",
+    "label": "Option Two is checked",
+    "got": "pass"
+  },
+  {
+    "arrival": "/filled",
+    "label": "Options has exactly Option Two checked",
+    "got": "pass"
+  },
+  {
+    "arrival": "/filled",
+    "label": "Is active is checked",
+    "got": "pass"
+  },
+  {
+    "arrival": "/filled",
+    "label": "Overview is the selected tab",
+    "got": "pass"
+  },
+  {
+    "arrival": "/filled",
+    "label": "Details is a tab that is not selected",
+    "got": "pass"
+  },
+  {
+    "arrival": "/filled",
+    "label": "Notes is empty",
+    "got": "pass"
+  },
+  {
+    "arrival": "/filled",
+    "label": "Start Time is empty",
+    "got": "pass"
+  },
+  {
+    "arrival": "/filled",
+    "label": "Line Items has 2 rows",
+    "got": "pass"
+  },
+  {
+    "arrival": "/filled",
+    "label": "Products has rows",
+    "got": "pass"
+  },
+  {
+    "arrival": "/filled",
+    "label": "Tags is exactly Alpha, Gamma",
+    "got": "pass"
+  },
+  {
+    "arrival": "/page",
+    "label": "Option Two is checked",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+  },
+  {
+    "arrival": "/page",
+    "label": "Options has exactly Option Two checked",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+  },
+  {
+    "arrival": "/page",
+    "label": "Is active is checked",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+  },
+  {
+    "arrival": "/page",
+    "label": "Overview is the selected tab",
+    "got": "pass"
+  },
+  {
+    "arrival": "/page",
+    "label": "Details is a tab that is not selected",
+    "got": "pass"
+  },
+  {
+    "arrival": "/page",
+    "label": "Notes is empty",
+    "got": "pass"
+  },
+  {
+    "arrival": "/page",
+    "label": "Start Time is empty",
+    "got": "pass"
+  },
+  {
+    "arrival": "/page",
+    "label": "Line Items has 2 rows",
+    "got": "pass"
+  },
+  {
+    "arrival": "/page",
+    "label": "Products has rows",
+    "got": "pass"
+  },
+  {
+    "arrival": "/page",
+    "label": "Tags is exactly Alpha, Gamma",
+    "got": "fail",
+    "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+  }
+]

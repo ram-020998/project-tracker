@@ -1,6 +1,6 @@
 # 57-19 — The capture review page, element-picked state checks, value-decided branches
 
-> **Status:** SPEC-DRAFTED 2026-12-09 (D61, D62, D63, D64). Repos: playwright-appian (`src/recorder/**`,
+> **Status:** BUILT 2026-12-10 (genesis-dev; review pending; §9). Spec drafted 2026-12-09 (D61, D62, D63, D64). Repos: playwright-appian (`src/recorder/**`,
 > `src/core/trace-schema.ts`, `src/core/types.ts`), genesis (`genesis/testexec/**`, `genesis/kb/flow_model.py`, the
 > workspace `lib/` templates, `genesis/api/testing.py`, `web/src/features/testing/**`, `web/src/types/testing.ts`, the
 > app router), genesis-workflows (`workflows/action-capture/**`, `skills/genesis-test-authoring/**`). Parent:
@@ -160,8 +160,288 @@ Accept, discard or re-record any capture on the copy that opened on a start page
 
 ## 9. As built
 
-*(genesis-dev fills: bases, commits, each change with its test and mutation result, the mapping table and the probe's
-per-kind results, the lock matching rule, gates, decisions/deviations, lesson candidates, code-map changes, review.)*
+*genesis-dev, 2026-12-10 (two sessions; the first stopped at the user's request for a handover). Review: see
+"Review" at the end. The live re-run is 57-12 part 6 (§8).*
+
+**Bases.** genesis `688e980d`, genesis-workflows `a6e85d7`, playwright-appian `65aec75`. Baseline at the bases, before
+any change: genesis 2892 passed / 5 skipped (readiness probe deselected); web 106 files / 1422; genesis-workflows
+`pytest workflows` 754; playwright-appian 102 files / 1502.
+
+**Commits (local only; nothing pushed or tagged).**
+
+| Repo | Commit | What |
+|---|---|---|
+| playwright-appian | `2fb8a59` | R3 / **D-123**: *Pick elements* / *No element* after a named mark; the v2 trace's `marks[].elements` |
+| playwright-appian | `4146d4a` | QA-probe fixes / **D-124**: picks under a cover and in a shared field layout, inline-labelled dropdowns, image-named cards |
+| genesis | `2696cee9` | R1, R2, R4, R5, R6 and the 0.9.0 minimum: source, tests, fixtures, the width probe |
+| genesis | `be859a03` | `web/static` alone (103 files, all under `web/static/`, `git show --stat`; a fresh rebuild afterwards left `git status --short --untracked-files=all` empty, L-089) |
+| genesis-workflows | `01675de` | action-capture 0.9.0, genesis-test-authoring 0.10.0, registries in step (ADR-094) |
+
+### Each change, its test, its mutation
+
+Every mutation ran on the working copy through `/tmp/57-19/mutate.py` (backs the file up, makes one anchored
+replacement, runs the tests, restores from the backup and checks the sha256; refuses while a backup exists; never
+`git checkout`, L-110), with `PYTHONDONTWRITEBYTECODE=1`, one per message. "→ N" is the number of tests that failed.
+
+- **R3 (playwright-appian, D-123, D-124).** The toolbar offers *Pick elements* and *No element* after a named mark;
+  pick mode lives in the window guard (the hover and the click never reach Appian and never enter the trace's actions;
+  the fingerprint read still excludes the toolbar layer); hover boxes in the closed shadow root; Done / Escape / a
+  second click unpicks; `src/recorder/page-model.ts` (the agent snapshot's in-page model, shared); `src/recorder/pick.ts`
+  (`PICK_HELPERS`, `pickElements`, `PICK_KINDS` = TAXONOMY ∪ SCOPES types, `NOT_PICKABLE`, `MAX_PICKS` 50); trace
+  `marks[].elements` (`TracePick`, `TracePickState`, schema `$defs.pick`, `trace-keys.ts`), absent for *No element*.
+  The QA probe's fixes (D-124): a pick toggles on `pointerup` (a disabled button gets no click); `resolveAt` looks
+  beneath an overlay (`document.elementsFromPoint`); two controls in one field layout get their own pick area;
+  `Dropdown.getSelected` drops `aria-hidden` content (an inline label); the dropdown read selector
+  `.DropdownWidget---value_display`; `firstText` includes an image's name. Tests: `tests/recorder/toolbar-pick.test.ts`
+  (every kind on the harness copies equals the component library's read; the pick corpus: no page event, no action,
+  fingerprint unchanged; not pickable; unpick / Escape / No element), `pick.test.ts`, `recorder-v2.test.ts` (the real
+  Recorder), `landmarks.test.ts`, the schema parity, the `taxonomy-only` invariant,
+  `tests/components/inline-label-and-card-name.test.ts`. Mutations: A1 pick-mode guard off → 6; A2 password accepted →
+  1; A3 `withLandmarks` drops elements → 2; A4 the binding ignores picks → 1; A5 an editable grid read as read-only →
+  1; A7 one shared pick area → 1; A8 no look beneath an overlay → 1; A9 pick on click → 1; B1 `getSelected` keeps an
+  inline label → 1; B2 the first-span selector → 2; B3 no image names → 1. (A6, cancelling `pointerdown`, survived; that
+  change was reverted as unproven.)
+- **R4, picked elements → labelled checks (genesis).** `testexec/picked_checks.py`: `RULES` (one entry per apwt kind,
+  below), `checks_for`, `known_bindings`, `picked_entries`, `with_picked_checks` (at finalize, a marked state with picks
+  gets exactly the picked checks as `assertions`, the agent's are dropped and named in `agent_assertions_dropped`),
+  `edited_checks` (at apply, the person's removals and shortened texts), `bound_parts`, `text_check`. A check is
+  `async (page, data) => { const a = appianOf(page); await expect.poll(…)… }` through the workspace `lib/` helpers
+  (`templates/lib/index.ts` `appianOf`, `routeValue`; `StateAssertions` takes the route data); `routed.py` passes
+  `this.data` to a state check; `kb/flow_model.py` writes and reads the screen file's import line
+  (`import { appianOf, defineScreen, routeValue } from '../lib';`, `SCREEN_LIB_HELPERS`, `_LIB_IMPORT`,
+  `ScreenFile.helpers`, `_uses_expect`). `capture_finalizer._check_flow` runs the picks, then the locks, before
+  `check_proposals`; `proposals.apply(checks=)`; `api/testing.py` `CaptureApplyBody.checks`. Tests
+  (`tests/test_testexec_picked_checks.py`): completeness against apwt's `TAXONOMY`, `SCOPES` and `GRID_CONTEXTS` read
+  from the vendored install AND the sibling checkout's `dist` (`…every_apwt_kind_and_factory_has_one_entry`); the rules
+  by kind; every check typechecks in a real workspace and the reader indexes its labels; a picked mark gets exactly
+  its checks and an unpicked one keeps the agent's; remove / shorten with a bound part kept bound; two states told apart
+  by their picks need no Distinct; capture 8 end to end (picks → checks, a lock, a shortened text, a stale link choice
+  for the locked input dropped); a bound check reads route data in a real node run of `_routed.ts`;
+  `tests/test_testing_api.py::test_57_19_apply_forwards_the_persons_picked_check_edits`. Mutations: g1 the picks
+  ignored at finalize → 4; g2 a choice check says "has a value" → 4; g3 the `tab` entry removed → 2; g4 a text never
+  binds → 4; g5 a shortened text ignored → 1; g13 a checkpoint check gets no route data → 1; g22 the finalizer
+  ignores the picks → 2; g19 the screen file imports no helper → 3 (typecheck); g21 the person's edits not applied → 1
+  (after the capture 8 test was made to read the shortened check, it survived first); g23 the API drops `checks` → 1.
+- **R5, value-decided locks (D61).** `picked_checks.lock_choices` (the rule below) → the proposal's `locks`;
+  `ContractField.locked` read by `flow_model._contract_link_problems` (`locked` beside `default`, `from` or `recorded`,
+  or on an output → `invalid_declaration`), stored by `testexec_store._contract` (`_is_literal`), written into the code
+  at apply by `flow_model.set_input_locks` through `proposals._locks_written` (a reuse already locked to the same value
+  is left; locked to another value → a warning, never relocked); `capture_checks.input_links` gives a locked input a
+  `locked` row and never a link; `proposals.apply` drops a link choice for a locked input before checking the choices;
+  `route_service` passes a locked value as the route's default and fills `PlanGraph.locked` (also in Record-from-here
+  copies); `planner.locked_overrides` refuses a case whose `data` overrides it, naming the input and its value.
+  `FLOW_INDEX_VERSION` 6. Tests: the lock rule; `set_input_locks` + the reader and the store refusing two of them; the
+  planner passes the locked value and refuses an override (an override equal to it is none); no link for a locked
+  input; capture 8 with the lock written and the stored contract locked; the D61 second recording (the other value →
+  `reuse_to_differs` → *save as new action* → two locked actions, two branches, the two states told apart, no
+  Distinct). Mutations: g6 no lock → 3; g7 the planner accepts an override → 3; g8 a locked input proposed a link → 2;
+  g9 the reader accepts `locked` beside `default` → 1; g14 the locked value not a route default → 1; g15 the lock not
+  written at apply → 2; g16 the finalizer makes no locks → 2; g17 the store drops `locked` → 3; g20 a stale link choice
+  for a locked input checked instead of dropped → 1 (survived until the filter moved before the check and the capture 8
+  test sent such a choice); g25 the store accepts `locked` beside `default` → 1.
+- **R6, a removed test user's landing (D65).** `flow_model._start_of_problem` no longer refuses an unknown role;
+  `_landing_issues` warns `unknown_landing_role` per state and role (new WARNING kind); `flow_store.capture_facts` keeps
+  only test-user roles in `start_of`; `settings_service._roles_changed` re-validates the flow graph on add and remove.
+  Web label in `flow/meta.ts`. Tests: the reader keeps the state and validate warns; removing a test user keeps the
+  screen, warns at once with no commit, routes through the screen still plan, the capture facts drop the role, adding
+  it back clears it; `test_testexec_landing.py`'s D65 parametrization (`["auditor"]` → None). Mutations: g10 the old
+  refusal back → 2; g11 no warning → 2; g12 no re-validation on a user change → 1; g18 the capture facts keep a removed
+  role's landing → 1 (survived until the remove-user test read the capture facts).
+- **R1–R2, the capture review page (web).** `CaptureReviewPage.tsx` at
+  `/applications/:appUuid/testing/captures/:captureId` (router, `captureReviewPath`, `useCapture` polling while
+  recording or analysing; breadcrumb Application › Testing › Library; "Back to library"): the status card, the lazy
+  `flow/CaptureGraph.tsx` (its own chunk; laid out by the Flow map's `layoutFlowGraph`, which gained an optional
+  `labels` map so ELK reserves room for the action names; Enter/Space select a state card, Escape clears), the
+  "Recording steps" list of the same items as buttons in recorded order, and the details below (`ProposalsReview only=`;
+  nothing selected = every proposal; Apply, Accept all and Discard always cover the whole capture). Pure model
+  `flow/capture-graph.ts` (`captureGraph`, `flagStates`, `flagTone`, `stepItems`, `selectedProposals`, `checksToSend`).
+  `CaptureDetails`: `PickedChecks`/`PickedRow` (remove, shorten with a must-be-a-part alert), the landing badge on its
+  state, picks with no check said. `InputLinks`: a locked row (value, why, no control). `flow/badges.tsx`
+  `CaptureFlagBadge` (blocking vs note, with a count and a word). `CapturesPanel`: one row per capture waiting for
+  review (kind, name, role, when, proposals, open blocking flags, *Review*), the status cards of captures still
+  recording, analysing, at their gate, failed or a composed setup's missing step (every action they had: View run,
+  Discard with the confirm, Record workflow), and "Recent captures" (applied, discarded) as links to their read-only
+  review page. Types `PickedCheck`, `CheckEdits`, `ContractField.from/recorded/locked`, `CaptureProposal.locks`,
+  `InputLinkRow.locked`, `CaptureStateProposal.picked/picked_notes/agent_assertions_dropped`; `applyCapture` body
+  `checks`; `logic.ts` `waitsForReview`, `reviewCounts`, `captureFailure`. Tests: `capture-review.test.tsx` (the step
+  list and the selection, the landing, the picked checks, the locked input, the shortened text sent as the backend apply
+  test applies it, a removal, a stored state's note, analysing and missing captures, the route through the app router),
+  `flow/capture-graph.test.tsx` (the model from the real fixture, flags on states / screens / edges, the canvas in jsdom
+  with its badges, click and keyboard selection, jest-axe), `library.test.tsx` (the row, its counts, Review → the page,
+  every earlier review test now through Review, Recent captures links), `capture.test.tsx`, `input-links.test.tsx` and
+  `compose.test.tsx` moved to the page, `breadcrumbs.test.tsx`, `flow/logic.test.ts`, `contract.test.ts` (`FIELD`,
+  the input-link row with and without `locked`, the new `capture-picked-checks` check). Mutations: w1 no capture waits
+  for review → 10; w2 a shortened text never sent → 2; w3 the details ignore the selection → 3; w4 a locked input gets a
+  control → 1; w5 the route serves no review page → 1; w6 no landing badge → 1; w7 the breadcrumb not back to Library →
+  1; w8 no `unknown_landing_role` label → 1; w9 selecting a state shows nothing → 5; w10 Apply sends no check edits →
+  2; w11 the row never counts open flags → 1; w12 a state flag not on its state → 2; w13 Enter on a card selects
+  nothing → 1; w14 picked checks not shown → 3. The label-width change has no jsdom test (jsdom lays out nothing): the
+  width probe found the overlap without it (`/tmp/57-19/web-probe-2`: the *Fill evaluation details* label over the
+  *form-open* card at every width) and none with it.
+- **Versions.** action-capture 0.9.0 (`_picked_note` in the outline, `_picked_prompt_lines` in the segment prompt,
+  META, `workflow.yaml`, `registry.json`); genesis-test-authoring 0.10.0 (`SKILL.md` "A mark with `picked` elements
+  already has its checks", `skills-registry.json`); `META.skills` unchanged; Genesis `CAPTURE_WORKFLOW_VERSION` 0.9.0.
+  Tests: `test_57_19_versions_are_in_step`, `test_57_19_the_outline_shows_the_picks_and_the_prompt_says_a_picked_mark_has_its_checks`,
+  `test_every_recording_needs_action_capture_0_9_0_at_start_and_at_stop`. Mutations: f1 the outline shows no picks →
+  1; f2 the prompt line removed → 1; f3 the skill line changed → 1; g24 the minimum back to 0.8.0 → 1.
+
+### The mapping table (`picked_checks.RULES`)
+
+| apwt kind | Factories | Check (label) |
+|---|---|---|
+| `text_input`, `date`, `time` | `textField`, `dateField`, `timeField` | "*L* has a value" (`getValue()` not ""), empty → "*L* is empty" |
+| `styled_text` | `richTextEditor` | "has a value" / "is empty" (`isEmpty()`) |
+| `picker` | `picker` | "has a value" / "is empty" (the value count) |
+| `file_upload` | `fileUpload` | "has a value" / "is empty" (`uploadedFiles()` count) |
+| `dropdown` | `dropdown` | "*L* is *V*" (`getSelected()`); nothing → "*L* has no value" |
+| `multi_dropdown` | `dropdown` | "*L* is exactly *A, B*" (one value: "is *A*"); nothing → "has no value" |
+| `radio` | `radioGroup` | "*L* is *V*"; nothing → "*L* has no selection" |
+| `select` | `dropdown` | not pickable: apwt's page model has no native `<select>` |
+| `checkbox` | `checkbox` | "*L* is checked" / "is not checked"; a group: "*L* has exactly *A, B* checked" / "nothing checked" |
+| `button` | `button` | "*L* is shown and enabled" / "*L* is disabled", as at the mark |
+| `link`, `card` | `link`, `card` | "*L* is shown" |
+| `tab` | `tabs` | "*L* is the selected tab" (or "a tab that is not selected") |
+| `section` | `section` | "shows the section *L*" |
+| `dialog` | `dialog` | no check: covered by the screen's overlay (said in the review) |
+| `grid` | `grid`, `editableGrid` | read-only: "has rows" / "is empty"; editable: "has *N* rows"; a selection: "has *N* rows selected" |
+| `element` (text) | — | "shows '*T*'" (`pageText()` contains it); a part equal to a known output is `{name}` / `routeValue(data, name)`; the person may shorten it |
+| `password`, `form` | — | never picked (a password is never read; pick a field or text of a form) |
+
+A pick inside a dialog is read inside it (`a.dialog(<label>)` for the factories a Dialog provides). A text part binds
+only to a known output: the Record-from-here start route's outputs, or a typed input that the same action outputs
+under the same name; other typed values stay literal; a bound part is at least 3 characters and a whole word.
+
+### The QA probe per kind (L-117)
+
+On GAM Test from a fresh online backup of main (`/tmp/57-19/backup_main.py` → `~/.genesis-57-19`; main was v31),
+proof server `:8792`, the officer's program-opened login, the proof apwt from playwright-appian `4146d4a`; picks made
+with the real toolbar over CDP, Genesis's table run on them, each check replayed on a second arrival with other data
+and a negative control. Nothing saved on QA. Result after D-124: **58 checks, 1 unexpected** (*Mask Evaluators during
+Evaluation is No* failed in the negative arrival because that arrival also switched the method to LPTA; the field
+depends on the method; not a gap). Evidence: `evidence/57-19-probe/` (scanned, L-105: 15 files, 0 hits; host and local
+paths scrubbed).
+
+| Kind | On QA (positive / negative) |
+|---|---|
+| text_input | ✓ "has a value"; an empty one fails |
+| date | ✓ "has a value" and "is empty" |
+| radio | ✓ (LPTA fails *Best Value*); a dialog-scoped radio ✓ on another record |
+| dropdown | ✓ (another option fails); the inline-labelled *Assignee* needed D-124 |
+| multi_dropdown | ✓ "has no value" (needed D-124); a chosen Status fails |
+| picker | ✓ (cleared fails) |
+| file_upload | ✓ "is empty" (no filled negative: no upload made) |
+| button | enabled ✓ / disabled ✓ (disabled needed the `pointerup` and beneath-overlay fixes) |
+| link | ✓ (the nav link is on every page; *Update Details* fails on the home) |
+| card | ✓ (needed D-124: the image name in the label) |
+| grid (read-only) | ✓ "has rows" (selection count not exercised: 0 selected) |
+| section | ✓ |
+| text | ✓ literal; the record heading's literal fails on another record, its **bound** version (`{solicitationPiid} \| {title}`) passes |
+| dialog | no check by design; on QA the dialog frame is covered by fields, so a pick there lands on a field |
+| checkbox, checkbox group, tab, styled_text, time, editable grid, multi_dropdown with values | harness copies only (not on these QA screens): picked with the real toolbar and replayed: pass on the filled copy; checkbox, group and multi fail on the unfilled copy (tabs, time, notes, grids equal on both: no negative) |
+| select | never pickable (apwt has no native select) |
+
+### The lock matching rule (`picked_checks.lock_choices`)
+
+For each picked choice check (a dropdown, radio group or multiple dropdown pick) of a state's mark, with label L and
+value V: the trace's last `set_value` / `select` / `change` / `click` action at or before that mark on a control
+labelled L (the element's `label` / `aria-label` / `label_element` text, a radio's `group_label`) must have set V (a
+radio's value is its option's label text, a select's its `selectedText`). Then the action proposal that reaches the
+marked state or an earlier state of the recording (its `to` is the state, or it comes before it in recording order)
+and has exactly one input whose recorded value equals V (for a multiple dropdown, the same values in any order) is
+locked on that input. More than one such input on that proposal → none (a person locks by hand); no trace action
+setting L to V → none (the value was there before the recording).
+
+### Gates (final, at `2696cee9` / `01675de` / `4146d4a`)
+
+| Gate | Result |
+|---|---|
+| genesis `pytest -q` (deselect `tests/test_config.py::test_server_readiness_probe`) | 2908 passed, 5 skipped |
+| genesis `ruff check genesis` | clean |
+| web `tsc --noEmit` | clean |
+| web `eslint .` | 0 errors, 20 warnings (the pre-existing 20) |
+| web `vitest run` | 108 files, 1442 passed |
+| web `npm run build` + `web/static` | `be859a03`; a rebuild after it left the tree clean; the entry chunk holds no `xyflow` / `elk.layered`, `CaptureGraph` is its own chunk |
+| genesis-workflows `validate_library` / `validate_skills` | 19 workflows / 5 skills passed |
+| genesis-workflows `pytest workflows` | 755 passed |
+| playwright-appian `lint`, `typecheck`, `build` | clean |
+| playwright-appian `npm test` (after `4146d4a`) | 105 files, 1526 passed |
+| width probe (L-090) | 28 entries at 1280 / 1440 / 1920, light and dark: all clean, 0 page or console errors (`evidence/57-19-probe/web-widths/`) |
+
+No schema change (no m0034); DB stays v33.
+
+### Decisions and deviations
+
+1. **A check reads the route data.** Checks are `async (page, data) => {…}`, reading the page through `appianOf` and a
+   bound text through `routeValue`; `routed` passes `this.data`; the screen file imports the helpers it uses.
+2. **A text part binds only to a known output** (the start route's outputs, or a typed input the same action outputs
+   under the same name); other typed values stay literal.
+3. **An empty text-like pick → "is empty"** (D63 lists only "has a value").
+4. **A mark with no picks keeps the agent's checks** (an old trace cannot be told from *No element*).
+5. **Deviation to confirm: the locked value is not added to D20 (B)'s instance key** (§5 "D20 (B)'s instance key
+   includes it as a value"). No case may override a locked value, so it can never split one instance from another, and
+   cases on the two branches already plan separate instances (different actions, different transition keys). Adding it
+   would change every existing instance key for no case it separates.
+6. **R6 freshness = re-validate on a test-user change** (the spec's second option), not a freshness-key change: no
+   schema change; `capture_facts` filters `start_of` to known roles. The reader no longer reads roles at all, so a
+   re-index is never needed for a role change.
+7. **No schema change, no m0034.** 8. **`FLOW_INDEX_VERSION` 6.**
+9. **The capture graph is its own small React Flow canvas** reusing the Flow map's ELK layout and lazy chunk, not
+   `FlowCanvas` (which is `FlowGraph`-specific and has no edge selection). `layoutFlowGraph` gained an optional
+   `labels` map (the Flow map passes none, so its layout is unchanged).
+10. **A grid pick's kind is `grid` with `state.editable`**; the pick kinds are TAXONOMY ∪ SCOPES types.
+11. **"What happened" on the details panel is the proposal's facts** (its from → to, the recorded input values in the
+    input rows, the code, the replay, the picked checks), not a separate list of trace steps: the capture API carries no
+    trace steps and §2 says to add a field only if the graph needs one.
+12. **Selecting nothing shows every proposal**, so a setup or compose proposal that is not on the graph stays
+    reviewable; a stored state or the start route says there is nothing to review there.
+13. **A link choice for a locked input is dropped at apply, never refused** (a client that still shows its control).
+14. **Not mutation-checked:** the landing check's `check(page, this.data)` in `routed.RouteRun.landing` (the same
+    change as the checkpoint's, which g13 proves; a landing check runs before any step, so its data is empty).
+
+### Lesson candidates
+
+1. **A mutation that survives names the missing assertion, not a wrong change.** Three survived first (g18, g20, g21):
+   each test exercised the path but asserted something both versions satisfy (the shortened check's text, the facts the
+   capture checks read, a link choice the apply never saw). Read the assertion against the mutant before calling it
+   covered.
+2. **A layout engine places a label only in the room it was told about.** The Flow map's layout reserves the target
+   state's name; the capture graph draws the action's name, so its labels overlapped the cards until the caller passed
+   its own words. Only the real-browser probe saw it (L-090).
+3. **Moving a review surface moves its tests' entry point.** Every Library review test had to go through *Review*; the
+   page's lazy canvas is mocked in those tests and has its own jsdom test, as FlowMapPage's tests do.
+
+### Code-map changes
+
+- playwright-appian: `src/recorder/pick.ts` (`PICK_HELPERS`, `pickElements`, `PICK_KINDS`, `NOT_PICKABLE`,
+  `MAX_PICKS`), `src/recorder/page-model.ts`, the toolbar's pick mode, `core/types.ts` `TracePick`/`TracePickState`,
+  trace schema `$defs.pick`; D-123, D-124.
+- genesis `testexec/picked_checks.py` (new: `RULES`, `checks_for`, `known_bindings`, `picked_entries`,
+  `with_picked_checks`, `edited_checks`, `bound_parts`, `text_check`, `lock_choices`). `kb/flow_model.py`:
+  `SCREEN_LIB_HELPERS`, `ScreenFile.helpers`, `set_input_locks`, the `locked` reader rule, issue kind
+  `unknown_landing_role`. `kb/flow_store.py` `capture_facts` role filter. `kb/testexec_store.py` `locked`.
+  `testexec/planner.py` `PlanGraph.locked`, `locked_overrides`. `testexec/route_service.py` locked defaults.
+  `testexec/proposals.py` `apply(checks=)`, `_locks_written`. `testexec/capture_finalizer.py` picks and locks.
+  `testexec/capture_checks.py` locked link rows. `testexec/settings_service.py` `_roles_changed`. `testexec/routed.py`
+  checks get the data. `templates/lib/index.ts` `appianOf`, `routeValue`, `LockedField`. `testexec/flow_index.py`
+  `FLOW_INDEX_VERSION` 6. `testexec/recording.py` `CAPTURE_WORKFLOW_VERSION` 0.9.0.
+- genesis web: `features/testing/CaptureReviewPage.tsx` (route `applications/:appUuid/testing/captures/:captureId`),
+  `flow/CaptureGraph.tsx` (lazy), `flow/capture-graph.ts`, `CapturesPanel` rows + `CaptureStatusCard`,
+  `flow/badges.tsx` `CaptureFlagBadge`, `flow/layout.ts` `labels`, `paths.ts` `captureReviewPath`, `hooks.ts`
+  `useCapture`, `logic.ts` `waitsForReview`/`reviewCounts`/`captureFailure`, `shared/layout/breadcrumbs.ts` captures,
+  `web/src/test/capture-review.tsx` (the page harness), `scripts/probes/phase57-product.mjs` capture cases.
+- genesis-workflows `action-capture/graph.py` 0.9.0 (`_picked_note`, `_picked_prompt_lines`);
+  `skills/genesis-test-authoring/SKILL.md` 0.10.0.
+
+### What reaches the fleet
+
+The fleet runs the dev checkout's editable venv: the rebuilt `web/static` is served to main and userb at once,
+against server processes still running the old Python until a restart (none from this session). The Library there
+shows the review rows, and *Review* opens the new page over the old backend (the page reads only fields the old
+backend already sends; picks, locks and the landing warning need the new backend and action-capture 0.9.0).
+
+### Review
+
+*(pending)*
 
 ## Context manifest
 

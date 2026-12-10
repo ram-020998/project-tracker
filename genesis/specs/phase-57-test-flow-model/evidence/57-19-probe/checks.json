@@ -1,0 +1,143 @@
+{
+  "labels": {
+    "home": [
+      {
+        "label": "Create new evaluation is shown and enabled",
+        "kind": "button"
+      },
+      {
+        "label": "Mark Complete is disabled",
+        "kind": "button"
+      },
+      {
+        "label": "Evaluations is shown",
+        "kind": "link"
+      },
+      {
+        "label": "My Tasks has rows",
+        "kind": "grid"
+      },
+      {
+        "label": "Task Type has no value",
+        "kind": "multi_dropdown"
+      },
+      {
+        "label": "Assignee is Assigned to me",
+        "kind": "dropdown"
+      },
+      {
+        "label": "shows the section Active Evaluations",
+        "kind": "section"
+      },
+      {
+        "label": "04112601 04112601 Due Date is shown",
+        "kind": "card"
+      }
+    ],
+    "form": [
+      {
+        "label": "Title has a value",
+        "kind": "text_input"
+      },
+      {
+        "label": "Description has a value",
+        "kind": "text_input"
+      },
+      {
+        "label": "Start Date has a value",
+        "kind": "date"
+      },
+      {
+        "label": "Due Date is empty",
+        "kind": "date"
+      },
+      {
+        "label": "Evaluation Method is Best Value",
+        "kind": "radio"
+      },
+      {
+        "label": "Mask Evaluators during Evaluation is No",
+        "kind": "radio"
+      },
+      {
+        "label": "Instrument Type is A - Blanket Purchase Agreement (BPA)",
+        "kind": "dropdown"
+      },
+      {
+        "label": "Contracting Officer has a value",
+        "kind": "picker"
+      },
+      {
+        "label": "Contract Specialist is empty",
+        "kind": "picker"
+      },
+      {
+        "label": "Reference Documents is empty",
+        "kind": "file_upload"
+      },
+      {
+        "label": "Create is shown and enabled",
+        "kind": "button"
+      },
+      {
+        "label": "shows the section Details",
+        "kind": "section"
+      },
+      {
+        "label": "shows 'Create Evaluation'",
+        "kind": "element"
+      }
+    ],
+    "list": [
+      {
+        "label": "Evaluations has rows",
+        "kind": "grid"
+      },
+      {
+        "label": "Status has no value",
+        "kind": "multi_dropdown"
+      }
+    ],
+    "record": [
+      {
+        "label": "shows 'OppId06112026 10:031 | Check Evaluation'",
+        "kind": "element"
+      },
+      {
+        "label": "Update Details is shown",
+        "kind": "link"
+      },
+      {
+        "label": "shows the section Details",
+        "kind": "section"
+      },
+      {
+        "label": "expand LPTA-1 Lowest Price Technically Acceptable is shown",
+        "kind": "card"
+      },
+      {
+        "label": "shows '{solicitationPiid} | {title}' [bound]",
+        "kind": "element"
+      }
+    ],
+    "dialog": [
+      {
+        "label": "Evaluation Method is Lowest Price Technically Acceptable",
+        "kind": "radio"
+      },
+      {
+        "label": "Start Date has a value",
+        "kind": "date"
+      }
+    ]
+  },
+  "notes": {
+    "home": [],
+    "form": [],
+    "list": [],
+    "record": [],
+    "dialog": []
+  },
+  "heading": "OppId06112026 10:031 | Check Evaluation",
+  "uses_expect": true
+}

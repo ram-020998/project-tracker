@@ -1,0 +1,35 @@
+{
+  home: [
+    'button:Create new evaluation',
+    'button:Mark Complete',
+    'link:Evaluations',
+    'grid:My Tasks',
+    'multi_dropdown:Task Type',
+    'dropdown:Assignee',
+    'section:Active Evaluations',
+    'card:04112601 04112601 Due Date'
+  ],
+  form: [
+    'text_input:Title',
+    'text_input:Description',
+    'date:Start Date',
+    'date:Due Date',
+    'radio:Evaluation Method',
+    'radio:Mask Evaluators during Evaluation',
+    'dropdown:Instrument Type',
+    'picker:Contracting Officer',
+    'picker:Contract Specialist',
+    'file_upload:Reference Documents',
+    'button:Create',
+    'section:Details',
+    'element:Create Evaluation'
+  ],
+  list: [ 'grid:Evaluations', 'multi_dropdown:Status' ],
+  record: [
+    'element:OppId06112026 10:031 | Check Evaluation',
+    'link:Update Details',
+    'section:Details',
+    'card:expand LPTA-1 Lowest Price Technically Acceptable'
+  ],
+  dialog: [ 'radio:Evaluation Method', 'date:Start Date' ]
+}
