@@ -441,6 +441,32 @@ flow through the create (D57) or the pack runs could be recorded or run.
 
 Evidence: `evidence/57-12/part5/base-capture8-*.json`.
 
+**Re-run at 57-12 part 6 (2026-12-10, the 57-18 + 57-19 build): FAIL on "no hand edits" at the upload (P6-F1,
+major); everything before it PASSES with no hand edit.** Fresh store copy `~/.genesis-57-12e` at :8792, QA = GAM Test
+(ADR-082). Built from recordings only: the first recording (capture 9, the officer from the site home, the landing
+declared), R1 (capture 12, Record from here from *submitted*: list, search, open, add task) and R2 (capture 13, the
+specialist from the site home, *continues another role's data*: search the task, open it, upload, submit).
+- **Passed:**
+  - The start route's PIID link: the search takes `solicitationPiid` (proposed on equal value, accepted).
+  - R2's link to the officer's `taskName` (D60): offered under *Earlier outputs*, chosen for the search and the open.
+  - D57: `flows/propose` to `my-activities:completed-task` with **no via** is valid, 13 steps, officer → specialist,
+    the create first (part 4 needed a via state).
+  - Pack A (RP-000002, built by the user from the Flow map), TE-000013 and TE-000014: the landing checked at both
+    session starts, every link fed from this run's data, every picked state check passed at its arrival, TC-000001
+    rode along, TC-000003 ineligible.
+  - The officer's final case on My activities after the hand-back (TS-000026, TE-000015): the hand-back step reloads
+    the site, checks the landing and runs TC-000002; passed; the landing state and R2's search verified (D50).
+  - Pack B (RP-000003 by the user, RP-000004 by the reviewer: the LPTA create and the Best Value branch) on its own
+    requests (TE-000016, TE-000017); with ACT-000014 broken on the copy only its flow failed, 2 attempts (TE-000018).
+- **Failed:** the specialist's upload. The action passes the bare file name, not `fixture()` (TE-000013); with that
+  fixed on the copy (`7724495`, the one hand edit) the guessed label finds no field, since the QA upload field has
+  no label and apwt cannot address one (TE-000014).
+- **Not run:** a task completed by a run and the `completed-task` arrival; R2's last two transitions verified.
+- **After A6's break:** `create-evaluation:filled` is stale and nothing can revalidate it, so RF-000001 and RF-000004
+  read stale and are skipped (P6-F2).
+
+Evidence: `evidence/57-12/part6/a9-*.json`.
+
 On QA only, as the app's test users (ADR-082); the fleet is untouched (D38). This replaces 57-10 §6.8, whose walk
 routes are gone.
 

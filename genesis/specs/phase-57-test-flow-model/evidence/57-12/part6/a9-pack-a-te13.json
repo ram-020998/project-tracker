@@ -1,0 +1,120 @@
+{
+ "row": "3. A9, pack A first run",
+ "execution": "TE-000013 (RP-000002 'Pack A', created by the user from the Flow map; flow RF-000001, 13 steps, no via state)",
+ "status": "failed",
+ "attempts": 2,
+ "passed": [
+  "landing check at both session starts (officer step 0, specialist step 10: my-activities:open here=true)",
+  "D57: the create is in the route with no via state; the search takes solicitationPiid, Add task's taskName takes solicitationPiid, the specialist's taskSearchTerm and taskName take taskName (generated spec links)",
+  "every picked state check at its arrival (state_ok true), incl. 'Evaluators has a value'",
+  "TC-000001 (read-only) rode along at task-assigned and passed; TC-000003 (mutating) ineligible (effect-mutating)"
+ ],
+ "failed": {
+  "step": 12,
+  "transition": "action:ACT-000019@upload-document-task:task-open",
+  "error": "fileUpload('Upload Document(s)'): upload file not found: <the recorded file name>. (the code passes the bare name, not fixture(name))",
+  "then": "step 13 blocked (prerequisite)"
+ },
+ "steps": [
+  {
+   "step_index": 0,
+   "transition_id": "action:ACT-000010@@start",
+   "case_key": null,
+   "status": "passed",
+   "cause": null
+  },
+  {
+   "step_index": 1,
+   "transition_id": "action:ACT-000011@create-evaluation:form-open",
+   "case_key": null,
+   "status": "unverified",
+   "cause": null
+  },
+  {
+   "step_index": 2,
+   "transition_id": "action:ACT-000012@create-evaluation:method-chosen-as-lpta",
+   "case_key": null,
+   "status": "unverified",
+   "cause": null
+  },
+  {
+   "step_index": 3,
+   "transition_id": "action:ACT-000013@create-evaluation:filled",
+   "case_key": null,
+   "status": "unverified",
+   "cause": null
+  },
+  {
+   "step_index": 4,
+   "transition_id": "action:ACT-000002@create-evaluation:submitted",
+   "case_key": null,
+   "status": "unverified",
+   "cause": null
+  },
+  {
+   "step_index": 5,
+   "transition_id": "action:ACT-000003@evaluations-list:list-open",
+   "case_key": null,
+   "status": "unverified",
+   "cause": null
+  },
+  {
+   "step_index": 6,
+   "transition_id": "action:ACT-000004@evaluations-list:searched",
+   "case_key": null,
+   "status": "unverified",
+   "cause": null
+  },
+  {
+   "step_index": 7,
+   "transition_id": "action:ACT-000015@evaluation-summary:summary-open",
+   "case_key": null,
+   "status": "unverified",
+   "cause": null
+  },
+  {
+   "step_index": 8,
+   "transition_id": "action:ACT-000016@add-task:open",
+   "case_key": null,
+   "status": "unverified",
+   "cause": null
+  },
+  {
+   "step_index": 9,
+   "transition_id": null,
+   "case_key": "TC-000001",
+   "status": "unverified",
+   "cause": null
+  },
+  {
+   "step_index": 10,
+   "transition_id": "action:ACT-000017@@start",
+   "case_key": null,
+   "status": "unverified",
+   "cause": null
+  },
+  {
+   "step_index": 11,
+   "transition_id": "action:ACT-000018@my-activities:searched-task",
+   "case_key": null,
+   "status": "unverified",
+   "cause": null
+  },
+  {
+   "step_index": 12,
+   "transition_id": "action:ACT-000019@upload-document-task:task-open",
+   "case_key": null,
+   "status": "failed",
+   "cause": "assertion"
+  },
+  {
+   "step_index": 13,
+   "transition_id": "action:ACT-000020@upload-document-task:document-uploaded",
+   "case_key": null,
+   "status": "blocked",
+   "cause": "prerequisite"
+  }
+ ],
+ "qa_data": "2 evaluations and 2 document tasks (one per attempt); no task completed",
+ "workaround_after": "workspace commit 7724495 on the copy only: ACT-000019 uploads through fixture() (the user's choice (a))"
+}

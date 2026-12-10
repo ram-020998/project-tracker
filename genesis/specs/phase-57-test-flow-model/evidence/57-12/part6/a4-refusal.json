@@ -1,0 +1,14 @@
+{
+ "row": "6. A4 second half: Record from here refuses when the expected screen is wrong, with the P4-m1 message (playwright-appian D-122 on the proof build)",
+ "change_on_copy": "003e9db: my-activities' stored landmark sections ['Active Evaluations', 'Tasks (changed on purpose)']; restored 3abfb7b",
+ "action": "the user: Flow map \u2192 My activities \u00b7 open \u2192 Record from here (officer)",
+ "message_shown": "not at the expected screen my-activities:open: section: expected \"Tasks (changed on purpose)\", got [\"Active Evaluations\",\"Tasks\"]; timed out after 10000 ms",
+ "after": {
+  "capture_row": "16, status failed, no run_id",
+  "trace_folder": "none (captures/16 absent)",
+  "browsers_left": 0,
+  "qa_data": "none"
+ },
+ "p4_m1": "FIXED: part 4 said 'the page did not settle; timed out'; the message now names the state, the differing landmark, the expected and the read values",
+ "result": "PASS"
+}

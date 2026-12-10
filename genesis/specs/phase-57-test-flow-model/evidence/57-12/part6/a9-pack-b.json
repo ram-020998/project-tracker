@@ -1,0 +1,15 @@
+{
+ "row": "3. A9 pack B (own request) and a broken transition affecting only its own flow",
+ "packs": {
+  "RP-000003": "'Pack B' created by the user in the UI (RF-000002 to create-evaluation:submitted, RF-000003 to method-chosen-as-best-value)",
+  "RP-000004": "'Pack B' created by the reviewer through the API with the same two flows (RF-000004, RF-000005) before seeing RP-000003; both kept"
+ },
+ "runs": {
+  "TE-000016 (user, RP-000003)": "execution status blocked: RF-000002 passed; RF-000003 unverified (first arrival of method-chosen-as-best-value, D21; 'blocked' for an unverified pack run is by design)",
+  "TE-000017 (RP-000004)": "passed: RF-000004 passed, RF-000005 passed, 1 attempt each; request_cost 2 (each flow its own instance)",
+  "TE-000018 (RP-000004, ACT-000014 broken on the copy: c7a3059, adopted)": "failed: RF-000004 (LPTA) passed in 1 attempt; RF-000005 failed at ACT-000014 (cause assertion, 'locator.isChecked: Timeout 15000ms exceeded'), 2 attempts (retry cost: 2 sign-ins, no record: the branch stops before Submit)",
+  "restore": "140e87b, adopted; ACT-000014's pair back to accepted (body change), verified again by TE-000019"
+ },
+ "result": "PASS",
+ "qa_data": "TE-000016 1 evaluation, TE-000017 1, TE-000018 1 (the Best Value flow writes none)"
+}

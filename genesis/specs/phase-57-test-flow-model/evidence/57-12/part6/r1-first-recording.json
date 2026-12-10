@@ -1,0 +1,673 @@
+{
+ "row": "1. The first recording (P5-F1 / D59, D61, D63)",
+ "result": "PASS (with the LPTA branch recorded first; the user chose to keep it, row 2 records Best Value)",
+ "capture": 9,
+ "summary": {
+  "capture": 9,
+  "status": "ready",
+  "role": "contracting-officer",
+  "intent": "Create Evaluation \u2014 Create Evaluation",
+  "request": null,
+  "trace": {
+   "schema_version": "playwright_appian.trace.v2",
+   "total_actions": 16,
+   "pages": 2,
+   "types": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "input_entries": 0,
+   "key_entries": 0,
+   "toolbar_references": 0,
+   "marks": [
+    [
+     "form-open",
+     3
+    ],
+    [
+     "method-chosen-as-lpta",
+     12
+    ],
+    [
+     "filled",
+     14
+    ],
+    [
+     "submitted",
+     15
+    ]
+   ],
+   "tabs": "absent",
+   "start_state": null,
+   "mark_picks": [
+    [
+     "form-open",
+     "no elements key (No element)"
+    ],
+    [
+     "method-chosen-as-lpta",
+     [
+      [
+       "radio",
+       "Evaluation Method"
+      ]
+     ]
+    ],
+    [
+     "filled",
+     [
+      [
+       "picker",
+       "Evaluators"
+      ],
+      [
+       "date",
+       "Due Date"
+      ],
+      [
+       "date",
+       "Start Date"
+      ],
+      [
+       "text_input",
+       "Title"
+      ],
+      [
+       "text_input",
+       "Solicitation PIID"
+      ]
+     ]
+    ],
+    [
+     "submitted",
+     [
+      [
+       "element",
+       null
+      ]
+     ]
+    ]
+   ]
+  },
+  "run": {
+   "run": "r-8f8b8468ca23",
+   "workflow_version": "0.9.0",
+   "status": "done",
+   "nodes": [
+    "generate",
+    "segment",
+    "v_segment",
+    "segment",
+    "v_segment",
+    "replay",
+    "v_replay",
+    "replay_route",
+    "heal",
+    "v_heal",
+    "heal_route",
+    "reassemble",
+    "replay",
+    "v_replay",
+    "replay_route",
+    "present"
+   ],
+   "credits_metered": [
+    [
+     "segment",
+     2.498,
+     "metered"
+    ],
+    [
+     "segment",
+     1.001,
+     "metered"
+    ],
+    [
+     "heal",
+     1.532,
+     "metered"
+    ]
+   ],
+   "credits_total": 5.031,
+   "validators": [
+    [
+     "v_segment",
+     false,
+     "- P1: write from: 'my-activities:open', to: 'create-evaluation:form-open' in defineAction as literals (the code says '@start' \u2192 'create-evaluation:form-open'; from may list several start states, one of them this recording's)"
+    ],
+    [
+     "v_segment",
+     true,
+     ""
+    ],
+    [
+     "v_replay",
+     true,
+     ""
+    ],
+    [
+     "v_heal",
+     true,
+     ""
+    ],
+    [
+     "v_replay",
+     true,
+     ""
+    ]
+   ],
+   "gates": 0,
+   "verify": [
+    {
+     "type": "verify.result",
+     "node": "replay",
+     "ok": false,
+     "fix_count": 1,
+     "summary": "the replay failed"
+    },
+    {
+     "type": "verify.result",
+     "node": "replay",
+     "ok": true,
+     "fix_count": 0,
+     "summary": "the replay passed"
+    }
+   ],
+   "kinds": {
+    "run.started": 1,
+    "file.written": 158,
+    "memory.brief": 1,
+    "node.started": 16,
+    "node.completed": 16,
+    "custom": 18,
+    "agent.prompt": 3,
+    "agent.tool_call": 31,
+    "agent.tool_update": 77,
+    "tool_output.recorded": 24,
+    "agent.thought": 467,
+    "agent.message": 55,
+    "agent.result": 3,
+    "validator.result": 5,
+    "retry.scheduled": 1,
+    "run.final": 1
+   }
+  },
+  "proposals_status": "ready",
+  "proposals": [
+   {
+    "id": "S1",
+    "kind": "screen",
+    "match": "new",
+    "key": "my-activities",
+    "name": "My activities",
+    "states": [
+     "open"
+    ],
+    "landing": {
+     "role": "contracting-officer",
+     "state": "open",
+     "replaces": null
+    }
+   },
+   {
+    "id": "S2",
+    "kind": "screen",
+    "match": "new",
+    "key": "create-evaluation",
+    "name": "Create Evaluation form",
+    "states": [
+     "form-open",
+     "method-chosen-as-lpta",
+     "filled",
+     "submitted"
+    ],
+    "state_checks": {
+     "form-open": {
+      "marks": [
+       0
+      ],
+      "checks": [],
+      "picked_kinds": [],
+      "picked_notes": null,
+      "agent_assertions_dropped": null
+     },
+     "method-chosen-as-lpta": {
+      "marks": [
+       1
+      ],
+      "checks": [
+       "Evaluation Method is Lowest Price Technically Acceptable"
+      ],
+      "picked_kinds": [
+       "radio"
+      ],
+      "picked_notes": null,
+      "agent_assertions_dropped": null
+     },
+     "filled": {
+      "marks": [
+       2
+      ],
+      "checks": [
+       "Due Date has a value",
+       "Evaluators has a value",
+       "Solicitation PIID has a value",
+       "Start Date has a value",
+       "Title has a value"
+      ],
+      "picked_kinds": [
+       "picker",
+       "date",
+       "date",
+       "text_input",
+       "text_input"
+      ],
+      "picked_notes": null,
+      "agent_assertions_dropped": null
+     },
+     "submitted": {
+      "marks": [
+       3
+      ],
+      "checks": [
+       "shows 'Evaluation created'"
+      ],
+      "picked_kinds": [
+       "element"
+      ],
+      "picked_notes": null,
+      "agent_assertions_dropped": null
+     }
+    }
+   },
+   {
+    "id": "P1",
+    "kind": "action",
+    "match": "new",
+    "name": "Open create evaluation form",
+    "role": "contracting-officer",
+    "from": "my-activities:open",
+    "to": "create-evaluation:form-open",
+    "path": "actions/evaluations/open-create-evaluation-form.ts",
+    "contract": {
+     "inputs": [],
+     "outputs": []
+    }
+   },
+   {
+    "id": "P2",
+    "kind": "action",
+    "match": "new",
+    "name": "Fill evaluation details",
+    "role": "contracting-officer",
+    "from": "create-evaluation:form-open",
+    "to": "create-evaluation:method-chosen-as-lpta",
+    "path": "actions/evaluations/fill-evaluation-details.ts",
+    "input_links": {
+     "inputs": [
+      {
+       "input": "description",
+       "recorded_len": 8,
+       "current": null,
+       "proposed": null,
+       "producer": null,
+       "match": null
+      },
+      {
+       "input": "startDate",
+       "recorded_len": 10,
+       "current": null,
+       "proposed": null,
+       "producer": null,
+       "match": null
+      },
+      {
+       "input": "dueDate",
+       "recorded_len": 10,
+       "current": null,
+       "proposed": null,
+       "producer": null,
+       "match": null
+      },
+      {
+       "input": "evaluationMethod",
+       "recorded_len": 35,
+       "current": null,
+       "proposed": null,
+       "producer": null,
+       "match": null
+      }
+     ],
+     "options": [
+      {
+       "name": "evaluationLabel",
+       "producer": "ACT-000001 Create evaluation (contracting-officer)",
+       "producers": [
+        "ACT-000001 Create evaluation (contracting-officer)"
+       ],
+       "group": "other"
+      },
+      {
+       "name": "solicitationPiid",
+       "producer": "ACT-000001 Create evaluation (contracting-officer)",
+       "producers": [
+        "ACT-000001 Create evaluation (contracting-officer)",
+        "DS-000001 Evaluation for regression (contracting-officer)",
+        "DS-000004 Evaluation Created and Opened (contracting-officer)",
+        "DS-000005 Update evaluation (contracting-officer)"
+       ],
+       "group": "other"
+      },
+      {
+       "name": "title",
+       "producer": "ACT-000001 Create evaluation (contracting-officer)",
+       "producers": [
+        "ACT-000001 Create evaluation (contracting-officer)"
+       ],
+       "group": "other"
+      }
+     ]
+    },
+    "contract": {
+     "inputs": [
+      {
+       "name": "description"
+      },
+      {
+       "name": "startDate"
+      },
+      {
+       "name": "dueDate"
+      },
+      {
+       "name": "evaluationMethod"
+      }
+     ],
+     "outputs": [
+      "solicitationPiid",
+      "title"
+     ]
+    },
+    "locks": {
+     "evaluationMethod": "Lowest Price Technically Acceptable"
+    }
+   },
+   {
+    "id": "P3",
+    "kind": "action",
+    "match": "new",
+    "name": "Choose instrument type and evaluators",
+    "role": "contracting-officer",
+    "from": "create-evaluation:method-chosen-as-lpta",
+    "to": "create-evaluation:filled",
+    "path": "actions/evaluations/choose-evaluation-personnel.ts",
+    "input_links": {
+     "inputs": [
+      {
+       "input": "instrumentType",
+       "recorded_len": 36,
+       "current": null,
+       "proposed": null,
+       "producer": null,
+       "match": null
+      },
+      {
+       "input": "evaluatorSearch",
+       "recorded_len": 8,
+       "current": null,
+       "proposed": null,
+       "producer": null,
+       "match": null
+      },
+      {
+       "input": "evaluator",
+       "recorded_len": 20,
+       "current": null,
+       "proposed": null,
+       "producer": null,
+       "match": null
+      }
+     ],
+     "options": [
+      {
+       "name": "solicitationPiid",
+       "producer": "P2 Fill evaluation details",
+       "producers": [
+        "P2 Fill evaluation details",
+        "ACT-000001 Create evaluation (contracting-officer)",
+        "DS-000001 Evaluation for regression (contracting-officer)",
+        "DS-000004 Evaluation Created and Opened (contracting-officer)",
+        "DS-000005 Update evaluation (contracting-officer)"
+       ],
+       "group": "earlier"
+      },
+      {
+       "name": "title",
+       "producer": "P2 Fill evaluation details",
+       "producers": [
+        "P2 Fill evaluation details",
+        "ACT-000001 Create evaluation (contracting-officer)"
+       ],
+       "group": "earlier"
+      },
+      {
+       "name": "evaluationLabel",
+       "producer": "ACT-000001 Create evaluation (contracting-officer)",
+       "producers": [
+        "ACT-000001 Create evaluation (contracting-officer)"
+       ],
+       "group": "other"
+      }
+     ]
+    },
+    "contract": {
+     "inputs": [
+      {
+       "name": "instrumentType"
+      },
+      {
+       "name": "evaluatorSearch"
+      },
+      {
+       "name": "evaluator"
+      }
+     ],
+     "outputs": [
+      "evaluatorName"
+     ]
+    }
+   },
+   {
+    "id": "P4",
+    "kind": "action",
+    "match": "new",
+    "name": "Submit evaluation",
+    "role": "contracting-officer",
+    "from": "create-evaluation:filled",
+    "to": "create-evaluation:submitted",
+    "path": "actions/evaluations/submit-evaluation.ts",
+    "contract": {
+     "inputs": [],
+     "outputs": []
+    }
+   }
+  ],
+  "replay": {
+   "status": "passed",
+   "error": null,
+   "steps": {
+    "P1 Open create evaluation form": "passed",
+    "P2 Fill evaluation details": "passed",
+    "P3 Choose instrument type and evaluators": "passed",
+    "P4 Submit evaluation": "passed"
+   },
+   "duration_s": 20.9,
+   "timed_out": false,
+   "mode": "sequence",
+   "actions": [
+    {
+     "key": "ACT-NEW",
+     "name": "Open create evaluation form",
+     "status": "passed"
+    },
+    {
+     "key": "ACT-NEW",
+     "name": "Fill evaluation details",
+     "status": "passed"
+    },
+    {
+     "key": "ACT-NEW",
+     "name": "Choose instrument type and evaluators",
+     "status": "passed"
+    },
+    {
+     "key": "ACT-NEW",
+     "name": "Submit evaluation",
+     "status": "passed"
+    }
+   ],
+   "route_failed": null
+  },
+  "arrivals": [
+   {
+    "proposal": "P1",
+    "ref": "my-activities:open",
+    "here": true,
+    "missing": [],
+    "view_tabs": []
+   },
+   {
+    "proposal": "P1",
+    "ref": "create-evaluation:form-open",
+    "here": true,
+    "missing": [],
+    "view_tabs": []
+   },
+   {
+    "proposal": "P2",
+    "ref": "create-evaluation:method-chosen-as-lpta",
+    "here": true,
+    "missing": [],
+    "view_tabs": []
+   },
+   {
+    "proposal": "P3",
+    "ref": "create-evaluation:filled",
+    "here": true,
+    "missing": [],
+    "view_tabs": []
+   },
+   {
+    "proposal": "P4",
+    "ref": "create-evaluation:submitted",
+    "here": true,
+    "missing": [],
+    "view_tabs": []
+   }
+  ],
+  "warnings": [
+   {
+    "kind": "kb_stubs_missing",
+    "message": "KB has no URL stubs for this application \u2014 run a full sync"
+   }
+  ],
+  "notes": null,
+  "decisions": null
+ },
+ "apply": {
+  "workspace_commit": "271b098 Apply capture #9",
+  "files": [
+   "actions/evaluations/open-create-evaluation-form.ts (ACT-000010, from '@start')",
+   "actions/evaluations/fill-evaluation-details.ts (ACT-000011, evaluationMethod locked: 'Lowest Price Technically Acceptable', no default)",
+   "actions/evaluations/choose-evaluation-personnel.ts (ACT-000012)",
+   "actions/evaluations/submit-evaluation.ts (ACT-000013)",
+   "screens/my-activities.ts (open: start_of ['contracting-officer'])",
+   "screens/create-evaluation.ts (form-open: no checks; method-chosen-as-lpta: 1 radio check; filled: 5 'has a value'; submitted: shows 'Evaluation created')",
+   "captures/9/trace.json"
+  ],
+  "tsc": "npx --no-install tsc --noEmit clean"
+ },
+ "flow_graph_after": {
+  "states": [
+   {
+    "key": "create-evaluation:form-open",
+    "start_of": [],
+    "lifecycle": "accepted"
+   },
+   {
+    "key": "create-evaluation:method-chosen-as-lpta",
+    "start_of": [],
+    "lifecycle": "accepted"
+   },
+   {
+    "key": "create-evaluation:filled",
+    "start_of": [],
+    "lifecycle": "accepted"
+   },
+   {
+    "key": "create-evaluation:submitted",
+    "start_of": [],
+    "lifecycle": "accepted"
+   },
+   {
+    "key": "my-activities:open",
+    "start_of": [
+     "contracting-officer"
+    ],
+    "lifecycle": "accepted"
+   }
+  ],
+  "transitions": [
+   {
+    "id": "action:ACT-000010@@start",
+    "from": "@start",
+    "to": "create-evaluation:form-open",
+    "role": "contracting-officer",
+    "lifecycle": "verified"
+   },
+   {
+    "id": "action:ACT-000011@create-evaluation:form-open",
+    "from": "create-evaluation:form-open",
+    "to": "create-evaluation:method-chosen-as-lpta",
+    "role": "contracting-officer",
+    "lifecycle": "verified"
+   },
+   {
+    "id": "action:ACT-000012@create-evaluation:method-chosen-as-lpta",
+    "from": "create-evaluation:method-chosen-as-lpta",
+    "to": "create-evaluation:filled",
+    "role": "contracting-officer",
+    "lifecycle": "verified"
+   },
+   {
+    "id": "action:ACT-000013@create-evaluation:filled",
+    "from": "create-evaluation:filled",
+    "to": "create-evaluation:submitted",
+    "role": "contracting-officer",
+    "lifecycle": "verified"
+   }
+  ],
+  "issues": [
+   "kb_stubs_missing"
+  ]
+ },
+ "form_open_no_element": "the review shows no check on form-open: 57-19 decision 4 keeps the agent's checks and the agent proposed none; it is told from the other states of the screen only because they carry checks",
+ "observations": [
+  "the first segment turn (2.50 credits) was refused by v_segment: the agent wrote P1 from 'my-activities:open' in the proposal and '@start' in defineAction (the prompt accepts either; it mixed them)",
+  "the heal (1.53) re-addressed picker('Evaluators') by its placeholder (the label also matches a help-tooltip icon); the picked check 'Evaluators has a value' still uses picker('Evaluators').getValue(), which filters the picker root and should not be strict; first exercised by a routed run"
+ ]
+}

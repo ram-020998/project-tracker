@@ -1,0 +1,396 @@
+{
+ "row": "2. The value branch (D61)",
+ "result": "PASS for the outcome (two locked actions, two branches); the save-as-new-action path NOT REACHED: the agent proposed a new action, so reuse_to_differs never fired",
+ "capture": 10,
+ "summary": {
+  "capture": 10,
+  "status": "ready",
+  "role": "contracting-officer",
+  "intent": "Create Evaluation \u2014 From Create Evaluation form \u00b7 form-open:",
+  "request": {
+   "from_state": "create-evaluation:form-open"
+  },
+  "trace": {
+   "schema_version": "playwright_appian.trace.v2",
+   "total_actions": 7,
+   "pages": 1,
+   "types": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "input_entries": 0,
+   "key_entries": 0,
+   "toolbar_references": 0,
+   "marks": [
+    [
+     "form-open",
+     -1
+    ],
+    [
+     "method-chosen-as-best-value",
+     6
+    ]
+   ],
+   "tabs": "absent",
+   "start_state": {
+    "screen": "create-evaluation",
+    "state": "form-open"
+   },
+   "mark_picks": [
+    [
+     "form-open",
+     "no elements key (No element)"
+    ],
+    [
+     "method-chosen-as-best-value",
+     [
+      [
+       "radio",
+       "Evaluation Method"
+      ]
+     ]
+    ]
+   ]
+  },
+  "run": {
+   "run": "r-ef673c0219ab",
+   "workflow_version": "0.9.0",
+   "status": "done",
+   "nodes": [
+    "generate",
+    "segment",
+    "v_segment",
+    "segment",
+    "v_segment",
+    "segment",
+    "v_segment",
+    "replay",
+    "v_replay",
+    "replay_route",
+    "present"
+   ],
+   "credits_metered": [
+    [
+     "segment",
+     1.245,
+     "metered"
+    ],
+    [
+     "segment",
+     1.52,
+     "metered"
+    ],
+    [
+     "segment",
+     1.141,
+     "metered"
+    ]
+   ],
+   "credits_total": 3.906,
+   "validators": [
+    [
+     "v_segment",
+     false,
+     "- proposals.json must be a non-empty JSON array of proposals"
+    ],
+    [
+     "v_segment",
+     false,
+     "- P1: contract input description needs default = the recorded value (D20A)\n- P1: contract input startDate needs default = the recorded value (D20A)\n- P1: contract input dueDate needs default = the recorded value (D20A)\n- P1: contract input evaluationMethod needs default = the recorded value (D20A)"
+    ],
+    [
+     "v_segment",
+     true,
+     ""
+    ],
+    [
+     "v_replay",
+     true,
+     ""
+    ]
+   ],
+   "gates": 0,
+   "verify": [
+    {
+     "type": "verify.result",
+     "node": "replay",
+     "ok": true,
+     "fix_count": 0,
+     "summary": "the replay passed"
+    }
+   ],
+   "kinds": {
+    "run.started": 1,
+    "file.written": 151,
+    "memory.brief": 1,
+    "node.started": 11,
+    "node.completed": 11,
+    "custom": 14,
+    "agent.prompt": 3,
+    "agent.tool_call": 22,
+    "agent.tool_update": 59,
+    "tool_output.recorded": 16,
+    "agent.thought": 360,
+    "agent.result": 3,
+    "validator.result": 4,
+    "retry.scheduled": 2,
+    "agent.message": 25,
+    "run.final": 1
+   }
+  },
+  "proposals_status": "ready",
+  "proposals": [
+   {
+    "id": "S1",
+    "kind": "screen",
+    "match": "reuse",
+    "key": "create-evaluation",
+    "name": "Create Evaluation form",
+    "states": [
+     "form-open",
+     "method-chosen-as-best-value"
+    ],
+    "state_checks": {
+     "form-open": {
+      "marks": [
+       0
+      ],
+      "checks": [],
+      "picked_kinds": [],
+      "picked_notes": null,
+      "agent_assertions_dropped": null
+     },
+     "method-chosen-as-best-value": {
+      "marks": [
+       1
+      ],
+      "checks": [
+       "Evaluation Method is Best Value"
+      ],
+      "picked_kinds": [
+       "radio"
+      ],
+      "picked_notes": null,
+      "agent_assertions_dropped": null
+     }
+    }
+   },
+   {
+    "id": "P1",
+    "kind": "action",
+    "match": "new",
+    "name": "Fill evaluation details with Best Value",
+    "role": "contracting-officer",
+    "from": "create-evaluation:form-open",
+    "to": "create-evaluation:method-chosen-as-best-value",
+    "path": "actions/evaluations/fill-evaluation-details-best-value.ts",
+    "input_links": {
+     "inputs": [
+      {
+       "input": "description",
+       "recorded_len": 8,
+       "current": null,
+       "proposed": null,
+       "producer": null,
+       "match": null
+      },
+      {
+       "input": "startDate",
+       "recorded_len": 10,
+       "current": null,
+       "proposed": null,
+       "producer": null,
+       "match": null
+      },
+      {
+       "input": "dueDate",
+       "recorded_len": 10,
+       "current": null,
+       "proposed": null,
+       "producer": null,
+       "match": null
+      },
+      {
+       "input": "evaluationMethod",
+       "recorded_len": 10,
+       "current": null,
+       "proposed": null,
+       "producer": null,
+       "match": null
+      }
+     ],
+     "options": [
+      {
+       "name": "evaluatorName",
+       "producer": "ACT-000012 Choose instrument type and evaluators (contracting-officer)",
+       "producers": [
+        "ACT-000012 Choose instrument type and evaluators (contracting-officer)"
+       ],
+       "group": "earlier"
+      },
+      {
+       "name": "solicitationPiid",
+       "producer": "ACT-000011 Fill evaluation details (contracting-officer)",
+       "producers": [
+        "ACT-000011 Fill evaluation details (contracting-officer)",
+        "ACT-000001 Create evaluation (contracting-officer)",
+        "DS-000001 Evaluation for regression (contracting-officer)",
+        "DS-000004 Evaluation Created and Opened (contracting-officer)",
+        "DS-000005 Update evaluation (contracting-officer)"
+       ],
+       "group": "earlier"
+      },
+      {
+       "name": "title",
+       "producer": "ACT-000011 Fill evaluation details (contracting-officer)",
+       "producers": [
+        "ACT-000011 Fill evaluation details (contracting-officer)",
+        "ACT-000001 Create evaluation (contracting-officer)"
+       ],
+       "group": "earlier"
+      },
+      {
+       "name": "evaluationLabel",
+       "producer": "ACT-000001 Create evaluation (contracting-officer)",
+       "producers": [
+        "ACT-000001 Create evaluation (contracting-officer)"
+       ],
+       "group": "other"
+      }
+     ]
+    },
+    "contract": {
+     "inputs": [
+      {
+       "name": "description"
+      },
+      {
+       "name": "startDate"
+      },
+      {
+       "name": "dueDate"
+      },
+      {
+       "name": "evaluationMethod"
+      }
+     ],
+     "outputs": [
+      "solicitationPiid",
+      "title"
+     ]
+    },
+    "locks": {
+     "evaluationMethod": "Best Value"
+    }
+   }
+  ],
+  "replay": {
+   "status": "passed",
+   "error": null,
+   "steps": {
+    "P1 Fill evaluation details with Best Value": "passed"
+   },
+   "duration_s": 11.4,
+   "timed_out": false,
+   "mode": "sequence",
+   "actions": [
+    {
+     "key": "ACT-000010",
+     "name": "Open create evaluation form",
+     "status": "passed"
+    },
+    {
+     "key": "ACT-NEW",
+     "name": "Fill evaluation details with Best Value",
+     "status": "passed"
+    }
+   ],
+   "route_failed": null
+  },
+  "arrivals": [
+   {
+    "proposal": "P1",
+    "ref": "create-evaluation:form-open",
+    "here": true,
+    "missing": [],
+    "view_tabs": []
+   },
+   {
+    "proposal": "P1",
+    "ref": "create-evaluation:method-chosen-as-best-value",
+    "here": true,
+    "missing": [],
+    "view_tabs": []
+   }
+  ],
+  "warnings": [
+   {
+    "kind": "kb_stubs_missing",
+    "message": "KB has no URL stubs for this application \u2014 run a full sync"
+   }
+  ],
+  "notes": null,
+  "decisions": null
+ },
+ "apply": {
+  "workspace_commit": "a6e4e5d Apply capture #10",
+  "files": [
+   "actions/evaluations/fill-evaluation-details-best-value.ts (ACT-000014, form-open -> method-chosen-as-best-value, evaluationMethod locked: 'Best Value', no default)",
+   "screens/create-evaluation.ts (+ method-chosen-as-best-value: 'Evaluation Method is Best Value')"
+  ]
+ },
+ "locked_actions": {
+  "ACT-000011": "evaluationMethod locked 'Lowest Price Technically Acceptable'",
+  "ACT-000014": "evaluationMethod locked 'Best Value'"
+ },
+ "flow_graph_after": {
+  "transitions": [
+   {
+    "id": "action:ACT-000010@@start",
+    "from": "@start",
+    "to": "create-evaluation:form-open",
+    "lifecycle": "verified"
+   },
+   {
+    "id": "action:ACT-000011@create-evaluation:form-open",
+    "from": "create-evaluation:form-open",
+    "to": "create-evaluation:method-chosen-as-lpta",
+    "lifecycle": "verified"
+   },
+   {
+    "id": "action:ACT-000012@create-evaluation:method-chosen-as-lpta",
+    "from": "create-evaluation:method-chosen-as-lpta",
+    "to": "create-evaluation:filled",
+    "lifecycle": "verified"
+   },
+   {
+    "id": "action:ACT-000013@create-evaluation:filled",
+    "from": "create-evaluation:filled",
+    "to": "create-evaluation:submitted",
+    "lifecycle": "verified"
+   },
+   {
+    "id": "action:ACT-000014@create-evaluation:form-open",
+    "from": "create-evaluation:form-open",
+    "to": "create-evaluation:method-chosen-as-best-value",
+    "lifecycle": "verified"
+   }
+  ],
+  "issues": [
+   "kb_stubs_missing"
+  ]
+ },
+ "propose_read_only": {
+  "to method-chosen-as-best-value": "valid: ACT-000010@@start, ACT-000014@form-open (cost 2)",
+  "to submitted": "valid: ACT-000010, ACT-000011 (LPTA), ACT-000012, ACT-000013 (cost 4)"
+ },
+ "observations": [
+  "two of three segment turns refused (1.25 empty proposals array; 1.52 D20A defaults missing) although 57-18 added the verbatim-default prompt line",
+  "the D60 'Earlier outputs' group offers ACT-000011/ACT-000012 outputs to a recording that starts at form-open: planner.reachable_producers is 'can run on some route from a role's start, hand-offs allowed' (as reviewed in 57-18), not 'before this recording's start'"
+ ]
+}

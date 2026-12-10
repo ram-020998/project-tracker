@@ -1,0 +1,7 @@
+{
+ "row": "6. The user's judgement (D64): the capture review page, Pick elements, 57-19 decision 11, review n3",
+ "review_page": "the user: the contents have the same colour as the background, the text is hard to read; asks for a proper UI and better UX, and the selected graph stage's rows highlighted (findings U1-U9 in review-page-ux.json)",
+ "pick_elements": "the user: fine for the first iteration",
+ "decision_11": "the user: the recorded steps (clicks, navigation, reads) are not needed in the details panel for now; decision 11 stands",
+ "n3": "the user: fine (3 of 5 cards at 1280 px); U1's readable opening zoom is the proposed change"
+}

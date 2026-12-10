@@ -1,0 +1,1335 @@
+{
+ "row": "3. A9 recordings R1 (capture 12) and R2 (capture 13)",
+ "r1": {
+  "capture": 12,
+  "summary": {
+   "capture": 12,
+   "status": "ready",
+   "role": "contracting-officer",
+   "intent": "Test Workflow \u2014 From Create Evaluation form \u00b7 submitted:",
+   "request": {
+    "from_state": "create-evaluation:submitted"
+   },
+   "trace": {
+    "schema_version": "playwright_appian.trace.v2",
+    "total_actions": 16,
+    "pages": 3,
+    "types": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "input_entries": 0,
+    "key_entries": 0,
+    "toolbar_references": 0,
+    "marks": [
+     [
+      "list-open",
+      1
+     ],
+     [
+      "searched",
+      3
+     ],
+     [
+      "summary-open",
+      5
+     ],
+     [
+      "task-assigned",
+      15
+     ]
+    ],
+    "tabs": "absent",
+    "start_state": {
+     "screen": "create-evaluation",
+     "state": "submitted"
+    },
+    "mark_picks": [
+     [
+      "list-open",
+      [
+       [
+        "grid",
+        "Evaluations"
+       ]
+      ]
+     ],
+     [
+      "searched",
+      [
+       [
+        "grid",
+        "Evaluations"
+       ]
+      ]
+     ],
+     [
+      "summary-open",
+      [
+       [
+        "section",
+        "Details"
+       ]
+      ]
+     ],
+     [
+      "task-assigned",
+      [
+       [
+        "grid",
+        "My Tasks"
+       ]
+      ]
+     ]
+    ]
+   },
+   "run": {
+    "run": "r-f9aa517e0684",
+    "workflow_version": "0.9.0",
+    "status": "done",
+    "nodes": [
+     "generate",
+     "segment",
+     "v_segment",
+     "segment",
+     "v_segment",
+     "replay",
+     "v_replay",
+     "replay_route",
+     "present"
+    ],
+    "credits_metered": [
+     [
+      "segment",
+      2.853,
+      "metered"
+     ],
+     [
+      "segment",
+      1.088,
+      "metered"
+     ]
+    ],
+    "credits_total": 3.941,
+    "validators": [
+     [
+      "v_segment",
+      false,
+      "- P5: contract input taskName needs default = the recorded value (D20A)\n- P5: contract input taskPhase needs default = the recorded value (D20A)\n- P5: contract input assignedGroupSearch needs default = the recorded value (D20A)\n- P5: contract input assignedGroup needs default = the recorded value (D"
+     ],
+     [
+      "v_segment",
+      true,
+      ""
+     ],
+     [
+      "v_replay",
+      true,
+      ""
+     ]
+    ],
+    "gates": 0,
+    "verify": [
+     {
+      "type": "verify.result",
+      "node": "replay",
+      "ok": true,
+      "fix_count": 0,
+      "summary": "the replay passed"
+     }
+    ],
+    "kinds": {
+     "run.started": 1,
+     "file.written": 159,
+     "memory.brief": 1,
+     "node.started": 9,
+     "node.completed": 9,
+     "custom": 10,
+     "agent.prompt": 2,
+     "agent.tool_call": 18,
+     "agent.tool_update": 48,
+     "tool_output.recorded": 14,
+     "agent.thought": 302,
+     "agent.message": 47,
+     "agent.result": 2,
+     "validator.result": 3,
+     "retry.scheduled": 1,
+     "run.final": 1
+    }
+   },
+   "proposals_status": "ready",
+   "proposals": [
+    {
+     "id": "S1",
+     "kind": "screen",
+     "match": "reuse",
+     "key": "create-evaluation",
+     "name": "Create Evaluation form",
+     "states": [
+      "submitted"
+     ]
+    },
+    {
+     "id": "S2",
+     "kind": "screen",
+     "match": "new",
+     "key": "evaluations-list",
+     "name": "Evaluations list",
+     "states": [
+      "list-open",
+      "searched"
+     ],
+     "state_checks": {
+      "list-open": {
+       "marks": [
+        0
+       ],
+       "checks": [
+        "Evaluations has rows"
+       ],
+       "picked_kinds": [
+        "grid"
+       ],
+       "picked_notes": null,
+       "agent_assertions_dropped": null
+      },
+      "searched": {
+       "marks": [
+        1
+       ],
+       "checks": [
+        "Evaluations has rows"
+       ],
+       "picked_kinds": [
+        "grid"
+       ],
+       "picked_notes": null,
+       "agent_assertions_dropped": null
+      }
+     }
+    },
+    {
+     "id": "S3",
+     "kind": "screen",
+     "match": "new",
+     "key": "evaluation-summary",
+     "name": "Evaluation summary",
+     "states": [
+      "summary-open",
+      "task-assigned"
+     ],
+     "state_checks": {
+      "summary-open": {
+       "marks": [
+        2
+       ],
+       "checks": [
+        "shows the section Details"
+       ],
+       "picked_kinds": [
+        "section"
+       ],
+       "picked_notes": null,
+       "agent_assertions_dropped": null
+      },
+      "task-assigned": {
+       "marks": [
+        3
+       ],
+       "checks": [
+        "My Tasks has rows"
+       ],
+       "picked_kinds": [
+        "grid"
+       ],
+       "picked_notes": null,
+       "agent_assertions_dropped": null
+      }
+     }
+    },
+    {
+     "id": "S4",
+     "kind": "screen",
+     "match": "new",
+     "key": "add-task",
+     "name": "Add Task dialog",
+     "states": [
+      "open"
+     ],
+     "state_checks": {
+      "open": {
+       "marks": null,
+       "checks": [
+        "Add Custom Task heading shown"
+       ],
+       "picked_kinds": [],
+       "picked_notes": null,
+       "agent_assertions_dropped": null
+      }
+     }
+    },
+    {
+     "id": "P1",
+     "kind": "action",
+     "match": "reuse",
+     "key": "ACT-000002",
+     "name": "Open evaluations",
+     "role": "contracting-officer",
+     "from": "create-evaluation:submitted",
+     "to": "evaluations-list:list-open",
+     "path": "actions/evaluations/open-evaluations.ts",
+     "contract": {
+      "inputs": [],
+      "outputs": []
+     }
+    },
+    {
+     "id": "P2",
+     "kind": "action",
+     "match": "reuse",
+     "key": "ACT-000003",
+     "name": "Search evaluations",
+     "role": "contracting-officer",
+     "from": "evaluations-list:list-open",
+     "to": "evaluations-list:searched",
+     "path": "actions/evaluations/search-evaluations.ts",
+     "input_links": {
+      "inputs": [
+       {
+        "input": "searchTerm",
+        "recorded_len": 8,
+        "current": null,
+        "proposed": "solicitationPiid",
+        "producer": "start route: ACT-000011 \u2192 method-chosen-as-lpta",
+        "match": "equal"
+       }
+      ],
+      "options": [
+       {
+        "name": "evaluatorName",
+        "producer": "start route: ACT-000012 \u2192 filled",
+        "producers": [
+         "start route: ACT-000012 \u2192 filled",
+         "ACT-000012 Choose instrument type and evaluators (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "solicitationPiid",
+        "producer": "start route: ACT-000011 \u2192 method-chosen-as-lpta",
+        "producers": [
+         "start route: ACT-000011 \u2192 method-chosen-as-lpta",
+         "ACT-000011 Fill evaluation details (contracting-officer)",
+         "ACT-000014 Fill evaluation details with Best Value (contracting-officer)",
+         "ACT-000001 Create evaluation (contracting-officer)",
+         "DS-000001 Evaluation for regression (contracting-officer)",
+         "DS-000004 Evaluation Created and Opened (contracting-officer)",
+         "DS-000005 Update evaluation (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "title",
+        "producer": "start route: ACT-000011 \u2192 method-chosen-as-lpta",
+        "producers": [
+         "start route: ACT-000011 \u2192 method-chosen-as-lpta",
+         "ACT-000011 Fill evaluation details (contracting-officer)",
+         "ACT-000014 Fill evaluation details with Best Value (contracting-officer)",
+         "ACT-000001 Create evaluation (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "evaluationLabel",
+        "producer": "ACT-000001 Create evaluation (contracting-officer)",
+        "producers": [
+         "ACT-000001 Create evaluation (contracting-officer)"
+        ],
+        "group": "other"
+       }
+      ]
+     },
+     "contract": {
+      "inputs": [
+       {
+        "name": "searchTerm"
+       }
+      ],
+      "outputs": []
+     }
+    },
+    {
+     "id": "P3",
+     "kind": "action",
+     "match": "reuse",
+     "key": "ACT-000004",
+     "name": "Open evaluation",
+     "role": "contracting-officer",
+     "from": "evaluations-list:searched",
+     "to": "evaluation-summary:summary-open",
+     "path": "actions/evaluations/open-evaluation.ts",
+     "input_links": {
+      "inputs": [
+       {
+        "input": "evaluationLabel",
+        "recorded_len": 19,
+        "current": null,
+        "proposed": "solicitationPiid",
+        "producer": "start route: ACT-000011 \u2192 method-chosen-as-lpta",
+        "match": "contains"
+       }
+      ],
+      "options": [
+       {
+        "name": "evaluatorName",
+        "producer": "start route: ACT-000012 \u2192 filled",
+        "producers": [
+         "start route: ACT-000012 \u2192 filled",
+         "ACT-000012 Choose instrument type and evaluators (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "solicitationPiid",
+        "producer": "start route: ACT-000011 \u2192 method-chosen-as-lpta",
+        "producers": [
+         "start route: ACT-000011 \u2192 method-chosen-as-lpta",
+         "ACT-000011 Fill evaluation details (contracting-officer)",
+         "ACT-000014 Fill evaluation details with Best Value (contracting-officer)",
+         "ACT-000001 Create evaluation (contracting-officer)",
+         "DS-000001 Evaluation for regression (contracting-officer)",
+         "DS-000004 Evaluation Created and Opened (contracting-officer)",
+         "DS-000005 Update evaluation (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "title",
+        "producer": "start route: ACT-000011 \u2192 method-chosen-as-lpta",
+        "producers": [
+         "start route: ACT-000011 \u2192 method-chosen-as-lpta",
+         "ACT-000011 Fill evaluation details (contracting-officer)",
+         "ACT-000014 Fill evaluation details with Best Value (contracting-officer)",
+         "ACT-000001 Create evaluation (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "evaluationLabel",
+        "producer": "ACT-000001 Create evaluation (contracting-officer)",
+        "producers": [
+         "ACT-000001 Create evaluation (contracting-officer)"
+        ],
+        "group": "other"
+       }
+      ]
+     },
+     "contract": {
+      "inputs": [
+       {
+        "name": "evaluationLabel"
+       }
+      ],
+      "outputs": []
+     }
+    },
+    {
+     "id": "P4",
+     "kind": "action",
+     "match": "new",
+     "name": "Open add task dialog",
+     "role": "contracting-officer",
+     "from": "evaluation-summary:summary-open",
+     "to": "add-task:open",
+     "path": "actions/evaluations/open-add-task-dialog.ts",
+     "contract": {
+      "inputs": [],
+      "outputs": []
+     }
+    },
+    {
+     "id": "P5",
+     "kind": "action",
+     "match": "new",
+     "name": "Add task",
+     "role": "contracting-officer",
+     "from": "add-task:open",
+     "to": "evaluation-summary:task-assigned",
+     "path": "actions/evaluations/add-task.ts",
+     "input_links": {
+      "inputs": [
+       {
+        "input": "taskName",
+        "recorded_len": 15,
+        "current": null,
+        "proposed": "solicitationPiid",
+        "producer": "start route: ACT-000011 \u2192 method-chosen-as-lpta",
+        "match": "contains"
+       },
+       {
+        "input": "taskPhase",
+        "recorded_len": 7,
+        "current": null,
+        "proposed": null,
+        "producer": null,
+        "match": null
+       },
+       {
+        "input": "assignedGroupSearch",
+        "recorded_len": 8,
+        "current": null,
+        "proposed": null,
+        "producer": null,
+        "match": null
+       },
+       {
+        "input": "assignedGroup",
+        "recorded_len": 19,
+        "current": null,
+        "proposed": null,
+        "producer": null,
+        "match": null
+       },
+       {
+        "input": "taskType",
+        "recorded_len": 15,
+        "current": null,
+        "proposed": null,
+        "producer": null,
+        "match": null
+       },
+       {
+        "input": "documentType",
+        "recorded_len": 14,
+        "current": null,
+        "proposed": null,
+        "producer": null,
+        "match": null
+       },
+       {
+        "input": "assigneeSearch",
+        "recorded_len": 14,
+        "current": null,
+        "proposed": null,
+        "producer": null,
+        "match": null
+       },
+       {
+        "input": "assignee",
+        "recorded_len": 23,
+        "current": null,
+        "proposed": null,
+        "producer": null,
+        "match": null
+       },
+       {
+        "input": "taskDueDate",
+        "recorded_len": 10,
+        "current": null,
+        "proposed": null,
+        "producer": null,
+        "match": null
+       }
+      ],
+      "options": [
+       {
+        "name": "evaluatorName",
+        "producer": "start route: ACT-000012 \u2192 filled",
+        "producers": [
+         "start route: ACT-000012 \u2192 filled",
+         "ACT-000012 Choose instrument type and evaluators (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "solicitationPiid",
+        "producer": "start route: ACT-000011 \u2192 method-chosen-as-lpta",
+        "producers": [
+         "start route: ACT-000011 \u2192 method-chosen-as-lpta",
+         "ACT-000011 Fill evaluation details (contracting-officer)",
+         "ACT-000014 Fill evaluation details with Best Value (contracting-officer)",
+         "ACT-000001 Create evaluation (contracting-officer)",
+         "DS-000001 Evaluation for regression (contracting-officer)",
+         "DS-000004 Evaluation Created and Opened (contracting-officer)",
+         "DS-000005 Update evaluation (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "title",
+        "producer": "start route: ACT-000011 \u2192 method-chosen-as-lpta",
+        "producers": [
+         "start route: ACT-000011 \u2192 method-chosen-as-lpta",
+         "ACT-000011 Fill evaluation details (contracting-officer)",
+         "ACT-000014 Fill evaluation details with Best Value (contracting-officer)",
+         "ACT-000001 Create evaluation (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "evaluationLabel",
+        "producer": "ACT-000001 Create evaluation (contracting-officer)",
+        "producers": [
+         "ACT-000001 Create evaluation (contracting-officer)"
+        ],
+        "group": "other"
+       }
+      ]
+     },
+     "contract": {
+      "inputs": [
+       {
+        "name": "taskName"
+       },
+       {
+        "name": "taskPhase"
+       },
+       {
+        "name": "assignedGroupSearch"
+       },
+       {
+        "name": "assignedGroup"
+       },
+       {
+        "name": "taskType"
+       },
+       {
+        "name": "documentType"
+       },
+       {
+        "name": "assigneeSearch"
+       },
+       {
+        "name": "assignee"
+       },
+       {
+        "name": "taskDueDate"
+       }
+      ],
+      "outputs": [
+       "taskName",
+       "taskAssignee"
+      ]
+     }
+    }
+   ],
+   "replay": {
+    "status": "passed",
+    "error": null,
+    "steps": {
+     "P1 Open evaluations": "passed",
+     "P2 Search evaluations": "passed",
+     "P3 Open evaluation": "passed",
+     "P4 Open add task dialog": "passed",
+     "P5 Add task": "passed"
+    },
+    "duration_s": 36.5,
+    "timed_out": false,
+    "mode": "sequence",
+    "actions": [
+     {
+      "key": "ACT-000010",
+      "name": "Open create evaluation form",
+      "status": "passed"
+     },
+     {
+      "key": "ACT-000011",
+      "name": "Fill evaluation details",
+      "status": "passed"
+     },
+     {
+      "key": "ACT-000012",
+      "name": "Choose instrument type and evaluators",
+      "status": "passed"
+     },
+     {
+      "key": "ACT-000013",
+      "name": "Submit evaluation",
+      "status": "passed"
+     },
+     {
+      "key": "ACT-000002",
+      "name": "Open evaluations",
+      "status": "passed"
+     },
+     {
+      "key": "ACT-000003",
+      "name": "Search evaluations",
+      "status": "passed"
+     },
+     {
+      "key": "ACT-000004",
+      "name": "Open evaluation",
+      "status": "passed"
+     },
+     {
+      "key": "ACT-NEW",
+      "name": "Open add task dialog",
+      "status": "passed"
+     },
+     {
+      "key": "ACT-NEW",
+      "name": "Add task",
+      "status": "passed"
+     }
+    ],
+    "route_failed": null
+   },
+   "arrivals": [
+    {
+     "proposal": "P1",
+     "ref": "create-evaluation:submitted",
+     "here": true,
+     "missing": [],
+     "view_tabs": []
+    },
+    {
+     "proposal": "P1",
+     "ref": "evaluations-list:list-open",
+     "here": true,
+     "missing": [],
+     "view_tabs": []
+    },
+    {
+     "proposal": "P2",
+     "ref": "evaluations-list:searched",
+     "here": true,
+     "missing": [],
+     "view_tabs": []
+    },
+    {
+     "proposal": "P3",
+     "ref": "evaluation-summary:summary-open",
+     "here": true,
+     "missing": [],
+     "view_tabs": [
+      "_0C_hug",
+      "_JJzYag",
+      "_WTzSLQ",
+      "_YpCKng",
+      "_aHLxfA",
+      "_j9bz9g",
+      "_n_87YA",
+      "_wHo-OA",
+      "summary"
+     ]
+    },
+    {
+     "proposal": "P4",
+     "ref": "add-task:open",
+     "here": true,
+     "missing": [],
+     "view_tabs": [
+      "_0C_hug",
+      "_JJzYag",
+      "_WTzSLQ",
+      "_YpCKng",
+      "_aHLxfA",
+      "_j9bz9g",
+      "_n_87YA",
+      "_wHo-OA",
+      "summary"
+     ]
+    },
+    {
+     "proposal": "P5",
+     "ref": "evaluation-summary:task-assigned",
+     "here": true,
+     "missing": [],
+     "view_tabs": [
+      "_0C_hug",
+      "_JJzYag",
+      "_WTzSLQ",
+      "_YpCKng",
+      "_aHLxfA",
+      "_j9bz9g",
+      "_n_87YA",
+      "_wHo-OA",
+      "summary"
+     ]
+    }
+   ],
+   "warnings": [
+    {
+     "kind": "kb_stubs_missing",
+     "message": "KB has no URL stubs for this application \u2014 run a full sync"
+    },
+    {
+     "kind": "reuse_edge_written",
+     "message": "ACT-000002 (P1) declares no from/to (an action from before the flow model): accepting it saves the action with from: 'create-evaluation:submitted', to: 'evaluations-list:list-open' as literals (an update), so the flow graph gets this transition"
+    },
+    {
+     "kind": "reuse_edge_written",
+     "message": "ACT-000003 (P2) declares no from/to (an action from before the flow model): accepting it saves the action with from: 'evaluations-list:list-open', to: 'evaluations-list:searched' as literals (an update), so the flow graph gets this transition"
+    },
+    {
+     "kind": "reuse_edge_written",
+     "message": "ACT-000004 (P3) declares no from/to (an action from before the flow model): accepting it saves the action with from: 'evaluations-list:searched', to: 'evaluation-summary:summary-open' as literals (an update), so the flow graph gets this transition"
+    }
+   ],
+   "notes": null,
+   "decisions": null
+  },
+  "links": "searchTerm (ACT-000003) proposed 'equal' to the start route's solicitationPiid: accepted (the PIID link from the start route, D56); evaluationLabel (ACT-000004) proposed 'contains' solicitationPiid: kept fixed (a reused stored input with no default: the old action clicks the first row's link); taskName (new ACT-000016) proposed 'contains' solicitationPiid: accepted",
+  "apply": "06fe16e; ACT-000016 outputs taskName",
+  "findings": [
+   "defect 1: list-open and searched both get only 'Evaluations has rows' (the same pick at two marks) and no indistinguishable flag (D5 looks only at states with no checks: capture_checks.py:565-571, flow_model.py:890-901)",
+   "defect 2: a 'contains' link replaces the whole input (ACT-000004's exact link name '<PIID> - <PIID>' would get '<PIID>'; apwt row().link(name) is exact)",
+   "defect 3: for a reused input with no default the review says 'Fixed: <recorded value>' while nothing is written and the input gets no value at run time"
+  ]
+ },
+ "r2": {
+  "capture": 13,
+  "summary": {
+   "capture": 13,
+   "status": "ready",
+   "role": "contracting-specialist",
+   "intent": "See completed task \u2014 complete task",
+   "request": {
+    "other_role_data": true
+   },
+   "trace": {
+    "schema_version": "playwright_appian.trace.v2",
+    "total_actions": 10,
+    "pages": 3,
+    "types": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "input_entries": 0,
+    "key_entries": 0,
+    "toolbar_references": 0,
+    "marks": [
+     [
+      "searched-task",
+      1
+     ],
+     [
+      "document-uploaded",
+      5
+     ],
+     [
+      "completed-task",
+      9
+     ]
+    ],
+    "tabs": "absent",
+    "start_state": null,
+    "mark_picks": [
+     [
+      "searched-task",
+      [
+       [
+        "grid",
+        "My Tasks"
+       ]
+      ]
+     ],
+     [
+      "document-uploaded",
+      [
+       [
+        "element",
+        null
+       ]
+      ]
+     ],
+     [
+      "completed-task",
+      [
+       [
+        "element",
+        null
+       ]
+      ]
+     ]
+    ]
+   },
+   "run": {
+    "run": "r-cae518d52a29",
+    "workflow_version": "0.9.0",
+    "status": "done",
+    "nodes": [
+     "generate",
+     "segment",
+     "v_segment",
+     "replay",
+     "v_replay",
+     "replay_route",
+     "present"
+    ],
+    "credits_metered": [
+     [
+      "segment",
+      3.237,
+      "metered"
+     ]
+    ],
+    "credits_total": 3.237,
+    "validators": [
+     [
+      "v_segment",
+      true,
+      ""
+     ],
+     [
+      "v_replay",
+      true,
+      ""
+     ]
+    ],
+    "gates": 0,
+    "verify": [
+     {
+      "type": "verify.result",
+      "node": "replay",
+      "ok": true,
+      "fix_count": 0,
+      "summary": "the replay skipped"
+     }
+    ],
+    "kinds": {
+     "run.started": 1,
+     "file.written": 175,
+     "memory.brief": 1,
+     "node.started": 7,
+     "node.completed": 7,
+     "custom": 6,
+     "agent.prompt": 1,
+     "agent.tool_call": 13,
+     "agent.tool_update": 37,
+     "tool_output.recorded": 11,
+     "agent.thought": 338,
+     "agent.message": 7,
+     "agent.result": 1,
+     "validator.result": 2,
+     "run.final": 1
+    }
+   },
+   "proposals_status": "ready",
+   "proposals": [
+    {
+     "id": "S1",
+     "kind": "screen",
+     "match": "reuse",
+     "key": "my-activities",
+     "name": "My activities",
+     "states": [
+      "open",
+      "searched-task",
+      "completed-task"
+     ],
+     "landing": {
+      "role": "contracting-specialist",
+      "state": "open",
+      "replaces": null
+     },
+     "state_checks": {
+      "open": {
+       "marks": null,
+       "checks": [],
+       "picked_kinds": [],
+       "picked_notes": null,
+       "agent_assertions_dropped": null
+      },
+      "searched-task": {
+       "marks": [
+        0
+       ],
+       "checks": [
+        "My Tasks has rows"
+       ],
+       "picked_kinds": [
+        "grid"
+       ],
+       "picked_notes": null,
+       "agent_assertions_dropped": null
+      },
+      "completed-task": {
+       "marks": [
+        2
+       ],
+       "checks": [
+        "shows 'My Workspace'"
+       ],
+       "picked_kinds": [
+        "element"
+       ],
+       "picked_notes": null,
+       "agent_assertions_dropped": null
+      }
+     }
+    },
+    {
+     "id": "S2",
+     "kind": "screen",
+     "match": "new",
+     "key": "upload-document-task",
+     "name": "Upload Document task form",
+     "states": [
+      "task-open",
+      "document-uploaded"
+     ],
+     "state_checks": {
+      "task-open": {
+       "marks": null,
+       "checks": [
+        "Task Details section shown"
+       ],
+       "picked_kinds": [],
+       "picked_notes": null,
+       "agent_assertions_dropped": null
+      },
+      "document-uploaded": {
+       "marks": [
+        1
+       ],
+       "checks": [
+        "shows 'Supported file formats: pdf, doc, docx, xls, xlsx, ppt, & p\u2026'"
+       ],
+       "picked_kinds": [
+        "element"
+       ],
+       "picked_notes": null,
+       "agent_assertions_dropped": null
+      }
+     }
+    },
+    {
+     "id": "P1",
+     "kind": "action",
+     "match": "new",
+     "name": "Search task",
+     "role": "contracting-specialist",
+     "from": "@start",
+     "to": "my-activities:searched-task",
+     "path": "actions/tasks/search-task.ts",
+     "input_links": {
+      "inputs": [
+       {
+        "input": "taskSearchTerm",
+        "recorded_len": 8,
+        "current": null,
+        "proposed": null,
+        "producer": null,
+        "match": null
+       }
+      ],
+      "options": [
+       {
+        "name": "evaluatorName",
+        "producer": "ACT-000012 Choose instrument type and evaluators (contracting-officer)",
+        "producers": [
+         "ACT-000012 Choose instrument type and evaluators (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "solicitationPiid",
+        "producer": "ACT-000011 Fill evaluation details (contracting-officer)",
+        "producers": [
+         "ACT-000011 Fill evaluation details (contracting-officer)",
+         "ACT-000014 Fill evaluation details with Best Value (contracting-officer)",
+         "ACT-000001 Create evaluation (contracting-officer)",
+         "DS-000001 Evaluation for regression (contracting-officer)",
+         "DS-000004 Evaluation Created and Opened (contracting-officer)",
+         "DS-000005 Update evaluation (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "taskAssignee",
+        "producer": "ACT-000016 Add task (contracting-officer)",
+        "producers": [
+         "ACT-000016 Add task (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "taskName",
+        "producer": "ACT-000016 Add task (contracting-officer)",
+        "producers": [
+         "ACT-000016 Add task (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "title",
+        "producer": "ACT-000011 Fill evaluation details (contracting-officer)",
+        "producers": [
+         "ACT-000011 Fill evaluation details (contracting-officer)",
+         "ACT-000014 Fill evaluation details with Best Value (contracting-officer)",
+         "ACT-000001 Create evaluation (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "evaluationLabel",
+        "producer": "ACT-000001 Create evaluation (contracting-officer)",
+        "producers": [
+         "ACT-000001 Create evaluation (contracting-officer)"
+        ],
+        "group": "other"
+       }
+      ]
+     },
+     "contract": {
+      "inputs": [
+       {
+        "name": "taskSearchTerm"
+       }
+      ],
+      "outputs": []
+     }
+    },
+    {
+     "id": "P2",
+     "kind": "action",
+     "match": "new",
+     "name": "Open task",
+     "role": "contracting-specialist",
+     "from": "my-activities:searched-task",
+     "to": "upload-document-task:task-open",
+     "path": "actions/tasks/open-task.ts",
+     "input_links": {
+      "inputs": [
+       {
+        "input": "taskName",
+        "recorded_len": 15,
+        "current": null,
+        "proposed": null,
+        "producer": null,
+        "match": null
+       }
+      ],
+      "options": [
+       {
+        "name": "evaluatorName",
+        "producer": "ACT-000012 Choose instrument type and evaluators (contracting-officer)",
+        "producers": [
+         "ACT-000012 Choose instrument type and evaluators (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "solicitationPiid",
+        "producer": "ACT-000011 Fill evaluation details (contracting-officer)",
+        "producers": [
+         "ACT-000011 Fill evaluation details (contracting-officer)",
+         "ACT-000014 Fill evaluation details with Best Value (contracting-officer)",
+         "ACT-000001 Create evaluation (contracting-officer)",
+         "DS-000001 Evaluation for regression (contracting-officer)",
+         "DS-000004 Evaluation Created and Opened (contracting-officer)",
+         "DS-000005 Update evaluation (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "taskAssignee",
+        "producer": "ACT-000016 Add task (contracting-officer)",
+        "producers": [
+         "ACT-000016 Add task (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "taskName",
+        "producer": "ACT-000016 Add task (contracting-officer)",
+        "producers": [
+         "ACT-000016 Add task (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "title",
+        "producer": "ACT-000011 Fill evaluation details (contracting-officer)",
+        "producers": [
+         "ACT-000011 Fill evaluation details (contracting-officer)",
+         "ACT-000014 Fill evaluation details with Best Value (contracting-officer)",
+         "ACT-000001 Create evaluation (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "evaluationLabel",
+        "producer": "ACT-000001 Create evaluation (contracting-officer)",
+        "producers": [
+         "ACT-000001 Create evaluation (contracting-officer)"
+        ],
+        "group": "other"
+       }
+      ]
+     },
+     "contract": {
+      "inputs": [
+       {
+        "name": "taskName"
+       }
+      ],
+      "outputs": [
+       "taskName"
+      ]
+     }
+    },
+    {
+     "id": "P3",
+     "kind": "action",
+     "match": "new",
+     "name": "Upload task document",
+     "role": "contracting-specialist",
+     "from": "upload-document-task:task-open",
+     "to": "upload-document-task:document-uploaded",
+     "path": "actions/tasks/upload-task-document.ts",
+     "input_links": {
+      "inputs": [
+       {
+        "input": "documentFile",
+        "recorded_len": 43,
+        "current": null,
+        "proposed": null,
+        "producer": null,
+        "match": null
+       }
+      ],
+      "options": [
+       {
+        "name": "taskName",
+        "producer": "P2 Open task",
+        "producers": [
+         "P2 Open task",
+         "ACT-000016 Add task (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "evaluatorName",
+        "producer": "ACT-000012 Choose instrument type and evaluators (contracting-officer)",
+        "producers": [
+         "ACT-000012 Choose instrument type and evaluators (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "solicitationPiid",
+        "producer": "ACT-000011 Fill evaluation details (contracting-officer)",
+        "producers": [
+         "ACT-000011 Fill evaluation details (contracting-officer)",
+         "ACT-000014 Fill evaluation details with Best Value (contracting-officer)",
+         "ACT-000001 Create evaluation (contracting-officer)",
+         "DS-000001 Evaluation for regression (contracting-officer)",
+         "DS-000004 Evaluation Created and Opened (contracting-officer)",
+         "DS-000005 Update evaluation (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "taskAssignee",
+        "producer": "ACT-000016 Add task (contracting-officer)",
+        "producers": [
+         "ACT-000016 Add task (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "title",
+        "producer": "ACT-000011 Fill evaluation details (contracting-officer)",
+        "producers": [
+         "ACT-000011 Fill evaluation details (contracting-officer)",
+         "ACT-000014 Fill evaluation details with Best Value (contracting-officer)",
+         "ACT-000001 Create evaluation (contracting-officer)"
+        ],
+        "group": "earlier"
+       },
+       {
+        "name": "evaluationLabel",
+        "producer": "ACT-000001 Create evaluation (contracting-officer)",
+        "producers": [
+         "ACT-000001 Create evaluation (contracting-officer)"
+        ],
+        "group": "other"
+       }
+      ]
+     },
+     "contract": {
+      "inputs": [
+       {
+        "name": "documentFile"
+       }
+      ],
+      "outputs": [
+       "uploadedDocumentName"
+      ]
+     }
+    },
+    {
+     "id": "P4",
+     "kind": "action",
+     "match": "new",
+     "name": "Submit task",
+     "role": "contracting-specialist",
+     "from": "upload-document-task:document-uploaded",
+     "to": "my-activities:completed-task",
+     "path": "actions/tasks/submit-task.ts",
+     "contract": {
+      "inputs": [],
+      "outputs": []
+     }
+    }
+   ],
+   "replay": {
+    "status": "skipped",
+    "error": null,
+    "steps": {},
+    "duration_s": null,
+    "timed_out": null,
+    "mode": "sequence",
+    "actions": [],
+    "route_failed": null
+   },
+   "arrivals": null,
+   "warnings": [
+    {
+     "kind": "kb_stubs_missing",
+     "message": "KB has no URL stubs for this application \u2014 run a full sync"
+    },
+    {
+     "kind": "needs_other_role",
+     "message": "P1 Search task, P2 Open task, P3 Upload task document, P4 Submit task: needs another role's data, so its replay was skipped (not failed). Accepted, it enters the flow graph as accepted; the first regression pack or scenario run that passes it records the replay and verifies it \u2014 until then a route through it reads Unverified, never Passed"
+    },
+    {
+     "kind": "upload_file_missing",
+     "message": "the recording uploads 'Evaluation Notice (EN) Form Bundle (1).docx', which is not in ~/.genesis-57-12e/testing/apps/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416/tests/resources/: commit it there, or every run that replays the upload fails at that step"
+    }
+   ],
+   "notes": null,
+   "decisions": null
+  },
+  "d60": "the officer's taskName (ACT-000016) offered under 'Earlier outputs' to the specialist's taskSearchTerm and taskName (nothing proposed: value matches only, as specified); the user chose it for both; groups render in light and dark (headless, /tmp/57-12e/groups.mjs); the menu 2721 px wide on a 1440 px window (U6)",
+  "landing": "my-activities:open declared the specialist's landing too: start_of ['contracting-officer', 'contracting-specialist']",
+  "upload": "the user uploaded their own file; the review warned upload_file_missing; the placeholder a9-upload.docx committed under the recorded name (615df5c, the user's choice (a))",
+  "apply": "f5d7e5e"
+ },
+ "propose_no_via": "flows/propose to my-activities:completed-task with no via: valid, 13 steps, officer -> specialist, the create first (D57)"
+}

@@ -856,3 +856,179 @@ outputs, Re-run segment's mechanism, P4-F2, P4-F3). The release waits (L-111).
   `secrets.json`: the test users' passwords and the Appian credentials), with capture 8 left `ready` (unapplied); and
   `/tmp/57-12d` (scripts, the apwt scratch build, the placeholder upload, headless screenshots, run summaries; no
   credential).
+
+## Part 6 — re-run on the 57-18 + 57-19 build (genesis-review with the user, 2026-12-10)
+
+Build: genesis `9f611a6f`, genesis-workflows `01675de` (action-capture 0.9.0, genesis-test-authoring 0.10.0,
+test-design-analysis 0.3.0, story-verification 0.3.0 installed on the copy), playwright-appian `4146d4a` as a
+proof-only 0.4.0 (shasum `359f89aa…`, workspace commit `4a8d582`). A fresh online backup of main, `~/.genesis-57-12e`:
+v31, integrity ok and `foreign_key_check` empty before the first start; **v33**, integrity ok, `foreign_key_check`
+empty and **`FLOW_INDEX_VERSION` 6** after it. *Update testing runtime* pressed once before the proof build went in,
+never after. Server :8792, reports :8892; the fleet was not restarted and :8790 was not used. QA = GAM Test (ADR-082).
+No capture was pending, so nothing from before `688e980d` needed discarding. Results per row: 57-12 §4 "Part 6";
+evidence: `evidence/57-12/part6/`.
+
+| Row | Result |
+|---|---|
+| 1. The first recording (D59, D61, D63) | PASS (LPTA recorded first; the user kept it) |
+| 2. The value branch (D61) | PASS for the outcome (two locked actions, two branches); *save as new action* NOT REACHED (the agent proposed a new action) |
+| 3. A9 end to end | FAIL on "no hand edits" (P6-F1); PASS for the start-route PIID link, R2's `taskName` link (D60), D57's route through the create with no via, the landing check at every session start, the officer's hand-back case (TE-000015), the ride-along, pack B, a broken transition isolated |
+| 4. P3-F2 on the review page | NOT REACHED (the agent reused the stored screen) |
+| 5. The landing | PASS: Record from the landing, `'@start'` normalisation, a moved landing Blocks naming the expected state and the read page, D60 groups in both themes; P6-m4 |
+| 6. A4 / D58 / A6 / A5 / A12 / judgement | A4 PASS (both halves, P4-m1 fixed); D58 PASS; A6 PASS; A5 PASS; A12 PARTIAL; the review page judged not readable (P6-F5) |
+
+### Findings
+
+**Major**
+- **P6-F1 [action-capture prompt/skill and `v_segment`; playwright-appian `components/file-upload.ts`,
+  `core/taxonomy.ts`] A recorded upload never runs.**
+  - Mechanism, in order:
+    1. A run finds an upload's file only through `fixture('<name>')` (`tests/resources/<name>`); apwt's own codegen
+       writes that (`core/taxonomy.ts:111`).
+    2. The QA upload field has no label: R2's trace has `{type: file_upload, attributes: {instructions: …}}` and no
+       label, so apwt's codegen wrote `TODO: no label for file_upload` and no line.
+    3. The agent wrote its own: `fileUpload('Upload Document(s)').upload(input.documentFile)`, the bare file name and a
+       guessed label (the form's heading). Neither the prompt nor the skill says "an upload reads `fixture()`"; Genesis's
+       own `upload_file_missing` warning assumes it does.
+    4. The replay was skipped (another role's data, D52), so the first run is the first test.
+  - Case: TE-000013 "upload file not found: <name>" with the file committed in the run's checkout; after the
+    `fixture()` workaround (`7724495`, adopted) TE-000014 "locator.setInputFiles: Timeout 15000ms exceeded". Each
+    failing run created 2 evaluations and 2 tasks (one retry).
+  - Why it is general: every recorded upload, in every application; an unlabelled upload field cannot be addressed
+    by apwt at all (`fileUpload(label)` only).
+  - Fix: action-capture's prompt and skill say an upload reads `fixture('<name>')` and `v_segment` refuses an
+    `upload(…)` that does not; apwt addresses an unlabelled upload (its instructions text, or the only upload in its
+    section or form) and records that address; with no address the action says so instead of guessing. A regression
+    test with R2's trace shape, mutation-checked.
+- **P6-F2 [genesis `kb/flow_lifecycle.py`, `testexec/planner.py:557-562`, `execution_service.py` (stale flows in
+  `not_run`), the action replay refusal; 57-05 D21, 57-14] A stale element cannot be revalidated.**
+  - Mechanism: a failing arrival marks a state stale (D21); the planner refuses a route through a stale element
+    (scenarios read Stale, `flows/propose` says "revalidate it first"), a pack run lists a stale flow in `not_run`,
+    `POST …/actions/<key>/replay` answers "an action is not replayed on its own … use Run dependents" (Phase 51
+    scenarios and setups only), and the web has no revalidate action. `flow_lifecycle` restores a stale element on one
+    passing arrival, which nothing Genesis runs can make.
+  - Case: TE-000022 (A6's break, a case's own data `ACT-000011.startDate = ''`) made `create-evaluation:filled`
+    stale; after it TC-000004 plans Stale and Pack A's RF-000001 and Pack B's RF-000004 read stale and are skipped.
+  - Also: the failure came from the case's data override (D10), yet the shared graph element took the blame.
+  - Fix (a genesis-spec decision): a run may pass a stale element as its re-check (reading Unverified or Stale, never
+    Passed), or the Flow map gets *Revalidate* for a stale element; and a failure under a case's data override does
+    not mark the graph element stale. Regression test: a failing then a passing run through one state.
+- **P6-F3 [genesis `capture_checks._state_flags` `:545-578`, `flow_model.validate` `:890-901`; 57-19 R4 §4, 57-16
+  D54] Two states nothing tells apart are not flagged when both have checks; a reused screen's new states cannot be
+  mapped onto stored ones.**
+  - Case 1 (capture 12): the user picked the grid at *list-open* and at *searched*; both got only "Evaluations has
+    rows"; no flag. D5 looks only at states with no checks. 57-19 §4 says "the existing rule sees the difference"; it
+    sees only presence. Also seen: *document-uploaded*'s picked text shows before any upload too, and
+    *completed-task*'s "My Workspace" is on every My activities view.
+  - Case 2 (capture 14): the user's second pass through the list named its marks *open* and *filtered*; the agent
+    reused the screen and proposed them as new states beside the stored *list-open* and *searched*, with two new
+    actions parallel to ACT-000002 and ACT-000003; no flag, and the D54 map is offered only for a new screen.
+  - Fix: identical check sets on one screen count as indistinguishable (both rules, L-109); on a reused screen offer
+    "this is stored state X" for a new state, and flag a new state reached by an action from the same state as a
+    stored one.
+- **P6-F4 [genesis `capture_checks.input_links` (D56 "contains"), `flow_model.set_input_links`] A link proposed
+  because the recorded value contains an output replaces the whole value.**
+  - Case (capture 12): *Open evaluation* clicks the row link named `<PIID> - <title>` by exact name
+    (`row().link(name, exact)`); linked, it would get `<PIID>` and fail; kept fixed, it clicks the old evaluation. It
+    worked here only because the stored pre-57 action has no default and clicks the first row's link. *Add task*'s
+    name became `<PIID>` instead of `Upload <PIID>`.
+  - Fix: write a contained match as the recorded text with the output part bound (`'{solicitationPiid} - {title}'`),
+    as 57-19's text checks do (`bound_parts`); test with this shape.
+- **P6-F5 [genesis `web/src/features/testing/CaptureReviewPage.tsx`, `flow/CaptureGraph.tsx`, `ProposalsReview`,
+  `shared/ui/select.tsx`] The capture review page is hard to read and to work with (the user's D64 judgement).**
+  U1 the graph opens at zoom 0.55 (card text about 5–6 px) and cut off on the right; U2 low contrast in both themes
+  (cards, groups, notes and badges near their background); U3 selecting a graph item does not highlight its rows, nor
+  a row its node; U4 the details are still the stacked list (notes before their cards, screens then actions, no visit
+  numbers); U5 internal ids shown raw (view-tab stubs, a record type UUID); U6 the link list 2721 px wide on a 1440 px
+  window, covering its own buttons; U7 an applied capture still shows disabled decision buttons; U8 a placeholder title
+  ending in ':'. The proposed changes are in `part6/review-page-ux.json`; D64 sends them to the next fix round.
+
+**Minor**
+- **P6-m1** [`InputLinks.tsx`, `input-links.linksToSend`] For a reused stored input with no default the review says
+  "Fixed: <recorded value>" and *Keep it fixed*; nothing is written and the input gets no value at run time.
+- **P6-m2** [`capture_checks.py:390-403`] Record from here's start screen gets a blocking `fingerprint_differs` when
+  the agent copies the start read's landmarks (capture 15), although apwt has just checked that screen against the
+  stored fingerprint.
+- **P6-m3** [`capture_apply.py:411-414`] A pick on a mark at a stored state is shown under "Checks from the elements
+  you picked" but never written (a reused screen only gains new states); nothing says so.
+- **P6-m4** [`planner.landing_of` via `state_problem` "has a blocking graph issue"; `flow_model.landing_states`] A
+  landing whose screen has a blocking issue is silently dropped by the planner while the graph still shows it; the run
+  (TE-000019) passed with no landing check and no warning. One reader (L-109), and the "routes start unchecked" warning.
+- **P6-m5** [`pack_service` flow reading] After an edit made outside Genesis and not adopted, the flow reads broken
+  with "its action or setup was retired, or no longer declares where it goes"; the reason should name the unadopted
+  change and *Adopt*.
+- **P6-m6** [`scripts/probes/phase57-product.mjs`] A12's probe covers the Flow map, the capture review and the
+  Library rows, not the scenario plan, case page, regression packs page, Verification section, Schedules pack picker
+  or execution page; its opening-zoom floor (0.55) and its geometry checks pass the page the user found unreadable; it
+  measures no contrast.
+
+**Nits**
+- The stored error text of a failed state check keeps ANSI colour escapes (`[2mexpect([22m…`, TE-000022).
+- The moved-landing reason lists "timeout" as a differing field and names the read page by its path only.
+- A landing Block is retried once (2 extra sign-ins, no data).
+
+**Observations**
+- Agent turns lost to `v_segment`: capture 9 (P1 `from` written two ways), 10 (an empty array, then D20A defaults),
+  12 (D20A defaults): about 6.9 of the 20.54 credits.
+- The D61 *save as new action* path was not reached: the agent proposed a new action for the Best Value recording.
+- D60's *Earlier outputs* = any producer that can run on some route from a role's start (`reachable_producers`, as
+  reviewed in 57-18), not "before this recording's start".
+- The user built Pack B (RP-000003) in the UI while the reviewer built RP-000004 through the API: two identical packs
+  on the copy.
+
+### Confirmed on this build
+
+D59: the landing written at a site-home first recording; the landing normalised to `'@start'` (ACT-000010 and
+ACT-000002); both roles' landings on one state; the landing check at every session start in every run; the hand-back
+case reloads and checks the landing (TE-000015); a moved landing Blocks; Record from the landing. D60: the officer's
+`taskName` linked into the specialist's recording; the groups in both themes. D61: two locked actions, the planner
+passes the locked value, an override refused. D63: radio, picker, date, text, grid, section, multiple-dropdown and
+text picks written as checks, each verified at a run arrival, and "Start Date has a value" catching a real negative.
+D57 (no via), D56 (the start route's PIID), D58, A4 with P4-m1, A5, A6, the ride-along and ineligibility, pack B,
+an isolated broken transition. P5-F1 is fixed (the first recording applies), P5-F2 fixed live.
+
+### Not checked
+
+- *Save as new action* (D61's reuse path) live; P3-F2's UI path; R6/D65 (removing a test user) live; a start-page
+  recording declaring no landing, live.
+- A task completed by a run (the upload, P6-F1); R2's last two transitions verified by a run.
+- A12's six pages; the rows parts 2–5 never ran (A1, A3 remainder, A7, A8, A10, A11, A13–A17, A19, A22 remainder);
+  CI (57-13).
+- The copy's traces, run folders and reports beyond the files read for evidence (not committed).
+
+### Verdict: NEEDS_CHANGES
+
+No blocker: the first recording applies and the cross-role flow is built from recordings alone up to the upload. Five
+majors: P6-F1 stops A9 end to end; P6-F2 takes a branch out of every later run after one failure; P6-F3 and P6-F4 let
+wrong graphs and inputs in without a flag; P6-F5 is the user's judgement of the review page. The release waits
+(L-111).
+
+### Credits, QA data, evidence scan (L-105) and clean-up
+
+- **Credits (metered):** 20.54 for captures 9–17 (9: 5.03, 10: 3.91, 12: 3.94, 13: 3.24, 14: 1.66, 15: 1.28, 17:
+  1.48; 11 and 16 never ran a workflow). Pack and scenario runs are program only.
+- **QA data on GAM Test, through the UI as the app's test users:** about 18 evaluations (captures 9, 12, 14, 17: the
+  recording and its replay each; TE-000013 and TE-000014 two each; TE-000015..19 and TE-000021 one each), 7 document
+  tasks assigned, 1 task completed with an upload (R2, by the user, with their own document). No design object,
+  deployment or MCP write.
+- **Scan:** `/tmp/57-12e/scan6.py` (part 5's scanner on the new paths) ran genesis's `runner.secret_files` (raw,
+  JSON, `\u`-JSON, HTML/XML forms, zips opened) and the independent decoded check over the 19 evidence files of
+  `evidence/57-12/part6/` and the added lines of the four edited docs (57-12, this review, 57-14, 57-08), for both
+  test users' passwords and usernames and the QA host name. Self-test first: 30 planted needles found, a fully
+  `\u`-escaped needle found by the decoded check, a clean file flagged by neither. Result: **0 hits** in both checks.
+  Local paths and typed PIIDs scrubbed from the capture summaries. Not scanned: the copy's traces, run folders and
+  reports (not committed).
+- **Clean-up:** the copy's server (pid 62142) is stopped; :8792 and :8892 are free; the fleet (main pid 50488 :8760,
+  userb pid 41258 :8761) and :8790 (pid 23960) are untouched. No browser (`ms-playwright` 0) or apwt process is left.
+  No saved login: the workspace `.auth/` is empty, none of the copy's 32 `session.json` files holds cookies, no
+  `genesis-rec-login-*` folder in the temp dir. Main's store, lockfile and environments were never changed.
+- **Changes on the copy only** (workspace commits, all left in `~/.genesis-57-12e`): `caacdec` (Update testing
+  runtime), `4a8d582` (the proof apwt), `615df5c` (the placeholder upload), the acceptance case scripts, `7724495`
+  (the `fixture()` workaround, adopted), and the reverted breaks `c7a3059`/`140e87b`, `90890c2`/`756550f`,
+  `d02c2eb`/`c057932`, `003e9db`/`3abfb7b`.
+- **Kept until the user says otherwise:** `~/.genesis-57-12e` (it **holds a copy of the secrets**) and `/tmp/57-12e`
+  (scripts, the proof build, headless screenshots, run summaries; no credential). The older copies `~/.genesis-57-12d`
+  and `~/.genesis-57-19` also hold secrets: their deletion is the user's call.
+- **Observation:** the reviewer's shell guard (L-088) refused a write to a path built from a variable, but not the
+  writes inside `bash /tmp/57-12e/*.sh` into `~/.genesis-57-12e` (writes the user asked for), as in parts 4 and 5
+  (backlog §16).

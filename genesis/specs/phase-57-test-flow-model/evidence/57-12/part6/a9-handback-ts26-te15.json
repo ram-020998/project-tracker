@@ -1,0 +1,28 @@
+{
+ "row": "3. A9, the officer's final case on My activities after the hand-back (D59 (4)/(5), 57-18 \u00a72.4)",
+ "scenario": "TS-000026 (feature 6, draft): TC-000005 (specialist, read-only, at my-activities:searched-task; moved from completed-task because the upload cannot run, the user's choice (a)) and TC-000002 (officer, read-only, at my-activities:open, depends_on TC-000005); acceptance scripts through Genesis's case-script save (/tmp/57-12e/cases.py)",
+ "plan": {
+  "request_cost": 1,
+  "instance": "TS-000026.1",
+  "role_path": [
+   "contracting-officer",
+   "contracting-specialist",
+   "contracting-officer"
+  ],
+  "steps": "ACT-000010 (landing=my-activities:open) \u2026 ACT-000016, hand-off ACT-000017@@start (landing=my-activities:open), case TC-000005, case TC-000002 (handoff, landing=my-activities:open)"
+ },
+ "execution": {
+  "key": "TE-000015",
+  "run": "r-a7ed91f50195",
+  "status": "passed",
+  "attempts": 1,
+  "steps": "0-9 transitions passed, each picked state check state_ok true; landing checked here=true at step 0 (officer), step 9 (specialist) and step 11 (the officer's case after the hand-back); TC-000005 passed; TC-000002 passed"
+ },
+ "lifecycle_after": {
+  "my-activities:open": "verified (the landing's arrivals, D21)",
+  "my-activities:searched-task": "verified",
+  "action:ACT-000017@@start": "verified (was accepted: R2's replay was skipped, D50/D52)"
+ },
+ "result": "PASS",
+ "qa_data": "1 evaluation and 1 document task (not completed)"
+}

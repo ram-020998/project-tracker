@@ -1,0 +1,48 @@
+{
+ "row": "6. A6 (proof 3, 57-08 \u00a78.9), adapted: this copy has no Cancel recording, so the two branches are the method branches",
+ "scenario": "TS-000027 (feature 6): TC-000004 (officer, read-only, at create-evaluation:submitted, 'Evaluation created' visible) and TC-000006 (officer, read-only, at create-evaluation:method-chosen-as-best-value, 'Best Value' visible); acceptance scripts through Genesis's case-script save",
+ "plan": {
+  "instance_count": 2,
+  "request_cost": 2,
+  "TS-000027.1": [
+   "ACT-000010@@start",
+   "ACT-000014@form-open",
+   "TC-000006"
+  ],
+  "TS-000027.2": [
+   "ACT-000010@@start",
+   "ACT-000011@form-open",
+   "ACT-000012@method-chosen-as-lpta",
+   "ACT-000013@filled",
+   "TC-000004"
+  ]
+ },
+ "TE-000021": {
+  "status": "passed",
+  "attempts": 1,
+  "every arrival state_ok": true,
+  "landing checked at both instance starts": true,
+  "qa_data": "1 evaluation"
+ },
+ "TE-000022": {
+  "break": "TC-000004 data {'ACT-000011.startDate': ''} (a route value, 57-08 \u00a78.9 step 5)",
+  "status": "blocked",
+  "attempts": 2,
+  "instance with TC-000004": "ACT-000010, ACT-000011 passed; ACT-000012 failed (assertion) at its arrival: the picked check 'Start Date has a value' on create-evaluation:filled failed (a picked check catching a real negative); ACT-000013 and TC-000004 BLOCKED (prerequisite, '\u2192 filled failed')",
+  "instance with TC-000006": "passed",
+  "qa_data": "none (Submit never ran)",
+  "nit": "the stored error carries ANSI colour escapes ('[2mexpect([22m[31mreceived\u2026')"
+ },
+ "d61_override_refused": {
+  "change": "TC-000006 data {'ACT-000014.evaluationMethod': 'Lowest Price Technically Acceptable'}",
+  "plan": "not_plannable: 'it overrides ACT-000014.evaluationMethod, which is locked to \"Best Value\" (the value decides the branch: use the action recorded with the other value)', outcome blocked, cause prerequisite",
+  "result": "PASS"
+ },
+ "restore": "both cases without data (commits b26dc22, 903f0bf)",
+ "after": {
+  "create-evaluation:filled": "STALE (TE-000022's failing arrival, D21: accepted/verified -> stale)",
+  "effect": "TC-000004 now plans 'stale' (the only routes to submitted pass a stale element); RP-000002's RF-000001 and RP-000004's RF-000004 read stale and a pack run skips them (not_run)",
+  "recovery": "none found: the planner refuses stale routes (planner.py:557-562, flows/propose 'revalidate it first'), a pack run reports stale flows in not_run (execution_service.py:227,345), POST \u2026/actions/ACT-000012/replay answers 'an action is not replayed on its own \u2026 use Run dependents' (only Phase 51 scenarios and setups), and the web has no revalidate action (no 'revalidat' in features/testing); flow_lifecycle says one passing arrival restores it, but nothing Genesis runs can make that arrival (finding)"
+ },
+ "result": "PASS for proof 3 (2 instances, both pass; a broken step Blocks only its own case; the other branch passes); D61's override refusal PASS; finding: a stale state cannot be revalidated"
+}

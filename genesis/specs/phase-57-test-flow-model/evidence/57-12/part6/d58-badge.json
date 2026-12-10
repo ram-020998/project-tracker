@@ -1,0 +1,16 @@
+{
+ "row": "6. D58 (the Application page header's regression badge follows Home's)",
+ "api": {
+  "GET /applications/<app>/testing/summary .regression (the header badge)": {
+   "status": "blocked",
+   "source": "pack",
+   "key": "TE-000020"
+  },
+  "GET /applications (Home's cards, kb/app_signals)": {
+   "status": "blocked",
+   "source": "pack",
+   "key": "TE-000020"
+  }
+ },
+ "result": "PASS by the API (one producer, equal values after a pack run); the UI look is the user's"
+}

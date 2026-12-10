@@ -1,0 +1,17 @@
+{
+ "row": "5. The landing moved: a pack run's first step Blocks naming the expected and the read screen",
+ "attempt_1": {
+  "change": "90890c2: My activities' fingerprint path set to the Evaluations page (the same as evaluations-list)",
+  "index": "ambiguous_fingerprint (BLOCKING) on my-activities and evaluations-list; no no_landing_state warning",
+  "run": "TE-000019 (RP-000004): PASSED with no landing check at all (plan.json and the spec carry no 'landing'): planner.landing_of drops a landing whose screen has a blocking issue (state_problem 'has a blocking graph issue'), while flow_model.landing_states (graph.json start_states, the Flow map) still names it; the run says nothing (finding)",
+  "qa_data": "1 evaluation",
+  "restore": "756550f"
+ },
+ "attempt_2": {
+  "change": "d02c2eb: My activities' fingerprint path set to a page no screen has (the stored landing no longer matches where sign-in lands)",
+  "index": "no new issue",
+  "run": "TE-000020 (RP-000004): BLOCKED, both flows, cause prerequisite, at step 0 before any action: 'contracting-officer did not land on my-activities:open after sign-in: read /suite/sites/source-selection/page/my-activities; place, timeout differ'; later steps blocked '\u2192 form-open failed'; each flow retried once (2 attempts, 4 sign-ins, no QA data)",
+  "restore": "c057932; my-activities:open back to accepted (the screen's declaration changed)"
+ },
+ "result": "PASS for the Block and its reason (expected state and read path named); minor: 'timeout' listed as a differing field, the read page not named as a screen, a landing Block retried; finding from attempt 1"
+}

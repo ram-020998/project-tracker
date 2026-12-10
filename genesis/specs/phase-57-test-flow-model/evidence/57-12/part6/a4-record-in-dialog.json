@@ -1,0 +1,266 @@
+{
+ "row": "6. A4 first half: Record from here inside a dialog (add-task:open)",
+ "capture": 17,
+ "summary": {
+  "capture": 17,
+  "status": "ready",
+  "role": "contracting-officer",
+  "intent": "Test Workflow \u2014 From Add Task dialog \u00b7 Add Task dialog open:",
+  "request": {
+   "from_state": "add-task:open"
+  },
+  "trace": {
+   "schema_version": "playwright_appian.trace.v2",
+   "total_actions": 3,
+   "pages": 1,
+   "types": [
+    null,
+    null,
+    null
+   ],
+   "input_entries": 0,
+   "key_entries": 0,
+   "toolbar_references": 0,
+   "marks": [
+    [
+     "summary-open",
+     2
+    ]
+   ],
+   "tabs": "absent",
+   "start_state": {
+    "screen": "add-task",
+    "state": "open"
+   },
+   "mark_picks": [
+    [
+     "summary-open",
+     [
+      [
+       "section",
+       "Details"
+      ]
+     ]
+    ]
+   ]
+  },
+  "run": {
+   "run": "r-4a7713d625c1",
+   "workflow_version": "0.9.0",
+   "status": "done",
+   "nodes": [
+    "generate",
+    "segment",
+    "v_segment",
+    "replay",
+    "v_replay",
+    "replay_route",
+    "present"
+   ],
+   "credits_metered": [
+    [
+     "segment",
+     1.478,
+     "metered"
+    ]
+   ],
+   "credits_total": 1.478,
+   "validators": [
+    [
+     "v_segment",
+     true,
+     ""
+    ],
+    [
+     "v_replay",
+     true,
+     ""
+    ]
+   ],
+   "gates": 0,
+   "verify": [
+    {
+     "type": "verify.result",
+     "node": "replay",
+     "ok": true,
+     "fix_count": 0,
+     "summary": "the replay passed"
+    }
+   ],
+   "kinds": {
+    "run.started": 1,
+    "file.written": 218,
+    "memory.brief": 1,
+    "node.started": 7,
+    "node.completed": 7,
+    "custom": 6,
+    "agent.prompt": 1,
+    "agent.tool_call": 8,
+    "agent.tool_update": 20,
+    "tool_output.recorded": 6,
+    "agent.thought": 85,
+    "agent.message": 11,
+    "agent.result": 1,
+    "validator.result": 2,
+    "run.final": 1
+   }
+  },
+  "proposals_status": "ready",
+  "proposals": [
+   {
+    "id": "S1",
+    "kind": "screen",
+    "match": "reuse",
+    "key": "add-task",
+    "name": "Add Task dialog",
+    "states": [
+     "open"
+    ]
+   },
+   {
+    "id": "S2",
+    "kind": "screen",
+    "match": "reuse",
+    "key": "evaluation-summary",
+    "name": "Evaluation summary",
+    "states": [
+     "summary-open"
+    ],
+    "state_checks": {
+     "summary-open": {
+      "marks": [
+       0
+      ],
+      "checks": [
+       "shows the section Details"
+      ],
+      "picked_kinds": [
+       "section"
+      ],
+      "picked_notes": null,
+      "agent_assertions_dropped": null
+     }
+    }
+   },
+   {
+    "id": "P1",
+    "kind": "action",
+    "match": "new",
+    "name": "Cancel add task",
+    "role": "contracting-officer",
+    "from": "add-task:open",
+    "to": "evaluation-summary:summary-open",
+    "path": "actions/evaluations/cancel-add-task.ts",
+    "contract": {
+     "inputs": [],
+     "outputs": []
+    }
+   }
+  ],
+  "replay": {
+   "status": "passed",
+   "error": null,
+   "steps": {
+    "P1 Cancel add task": "passed"
+   },
+   "duration_s": 29.9,
+   "timed_out": false,
+   "mode": "sequence",
+   "actions": [
+    {
+     "key": "ACT-000010",
+     "name": "Open create evaluation form",
+     "status": "passed"
+    },
+    {
+     "key": "ACT-000011",
+     "name": "Fill evaluation details",
+     "status": "passed"
+    },
+    {
+     "key": "ACT-000012",
+     "name": "Choose instrument type and evaluators",
+     "status": "passed"
+    },
+    {
+     "key": "ACT-000013",
+     "name": "Submit evaluation",
+     "status": "passed"
+    },
+    {
+     "key": "ACT-000002",
+     "name": "Open evaluations",
+     "status": "passed"
+    },
+    {
+     "key": "ACT-000003",
+     "name": "Search evaluations",
+     "status": "passed"
+    },
+    {
+     "key": "ACT-000004",
+     "name": "Open evaluation",
+     "status": "passed"
+    },
+    {
+     "key": "ACT-000015",
+     "name": "Open add task dialog",
+     "status": "passed"
+    },
+    {
+     "key": "ACT-NEW",
+     "name": "Cancel add task",
+     "status": "passed"
+    }
+   ],
+   "route_failed": null
+  },
+  "arrivals": [
+   {
+    "proposal": "P1",
+    "ref": "add-task:open",
+    "here": true,
+    "missing": [],
+    "view_tabs": [
+     "_0C_hug",
+     "_JJzYag",
+     "_WTzSLQ",
+     "_YpCKng",
+     "_aHLxfA",
+     "_j9bz9g",
+     "_n_87YA",
+     "_wHo-OA",
+     "summary"
+    ]
+   },
+   {
+    "proposal": "P1",
+    "ref": "evaluation-summary:summary-open",
+    "here": true,
+    "missing": [],
+    "view_tabs": [
+     "_0C_hug",
+     "_JJzYag",
+     "_WTzSLQ",
+     "_YpCKng",
+     "_aHLxfA",
+     "_j9bz9g",
+     "_n_87YA",
+     "_wHo-OA",
+     "summary"
+    ]
+   }
+  ],
+  "warnings": [
+   {
+    "kind": "kb_stubs_missing",
+    "message": "KB has no URL stubs for this application \u2014 run a full sync"
+   }
+  ],
+  "notes": null,
+  "decisions": null
+ },
+ "result": "PASS: the recorder drove the 8-step start route itself (ACT-000010..13, 002, 003, 004, 015, replay passed, no heal) and started with the Add Task dialog open (trace landmarks.start.overlay 'Add Task'; first recorded click is the dialog's Cancel); the agent reused summary-open and proposed one new action (Cancel add task); no flag",
+ "credits": 1.478,
+ "qa_data": "2 evaluations (the recording's start route and the replay's)"
+}

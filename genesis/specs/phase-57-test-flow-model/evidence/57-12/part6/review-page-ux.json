@@ -1,0 +1,26 @@
+{
+  "row": "6. The user's judgement of the capture review page (D64), from capture 12 (R1), 2026-12-10",
+  "source": ["the user's two screenshots (the open link list; the proposal list)", "headless screenshots /tmp/57-12e/shots/cap12-review.png, cap12-contrast-{light,dark}-{1440,1920}.png (not committed: they show recorded values)", "/tmp/57-12e/btns.mjs (button states, the canvas transform)"],
+  "user_said": "the contents have the same colour as the background, so the text is hard to read; have a proper UI and improve the UX; highlight the rows of the selected stage in the graph",
+  "findings": [
+    {"id": "U1", "what": "the graph opens at zoom 0.55 (.react-flow__viewport matrix(0.55,…)): card text drawn at 10-11 px shows at about 5-6 px; the right part of the recording (searched, summary-open, Add Task dialog, task-assigned) is cut off while the left third is empty", "lesson": "L-034 (level of detail, not fitView)"},
+    {"id": "U2", "what": "low contrast: light = white cards and groups on a very light grey canvas; dark = the screen group panel about the canvas colour; tiny tinted badge text inside cards ('Marked by you', '1 check, picked'); the program notes and the cards' state blocks are grey boxes on a grey page"},
+    {"id": "U3", "what": "selecting a state or action filters the details but nothing ties the graph item to its rows: no highlight of the node in the step list or of the matching card, and a card does not point back to its node; the user asks for the selected stage's rows to be highlighted"},
+    {"id": "U4", "what": "the details are still the stacked proposal list D62 meant to replace: the full-width notes ('ACT-000002 (P1) declares no from/to …') come before the cards they describe; screen cards first, then action cards, so a state and the action that reaches it sit far apart; the step list beside the graph numbers the recording in visit order, the cards do not; 'Checks from the elements you picked:' repeats in every state block"},
+    {"id": "U5", "what": "internal values shown raw: view tab ids ('_0C_hug, _JJzYag, …'), the record type UUID, fingerprint paths with <id>; they mean nothing to the person reviewing"},
+    {"id": "U6", "what": "the link list (shared/ui/select.tsx MenuSelect: min-width = trigger, no max-width) grows to the window's width and past its right edge because each option names every producer (solicitationPiid: 7), and it covers the row's own Accept link / Keep it fixed buttons"},
+    {"id": "U7", "what": "an applied capture still shows Accept all, Apply decisions and 9 Accept / 9 Reject buttons (all disabled) instead of a read-only view saying when it was applied"},
+    {"id": "U8", "what": "the page title is a placeholder: 'Test Workflow — From Create Evaluation form · submitted:' (a generic name and a bare trailing colon)"},
+    {"id": "U9", "what": "for a reused stored input with no default, 'Keep it fixed' / 'Fixed: <recorded value>' says the input is fixed to the recorded value; nothing is written and at run time it gets no value (defect 3 of row 3)"}
+  ],
+  "proposed": [
+    "graph: open at a readable zoom (>= ~0.9) centred on the first step or first flag, minimap and pan for the rest, or a top-to-bottom layout for a short recording; text >= 12 px at the opening zoom",
+    "contrast: cards one surface step above the canvas with a visible border, screen groups on their own tinted panel, notes and flags in the warning/info tone tokens; every text >= 4.5:1 in both themes, checked in scripts/probes/phase57-product.mjs (L-090)",
+    "selection both ways: a selected node or edge is highlighted in the graph and the step list; its card(s) scroll into view with a left accent bar and the primary-subtle background, the others dimmed not hidden; clicking a card highlights its node",
+    "details in visit order with the step list's numbers: each state's card with the action that reaches it, its program notes and flags inside the card",
+    "plain words for internal ids (the tab labels, the record type name), or hide them behind a details toggle",
+    "the link list: a max width, the nearest producer then 'and N more'",
+    "an applied or discarded capture: read-only, no decision buttons, a line with when and by whom",
+    "a real title (the recording's name or its first and last state)"
+  ]
+}

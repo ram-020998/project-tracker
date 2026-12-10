@@ -1,0 +1,248 @@
+{
+ "row": "5. Record from the landing (57-18 \u00a72.5, decision 1: a no-op route module with the landing's expect.json)",
+ "capture": 15,
+ "summary": {
+  "capture": 15,
+  "status": "ready",
+  "role": "contracting-officer",
+  "intent": "Test Workflow \u2014 From My activities \u00b7 My activities open:",
+  "request": {
+   "from_state": "my-activities:open"
+  },
+  "trace": {
+   "schema_version": "playwright_appian.trace.v2",
+   "total_actions": 2,
+   "pages": 2,
+   "types": [
+    null,
+    null
+   ],
+   "input_entries": 0,
+   "key_entries": 0,
+   "toolbar_references": 0,
+   "marks": [
+    [
+     "list-open",
+     1
+    ]
+   ],
+   "tabs": "absent",
+   "start_state": {
+    "screen": "my-activities",
+    "state": "open"
+   },
+   "mark_picks": [
+    [
+     "list-open",
+     [
+      [
+       "multi_dropdown",
+       "Status"
+      ]
+     ]
+    ]
+   ]
+  },
+  "run": {
+   "run": "r-07489901252e",
+   "workflow_version": "0.9.0",
+   "status": "done",
+   "nodes": [
+    "generate",
+    "segment",
+    "v_segment",
+    "replay",
+    "v_replay",
+    "replay_route",
+    "present"
+   ],
+   "credits_metered": [
+    [
+     "segment",
+     1.282,
+     "metered"
+    ]
+   ],
+   "credits_total": 1.282,
+   "validators": [
+    [
+     "v_segment",
+     true,
+     ""
+    ],
+    [
+     "v_replay",
+     true,
+     ""
+    ]
+   ],
+   "gates": 0,
+   "verify": [
+    {
+     "type": "verify.result",
+     "node": "replay",
+     "ok": true,
+     "fix_count": 0,
+     "summary": "the replay passed"
+    }
+   ],
+   "kinds": {
+    "run.started": 1,
+    "file.written": 211,
+    "memory.brief": 1,
+    "node.started": 7,
+    "node.completed": 7,
+    "custom": 6,
+    "agent.prompt": 1,
+    "agent.tool_call": 8,
+    "agent.tool_update": 22,
+    "tool_output.recorded": 6,
+    "agent.thought": 88,
+    "agent.message": 14,
+    "agent.result": 1,
+    "validator.result": 2,
+    "run.final": 1
+   }
+  },
+  "proposals_status": "ready",
+  "proposals": [
+   {
+    "id": "S1",
+    "kind": "screen",
+    "match": "reuse",
+    "key": "my-activities",
+    "name": "My activities",
+    "states": [
+     "open"
+    ],
+    "flags": [
+     {
+      "kind": "fingerprint_differs",
+      "blocks": true,
+      "message": "the recorded fingerprint differs from my-activities's stored one (another place is another screen, D32): update the stored fingerprint, or make it a new screen",
+      "detail": {
+       "screen": "my-activities",
+       "stored": {
+        "overlay": null,
+        "place": {
+         "path": "/suite/sites/source-selection/page/my-activities"
+        }
+       },
+       "recorded": {
+        "place": {
+         "path": "/suite/sites/source-selection/page/my-activities"
+        },
+        "overlay": null,
+        "landmarks": {
+         "sections": [
+          "Active Evaluations",
+          "Tasks"
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "S2",
+    "kind": "screen",
+    "match": "reuse",
+    "key": "evaluations-list",
+    "name": "Evaluations list",
+    "states": [
+     "list-open"
+    ],
+    "state_checks": {
+     "list-open": {
+      "marks": [
+       0
+      ],
+      "checks": [
+       "Status has no value"
+      ],
+      "picked_kinds": [
+       "multi_dropdown"
+      ],
+      "picked_notes": null,
+      "agent_assertions_dropped": null
+     }
+    }
+   },
+   {
+    "id": "P1",
+    "kind": "action",
+    "match": "reuse",
+    "key": "ACT-000002",
+    "name": "Open evaluations",
+    "role": "contracting-officer",
+    "from": "my-activities:open",
+    "to": "evaluations-list:list-open",
+    "path": "actions/evaluations/open-evaluations.ts",
+    "contract": {
+     "inputs": [],
+     "outputs": []
+    }
+   }
+  ],
+  "replay": {
+   "status": "passed",
+   "error": null,
+   "steps": {
+    "P1 Open evaluations": "passed"
+   },
+   "duration_s": 12.7,
+   "timed_out": false,
+   "mode": "sequence",
+   "actions": [
+    {
+     "key": "ACT-000002",
+     "name": "Open evaluations",
+     "status": "passed"
+    }
+   ],
+   "route_failed": null
+  },
+  "arrivals": [
+   {
+    "proposal": "P1",
+    "ref": "my-activities:open",
+    "here": true,
+    "missing": [],
+    "view_tabs": []
+   },
+   {
+    "proposal": "P1",
+    "ref": "evaluations-list:list-open",
+    "here": true,
+    "missing": [],
+    "view_tabs": []
+   }
+  ],
+  "warnings": [
+   {
+    "kind": "kb_stubs_missing",
+    "message": "KB has no URL stubs for this application \u2014 run a full sync"
+   },
+   {
+    "kind": "reuse_edge_written",
+    "message": "ACT-000002 (P1) starts from create-evaluation:submitted: accepting it adds the start state 'my-activities:open' to the action (an update); its other start states and their evidence stay"
+   }
+  ],
+  "notes": null,
+  "decisions": null
+ },
+ "result": "PASS (the recording started on the landing after apwt's screen check: request from_state my-activities:open, the trace carries start_state {my-activities, open} and start_signed_in; the replay ran no start-route step, then ACT-000002)",
+ "found": [
+  "S1 (the start screen, my-activities, reused) carries a BLOCKING fingerprint_differs: the agent's proposal copied the start read's landmarks (sections Active Evaluations, Tasks) and the stored file has the path only (capture_checks.py:390-403 compares the required fingerprints); apwt had just checked this screen against the stored fingerprint, so the flag is a false positive the person must resolve",
+  "the mark on the stored state list-open picked Status ('Status has no value'); the review lists it under 'Checks from the elements you picked', but capture_apply adds only new states to a reused screen (capture_apply.py:411-414), so the stored check stays and nothing says the pick is dropped"
+ ],
+ "credits": 1.282,
+ "qa_data": "none",
+ "apply": {
+  "by": "the user: fingerprint_differs resolved with 'update the stored fingerprint', Accept, Apply",
+  "commit": "a0233d1",
+  "d59_2": "PASS: ACT-000002 written from: ['create-evaluation:submitted', '@start'] (the landing my-activities:open normalized to '@start'); graph pairs action:ACT-000002@@start verified and action:ACT-000002@create-evaluation:submitted verified (kept); no my-activities:open pair",
+  "my_activities_fingerprint": "now carries landmarks.sections ['Active Evaluations', 'Tasks']; my-activities:open back to accepted"
+ }
+}

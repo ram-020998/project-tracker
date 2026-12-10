@@ -338,6 +338,23 @@ Deviation: the required Title/PIID are generated in the action's code, so the br
 
 Evidence: `evidence/57-12/part4/a6-branches-proof3.json`.
 
+**Re-run at 57-12 part 6 (2026-12-10, the 57-18 + 57-19 build): PASS, adapted; one finding after it.** Store copy
+`~/.genesis-57-12e` at :8792, proof-only apwt 0.4.0 from `4146d4a`, QA = GAM Test (ADR-082). This copy's graph has no
+Cancel recording, so the two branches are the two values of the create's *Evaluation Method* (D61's locked actions).
+- TS-000027 (TC-000004 at `create-evaluation:submitted` on the LPTA branch, TC-000006 at
+  `create-evaluation:method-chosen-as-best-value`) planned 2 instances and 2 requests; each instance starts with the
+  officer's landing check (D59).
+- TE-000021: both sides passed (1 evaluation).
+- TE-000022, `ACT-000011.startDate = ''` in TC-000004 (step 5): the picked check "Start Date has a value" failed at
+  the arrival at `filled`, Submit and TC-000004 read **Blocked (prerequisite)**, the Best Value side passed; nothing
+  written on QA.
+- D61: TC-000006 overriding the locked `ACT-000014.evaluationMethod` is refused in the plan, naming the input and
+  its value.
+- After it: `create-evaluation:filled` is stale and nothing Genesis runs can revalidate it, so TC-000004 now plans
+  Stale (57-12 part 6 P6-F2).
+
+Evidence: `evidence/57-12/part6/a6-branches-proof3.json`.
+
 Not run, for two reasons: the branching flow must be **recorded by a person in the headed recorder** (an agent cannot
 drive it), and it needs playwright-appian ≥ 0.4.0 in a workspace, while Genesis vendors 0.3.1 and the
 playwright-appian source on `main` is still labelled 0.3.1. **57-08 acceptance is open.** The user's steps (QA only;

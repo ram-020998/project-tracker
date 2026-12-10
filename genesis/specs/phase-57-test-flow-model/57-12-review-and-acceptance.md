@@ -1,7 +1,7 @@
 # 57-12 — Review, hardening and live acceptance
 
 > **Status:** in progress. Part 1 SHIP; part 2 NEEDS_CHANGES → 57-15; part 3 NEEDS_CHANGES (2026-12-07) → 57-16
-> (D53, D54); part 4 (the re-run after 57-16, 2026-12-08) NEEDS_CHANGES: one blocker (P4-F5), five majors → 57-17 (D56–D58); part 5 (the re-run after 57-17, 2026-12-09) NEEDS_CHANGES: one blocker (P5-F1, a recording from the site home cannot be applied), one major from code reading (P5-F2) → 57-18 (D59, D60) and 57-19 (D61–D64); part 6 runs after both (57-19 §8). SPEC-DRAFTED 2026-12-02. Repos: all three. Parent: `specs/phase-57-test-flow-model.md`. Run by
+> (D53, D54); part 4 (the re-run after 57-16, 2026-12-08) NEEDS_CHANGES: one blocker (P4-F5), five majors → 57-17 (D56–D58); part 5 (the re-run after 57-17, 2026-12-09) NEEDS_CHANGES: one blocker (P5-F1, a recording from the site home cannot be applied), one major from code reading (P5-F2) → 57-18 (D59, D60) and 57-19 (D61–D64); part 6 (the re-run after both, 2026-12-10) NEEDS_CHANGES: no blocker, five majors (P6-F1..F5). SPEC-DRAFTED 2026-12-02. Repos: all three. Parent: `specs/phase-57-test-flow-model.md`. Run by
 > **genesis-review** (read-only on code) after 57-02..57-11 are BUILT. Report:
 > `specs/phase-57-test-flow-model/reviews/57-12-review.md` with SHIP / NEEDS_CHANGES. genesis-dev fixes findings (each
 > with a regression test) before the release; the release waits for §3 (L-111).
@@ -486,6 +486,99 @@ online backup (L-125); the fleet is not restarted. Proofs 3 and 4 of the review 
     the split at the marks (P4-F1's first case), D56's replay outputs, *Re-run segment*'s mechanism, P4-F2 and P4-F3.
     The release waits (L-111).
   - **Evidence scan (L-105) and clean-up:** see the review's Part 5.
+- **Part 6 (re-run on the 57-18 + 57-19 build, genesis-review with the user, 2026-12-10).** Evidence:
+  `evidence/57-12/part6/` (signals only). Build under test: genesis `9f611a6f`, genesis-workflows `01675de`
+  (action-capture 0.9.0, genesis-test-authoring 0.10.0, test-design-analysis 0.3.0, story-verification 0.3.0 installed
+  on the copy; test-execution 0.2.1 as copied), playwright-appian `4146d4a` as a proof-only 0.4.0 (shasum `359f89aa…`,
+  workspace commit `4a8d582`; never committed to genesis). The fleet was not restarted (main pid 50488 :8760, userb pid
+  41258 :8761); :8790 (pid 23960) was not used.
+  - **Store:** `~/.genesis-57-12e` (mode 700): `.backup` of main's `genesis.db` (v31, integrity ok, `foreign_key_check`
+    empty; no run active) and `memory.db`, rsync of the rest without `run/`; no schedule enabled. After the first start:
+    **v33**, integrity ok, `foreign_key_check` empty, the flow index re-indexed to **`FLOW_INDEX_VERSION` 6**. Server
+    :8792 (reports :8892), `/tmp/57-12e/start-serve.sh`. *Update testing runtime* pressed once BEFORE the proof build
+    (stale `tsconfig.json`, commit `caacdec`), never after. No capture was pending, so no pre-`688e980d` start-page
+    capture needed discarding (`part6/setup.json`).
+  - **QA: GAM Test** (ADR-082); no environment changed anywhere.
+  - **Rows, in the order run:**
+    - **1. The first recording: PASS** (capture 9, the officer from the site home; the user recorded the LPTA branch
+      first and kept it). Marks *form-open* (No element), *method-chosen-as-lpta* (the Evaluation Method radio),
+      *filled* (five fields), *submitted* (the confirmation text). No flag at all; Apply `271b098`: `my-activities:open`
+      `start_of: ['contracting-officer']`, ACT-000010 `from: '@start'`, ACT-000011 `evaluationMethod` **locked**
+      (no default), the picked checks written; 4 transitions verified. *form-open* has no check (decision 4: the agent
+      proposed none). 5.03 credits (one segment turn refused for mixing `my-activities:open` and `'@start'`)
+      (`part6/r1-first-recording.json`).
+    - **2. The value branch (D61): PASS for the outcome; *save as new action* NOT REACHED** (capture 10, Record from
+      here from *form-open*, Best Value). The agent proposed a new action, so `reuse_to_differs` never fired; after
+      Apply two locked actions (ACT-000011 LPTA, ACT-000014 Best Value), two verified branches; propose to each end is
+      valid (`part6/r2-value-branch.json`).
+    - **3. A9 end to end: FAIL on "no hand edits" (P6-F1); everything before the upload PASSES with no hand edit.**
+      R1 (capture 12, Record from here from *submitted*: list, search, open, add task) and R2 (capture 13, the
+      specialist from the site home, *continues another role's data*); Pack A RP-000002 (the user, from the Flow map);
+      TS-000026 (the hand-back case); Pack B RP-000003 (the user) and RP-000004 (the reviewer, same two flows).
+      - The PIID link from the start route: PASS (search `from: 'solicitationPiid'`, proposed `equal`, accepted).
+      - R2's link to the officer's `taskName` (D60): PASS (offered under *Earlier outputs*, chosen by the user for the
+        search and the open; groups render in light and dark).
+      - The route through the create (D57): PASS (propose to `completed-task` with **no via**: 13 steps, officer →
+        specialist, the create first; part 4 needed a via state).
+      - The landing check at each session start: PASS in every run (officer and specialist `here: true`).
+      - The officer's final case on My activities after the hand-back: **PASS** (TE-000015: hand-back step reloads the
+        site, checks the landing, TC-000002 passes; the landing state verified, R2's search verified, D50).
+      - Pack A: **FAIL** at the upload. TE-000013: the action passes the bare file name, not `fixture()`; workaround
+        (the user's choice) `7724495` + Adopt; TE-000014: `setInputFiles` times out: the field has no label, apwt
+        recorded none and the agent guessed `'Upload Document(s)'` (P6-F1). Before it, every step passed on both runs:
+        the links on this run's data, every picked check (`state_ok`), TC-000001 riding along, TC-000003 ineligible.
+      - Pack B on its own request: PASS (TE-000016/17). A broken transition only fails its own flow: PASS (TE-000018,
+        ACT-000014 broken on the copy, its flow 2 attempts, the LPTA flow 1).
+      - Under: one hand edit (the `fixture()` line); the placeholder upload under the recorded name (`615df5c`, P4-m3);
+        R1's `evaluationLabel` left fixed (works only because the old action clicks the first row; P6-F4).
+      - Copied to 57-14 §10.11 (`part6/a9-*.json`).
+    - **4. P3-F2 on the review page: NOT REACHED.** Capture 14 (Record from here from *submitted*): the agent reused
+      `evaluations-list`, so `matches_existing_screen` never fired; it added two new states that mean the stored ones,
+      unflagged (P6-F3, second case); discarded (`part6/r4-p3f2-not-reached.json`).
+    - **5. The landing: PASS, with one finding.** Record from the landing (capture 15): apwt checked the screen through
+      the no-op module and recorded (`start_state` in the trace); Apply wrote ACT-000002 `from: [..., '@start']` (D59
+      (2)). A moved landing (the stored path set to a page no screen has): TE-000020 both flows **Blocked**
+      (prerequisite) at step 0, "did not land on my-activities:open after sign-in: read …/page/my-activities; place,
+      timeout differ"; no QA data. A first attempt (the path set to another screen's) made the landing's screen
+      ambiguous and TE-000019 ran with **no landing check and no warning** (P6-m4). A start-page recording declaring no
+      landing: not re-run live (57-18 B1's tests; no start-page recording this part). D60 groups: both themes
+      (`part6/r5-*.json`).
+    - **6. Other rows.**
+      - **A4: PASS, both halves.** Capture 17 starts inside the Add Task dialog after an 8-step start route (no heal).
+        Refusal (the landing's stored section changed on the copy): "not at the expected screen my-activities:open:
+        section: expected "Tasks (changed on purpose)", got ["Active Evaluations","Tasks"]; timed out after 10000 ms";
+        **P4-m1 fixed** on the proof build (`part6/a4-*.json`).
+      - **D58: PASS** (API: the header's and Home's values both TE-000020 blocked, source pack; the user confirmed the
+        UI).
+      - **A6: PASS** (TS-000027, the method branches: 2 instances; TE-000021 both pass; TE-000022 with an empty start
+        date: the picked check "Start Date has a value" fails at *filled*, TC-000004 Blocked, the Best Value side
+        passes). D61's override of a locked input refused in the plan. Then `create-evaluation:filled` is stale and
+        nothing can revalidate it (P6-F2). Copied to 57-08 §8.9 (`part6/a6-branches-proof3.json`).
+      - **A5: PASS** (the user, mouse and keyboard, the new graph, the overlays for TE-000015/20/22).
+      - **A12: PARTIAL** (74 probe views clean, but six A12 pages are not in the probe and its criteria pass the review
+        page the user found unreadable; P6-m6).
+      - **The user's judgement (D64):** the capture review page is hard to read and needs a proper UI and UX, with the
+        selected stage's rows highlighted (P6-F5, U1–U9 in `part6/review-page-ux.json`); *Pick elements* "fine for the
+        first iteration"; decision 11 (no recorded-step list) stands; n3 fine.
+  - **Findings (part 6):** P6-F1 (a recorded upload never runs), P6-F2 (a stale element cannot be revalidated), P6-F3
+    (two states nothing tells apart are not flagged when both have checks; a reused screen's new states cannot be
+    mapped onto stored ones), P6-F4 (a "contains" link replaces the whole value), P6-F5 (the capture review page), all
+    major; P6-m1..m6 minor; nits. Full text in the review's Part 6.
+  - **Credits (metered, captures 9–17):** 20.54 (9: 5.03, 10: 3.91, 12: 3.94, 13: 3.24, 14: 1.66, 15: 1.28, 17: 1.48;
+    11 and 16 had no run). Pack and scenario runs are program only.
+  - **QA data written on GAM Test (part 6), through the UI as the app's test users:** about 18 evaluations (8 from
+    captures 9, 12, 14 and 17, recording and replay each; 10 from TE-000013..19 and TE-000021) and 7 document tasks
+    assigned (capture 12 ×2, TE-000013 ×2, TE-000014 ×2, TE-000015 ×1); 1 task completed with an upload (R2, by the
+    user, with their own document). No design object, deployment or MCP write.
+  - **Rows never run (for the release notes, L-111):** part 5's list stands, minus A9's links and route, D58, A4's
+    message and A6; plus: *save as new action* (D61) live, P3-F2's UI path, R6 (D65) live, a task completed by a run
+    (the upload), A12's six pages.
+  - **Overall verdict (part 6): NEEDS_CHANGES.** No blocker; five majors. What 57-18 and 57-19 fixed holds live: the
+    landing (written, normalised to `'@start'`, checked at every session start, after a hand-back, Blocking when
+    moved, Record from it), D60's cross-recording link, D61's locks and refusal, D63's picked checks (verified at
+    arrivals and catching a real negative), D57's route through the create with no via, D58, A4 with P4-m1, A5, A6.
+    The release waits (L-111).
+  - **Evidence scan (L-105) and clean-up:** see the review's Part 6.
 
 ## Context manifest
 
