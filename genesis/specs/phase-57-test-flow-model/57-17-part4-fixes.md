@@ -407,8 +407,10 @@ badge reads `summary.regression`, which the running servers do not send, so **th
 regression badge on main and userb until they restart** (Home is unaffected). *Re-run segment* calls a route the
 running servers lack; they never raise `state_unreachable`, so the button cannot appear. The Python changes
 (including the 0.7.0 minimum and `FLOW_INDEX_VERSION` 4) take effect only at a restart, which this sub-spec did not do
-(D38, D47); after one, captures need action-capture 0.7.0 installed (57-13), and the `lib/index.ts` change shows
-"Update testing runtime" again on every app.
+(D38, D47); after one, captures need action-capture 0.7.0 installed (57-13). *Update testing runtime* is offered by
+the template `tsconfig.json` (and the apwt version), not by the `lib/index.ts` change: `lib/` reaches a workspace
+through `sync_lib` at a capture's start (`testexec/workspace.py:184-186`; corrected by 57-18 P5-m1). Never press it
+on a workspace holding a proof apwt build: it puts the vendored 0.3.1 back, which Phase 57 refuses (57-13 §2).
 
 ### Lesson candidates
 
@@ -500,7 +502,8 @@ single-user race; `kept_update_links` writes the analysis-time `current`), and l
 ### Notes for the 57-12 part-5 re-run
 
 - On the :8792 copy: install action-capture 0.7.0 and genesis-test-authoring 0.8.0 (Genesis now refuses 0.6.0 for a
-  capture and for Record from here); update the testing runtime (the `lib/index.ts` change); the index re-indexes
+  capture and for Record from here); update the testing runtime (offered by the template `tsconfig.json`, not by
+  the `lib/index.ts` change, 57-18 P5-m1); the index re-indexes
   (`FLOW_INDEX_VERSION` 4).
 - **P4-m1 needs a newer apwt.** Genesis vendors playwright-appian v0.3.1; D-122 is on playwright-appian `main`
   unreleased (labelled for v0.4.0, 57-13). A4's refusal message shows the fix only with that build vendored.

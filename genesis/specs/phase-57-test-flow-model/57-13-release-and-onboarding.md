@@ -51,7 +51,8 @@
 ## 2. Deploy
 
 Never restart while a run is active. Fleet: `gsm provision --all --no-mcp --no-env --force`, then `gsm restart --all`;
-update the workflows from the Catalog on each instance (captures and Record from here refuse action-capture < 0.7.0);
+update the workflows from the Catalog on each instance (captures and Record from here refuse action-capture < 0.8.0,
+57-18);
 click *Update testing runtime* on each app (offered by the template `tsconfig.json` and the apwt version, 57-18 P5-m1;
 never on a workspace still holding a proof apwt build before v0.4.0 is vendored: it would put 0.3.1 back); the Application header's regression badge is
 blank on main and userb from 57-17's `web/static` until this restart (57-17 §9), so check it after;
