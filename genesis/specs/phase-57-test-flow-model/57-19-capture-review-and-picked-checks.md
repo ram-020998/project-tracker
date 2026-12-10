@@ -9,6 +9,13 @@
 > Source: the user's observations from acceptance parts 2–5 (D62). No mockup round (D64): build from the patterns 57-03
 > approved; the user judges in part 6. Each change gets a regression test that fails on the old code, mutation-checked
 > on a copy (L-110).
+>
+> **57-18 folded in (2026-12-10):** bases genesis `688e980d`, genesis-workflows `a6e85d7`, playwright-appian `65aec75`.
+> DB v33 (m0033 `start_of_json`), `FLOW_INDEX_VERSION` 5, action-capture 0.8.0 (new optional `start_path` input),
+> genesis-test-authoring 0.9.0. The landing is written only for a site-home recording with no start page (D59 as
+> corrected); Record from a landing runs a no-op route module so apwt checks the screen (57-18 decision 1); the D60
+> link groups use `shared/ui/select.tsx`'s new option `group`. The review page (§2) must show the landing
+> (`LandingBadge`), the `landing_differs` flag and its two resolutions, and the D60 groups.
 
 ## 1. What changes
 
@@ -102,26 +109,28 @@
 
 ## 6. Rules and versions
 
-- No schema change expected (checks and locks live in the files, D13). If one is needed, it goes into the next free
-  migration after 57-18's m0033.
+- No schema change expected (checks and locks live in the files, D13). If one is needed, it goes into m0034 (m0033 is
+  57-18's; check read-only that main and userb are below the new version first, L-125). A reader change bumps
+  `FLOW_INDEX_VERSION` 5 → 6.
 - Fleet: no restart of main or userb (D38, D47). Never :8790.
 - Versions (unreleased): playwright-appian stays labelled for v0.4.0 (the trace's `elements` and pick mode, a D-entry);
-  action-capture and genesis-test-authoring take the next minor after 57-18's only if this sub-spec changes them (the
-  prompt and skill lines above do), with registries and `META.skills` in step (ADR-094); Genesis's minimum action-capture
-  follows (L-053). 57-13 takes the final numbers from this As built.
+  action-capture 0.8.0 → **0.9.0** and genesis-test-authoring 0.9.0 → **0.10.0** (the prompt and skill lines above),
+  registries and `META.skills` in step (ADR-094); Genesis's minimum action-capture → 0.9.0 (L-053). 57-13 takes the final numbers from this As built.
 
 ## 7. Gates
 
 playwright-appian lint, typecheck, build, test; genesis full `pytest` (deselect the readiness probe) + `ruff check
 genesis`; web lint, typecheck, test, `npm run build`, `web/static` committed separately and checked after the build
 exits (L-089); genesis-workflows `validate_library`, `validate_skills`, `pytest workflows`. Baseline counts first (57-18
-final).
+final: genesis 2892 passed / 5 skipped; web 106 files / 1422; workflows 754; playwright-appian 1502).
 
 ## 8. Re-run (57-12 part 6, with the user)
 
 After genesis-review SHIPs 57-18 and 57-19, on a fresh online backup of main at :8792 (never :8790), QA = GAM Test,
 the workspace's apwt = the proof build from playwright-appian HEAD (do not press *Update testing runtime* after
-installing it, 57-18 P5-m1):
+installing it, 57-18 P5-m1); action-capture 0.9.0 and genesis-test-authoring 0.10.0 installed on the copy. Before any
+Accept, discard or re-record any capture on the copy that opened on a start page and was made before genesis
+`688e980d` (57-18 decision 8: it carries no start page and would declare a wrong landing):
 
 1. **The first recording** (P5-F1/D59): the officer's create from the site home with marks *form open* (no element),
    *method chosen* (pick *Evaluation Method*), *filled* (pick a required field), *submitted* (pick the confirmation
@@ -131,7 +140,10 @@ installing it, 57-18 P5-m1):
 3. **A9 end to end** with no hand edits, including R2's link to the officer's `taskName` (D60) and the officer's final
    case on My activities after the hand-back (the landing check).
 4. **P3-F2 through the UI** (reuse instead with the pre-filled map, alone and with Distinct), now on the review page.
-5. **A4** (Record from here, both halves, the P4-m1 message on the proof build), **D58**, **A6**, **A5** on the new
+5. **The landing live (57-18 notes):** Record from the landing (apwt's screen check through the no-op module); a pack
+   run's first step of each session checks the landing, and a moved landing Blocks naming both screens; a start-page
+   recording declares no landing; the D60 link groups in both themes.
+6. **A4** (Record from here, both halves, the P4-m1 message on the proof build), **D58**, **A6**, **A5** on the new
    graph, **A12** with the review page in the probe, and the user's judgement of the review page and pick mode (D64).
 
 ## 9. As built
