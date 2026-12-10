@@ -1,6 +1,6 @@
 # 57-19 — The capture review page, element-picked state checks, value-decided branches
 
-> **Status:** BUILT 2026-12-10, review **SHIP** (round 2, `reviews/57-19-review.md`; §9); live re-run = 57-12 part 6. Spec drafted 2026-12-09 (D61, D62, D63, D64). Repos: playwright-appian (`src/recorder/**`,
+> **Status:** BUILT 2026-12-10, review **SHIP** (round 2, `reviews/57-19-review.md`; §9); live re-run = 57-12 part 6, whose findings (P6-F3 look-alike states, P6-F5 the review page, P6-m3) are fixed in **57-20**. Spec drafted 2026-12-09 (D61, D62, D63, D64). Repos: playwright-appian (`src/recorder/**`,
 > `src/core/trace-schema.ts`, `src/core/types.ts`), genesis (`genesis/testexec/**`, `genesis/kb/flow_model.py`, the
 > workspace `lib/` templates, `genesis/api/testing.py`, `web/src/features/testing/**`, `web/src/types/testing.ts`, the
 > app router), genesis-workflows (`workflows/action-capture/**`, `skills/genesis-test-authoring/**`). Parent:

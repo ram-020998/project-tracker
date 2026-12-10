@@ -1,7 +1,7 @@
 # 57-12 — Review, hardening and live acceptance
 
 > **Status:** in progress. Part 1 SHIP; part 2 NEEDS_CHANGES → 57-15; part 3 NEEDS_CHANGES (2026-12-07) → 57-16
-> (D53, D54); part 4 (the re-run after 57-16, 2026-12-08) NEEDS_CHANGES: one blocker (P4-F5), five majors → 57-17 (D56–D58); part 5 (the re-run after 57-17, 2026-12-09) NEEDS_CHANGES: one blocker (P5-F1, a recording from the site home cannot be applied), one major from code reading (P5-F2) → 57-18 (D59, D60) and 57-19 (D61–D64); part 6 (the re-run after both, 2026-12-10) NEEDS_CHANGES: no blocker, five majors (P6-F1..F5). SPEC-DRAFTED 2026-12-02. Repos: all three. Parent: `specs/phase-57-test-flow-model.md`. Run by
+> (D53, D54); part 4 (the re-run after 57-16, 2026-12-08) NEEDS_CHANGES: one blocker (P4-F5), five majors → 57-17 (D56–D58); part 5 (the re-run after 57-17, 2026-12-09) NEEDS_CHANGES: one blocker (P5-F1, a recording from the site home cannot be applied), one major from code reading (P5-F2) → 57-18 (D59, D60) and 57-19 (D61–D64); part 6 (the re-run after both, 2026-12-10) NEEDS_CHANGES: no blocker, five majors (P6-F1..F5) → 57-20 (D66); part 7 runs after it (57-20 §9). SPEC-DRAFTED 2026-12-02. Repos: all three. Parent: `specs/phase-57-test-flow-model.md`. Run by
 > **genesis-review** (read-only on code) after 57-02..57-11 are BUILT. Report:
 > `specs/phase-57-test-flow-model/reviews/57-12-review.md` with SHIP / NEEDS_CHANGES. genesis-dev fixes findings (each
 > with a regression test) before the release; the release waits for §3 (L-111).
