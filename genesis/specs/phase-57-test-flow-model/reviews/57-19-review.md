@@ -238,3 +238,112 @@ None.
 Fix M1: add the radio, multi-order and earlier-state cases to the lock rule test, and show that r1–r3 now fail.
 m1–m4 are cheap and should go in the same pass; the nits are optional. No production code is known to be wrong. The
 change is otherwise sound, every gate is green, and decisions 5, 6, 12, 13 and 14 are acceptable as built.
+
+---
+
+# Round 2 — fixes genesis `6b76c9dd` (source + tests) + `07e2ae1b` (`web/static` only) on `2696cee9` / `be859a03` (genesis-review, 2026-12-10)
+
+Reviewed: `git diff be859a03 6b76c9dd` (8 files, +108 / −24, none under `web/static/`); `07e2ae1b` (87 files, all under
+`web/static/`); project-tracker `a23083b` (§9: commits table, gates, decisions 5 / 11 / 15, lesson candidate 1, the
+Review section). genesis-workflows (`01675de`) and playwright-appian (`4146d4a`) are still at HEAD with clean trees, so
+their round 1 gates stand. The genesis tree was clean before and after this round.
+
+## Gates (run by me, one at a time, foreground, at `07e2ae1b`)
+
+| Gate | Result |
+|---|---|
+| genesis `pytest -q -p no:warnings -x --deselect tests/test_config.py::test_server_readiness_probe` | **2910 passed, 5 skipped**, 1 deselected (20 min 12 s) |
+| genesis `ruff check genesis tests/test_testexec_picked_checks.py` | All checks passed |
+| web `tsc --noEmit` | clean |
+| web `eslint .` | 0 errors, 20 warnings (the pre-existing 20) |
+| web `vitest run` | 108 files, **1443** passed |
+| stale bundle: `vite build --outDir /tmp/57-19-review-static2`, then `diff -r … web/static` (a separate message) | **identical** |
+| `07e2ae1b` outside `web/static/` / `6b76c9dd` inside it | 0 / 0 files (L-089) |
+| entry chunk `index-BIxcPMtI.js` | 0 `elk.layered`, 0 `xyflow`; `CaptureGraph-D2GhQr64.js` is still its own chunk |
+
+Every count matches §9 and the brief.
+
+## My mutations, re-run (L-110)
+
+The same script (`/tmp/57-19-review/mutate.py`) and the same anchors as round 1. Each ran alone, and each restore was
+proven by sha256.
+
+| # | Mutation | Round 1 | Round 2 |
+|---|---|---|---|
+| r1 | `candidates = order[:]` | survived (16 passed) | **killed**: `test_57_19_the_lock_rule_for_a_radio_a_multiple_dropdown_and_only_up_to_the_marked_state` failed (1 failed, 35 passed), RESTORED ok |
+| r2 | `_same_value` compares lists in order | survived | **killed**: the same test (1 failed, 35 passed), RESTORED ok |
+| r3 | `_control_label` reads a radio's `label` | survived (76 passed) | **killed**: the same test (1 failed, 77 passed, with `test_testexec_landing.py`), RESTORED ok |
+
+The test's radio has the real shape. I read the store copy's capture 1 trace (`~/.genesis-57-19/testing/apps/…/captures/1/trace.json`)
+read-only. Its one radio action is `change`, `value None`, `element.type "radio"`, and its attribute keys are
+`group_label, id, label_element, name, type, value`. There is no `label`. Its values are `group_label 'Multiple or
+Single Award IDV'` and `label_element.text 'Multiple Award'`. The test's `radio_set` matches it key for key.
+
+## Each finding
+
+- **M1: fixed.** The new test covers each of the three clauses r1–r3 cut:
+  - A radio in the real shape locks P2 and not P3. P3 comes after the marked state and has the same value, which is
+    the case r1 breaks.
+  - The other option (`Single Award`) locks nothing.
+  - A multiple dropdown whose trace order (`["Closed", "Open"]`) and pick order (`["Open", "Closed"]`) differ still
+    locks. r2 breaks this case.
+  
+  I read `lock_choices` (`picked_checks.py:446–488`) against the test: P2's `to` is `form:chosen`, so
+  `state_pos["form:chosen"] = 1` and the candidates are P1–P2. Under r1, `reversed(order)` meets P3 first and locks
+  `again`, so the assertion `== {"P2": …}` fails, as observed.
+- **m1: fixed.** `from .capture_checks import trace_actions` (`picked_checks.py:33`) and `_trace_actions` is gone.
+  `capture_checks` does not import `picked_checks` (grep), so there is no cycle. The full suite imports it.
+- **m2: accepted as decision 15.** The reason holds: with no test user nothing can be recorded or planned, and Setup
+  already says so.
+- **m3: fixed.** `ProposalActions.tsx` keeps `{text, id}` and links "Review it" to `captureReviewPath(appUuid, id)`.
+  All three dialogs pass `r.capture.id`. `actions.test.tsx:93` asserts `href` =
+  `/applications/${APP}/testing/captures/9`. No "Review it in the Library" is left in `web/src` (grep). The remaining
+  `testingViewPath(appUuid, "library")` links are the Library item page and the review page's own back link, both
+  correct.
+- **m4: fixed.** Decision 11 now reads "Deviation to confirm (review m4)". It names what is missing: steps without an
+  input, and the reads. It also names what adding them needs: a capture API field.
+- **n1: fixed.** `edited_checks` collects the shortened rows and runs each through `_unique` over the unchanged labels.
+  `_unique` adds to `taken`, so two shortened rows that collide are kept apart too. When a "shortened" text equals its
+  old text, the row is excluded from `taken`, so it keeps its own label. The test
+  `test_57_19_a_shortened_text_never_takes_another_checks_label` asserts both labels and the `assertions` keys.
+- **n2: fixed.** `PickedRow` previews `shortenedLabel(text, c.bindings)`. It gets the same bindings the server uses
+  (`r.get("bindings")`, `picked_checks.py:426`). I ran the four TS cases through Python's `text_check`, and all four
+  agree: `{solicitationPiid} created`, `XPIID-0001 created` (whole word only), `ab and {short}` (under 3 letters stays
+  literal), and the 59-character + `…` cut.
+- **n3: open.** It is left for the user's part-6 judgement, as planned.
+
+## New in this round
+
+### Nits
+- n4 **The preview's parity with `text_check` is pinned on one side only** (`capture-graph.test.tsx:86–92`).
+  - What: `shortenedLabel` re-implements `bound_parts` + `text_check` in TS. Only the TS test holds the four cases
+    (`git grep XPIID` finds no Python test).
+  - Problem: a change to `text_check`'s rule (for example `MIN_BIND_LEN` or `MAX_LABEL_TEXT`) fails no test. Afterwards
+    the preview again differs from the label written. This is the same drift n2 was about. The preview also never
+    shows n1's ` (2)` suffix, though that is rare.
+  - Fix: put the four cases in a small shared fixture that both sides read, or assert them in
+    `test_testexec_picked_checks.py` too (L-109). It is a preview only, because the server's label is the one that is
+    stored, so this does not block.
+
+## Checklist delta
+
+- [OK] L-109: one rule source on the server. The TS preview is a declared mirror, and n4 covers its one-sided pin.
+- [OK] L-110: r1–r3 are now killed (above). The dev's w15, w16 and n1 are listed in §9. I did not re-run them.
+- [OK] L-071 / ADR-071: m3 closes the last entry point that led to the Library instead of the review page.
+- [OK] L-089 / L-015: the bundle is in its own commit, identical to my rebuild, and the entry chunk is still free of the
+  graph libraries.
+- [OK] L-101: every tool ran as `npx --no-install …`.
+- Every other round 1 line is unchanged: the fix touches only `picked_checks.py` (`lock_choices`, `edited_checks`) and
+  four web files, none of which any other rule reaches.
+
+## Not checked (round 2)
+- Live acceptance of pick mode, the review page and a lock written from a real radio pick on GAM Test (57-12 part 6).
+  It is still open.
+- The dev's mutations w15, w16 and n1 (I read their claims; I re-ran only r1–r3).
+- §5's sentence on D20 (B)'s instance key is still to be amended (decision 5; genesis-docs / genesis-spec).
+
+## Verdict (round 2): SHIP
+
+M1 is fixed, and my r1–r3 now each fail a test. m1, m3 and m4 are fixed, and m2 is accepted with a stated reason.
+n1 and n2 are fixed; n3 waits for part 6. No blockers or majors remain, and every gate is green at `6b76c9dd` /
+`07e2ae1b`. n4 is optional.

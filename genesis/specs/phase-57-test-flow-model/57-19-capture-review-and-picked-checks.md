@@ -1,6 +1,6 @@
 # 57-19 — The capture review page, element-picked state checks, value-decided branches
 
-> **Status:** BUILT 2026-12-10 (genesis-dev; review pending; §9). Spec drafted 2026-12-09 (D61, D62, D63, D64). Repos: playwright-appian (`src/recorder/**`,
+> **Status:** BUILT 2026-12-10, review **SHIP** (round 2, `reviews/57-19-review.md`; §9); live re-run = 57-12 part 6. Spec drafted 2026-12-09 (D61, D62, D63, D64). Repos: playwright-appian (`src/recorder/**`,
 > `src/core/trace-schema.ts`, `src/core/types.ts`), genesis (`genesis/testexec/**`, `genesis/kb/flow_model.py`, the
 > workspace `lib/` templates, `genesis/api/testing.py`, `web/src/features/testing/**`, `web/src/types/testing.ts`, the
 > app router), genesis-workflows (`workflows/action-capture/**`, `skills/genesis-test-authoring/**`). Parent:
@@ -177,6 +177,7 @@ any change: genesis 2892 passed / 5 skipped (readiness probe deselected); web 10
 | genesis | `be859a03` | `web/static` alone (103 files, all under `web/static/`, `git show --stat`; a fresh rebuild afterwards left `git status --short --untracked-files=all` empty, L-089) |
 | genesis | `6b76c9dd` | review round 1: M1, m1, m3, n1, n2 (below) |
 | genesis | `07e2ae1b` | `web/static` alone (87 files, all under `web/static/`; a rebuild afterwards left the tree clean) |
+| genesis | `9f611a6f` | review round 2 n4: a test only (no source, no bundle change) |
 | genesis-workflows | `01675de` | action-capture 0.9.0, genesis-test-authoring 0.10.0, registries in step (ADR-094) |
 
 ### Each change, its test, its mutation
@@ -471,6 +472,13 @@ acceptable if labelled a deviation. Every gate count matched. Fixes (`6b76c9dd`,
 - **n2.** The shorten preview shows the label the server writes (`capture-graph.shortenedLabel`, the same rule as
   `picked_checks.text_check`, compared on four cases; the page test now reads `shows '{solicitationPiid} created'`;
   mutation w15 → 1). **n3** (3 of 5 cards in view at 1280) is for the user's part-6 judgement.
+
+Round 2 (same report): **SHIP**. The reviewer re-ran every gate at `07e2ae1b` (genesis 2910 / 5, ruff clean, web tsc
+clean, eslint 0 errors / 20 warnings, vitest 108 / 1443, a fresh build identical to `web/static`, the entry chunk
+free of the graph libraries) and r1–r3: each now fails the new lock test. M1, m1, m3, m4, n1 and n2 fixed; m2
+accepted (decision 15); n3 left for part 6. One new optional nit, n4 (the preview's label rule pinned in TS only),
+fixed after the verdict in `9f611a6f`: `test_57_19_the_text_label_rule_the_review_preview_mirrors` asserts the same
+four cases in Python (mutation `MIN_BIND_LEN` 3 → 2 → 1; the file 18 passed, ruff clean).
 
 Decision 5's acceptance means §5's sentence "D20 (B)'s instance key includes it as a value" should be amended (for
 genesis-docs / genesis-spec).
