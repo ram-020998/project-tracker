@@ -106,6 +106,7 @@ maintaining the model, which Genesis avoids by deriving the model from **recordi
 | D61 | A choice that decides the branch gets one action per value (via *save as new action*), the deciding input declared `locked` to its value: the planner always uses it and a case cannot override it; one action with branches by value is backlogged. |
 | D63 | A mark may carry picked elements; Genesis writes one labelled check per pick by component kind (text-like → has a value; choice → is <value>; checkbox → checked; button → enabled/disabled; tab → selected; section/text → shows; grids → rows), one table covering every apwt kind, enforced by a parity test and a QA probe. |
 | D64 | No mockup for the capture review page and *Pick elements*: 57-19 builds from 57-03's approved patterns; the user judges them in part 6. |
+| D65 | A `start_of` naming a removed test user is a per-state warning (the role ignored, the screen kept); a change of the app's roles re-indexes (57-18 m2, built in 57-19). |
 | D62 | From the user's acceptance observations, 57-19 adds: the Library lists captures waiting for review; *Review* opens a separate review page with a graph of the recording, warning icons on flagged screens and states, and a details panel to resolve them; element-picked marks (D63) and value branches (D61). One acceptance run (part 6) after 57-18 and 57-19. |
 
 Defaults confirmed by the user (57-01 §5 closing exchange, 2026-12-02): story verification writes check-only case

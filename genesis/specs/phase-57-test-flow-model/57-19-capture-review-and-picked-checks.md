@@ -26,6 +26,7 @@
 | R3 | *Pick elements* after *Mark state*; apwt records the picks in the v2 trace | D63 |
 | R4 | Genesis turns each pick into a labelled state check by component kind (one mapping table, parity test, QA probe) | D63 |
 | R5 | A choice that decides a branch: one action per value, the deciding input locked | D61 |
+| R6 | A `start_of` naming a removed test user: a per-state warning, not a dropped screen file | D65 |
 
 ## 2. R1–R2: the capture review page
 
@@ -106,6 +107,17 @@
 - Tests: the create-evaluation shape (Best Value recorded and marked; a second recording with LPTA → a new action, both
   locked, two states told apart by their checks, two branches in the graph); a case overriding the method refused;
   mutation each.
+
+## 5b. R6: a landing for a removed test user (D65)
+
+- `flow_model._start_of_problem` stops making an unknown role an `invalid_declaration`; the reader keeps the state and
+  its screen file; `_landing_issues` adds a warning `unknown_landing_role` naming the state and the role (new issue
+  kind, severity warning, web label, fixture). `landing_states` already filters by `view.roles`; keep it the one reader.
+- Freshness: `FlowIndexService.ensure_current` re-indexes when the application's set of test-user roles changes
+  (include it in the freshness key beside HEAD and `FLOW_INDEX_VERSION`; or re-validate on a role change in the
+  testing settings), so a removed user shows at once.
+- Tests: remove a test user whose role a screen's `start_of` names → the screen stays indexed, routes through its
+  other states still plan, the warning names the state and role, and it shows without a new commit; mutation each.
 
 ## 6. Rules and versions
 
