@@ -175,6 +175,8 @@ any change: genesis 2892 passed / 5 skipped (readiness probe deselected); web 10
 | playwright-appian | `4146d4a` | QA-probe fixes / **D-124**: picks under a cover and in a shared field layout, inline-labelled dropdowns, image-named cards |
 | genesis | `2696cee9` | R1, R2, R4, R5, R6 and the 0.9.0 minimum: source, tests, fixtures, the width probe |
 | genesis | `be859a03` | `web/static` alone (103 files, all under `web/static/`, `git show --stat`; a fresh rebuild afterwards left `git status --short --untracked-files=all` empty, L-089) |
+| genesis | `6b76c9dd` | review round 1: M1, m1, m3, n1, n2 (below) |
+| genesis | `07e2ae1b` | `web/static` alone (87 files, all under `web/static/`; a rebuild afterwards left the tree clean) |
 | genesis-workflows | `01675de` | action-capture 0.9.0, genesis-test-authoring 0.10.0, registries in step (ADR-094) |
 
 ### Each change, its test, its mutation
@@ -351,15 +353,15 @@ and has exactly one input whose recorded value equals V (for a multiple dropdown
 locked on that input. More than one such input on that proposal → none (a person locks by hand); no trace action
 setting L to V → none (the value was there before the recording).
 
-### Gates (final, at `2696cee9` / `01675de` / `4146d4a`)
+### Gates (at `2696cee9` / `01675de` / `4146d4a`; round 1 re-runs at `6b76c9dd` below)
 
 | Gate | Result |
 |---|---|
-| genesis `pytest -q` (deselect `tests/test_config.py::test_server_readiness_probe`) | 2908 passed, 5 skipped |
+| genesis `pytest -q` (deselect `tests/test_config.py::test_server_readiness_probe`) | 2908 passed, 5 skipped; at `6b76c9dd`: **2910** passed, 5 skipped |
 | genesis `ruff check genesis` | clean |
 | web `tsc --noEmit` | clean |
 | web `eslint .` | 0 errors, 20 warnings (the pre-existing 20) |
-| web `vitest run` | 108 files, 1442 passed |
+| web `vitest run` | 108 files, 1442 passed; at `6b76c9dd`: 108 files, **1443** |
 | web `npm run build` + `web/static` | `be859a03`; a rebuild after it left the tree clean; the entry chunk holds no `xyflow` / `elk.layered`, `CaptureGraph` is its own chunk |
 | genesis-workflows `validate_library` / `validate_skills` | 19 workflows / 5 skills passed |
 | genesis-workflows `pytest workflows` | 755 passed |
@@ -380,7 +382,8 @@ No schema change (no m0034); DB stays v33.
 5. **Deviation to confirm: the locked value is not added to D20 (B)'s instance key** (§5 "D20 (B)'s instance key
    includes it as a value"). No case may override a locked value, so it can never split one instance from another, and
    cases on the two branches already plan separate instances (different actions, different transition keys). Adding it
-   would change every existing instance key for no case it separates.
+   would change every existing instance key for no case it separates. Review round 1: acceptable (`data_key` keeps only values that differ
+   from the defaults, and a locked value is a default no case may override); §5 to be amended.
 6. **R6 freshness = re-validate on a test-user change** (the spec's second option), not a freshness-key change: no
    schema change; `capture_facts` filters `start_of` to known roles. The reader no longer reads roles at all, so a
    re-index is never needed for a role change.
@@ -389,21 +392,29 @@ No schema change (no m0034); DB stays v33.
    `FlowCanvas` (which is `FlowGraph`-specific and has no edge selection). `layoutFlowGraph` gained an optional
    `labels` map (the Flow map passes none, so its layout is unchanged).
 10. **A grid pick's kind is `grid` with `state.editable`**; the pick kinds are TAXONOMY ∪ SCOPES types.
-11. **"What happened" on the details panel is the proposal's facts** (its from → to, the recorded input values in the
+11. **Deviation to confirm (review m4): "what happened" on the details panel is the proposal's facts** (its from →
+    to, the recorded input values in the
     input rows, the code, the replay, the picked checks), not a separate list of trace steps: the capture API carries no
-    trace steps and §2 says to add a field only if the graph needs one.
+    trace steps. §2 asks for the recorded steps with their values and the reads: steps without an input (clicks,
+    navigation) and the reads are not shown. The user judges the page in part 6 (D64); adding them needs a capture API
+    field (the trace's actions and reads per proposal).
 12. **Selecting nothing shows every proposal**, so a setup or compose proposal that is not on the graph stays
     reviewable; a stored state or the start route says there is nothing to review there.
 13. **A link choice for a locked input is dropped at apply, never refused** (a client that still shows its control).
 14. **Not mutation-checked:** the landing check's `check(page, this.data)` in `routed.RouteRun.landing` (the same
     change as the checkpoint's, which g13 proves; a landing check runs before any step, so its data is empty).
+15. **Accepted edge (review m2): removing the LAST test user shows no `unknown_landing_role` warning.** An empty
+    role set reads as "roles not given" in `landing_states`, `_landing_issues` and `capture_facts`, as before 57-19.
+    With no test user nothing can be recorded or planned, and the Setup readiness already says so; telling "none" from
+    "not given" would change the one landing reader for every caller, so it is left.
 
 ### Lesson candidates
 
 1. **A mutation that survives names the missing assertion, not a wrong change.** Three survived first (g18, g20, g21):
    each test exercised the path but asserted something both versions satisfy (the shortened check's text, the facts the
    capture checks read, a link choice the apply never saw). Read the assertion against the mutant before calling it
-   covered.
+   covered. The reviewer's r1–r3 found the same gap one level up: a rule documented in four parts was tested
+   for one kind of control. Give each documented clause of a rule its own case.
 2. **A layout engine places a label only in the room it was told about.** The Flow map's layout reserves the target
    state's name; the capture graph draws the action's name, so its labels overlapped the cards until the caller passed
    its own words. Only the real-browser probe saw it (L-090).
@@ -441,7 +452,28 @@ backend already sends; picks, locks and the landing warning need the new backend
 
 ### Review
 
-*(pending)*
+Round 1 (`reviews/57-19-review.md`): **NEEDS_CHANGES** — M1 major (the lock rule tested only for a single-value
+dropdown; the reviewer's mutations r1 "any later proposal is a candidate", r2 "a multiple dropdown's values in
+order", r3 "a radio read by `label`" all survived), m1–m4, n1–n3; decisions 5, 6, 12, 13 and 14 acceptable, 11
+acceptable if labelled a deviation. Every gate count matched. Fixes (`6b76c9dd`, `07e2ae1b`):
+
+- **M1.** `test_57_19_the_lock_rule_for_a_radio_a_multiple_dropdown_and_only_up_to_the_marked_state`: a radio with
+  the real trace shape (read-only from the store copy's capture 1: `change`, value `None`, `group_label` +
+  `label_element.text`, no `label`), the other option not locked, a later proposal with the same value never the one
+  locked, a multiple dropdown whose trace order differs from the pick. The reviewer's r1, r2 and r3 re-run on the
+  working copy → 1 each.
+- **m1.** `lock_choices` uses `capture_checks.trace_actions` (the duplicate `_trace_actions` deleted).
+- **m2.** Accepted and stated (decision 15). **m4.** Decision 11 labelled a deviation.
+- **m3.** The Flow map's proposal message links to the created capture's review page ("Review it",
+  `captureReviewPath`; `actions.test.tsx`). Mutation w16 (back to the Library) → 1.
+- **n1.** A shortened text's label is made unique against the unchanged labels
+  (`test_57_19_a_shortened_text_never_takes_another_checks_label`; mutation n1 → 1).
+- **n2.** The shorten preview shows the label the server writes (`capture-graph.shortenedLabel`, the same rule as
+  `picked_checks.text_check`, compared on four cases; the page test now reads `shows '{solicitationPiid} created'`;
+  mutation w15 → 1). **n3** (3 of 5 cards in view at 1280) is for the user's part-6 judgement.
+
+Decision 5's acceptance means §5's sentence "D20 (B)'s instance key includes it as a value" should be amended (for
+genesis-docs / genesis-spec).
 
 ## Context manifest
 
