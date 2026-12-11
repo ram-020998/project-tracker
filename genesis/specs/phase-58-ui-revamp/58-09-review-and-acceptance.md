@@ -1,0 +1,56 @@
+# 58-09 — Review, hardening and live acceptance
+
+> **Status:** SPEC-DRAFTED 2026-12-03. Repo: genesis. Parent: `specs/phase-58-ui-revamp.md`. Run by
+> **genesis-review** (read-only on code; writes `specs/phase-58-ui-revamp/reviews/58-09-review.md`) after 58-02..58-08
+> and 58-11 are BUILT. Findings go to a fix sub-spec (58-12) if needed, then a scoped re-review.
+
+## 1. Code review
+
+1. `genesis-ctx check --since <the base commit before 58-02> --repo genesis` and answer every line OK / VIOLATION /
+   N/A, with the file and line for each.
+2. Gates on a clean tree: backend `pytest` + `ruff`; web `npm run lint && npm run typecheck && npm test`; `npm run
+   build`, then `git show --stat <sha> -- web/static` after the build has settled (L-089).
+3. One CI run (or the CI image) on the branch before the release commit (L-112).
+4. Hardening checks:
+   - **ADR-097 guard:** its allow-list is empty except `/dev`, the parts' own files and the Home hero (with reasons);
+     the guard's positive and negative cases exist (L-088).
+   - **ADR-093:** no native select, date/time input or browser dialog crept in (the ESLint guard plus a search for
+     the Phase 56 D31 gaps).
+   - **Tokens only:** no hex / `rgb(` / `hsl(` / palette classes in `features/**` or the shell.
+   - **Every old URL resolves** (D13): `/workbench`, `/documents`, `/memory`, each `/settings/:tab`, each `?tab=` and
+     `?tab=testing&view=…` form; links built by the backend (notifications, `GET /search`) open the right page.
+   - **Nothing lost (D10, D12):** every view, filter and action listed in the 58-05..58-08 and 58-11 As builts is reachable.
+   - **Contract parity (L-011, L-039, L-109):** 58-02's list-vs-detail and counts-vs-list tests exist and pass.
+   - **Secrets** never render in Settings (only "set" / Replace).
+
+## 2. Live acceptance (on the fleet's main instance after a store copy check; the user confirms the visual items)
+
+| # | Check | Pass when |
+|---|---|---|
+| A1 | Shell | The rail, the panel per section, ⌘\ hide/show and persistence, the env dot's three states, the avatar (signed in / out) match the mockup |
+| A2 | Search | Rail item, ⌘K and "/" open it; "/" in a text field types a slash; every group returns real hits |
+| A3 | Corner bell | Popover, All/Unread, Today/Earlier, update card, mark read, remove, Clear read; it never covers a page's last control at 1024–1920 px |
+| A4 | Themes | Light, Dark, System (change the OS setting with the page open), the rail toggle; all seven colour themes; no flash of the wrong theme on reload |
+| A5 | Contrast | Measured on the rendered page for each theme × mode: buttons, rail labels, active rows, the rail's active item, the hero text ≥ 4.5:1 (record the 14 rows) |
+| A6 | Home | Hero (greeting with/without a collaboration name), composer → a new Chat session with the app prefix, a skill and an image, sent once (reload does not resend), suggestions, "needs you" strip and drawer with a real gate and a failed run, pins persisting, filters, Show all, list view, first run on an empty store |
+| A7 | Needs you rules | A failed run disappears after a rerun; a run older than 7 days is not listed; a failed sync and its run are listed once; answering a gate removes it |
+| A8 | App workspace | Switcher keeps the section; ⋯ Copy UUID and Untrack; every tree badge state seen on real or fixture data; every section page; drill-down pages select their node; the Flow map opens with the panel hidden |
+| A9 | Section pages | Runs panel views and counts match the table, the metrics strip range; Boards attention dots; Chat grouping; Catalog rows; Documents app chips; Memory's three views; Schedules cards |
+| A10 | Settings | Each tree page; old `/settings/general` opens Appearance; Updates shows the real versions and the update action works on a test install |
+| A11 | Width probe (L-090) | 1024, 1280, 1440, 1920 px, light and dark, Indigo + two other themes: no clipped header, no table overflowing its box, the overlay panel below 1100 px with focus return |
+| A12 | Reduced motion | With the OS setting on, no blob drift, orbit, bob, bell ring or fade-up |
+| A13 | Keyboard and axe | The whole flow by keyboard (rail, panel, tree, palette, drawer, popover); axe has no serious issue on each page |
+| A14 | Both fleet instances | main (:8760) and userb (:8761) each keep their own theme and pins (separate origins, D4/D15) |
+
+Screenshots attached to the review are redacted of real memories and document names before commit (L-129).
+Acceptance not run is reported as "Not run", never as passed (L-110, L-111).
+
+## Context manifest
+
+```toml
+areas    = ["web-shell", "api", "web-runs"]
+adrs     = ["ADR-027", "ADR-049", "ADR-055", "ADR-093"]
+lessons  = ["L-011", "L-039", "L-088", "L-089", "L-090", "L-094", "L-109", "L-110", "L-111", "L-112", "L-123", "L-129"]
+docs     = ["tracker:specs/phase-58-ui-revamp.md", "tracker:specs/phase-58-ui-revamp/58-01-findings.md", "tracker:specs/phase-58-ui-revamp/adr-drafts.md", "tracker:dev-mockups/b-rail-and-panel.html"]
+upstream = ["58-02", "58-03", "58-04", "58-05", "58-06", "58-07", "58-08", "58-11"]
+```

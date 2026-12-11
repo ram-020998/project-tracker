@@ -1,0 +1,89 @@
+# 58-08 — Settings: the section tree, Appearance and the theme chooser
+
+> **Status:** SPEC-DRAFTED 2026-12-03. Repo: genesis (`web/`). Parent: `specs/phase-58-ui-revamp.md`. Built by
+> **genesis-dev** after 58-11. Visual reference: the mockup's `SettingsPanel`, `SETTINGS_TREE`, `SetHead` and the
+> pages `AppearanceSet` … `CollaborationSet`.
+
+## 1. Tree and URLs (D13)
+
+| Group | Page | Path | Body today | Badge |
+|---|---|---|---|---|
+| General | Appearance | `/settings/appearance` | `AppearanceSection` (rebuilt, §2) | — |
+| General | Kiro | `/settings/kiro` | `KiroSection` | — |
+| General | Storage | `/settings/storage` | `StorageSection` | — |
+| General | Chat copilot | `/settings/copilot` | `CopilotSection` | — |
+| General | Updates | `/settings/updates` | new (§3) | "New" when `shell-status.update.available` |
+| Integrations | MCP servers | `/settings/mcp[/:id]` | `mcp/McpTab`, `McpDetail` | a warning icon when the Dev MCP version banner's condition holds |
+| Integrations | CLI tools | `/settings/cli[/:id]` | `cli/CliTab`, `CliDetail` | — |
+| Integrations | GitLab | `/settings/gitlab` | `GitlabSection` | — |
+| — | Environments | `/settings/environments` | `EnvironmentsSection` | — |
+| — | Collaboration | `/settings/collaboration` | `collab/CollaborationSection` | — |
+
+- `/settings` and `/settings/general` open Appearance; every other current `/settings/:tab[/:id]` is unchanged. One
+  resolver, tested for each old and new path. Links that pointed at `/settings/general` for Kiro sign-in now point at
+  `/settings/kiro` (list every such link, L-094).
+- The panel: title "Settings", the tree (persisted `genesis.settings-tree`), footer "Genesis v<version> · local,
+  single user". The tab row of `SettingsPage` is removed.
+
+## 2. Appearance (D4, D20 (2), ADR-097)
+
+- **Theme** box: three cards — Light, Dark, System — each a small preview of the canvas, a card and a brand bar,
+  `aria-pressed`, a tick on the current one. System's preview is split light/dark. Picking one calls the 58-03 store.
+- **Colour theme** box (header note "Sets the rail, buttons, links and the Home banner"): one card per theme in the
+  58-03 list — the mockup's preview (a mini rail with brand pips, a hero gradient bar, two cards, a brand pill), the
+  name, the note, a tick on the current one; 4 per row at xl, 2 at sm.
+- **Previews use tokens, not hex (ADR-097):** make the theme rules match a scoped attribute as well as `html`
+  (`[data-palette="<id>"]`, and the `theme-light`/`theme-dark` classes on an inner element), and render each preview
+  inside its own scoped element, so the preview is drawn by the same tokens it advertises. A test checks the previews
+  contain no colour literals.
+- Choices apply at once, across open tabs of the same origin on the next `storage` event (listen and re-apply).
+
+## 3. Updates (D12)
+
+- Two tiles: Installed (`v<version>`, mono) and Available (`shell-status.update.latest`, the primary-subtle tile) or
+  "You're up to date".
+- Action "Update to v<x>": the existing update flow the removed banner used (same endpoint, same confirmation and
+  restart behaviour; list it in As built). A link to the release on GitLab when the repo URL is known to the app;
+  otherwise none. No "What's new" list (no API, D12).
+
+## 4. The other pages (D10: the mockup's layout where the data exists; every field and action kept)
+
+- **Kiro:** a signed-in card (avatar initials per D16, email, a kiro-cli version badge), "Sign-in details" (Start URL,
+  Region), "kiro-cli checks" as `HealthIcon` rows from today's readiness checks; Sign in / Sign out as today.
+- **Storage:** "Artifacts on disk" with today's figure(s) (a breakdown bar only for parts the API returns; none
+  invented), "Retention" with the artifacts root and today's retention plan + confirm, "Reclaim space".
+- **Chat copilot:** the enabled `Switch` row, "Limits" (max concurrent runs, starts per minute, gate SLA, allow-list,
+  deny-list). The mockup's "Copilot activity" table only if an API returns that history today; otherwise omitted.
+- **MCP servers / CLI tools:** the mockup's master-detail (a 300 px list with health icon, name, note, tier badge; an
+  "Add custom …" footer; the detail with allowed tools as chips and configuration fields). Kept: the curated
+  read-only vs custom editable tiers joined by name (L-012), `NativeMcpSection`, the Dev MCP version banner as the
+  detail's warning row, `GwsConnectorCard`, `SailConnectorCard`, apwt as a built-in CLI, delete protection (ADR-091).
+  Secrets show only "•••• (set)" with Replace; never a value (security).
+- **GitLab:** the connection status row, "Library" fields (token set/not set with Replace, URL, library repository,
+  pinned ref when the app knows them), "Test connection" if today's page has it.
+- **Environments:** one card per environment (label, `dev`/`qa` badge, URL mono, notes, status line, Edit), "Add
+  environment". Kept: every form field (Label, URL, API endpoint, Type, Products, Notes, LCP username and password,
+  DevOps API key) in the existing form; credentials stay in the secret store (ADR-048). The footnote about
+  `environments.json`.
+- **Collaboration:** status rows (`GENESIS_COLLAB_ENABLED`, Hub reachable, the enable `Switch`, ADR-065), "Your
+  identity", "Your team" with today's join/create team and pull/adopt. A member list only if the API returns one.
+
+## 5. Tests and gates
+
+- Vitest + jest-axe: the path resolver (old and new); the tree and badges; Appearance (each card, store calls, the
+  cross-tab `storage` event, no colour literals in previews); Updates (available / up to date, the update action);
+  every kept field and action per page (list them in As built); secrets never rendered.
+- `npm run lint && npm run typecheck && npm test`, `npm run build`, commit `web/static/` (L-089).
+- Real-browser screenshots of Appearance in every theme × Light/Dark (14), and of MCP and Environments at 1280 and
+  1024 px (L-090).
+
+## Context manifest
+
+```toml
+areas    = ["web-shell", "config-secrets", "collaboration-hub", "distribution"]
+adrs     = ["ADR-029", "ADR-046", "ADR-048", "ADR-055", "ADR-065", "ADR-091", "ADR-093"]
+lessons  = ["L-012", "L-019", "L-069", "L-089", "L-090", "L-094", "L-109", "L-123"]
+code     = ["genesis/web/src/features/settings/**", "genesis/web/src/features/collab/**", "genesis/web/src/stores/theme.ts", "genesis/web/src/styles/**"]
+docs     = ["tracker:specs/phase-58-ui-revamp/58-01-findings.md", "tracker:specs/phase-58-ui-revamp/adr-drafts.md", "tracker:dev-mockups/b-rail-and-panel.html"]
+upstream = ["58-03", "58-04", "58-07", "58-11"]
+```

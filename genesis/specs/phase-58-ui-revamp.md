@@ -1,0 +1,160 @@
+# Phase 58 — UI revamp: the rail and context panel, colour themes and consistent pages
+
+> **Status:** SPEC-DRAFTED 2026-12-03 (genesis-spec). Q&A complete: decisions D1–D20
+> (`phase-58-ui-revamp/58-01-findings.md` §5). Sub-specs: `phase-58-ui-revamp/58-01..58-11`. ADR drafts:
+> `phase-58-ui-revamp/adr-drafts.md`.
+> Repo: **genesis** only (web + a few read-only API additions). genesis-workflows and playwright-appian unchanged.
+> **The build starts only after every Phase 57 sub-spec is built (D2)**; it builds on Phase 57's genesis (planned
+> v0.86.0, m0031). The approved design: `dev-mockups/b-rail-and-panel.html` (revision 5) with
+> `dev-mockups/shared/{tokens.css,kit.js,tw-config.js}`.
+
+## 1. Why this phase exists
+
+Phase 56 modernised Home, the Application page and Memory one page at a time. The user has since designed and approved
+a new frame for the whole app (mockup B, "Rail + context panel"): a dark rail in the theme's colour, a context panel
+that lists what each section holds, section trees for applications and Settings, a Home built around asking and acting,
+and a choice of colour themes. The look must match the mockup exactly while showing only data Genesis has (D1), and
+every page, drawn in the mockup or not, must look like it belongs to the same app (D10).
+
+## 2. Goal
+
+1. **A new shell:** the 72 px rail, the 248 px context panel, search from the rail / ⌘K / "/", the corner bell
+   (D3, D11, D12, D19, D20).
+2. **Colour themes:** Light · Dark · System and seven colour themes in Settings → Appearance (D4, D18, D20).
+3. **A new Home:** hero, Chat composer, "needs you" strip, applications with pins and filters (D5, D6, D7, D14–D16).
+4. **The application workspace:** the section tree with a switcher and badges, every section restyled or re-laid out
+   from the mockup with real data (D8–D11, D13).
+5. **The other sections:** Runs (with the run metrics, D5), Boards, Chat, Catalog, Knowledge, Schedules and the
+   Settings tree, all in the panel model (D10, D12, D13).
+6. **One set of page parts** that every page builds from, guarded by a test (D10, D18).
+
+## 3. Decisions (locked with the user, 2026-12-03 — detail and reasons in `58-01-findings.md` §5)
+
+| # | Decision |
+|---|---|
+| D1 | Mockup B rev 5, exact look and feel; only data Genesis has; Light/Dark + seven colour themes in Settings → Appearance; the mockup controls panel is not design. |
+| D2 | Specced now; built after every Phase 57 sub-spec is built; released after Phase 57. The Flow map gets its own Quality node. |
+| D3 | Notifications: the corner bell and a 400 px popover; no edge tab. |
+| D4 | Theme: Light · Dark · System (System follows the OS live); theme and colour theme in localStorage; the rail toggle switches light/dark and leaves System. |
+| D5 | The "At a glance" run metrics move from Home to a strip on the Runs page (ADR-049 amendment). |
+| D6 | A new read-only `GET /needs-you` feeds the Home strip, its drawer and the rail's Runs badge. |
+| D7 | A failed run "needs you" while it is the newest run of its workflow for its app and under 7 days old; no dismiss, no table. |
+| D8 | Additive read-only fields: `GET /applications` (`sync_running`, `quality`), the features list (stage statuses, `stories_finalized_at`, story count), `GET /runs/counts`, boards `attention`. |
+| D9 | Business Artifacts keeps today's linked-documents grid; restyled only. |
+| D10 | The mockup's layout wins where the data exists; every current view, filter and action is kept; every page is consistent, built from one set of page parts. |
+| D11 | Undrawn pages keep their parent's panel with the matching item selected; canvas pages open with the panel hidden. |
+| D12 | Sync now / Full refresh on Syncs; Untrack + Copy UUID in the app panel's ⋯ menu; Catalog panel Workflows · Skills · Agents; the update banner goes (rail dot, bell card, Settings → Updates). |
+| D13 | Every existing URL is kept; new paths only for Settings tree pages and Quality children; old forms resolve. |
+| D14 | The Home composer opens a new Chat session with the message (app prefix line, skill slash command, images); Chat gains an "open with a first message" entry. |
+| D15 | Pins in localStorage (`genesis.pinned-apps`). |
+| D16 | Greeting name = the collaboration display name, else none; avatar initials from it, else the Kiro email. |
+| D17 | No new font dependency: code names keep the system monospace; body stays Poppins. |
+| D18 | ADR-049 amendment + new ADR-097 (colour themes + consistent pages; amends ADR-055, ADR-093). |
+| D19 | Below 1100 px the panel overlays the content; the rail stays; wide content scrolls in its own box. |
+| D20 | The eleven defaults (search groups, Indigo default, hero, app card, popover, rail badges, Quality tree order, panel memory, motion, AA contrast per theme, release shape). |
+
+## 4. Current state (code-grounded — detail in `58-01-findings.md` §3–§4, §6)
+
+- Shell = `Sidebar` + `TopBar` + `UpdateBanner` (`genesis/web/src/shared/layout/`); no context panel.
+- One brand knob (`--brand`) and light/dark in `styles/tokens.css` + `stores/theme.ts`; no colour themes.
+- Home = `features/applications/ApplicationsPage.tsx` with the "At a glance" rail; no composer, needs-you or pins.
+- Application page = group tabs + sub-tabs (`AppSectionNav.tsx`, `appSections.ts`); Quality's views live inside one
+  `testing` section (`?view=`); Phase 57 adds the Flow map and packs of flows.
+- No single "needs you" source; app badges and feature stage progress need per-item calls.
+
+## 5. Design overview
+
+| Concern | Sub-spec |
+|---|---|
+| Findings, research, decisions | 58-01 |
+| HTTP API: `GET /needs-you`, `GET /runs/counts`, the app, features and boards fields | 58-02 |
+| Tokens and colour themes, the theme store, the shared page parts and their guard test | 58-03 |
+| App shell: rail, context panel framework, search, corner bell, responsive overlay, breadcrumbs in page headers | 58-04 |
+| Home: hero, composer (+ Chat's first-message entry), needs-you strip and drawer, applications, onboarding | 58-05 |
+| Application workspace: app panel tree, switcher, ⋯ menu, badges, every section page, drill-down pages | 58-06 |
+| Section pages: Runs (+ metrics strip), Schedules, Catalog | 58-07 |
+| Section pages: Boards, Chat, Knowledge (Documents, Memory) | 58-11 |
+| Settings tree: Appearance (theme chooser), Kiro, Storage, Chat copilot, Updates, MCP, CLI, GitLab, Environments, Collaboration | 58-08 |
+| Review, hardening, live acceptance | 58-09 |
+| Release + docs write-back | 58-10 |
+
+## 6. Session plan
+
+Gate: every Phase 57 sub-spec BUILT (D2). Then, one at a time (they share the genesis checkout): S1 = 58-02 (API first,
+so the UI has its fields) → S2 = 58-03 (tokens, themes, page parts) → S3 = 58-04 (shell) → S4 = 58-05 (Home) → S5 =
+58-06 (application workspace; first re-read Phase 57's As built and fold any Quality change into 58-06) → S6 = 58-07 →
+S6b = 58-11 → S7 = 58-08 → S8 = 58-09 (genesis-review + live acceptance) → S9 = 58-10 (genesis-release, then genesis-docs). Every
+intermediate commit keeps the gates green; from 58-04 on, the old shell is gone, so 58-04 restyles nothing it does
+not have to and leaves page bodies to 58-05..58-08 and 58-11.
+
+## 7. Sub-phase ledger
+
+| Sub-phase | Repo | Content |
+|---|---|---|
+| 58-01 | project-tracker | Findings, research, decisions D1–D20 |
+| 58-02 | genesis (`genesis/api/`, `genesis/kb/`, `genesis/runs/`, `web/src/types`, `web/src/lib/api`) | `GET /needs-you`, `GET /runs/counts`, the `GET /applications`, features-list and boards fields; contract fixtures |
+| 58-03 | genesis (`web/src/styles/`, `web/src/stores/`, `web/index.html`, `web/src/shared/ui/`, `web/src/shared/layout/Page.tsx`, `web/src/shared/feedback/`) | Colour themes, Light/Dark/System, the page parts (evolving today's primitives), the consistency guard |
+| 58-04 | genesis (`web/src/shared/layout/`, `web/src/app/`, `web/src/features/notifications/`) | Rail, context panel, search, corner bell, responsive overlay |
+| 58-05 | genesis (`web/src/features/applications/` Home, `web/src/features/chat/` entry) | Home |
+| 58-06 | genesis (`web/src/features/applications/`, `testing/`, `test-design/`, `object-wiki/`, `features/`, `library/`) | Application workspace |
+| 58-07 | genesis (`web/src/features/{runs,run-detail,schedules,catalog,overview}/`) | Runs (+ metrics strip), Schedules, Catalog |
+| 58-11 | genesis (`web/src/features/{workbench,chat,library,memory}/`) | Boards, Chat, Knowledge (split from 58-07 for the pack budget) |
+| 58-08 | genesis (`web/src/features/settings/`, `web/src/features/collab/`) | Settings tree |
+| 58-09 | genesis | Review + gates + live acceptance |
+| 58-10 | genesis, project-tracker | Release genesis v0.87.0 + docs write-back |
+
+API sub-spec: **58-02**.
+
+## 8. Release plan
+
+One release after 58-09 = SHIP with its live acceptance done: **genesis v0.87.0** (app + the three packages at one
+shared version, ADR-080), after Phase 57's v0.86.0 (D2, D20). No migration (the DB stays at Phase 57's version). No new
+web dependency (D17). genesis-workflows and playwright-appian are not released. The built `web/static/` is committed
+(L-030). If the user chooses to release before the live acceptance, the release notes, README row and state say that
+acceptance is open (L-111).
+
+## 9. Scope
+
+**In:** §2. **Out:** new product features behind the mockup's dummy data (generated business artifacts, per-app
+trends, release story counts, QA reachability, catalog update detection, a team list from the Hub, D1, D9); a backend
+theme or pin setting (D4, D15); a chat app-context field (D14); renamed URLs (D13); multi-user anything (ADR-026);
+any change to Phase 57's behaviour. **Deferred:** build findings go to `specs/backlog/phase-58-follow-ups.md`
+(created at write-back).
+
+## 10. Defaults
+
+D20 in `58-01-findings.md` §5 (the eleven defaults).
+
+## 11. Risks
+
+- **Phase 57 is still moving the Quality pages.** Mitigation: the build waits for it (D2); 58-06 starts by folding
+  Phase 57's As built into its section list.
+- **Removing the top bar, sidebar and update banner breaks things that hung off them** (breadcrumbs, the ⌘K button,
+  the update flow, `useSetCrumb` callers; L-094). Mitigation: 58-04 lists every consumer before deleting and keeps
+  their behaviour in the new homes (D12).
+- **Seven themes × light/dark multiply what can fail contrast.** Two pairings already fail on paper (58-01 §6.1).
+  Mitigation: 58-03 fixes them; 58-09 measures every theme on the rendered page.
+- **"Exact look" meets rules the mockup breaks** (native checkbox, hand-made switch, raw hex, `hsl` tiles, CDN fonts).
+  Mitigation: the real build uses `shared/ui` controls (ADR-093) and tokens only (ADR-027, ADR-097); the mockup is the
+  visual reference, not the code.
+- **A narrow window loses 320 px to the frame.** Mitigation: the overlay panel below 1100 px (D19), probed at 1024 px.
+- **New derived API fields may disagree with the pages that already compute them** (L-039, L-109). Mitigation: each
+  field has one reader shared by list and detail, proven by a parity test (58-02).
+- **Old links stop resolving** after the Settings and Quality restructure. Mitigation: every current URL form has a
+  test (D13).
+
+## 12. ADR summaries (D18; texts in `adr-drafts.md`, filed at 58-10)
+
+- **ADR-049 amendment:** the rail navigation (Home · Boards · Chat · Runs · Schedules · Knowledge · Catalog; Settings,
+  theme, account pinned), the context panel and section trees, run metrics on the Runs page, existing URLs kept.
+- **ADR-097 (amends ADR-055, ADR-093):** a colour theme is a brand + rail pair from one fixed list, with
+  Light/Dark/System; components use tokens only; every page builds from the shared page parts, test-enforced.
+
+## Context manifest
+
+```toml
+areas    = ["web-shell"]
+adrs     = ["ADR-027", "ADR-049", "ADR-055", "ADR-093"]
+lessons  = ["L-039", "L-089", "L-090", "L-094", "L-109", "L-111", "L-123"]
+docs     = ["tracker:specs/phase-58-ui-revamp/58-01-findings.md", "tracker:specs/phase-58-ui-revamp/adr-drafts.md", "tracker:dev-mockups/b-rail-and-panel.html"]
+```
