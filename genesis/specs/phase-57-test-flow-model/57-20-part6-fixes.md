@@ -186,6 +186,9 @@ any change (logs `/tmp/57-20/baseline/`):
 | genesis | `8930c352` | every genesis fix below: source, tests, contract fixtures, the routed goldens, the extended probe (69 files) |
 | genesis | `9279d121` | `web/static` alone: 92 files, all under `web/static/` (`git show --name-only`). A fresh rebuild afterwards, checked in a later message, left `git status --short --untracked-files=all` empty (L-089). The entry chunk holds no `xyflow` or `elk.layered`. |
 | genesis-workflows | `5b042e8` | action-capture 0.10.0, genesis-test-authoring 0.11.0, registries in step (ADR-094) |
+| genesis | `5b54e3a8` | review round 1: B1, m1, m4, n2, n4 (below) |
+| genesis | `c12f62e8` | `web/static` alone: 88 files, all under `web/static/`. A rebuild afterwards, checked in a later message, left the tree clean; the entry chunk is free of the graph libraries. |
+| genesis-workflows | `d755ef0` | review round 1: m2, m3 |
 
 ### Each fix, its test, its mutation
 
@@ -428,21 +431,21 @@ name gives the route value as it is, and a template gives text with each part re
 name Blocks the step (prerequisite), naming every missing name. Only `flow_model.parse_link` parses a template;
 generated code gets `link_code`'s parts (`[{text}|{name}]`) and joins them.
 
-### Gates (at `8930c352` / `9279d121` / `5b042e8` / `554ac7b`)
+### Gates (at `8930c352` / `9279d121` / `5b042e8` / `554ac7b`; review round 1 re-runs at `5b54e3a8` / `c12f62e8` / `d755ef0` in the last column)
 
-| Gate | Result |
-|---|---|
-| genesis `pytest -q` (readiness probe deselected) | **2940 passed, 5 skipped** in 22 min (`/tmp/57-20/full-genesis-2.log`) |
-| genesis `ruff check genesis` | clean |
-| web `tsc --noEmit` | clean |
-| web `eslint .` | 0 errors, **20 warnings**: the pre-existing 20, in 15 files, none of them changed by 57-20 |
-| web `vitest run` | **109 files, 1463 passed** |
-| web `npm run build` + `web/static` | `9279d121`; a rebuild afterwards left the tree clean; entry chunk free of the graph libraries |
-| genesis-workflows `validate_library` / `validate_skills` | 19 workflows / 5 skills passed |
-| genesis-workflows `pytest workflows` | **762 passed**; `ruff check workflows/action-capture` clean |
-| playwright-appian lint, typecheck, build | clean |
-| playwright-appian `npm test` (at `554ac7b`, tree unchanged since) | 105 files, **1537** passed |
-| extended probe (P6-m6) | 122 entries at 1280 / 1440 / 1920, light and dark: all clean (`evidence/57-20-probe/`) |
+| Gate | Result | After review round 1 |
+|---|---|---|
+| genesis `pytest -q` (readiness probe deselected) | **2940 passed, 5 skipped** in 22 min (`/tmp/57-20/full-genesis-2.log`) | **2943 passed, 5 skipped** (`full-genesis-3.log`) |
+| genesis `ruff check genesis` | clean | clean |
+| web `tsc --noEmit` | clean | clean |
+| web `eslint .` | 0 errors, **20 warnings**: the pre-existing 20, in 15 files, none of them changed by 57-20 | 0 errors, 20 warnings |
+| web `vitest run` | **109 files, 1463 passed** | **109 files, 1464** |
+| web `npm run build` + `web/static` | `9279d121`; a rebuild afterwards left the tree clean; entry chunk free of the graph libraries | `c12f62e8`, the same checks |
+| genesis-workflows `validate_library` / `validate_skills` | 19 workflows / 5 skills passed | the same |
+| genesis-workflows `pytest workflows` | **762 passed**; `ruff check workflows/action-capture` clean | 762; ruff clean |
+| playwright-appian lint, typecheck, build | clean | unchanged (`554ac7b`) |
+| playwright-appian `npm test` (at `554ac7b`, tree unchanged since) | 105 files, **1537** passed | unchanged |
+| extended probe (P6-m6) | 122 entries at 1280 / 1440 / 1920, light and dark: all clean (`evidence/57-20-probe/`) | 122, all clean |
 
 No schema change and no m0034: the DB stays v33.
 
@@ -488,6 +491,23 @@ No schema change and no m0034: the DB stays v33.
     Verification section's stats grid. These are layout fixes the probe found, within P6-m6's scope.
 19. **The probe exempts disabled controls from contrast** (WCAG 1.4.3 exempts inactive components). The read-only
     page shows none, which its test checks by name.
+20. **Deviation to confirm (D66, review m1): a case's override taints the rest of its instance.**
+    - Once a step with a case's own data override has run, every later failure of that instance is the case's and is
+      recorded against no graph element. A pass is still recorded.
+    - The sub-spec's §3 wording covers only the overridden step. D66 says such a failure "marks nothing stale", and an
+      empty Start Date typed by the fill fails the *submit* after it.
+    - The cost: a real break later on that route is not seen from such a case's run. Runs without an override still
+      see it.
+    - Reverting to the per-step reading is one line (`graph_adapter.record_evidence`'s `tainted`).
+21. **The shared `SearchableSelect` lost `max-w-none`** (review n1). Every searchable list in the app is now capped at
+    32rem, with each long option truncated and given a `title`. It is a shared-control change beside deviation 18.
+22. **The replay's look-alike budgets (review m2):**
+    - the arrival's own state runs first, at 5000 ms per check;
+    - another state's checks get 1500 ms each and 20 000 ms together;
+    - a state the shared budget did not reach is left out of the arrival, so it can raise no flag;
+    - a timed-out check is not cancelled (an `expect.poll` cannot be): it ends at its own timeout in the background.
+23. **`{ only: true }` must be called on the scope the recorder counted in (review m3):** `section('…')` /
+    `dialog('…')` from the trace action's `scope`, else the page (`appian.fileUpload(…)`).
 
 ### Lesson candidates
 
@@ -575,7 +595,43 @@ server processes still running the old Python until a restart (none from this se
 
 ### Review
 
-*(below, after genesis-review)*
+Round 1 (`reviews/57-20-review.md`): **NEEDS_CHANGES**, with B1 blocker, m1–m4 minor and n1–n5 nits. Deviations 15–19
+were judged acceptable (15 to be confirmed by the user in part 7). The reviewer re-ran every gate, and every count
+matched the As built. Fixes are in `5b54e3a8`, `c12f62e8` and `d755ef0`; "→ N" = tests that failed under the
+mutation, each run alone on the working copy.
+
+- **B1.** *Give it a value* failed on a pre-57 reuse: apply turns it into an update (F7) before the value is written.
+  - Fix: `_values_written` writes into the `applied_code` of a reuse already converted (F7's `edge_written`, or D53's
+    `as_new_action`), as `_links_written` does.
+  - Test: `test_57_20_review_b1_give_value_on_a_pre57_reused_action_that_apply_first_turns_into_an_update`. It is the
+    reviewer's scratch case: a stored action with no `from`/`to` and no default; afterwards the file holds the value
+    and the edge.
+  - Mutation b1 (the branch removed) → 1.
+- **m1.** Deviation 20.
+  - Test: `test_57_20_review_m1_a_later_failure_after_a_cases_own_data_is_the_cases_too`. The override is on the fill,
+    the submit fails, and nothing moves; the control without the override goes stale.
+  - Mutation m1x (per-step taint) → 1.
+- **m2.** Decision 22.
+  - Test: `tests/test_testexec_state_checks.py::test_57_20_review_m2_…`, a real node run. Its budgets are scaled down
+    through `arrive_ts(own_ms, other_ms, others_ms)`: a stuck state is left out, and a slow own-state check still
+    passes. The workflow test pins the shipped numbers.
+  - Mutations: m2a (no shared budget) → 1; m2b (the own state loses its budget) → 0 at first, then → 1 after the test
+    gained a slow, passing own-state check.
+- **m3.** Decision 23.
+  - Test: `test_57_20_the_label_and_only_forms_follow_the_trace`, extended: the page call and another section are
+    refused for a section-counted field, and a page-counted field wants the page.
+  - Mutation m3a → 1.
+- **m4.** `bgOf` keeps multiplying opacity to the root.
+  - Probe mutation p5: `opacity-50` on the card `<li>` → 2 entries; the opaque badge inside is counted.
+- **n1.** Deviation 21.
+- **n2.** `capture-graph.openingFocus`: the graph opens on the first flagged state or the state a flagged action
+  reaches. Test in `capture-graph.test.tsx`; mutation n2a → 1.
+- **n3.** Stated (the "covers its buttons" check is not mutation-proven).
+- **n4.** The docstring says the card click is mouse only; the step list is the keyboard path.
+- **n5.** For genesis-docs: a backlog entry for the app-wide `Badge` tone contrast (deviation 17).
+
+Lesson candidate 6: **a mutation that survives names a test that never exercised the clause** (m2b survived until the
+test gave the own state a check slower than the others' budget).
 
 ## Context manifest
 

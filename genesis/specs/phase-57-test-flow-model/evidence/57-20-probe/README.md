@@ -14,6 +14,10 @@
   - p2: the detail cards dimmed by `opacity-70` again → both fail (3.41:1 light, 3.70:1 dark).
   - p3: the shared Select list without its max width → both fail (1064 px).
   - p4: the Verification stats in eight columns from `lg` again → both fail (labels cut).
+  - p5 (review m4): an `opacity-50` dim on a card's `<li>` (which has no background) → both fail. The opaque "Screen"
+    badge inside it is now counted at opacity 0.50.
+
+After review round 1 the probe was re-run whole (122 entries, all clean). The files here are that run.
 
 On every capture-review case the probe measures the opening zoom (≥ 0.9), the graph's rendered card text (font size ×
 zoom ≥ 12 px), the contrast of every text in the graph cards, the step list, the detail cards, the notes and the header

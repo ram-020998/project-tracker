@@ -1,0 +1,98 @@
+{
+ "results": {
+  "capture-review-state-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 54
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 2.039578056465428,
+    "low": [
+     "cards: \"1\" 2.73:1 (fg 167,163,242 on 79,70,229, opacity 0.50)",
+     "cards: \"Screen\" 2.23:1 (fg 150,156,174 on 227,232,241, opacity 0.50)",
+     "cards: \"new\" 3.29:1 (fg 127,130,145 on 237,236,252, opacity 0.50)",
+     "cards: \"My activities\" 3.41:1 (fg 136,139,147 on 255,255,255, opacity 0.50)",
+     "cards: \"my-activities\" 2.39:1 (fg 164,168,181 on 255,255,255, opacity 0.50)",
+     "cards: \"Accept\" 3.41:1 (fg 136,139,147 on 255,255,255, opacity 0.50)",
+     "cards: \"Reject\" 3.41:1 (fg 136,139,147 on 255,255,255, opacity 0.50)",
+     "cards: \"Where: page my-activities of site source\" 2.39:1 (fg 164,168,181 on 255,255,255, opacity 0.50)",
+     "cards: \"Check · fingerprint:\" 3.41:1 (fg 136,139,147 on 255,255,255, opacity 0.50)",
+     "cards: \"Details\" 3.41:1 (fg 136,139,147 on 255,255,255, opacity 0.50)",
+     "cards: \"Site home open\" 3.41:1 (fg 136,139,147 on 255,255,255, opacity 0.50)",
+     "cards: \"home\" 2.39:1 (fg 164,168,181 on 255,255,255, opacity 0.50)"
+    ],
+    "measured": 167,
+    "list": null
+   }
+  },
+  "capture-review-state-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 48
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 2.1349897462755214,
+    "low": [
+     "cards: \"1\" 2.68:1 (fg 79,77,129 on 146,140,239, opacity 0.50)",
+     "cards: \"Screen\" 2.71:1 (fg 98,106,122 on 34,40,54, opacity 0.50)",
+     "cards: \"new\" 4.27:1 (fg 139,142,156 on 41,42,66, opacity 0.50)",
+     "cards: \"my-activities\" 2.91:1 (fg 90,97,109 on 18,21,28, opacity 0.50)",
+     "cards: \"Where: page my-activities of site source\" 2.91:1 (fg 90,97,109 on 18,21,28, opacity 0.50)",
+     "cards: \"home\" 2.91:1 (fg 90,97,109 on 18,21,28, opacity 0.50)",
+     "cards: \"Start of contracting-officer\" 4.27:1 (fg 139,142,156 on 41,42,66, opacity 0.50)",
+     "cards: \"Route-verified\" 2.71:1 (fg 98,106,122 on 34,40,54, opacity 0.50)",
+     "cards: \"2\" 2.68:1 (fg 79,77,129 on 146,140,239, opacity 0.50)",
+     "cards: \"Action\" 2.71:1 (fg 98,106,122 on 34,40,54, opacity 0.50)",
+     "cards: \"new\" 4.27:1 (fg 139,142,156 on 41,42,66, opacity 0.50)",
+     "cards: \"replay passed\" 4.29:1 (fg 132,144,142 on 25,48,37, opacity 0.50)"
+    ],
+    "measured": 167,
+    "list": null
+   }
+  }
+ },
+ "errors": [],
+ "leaked": []
+}
