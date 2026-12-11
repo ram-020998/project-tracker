@@ -1,0 +1,28 @@
+{
+ "results": {
+  "verification-section-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": [
+    "\"Scenarios\" cut (53/59 px)"
+   ]
+  },
+  "verification-section-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": [
+    "\"Scenarios\" cut (53/59 px)"
+   ]
+  }
+ },
+ "errors": [],
+ "leaked": []
+}

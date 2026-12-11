@@ -1,6 +1,7 @@
 # 57-20 — Fixes from live acceptance part 6: uploads, stale re-checks, look-alike states, bound links, the review page
 
-> **Status:** SPEC-DRAFTED 2026-12-10 (D66). Repos: playwright-appian (`src/components/file-upload.ts`,
+> **Status:** BUILT locally 2026-12-11 (genesis `8930c352` + `9279d121`, genesis-workflows `5b042e8`, playwright-appian
+> `554ac7b`; As built §10); SPEC-DRAFTED 2026-12-10 (D66). Repos: playwright-appian (`src/components/file-upload.ts`,
 > `src/core/taxonomy.ts`, the codegen), genesis (`genesis/kb/flow_*.py`, `genesis/testexec/**`, the workspace `lib/`
 > templates, `web/src/features/testing/**`, `web/src/shared/ui/select.tsx`, `scripts/probes/phase57-product.mjs`),
 > genesis-workflows (`workflows/action-capture/**`, `skills/genesis-test-authoring/**`). Parent:
@@ -164,9 +165,417 @@ after). Revert the hand edit `7724495` (the `fixture()` workaround) through the 
 
 ## 10. As built
 
-*(genesis-dev fills: bases, commits, each fix with its test and mutation result, the upload address forms, the
-look-alike flag's evidence shape, the template grammar, gates, decisions/deviations, lesson candidates, code-map
-changes, review, notes for part 7.)*
+*genesis-dev, 2026-12-10 → 2026-12-11. Three sessions; the first two stopped at the user's request with handovers
+(`/tmp/57-20/HANDOVER.md`, `HANDOVER-2.md`). Review: see "Review" at the end. The live re-run is 57-12 part 7 (§9).*
+
+**Bases.** genesis `9f611a6f`, genesis-workflows `01675de`, playwright-appian `4146d4a`. Baseline at the bases, before
+any change (logs `/tmp/57-20/baseline/`):
+
+| Repo | Baseline |
+|---|---|
+| genesis | 2911 passed / 5 skipped (readiness probe deselected) |
+| web | 108 files / 1443 |
+| genesis-workflows `pytest workflows` | 755 |
+| playwright-appian | 105 files / 1526 |
+
+**Commits (local only; nothing pushed or tagged).**
+
+| Repo | Commit | What |
+|---|---|---|
+| playwright-appian | `554ac7b` | P6-F1 / **D-125**: an upload field with no label is addressed by its instructions or as the only one in its scope (no version bump) |
+| genesis | `8930c352` | every genesis fix below: source, tests, contract fixtures, the routed goldens, the extended probe (69 files) |
+| genesis | `9279d121` | `web/static` alone: 92 files, all under `web/static/` (`git show --name-only`). A fresh rebuild afterwards, checked in a later message, left `git status --short --untracked-files=all` empty (L-089). The entry chunk holds no `xyflow` or `elk.layered`. |
+| genesis-workflows | `5b042e8` | action-capture 0.10.0, genesis-test-authoring 0.11.0, registries in step (ADR-094) |
+
+### Each fix, its test, its mutation
+
+**How mutations ran.** Every mutation ran on the working copy through `/tmp/57-20/mutate.py`, one per message (L-110),
+with `PYTHONDONTWRITEBYTECODE=1`. The script backs the file up, makes one anchored replacement and runs the tests. It
+then restores the file from the backup and checks its sha256. It refuses while a backup exists and never uses
+`git checkout`. "→ N" is the number of tests (or probe entries) that failed under the mutation.
+
+- **P6-F1, recorded uploads.**
+  - **playwright-appian (D-125):**
+    - `fileUpload` takes a `FileUploadAddress` on the page, a section or a dialog (`components/field.ts`
+      `uploadFields`). The taxonomy gained `FILE_UPLOAD_FIELD` and `SELECTORS.fileUploadField`, and
+      `fieldInstructions` is marked verified.
+    - The recorder (`page-helpers.ts` `scopeOf`, `uploadOnlyInScope`) sets the trace attribute
+      `upload_only_in_scope: true` (types, trace-keys, schema). Consolidation keeps it and ends an upload's run at its
+      file change.
+    - The generator (`GenStep.address`, `uploadAddress()`) writes the address. With no address it writes a TODO
+      naming why.
+    - Tests: `tests/components/file-upload.test.ts`, `tests/recorder/listener-file-upload.test.ts`,
+      `tests/generator/branches.test.ts`.
+    - Mutations: a1 the generator ignores the address → 4; a2 no only-in-scope mark → 2; a3 no exactly-one rule → 1;
+      a4 instructions ignored → 2; a5 no run break → 1; a6 consolidation drops the attribute → 1; a7 the emitter
+      writes no address → 3.
+  - **action-capture:** `upload_problems`, `trace_upload_addresses` and `_call_arg` in `graph.py`, called from
+    `_check_segment_sync` after `proposal_problems`. An `upload(…)` must read `fixture(…)`, `uploadMultiple` must read
+    a fixture per file, and `fileUpload(…)` must use an address the trace holds. The segment prompt has an upload
+    line, and the skill §4 says "**Uploads read `fixture('<name>')`**". Tests `test_57_20_*upload*` and
+    `test_57_20_v_segment_refuses_a_guessed_upload_before_the_typecheck`, over R2's trace shape. Mutations f1–f4 → 1–2
+    each.
+  - **genesis:** the `upload_file_missing` text now names `fixture('<name>')`. Test in `test_testexec_recording.py`;
+    mutation g1 → 1.
+- **P6-F2 / D66, stale re-checks.**
+  - `domain/transitions.py`: `GRAPH_PLANNABLE` gains `stale`, and there is a new edge `(stale, restore) → accepted`.
+  - `flow_lifecycle.decide`:
+    - A passing arrival on a stale element verifies it when `verified_by` holds, else restores it.
+    - A passing replay verifies a stale transition when it was verified at its declaration, else restores it.
+    - `route_floor` reads stale as Unverified.
+  - `planner.py`:
+    - Every `stale_ok` / `g_stale` path is gone. Refusals read Blocked only.
+    - `FLOW_STATUSES = ("valid", "broken")`, and an issue's severity is only `blocking`.
+    - New `stale_on_route`. `validate_flow` and `propose_flow` return `stale`.
+    - `_transition_step` adds `overrides` when there are any.
+  - `graph_adapter.py`:
+    - `_proven` is never true for a step that was stale when planned.
+    - `record_evidence` records no failing arrival or replay for a step with `overrides`.
+    - `pack_flow_rows`: a `not_run` flow reads Blocked.
+  - `pack_service.validated` adds `stale`.
+  - Web: `meta.ts` lets stale be planned (with `needsBadge`, `recheckWords`), and drops stale from the flow-status
+    labels. The packs section gains a re-check note, an Adopt link, and a pre-D66 "stale" status read as broken. The
+    propose dialog gains a note.
+  - Tests:
+    - `test_flow_index.py`: the decide rows, the floor, never-verified.
+    - `test_testexec_planner.py`: `test_57_20_a_flow_through_a_stale_element_is_valid_and_names_it` and the
+      plan-step `overrides` test.
+    - `test_testexec_routed.py::test_57_20_a_failure_under_a_cases_own_data…`.
+    - `test_testexec_orchestrator.py::test_57_20_a_stale_flow_runs_as_its_recheck…`, through the real execution
+      service and `RunManager._finalize`. The path: Unverified → restored → the next run reads Passed → stale → a
+      failing re-check breaks it → the next pack run's flow reads `not_run` Blocked.
+    - `test_flow_api.py` eligibility test; `test_testexec_landing.py` golden.
+  - Mutations d1–d8 → each ≥ 1.
+- **P6-F3, look-alike states.**
+  - **One rule.** `flow_model.indistinguishable_pairs` (`no_checks` / `same_checks`) is used by `validate` and
+    `capture_checks._state_flags` (L-109). `GraphState.assertions_hash` comes from `flow_store._view`.
+  - **New capture flags.**
+    - `checks_pass_elsewhere`: resolutions merge, distinct, remove_check.
+    - `picked_check_failed`: the replay must pass a pick where it was picked (P6-m3).
+    - `reused_screen_flags`: `duplicate_state` (blocking) or `new_states_on_stored_screen` (a note). The D54 state
+      map is pre-filled by `reuse_state_map`, never onto a state the new one is declared distinct from.
+    - `parallel_action`: raised only when the pair meets a stored action through a map; resolutions reuse_stored and
+      keep_new_action.
+  - **Apply.** `capture_apply` handles `remove_check`, `map_states`, `reuse_stored` and `keep_new_action`.
+    `ScreenFile.add_checks` writes picks on stored or mapped states. `proposals._parallel_actions` turns
+    reuse_stored into a reuse.
+  - **Replay side.** `picked_checks.mark_checks`, and `recording.STATE_CHECKS` (`state-checks.json`, passed as
+    `state_checks_path`).
+  - **action-capture.**
+    - `_ARRIVE_TS` gains `stateResults` (each check raced against a 5000 ms budget) and `arrive(…, states?, data)`.
+    - `state_checks_ts` writes `replay/state-checks.ts` (`// @ts-nocheck`): stored states' checks are imported from
+      the `graph.json` screen `path`; this recording's states get their picked checks or the agent's.
+    - `replay_spec_ts(state_checks=)`, and `arrivals_of` keeps `states`.
+  - Tests:
+    - `test_capture_checks.py` 5 × `test_57_20_*`.
+    - `test_capture_apply.py` 4 × `test_57_20_*`; the older reuse-instead tests now also resolve `parallel_action`.
+    - `test_testexec_picked_checks.py` (the D61 note).
+    - `test_testexec_recording.py` 2 × `test_57_20_*`.
+    - New `tests/test_testexec_state_checks.py`: a real node run of the generated module and `arrive`, then
+      Genesis's flag, plus a never-settling check that proves the budget.
+    - action-capture: `test_57_20_the_state_checks_module…`, `…replay_spec_passes…`, `…arrivals_keep…`.
+  - Mutations:
+    - genesis e1–e6 → each ≥ 1; e7 stored-state picks not added → 1; e8 no distinct filter on the pre-filled map → 1;
+      e9 a parallel flag without a map → 1; e10 `_remove_checks` drops nothing → 1; e11 the resolution skips the
+      removal → 1; e12 recording writes no `state-checks.json` → 1; e13 mark index off by one → 2.
+    - action-capture f5 picked marks ignored → 2; f6 `arrive` never runs the checks → 1 (the real-node test only);
+      f7 a failing check reads passed → 1; f8 no 5000 ms budget → 1; f9 `arrivals_of` drops `states` → 2.
+- **P6-F4, bound links.**
+  - `flow_model.parse_link` is THE reader: a bare identifier, or text with `{name}` parts (`{{` / `}}` literal, at
+    least one part). Beside it: `link_names`, `link_code`, `link_template` and `link_problem`.
+    `_contract_link_problems` and `testexec_store._contract` use it, and `set_input_links` writes a template as a
+    quoted literal.
+  - Planner: `tracked_names` / `step_needs` read every name.
+  - Generators:
+    - `routed.py` SUPPORT_TS gains `Link`, `missingNames` and `linkValue`.
+    - `route_module_js`, `recording.start_route` and action-capture's `_ROUTE_TS` `routeInput` get the parts
+      (`link_code`) and only join them.
+  - Proposals and apply:
+    - `capture_checks._bound_link` (through `picked_checks.bound_parts`): a contained match is proposed as the
+      template.
+    - `proposals.checked_link_choices` accepts a template whose every name is an option.
+  - `FLOW_INDEX_VERSION` 7. Web: templates are shown and editable as text (`InputLinks`, `isTemplate`).
+  - Tests (`tests/test_testexec_links.py`, `test_57_20_*`):
+    - the parser, the reader, the store, `set_input_links`;
+    - *Open evaluation* `'{solicitationPiid} - {title}'` and *Add task* `'Upload {solicitationPiid}'`;
+    - the planner needs every name;
+    - real node runs of `_routed.ts` (template rendered; a missing `title` Blocks), the route module and
+      action-capture's `routeInput`;
+    - apply writes a template and refuses an unknown name or a bad template;
+    - the D56 "contains" test now expects `"{rowLabel} (copy)"`.
+  - Mutations: h1 the old bare link → 2; h2–h9 → 1–2 each.
+- **P6-F5, the capture review page (U1–U8).**
+  - `CaptureGraph.tsx` opens at zoom 1 (floor 0.9), centred on the first flagged state, else the first step, with
+    Controls and a MiniMap. Card text is at least 12 px. Cards are `bg-surface-1` with `border-2`, on the screen's
+    `bg-primary-subtle` panel.
+  - Selection works both ways (`isSelected`, `{kind: "proposal"}`).
+  - `ProposalsReview`:
+    - Cards follow visit order (`cardOrder`) with step numbers, and the selected card gets the accent bar, the tint
+      and a scroll into view.
+    - Card notes come from `warningsByCard`.
+    - An applied or discarded capture is read-only ("Applied <time> — read-only").
+  - Plain words: `pathWords`, a *Details* toggle for raw ids, the record type by name.
+  - `shared/ui/select.tsx` gets `LIST_MAX` (32rem) and an option `title`; an option names how many steps give the
+    output and the nearest one.
+  - `captureTitle`. Web for every new flag and resolution: `capture-flags.ts`, the `map_states` StateMap,
+    "Adds this check to stored state X".
+  - Tests: `capture-review.test.tsx` (rewritten: U3, U4, U7, U8, the m1 page test), new `flow/part6.test.tsx`
+    (15 tests), `capture-graph.test.tsx`, and the input-links / capture / logic / packs / plan tests.
+    `contract.test.ts` and `phase57-contract.ts` mirror the new shapes (L-011).
+  - Web mutations w1–w14 (session 2) → each ≥ 1. This session's are under P6-m6 below.
+- **Minors.**
+  - **m1** (U9): `input_has_no_value` (blocking) from the input-link rows' `no_value`. Resolutions link_input /
+    give_value; `flow_model.set_input_defaults` writes the value as `default`. Mutations m1a → 1, m1b → 1.
+  - **m2**: no `fingerprint_differs` when the trace's `start_state.screen` is the reused screen and landmark
+    `start`. Mutation m2 → 1.
+  - **m3**: as F3.
+  - **m4**: `flow_model.landing_unusable` (a new WARNING issue). `PlanGraph.landing_problems` is read from the stored
+    issues by `route_service.read_plan_graph`, and `planner.landing_warnings` adds the warning to scenario and pack
+    plans. Mutations m4a → 1, m4b → 1, r1 (the reader drops the warnings) → 1.
+  - **m5**: `FlowIndexStore.unadopted`, `PlanGraph.unadopted`; `unknown_transition` names the file and carries
+    `adopt`. Mutation m5 → 1.
+  - **m7**: see the decisions.
+  - **Nits**: `routed.plain_error` strips ANSI (n1 → 1). The moved-landing reason names the page by title and path
+    and drops `timeout` (n2 → 1). A landing Block ends the test with `test.skip`, so it is not retried (n3 → 1).
+  - **Obs**: the prompt's one form of `from` and the verbatim-default example (f10, f11 → 1 each); the skill's
+    "**A check must fail on the screen's other states**" (f12 → 1).
+- **P6-m6, the extended probe** (`scripts/probes/phase57-product.mjs`, evidence `evidence/57-20-probe/`).
+  - **Coverage.** It now covers the scenario plan, the case page, the regression packs page, the Verification
+    section, the Schedules pack picker and the execution page, stubbed from the recorded fixtures by `pageAnswer`.
+    It also covers the applied (read-only) capture and the open link list.
+  - **What it measures.**
+    - On every capture-review case (`measureText`): the opening zoom (≥ 0.9) and the graph's rendered card text
+      (font size × zoom, ≥ 12 px).
+    - Contrast ≥ 4.5:1 for the graph cards, the step list, the detail cards, the notes and the header. Each colour is
+      read through a canvas and composited over its backgrounds with the ancestors' opacity; disabled controls are
+      exempt.
+    - An open link list: ≤ 512 px, inside the window, over none of its row's buttons.
+    - On every page: short labels cut by `truncate`.
+  - **First run.** 82 OK of 122. The failures were:
+    - 10 px flag and note badges;
+    - tone-on-tint badge words (warning 4.16:1, success 4.27:1, light);
+    - badges on tinted rows (2.2–3.7:1);
+    - the opacity dim (2.0–3.7:1);
+    - `fg-subtle` keys on the selected card (3.81:1, dark);
+    - disabled decision controls on an applied capture (U7);
+    - the link options' count cut off;
+    - the scenario plan's fixture status wrapping;
+    - the Verification section's stat labels cut at 1280 and 1440 px.
+  - **Fixes.**
+    - `CaptureFlagBadge` is 12 px compact with `fg` words, and `LandingBadge` takes a `className`.
+    - The graph cards' `CARD_BADGE` words are `fg`.
+    - Dimming uses a light border and no shadow (graph) or a plain left edge (cards), never opacity.
+    - Match, replay and decision badges and the flag's Open/Resolved use `fg` words.
+    - Keys use `fg-muted`, and `CaptureDetails`' `fg-subtle` became `fg-muted`.
+    - Read-only `FlagRow`, `PickedRow` and `InputLinks` show no controls.
+    - `optionLabel` reads "Takes X (N steps give it, nearest P)".
+    - `FixtureStatus` reads "Not checked yet" on one line, with a title.
+    - `VerificationSection` uses eight stat columns only from `2xl`.
+  - **Final run.** 122 entries, all clean, 0 page or console errors, 0 unstubbed reads.
+  - **Tests.** `part6.test.tsx` "P6-m6: the probe's findings, pinned" (3 tests); `capture-graph.test.tsx`'s dim pin;
+    `capture-review.test.tsx` (`data-dimmed`, no opacity; U7 with a flag: no Remove, Shorten, Accept link, Keep it
+    fixed, resolution or value control, and no Open badge); `capture.test.tsx` now pins a replay badge's tone by its
+    tint.
+  - **Mutations.**
+    - Web: w15 the compact flag badge back to 10 px → 1; w16 the cards' opacity dim → 1; w17 `InputLinks` ignores
+      read-only → 1; w18 `PickedRow` ignores read-only → 1; w19 `FlagRow` ignores read-only → 1 (first caught only by
+      the unit test, so the page test's applied capture got a flag; then the page test alone → 1); w20 the old
+      option label → 2; w21 the old fixture badge → 1; w22 the graph's opacity dim → 1.
+    - The probe itself: p1 opening zoom 0.55 → 2 entries (zoom; 6.6 px text); p2 the opacity dim → 2 (3.41:1,
+      3.70:1); p3 the Select list without `LIST_MAX` → 2 (1064 px); p4 the stats grid back to `lg:grid-cols-8` → 2.
+    - Not mutation-proven: the "covers its row's buttons" check.
+- **Versions.**
+  - action-capture 0.10.0 (META, `workflow.yaml`, `registry.json`; new input `state_checks_path`).
+  - genesis-test-authoring 0.11.0 (front matter, `skills-registry.json`); `META.skills` unchanged.
+  - Genesis `CAPTURE_WORKFLOW_VERSION` (0, 10, 0) and `OLD_CAPTURE_WORKFLOW` words; the fakes moved to 0.10.0.
+  - Tests `test_57_20_versions_are_in_step` and `test_every_recording_needs_action_capture_0_10_0_…`. Mutation g2 → 1.
+
+### The upload address forms (D-125)
+
+Generated code is label-only (D-04):
+
+- `appian.fileUpload('<label>')`: a label, as before.
+- `appian.fileUpload({ instructions: '<text>' })`: the innermost upload field whose instructions read exactly that.
+- `appian.<scope>('<label>').fileUpload({ only: true })`: the only upload field in that section or dialog (the page
+  when there is no scope).
+
+The two label-less forms must match exactly one field, else the upload fails before touching the page, naming the
+address and the count. The generated line is always `….upload(fixture('<name>'))`; with no address it is a
+`// TODO` naming why. `v_segment` accepts only an address the trace holds: its label (or `aria-label`, or the label
+element's text), else its instructions, else `{ only: true }` when the trace says `upload_only_in_scope`.
+
+### The look-alike flag's evidence shape (P6-F3)
+
+action-capture ≥ 0.10.0's replay annotation `genesis-arrival` is
+`{proposal, ref, here, missing, view_tabs, states?}`. `states` holds `{"<screen>:<state>": {passed, checks:
+{<label>: bool}}}` for every state of the arrival's screen: the stored ones (imported from the screen file) and this
+recording's (picked checks, else the agent's). A check counts as passed only when it settles within 5000 ms.
+`arrivals_of` keeps only booleans, and the capture stores `proposals.arrivals`.
+
+The flags read it as follows:
+
+- `checks_pass_elsewhere` (blocking): every check of a state with checks passed at another state's arrival. Its
+  detail is `pairs: [[state, other]]` and `checks: {state: [labels]}`. It is skipped for a pair confirmed distinct,
+  and on a new screen it looks only at the screen's own states.
+- `picked_check_failed` (blocking): a picked check read `false` at its own state's arrival. Its detail is
+  `states: [..]` and `checks: {state: [labels]}`.
+
+### The template grammar (P6-F4)
+
+`from` is `^[A-Za-z_][A-Za-z0-9_]*$` (an output name, as since 57-17), or text with at least one `{<name>}` part, the
+name matching the same pattern. `{{` and `}}` are literal braces; any other `{` or `}` is invalid. At run time a bare
+name gives the route value as it is, and a template gives text with each part replaced by `String(value)`. A missing
+name Blocks the step (prerequisite), naming every missing name. Only `flow_model.parse_link` parses a template;
+generated code gets `link_code`'s parts (`[{text}|{name}]`) and joins them.
+
+### Gates (at `8930c352` / `9279d121` / `5b042e8` / `554ac7b`)
+
+| Gate | Result |
+|---|---|
+| genesis `pytest -q` (readiness probe deselected) | **2940 passed, 5 skipped** in 22 min (`/tmp/57-20/full-genesis-2.log`) |
+| genesis `ruff check genesis` | clean |
+| web `tsc --noEmit` | clean |
+| web `eslint .` | 0 errors, **20 warnings**: the pre-existing 20, in 15 files, none of them changed by 57-20 |
+| web `vitest run` | **109 files, 1463 passed** |
+| web `npm run build` + `web/static` | `9279d121`; a rebuild afterwards left the tree clean; entry chunk free of the graph libraries |
+| genesis-workflows `validate_library` / `validate_skills` | 19 workflows / 5 skills passed |
+| genesis-workflows `pytest workflows` | **762 passed**; `ruff check workflows/action-capture` clean |
+| playwright-appian lint, typecheck, build | clean |
+| playwright-appian `npm test` (at `554ac7b`, tree unchanged since) | 105 files, **1537** passed |
+| extended probe (P6-m6) | 122 entries at 1280 / 1440 / 1920, light and dark: all clean (`evidence/57-20-probe/`) |
+
+No schema change and no m0034: the DB stays v33.
+
+### Decisions and deviations
+
+1. **D66, a stale transition's passing replay** reads verified if it was verified at its declaration, else accepted
+   (the new `restore` edge). A passing arrival verifies when `verified_by` holds (two arrivals with different data),
+   else it restores.
+2. **`FLOW_STATUSES` lost `stale`.** Result rows stored before D66 may still read Stale, and the web shows a pre-D66
+   "stale" flow status as broken (a fallback, so an older backend never crashes the new bundle).
+3. **`overrides` appear on plan steps only when non-empty**, so no fixture churn.
+4. **Stored-only pairs on a reused screen are flagged.** That covers indistinguishable states and
+   checks-pass-elsewhere: the review is where a stored graph's new `same_checks` issue gets resolved. Distinct
+   writes `distinct_from` and keeps the checks.
+5. **`parallel_action` is raised only when the pair meets a stored action through a state map.**
+   `new_states_on_stored_screen` is a non-blocking note.
+6. **A stored state's picked checks are appended to its screen file**; a label it already holds stays as it is.
+7. **The replay's state-check budget is 5000 ms per check**, and `state-checks.ts` is `// @ts-nocheck` (generated for
+   one replay, never committed).
+8. **The trace attribute is named `upload_only_in_scope`**, and the only-in-scope address always writes its scope.
+9. **m7: renamed the group.** `LINK_GROUP_LABEL.earlier` = "From this recording, or from steps a route can reach":
+   the group holds `reachable_producers`, not "before this recording's start".
+10. **A landing Block ends the test with `test.skip(true, "blocked, not retried: …")`**, so Playwright does not retry
+    it.
+11. **`stale` is optional in the web types** (an older backend omits it).
+12. **Link templates are parsed only in Python**; generated code gets the parts.
+13. **`input_has_no_value` is settled from the input list** (a link or a value for every input it names); the flag
+    row says so instead of a resolution list.
+14. **A `checks_pass_elsewhere` *Remove the check*** can leave a state with no check that then needs Distinct; the
+    re-check raises `indistinguishable_states` (tested).
+15. **Deviation to confirm (U7, "by whom").** The read-only view says when ("Applied <time>") but not by whom. A
+    capture stores no actor, and Genesis is single-user with no auth (ADR-026). Storing one would need a column, so
+    an m0034, which this sub-spec avoided.
+16. **Deviation to confirm (U3, "the others dimmed").** U2 (every text ≥ 4.5:1) wins over U3's opacity dim. An
+    opacity dim took the unselected cards' text to 2.0–3.7:1 (the probe), so dimming is a lighter border and no
+    shadow on the graph, and a plain left edge on the cards; text keeps full contrast.
+17. **The review page's badges show `fg` words on their tone's tint** (the tint and the icon carry the tone).
+    - The shared `Badge` tones are unchanged: warning and success words on their own tint read 4.16:1 and 4.27:1 in
+      light, on every page.
+    - Changing them is a design-system change across about 330 badges, which the fleet would see at once. It is
+      left for a backlog item (genesis-docs).
+18. **The probe's fixes reached two pages outside the review page**: the scenario plan's fixture badge and the
+    Verification section's stats grid. These are layout fixes the probe found, within P6-m6's scope.
+19. **The probe exempts disabled controls from contrast** (WCAG 1.4.3 exempts inactive components). The read-only
+    page shows none, which its test checks by name.
+
+### Lesson candidates
+
+1. **Measure contrast composited on the real page, not a component on its own tint.**
+   - The badge tones pass on white, but a badge on a tinted row, a flag box or a selected card stacks two tints.
+   - An opacity dim fades the text with its card.
+   - Only the probe's composited reading saw either, and jsdom sees no colour at all. Pin the fix with classes; prove
+     it with the probe.
+2. **"Dimmed" and "readable" conflict when the dim is opacity.** Dim with surface and border, never text opacity.
+3. **Prove a probe by mutating what it guards** (p1–p4): a geometry or colour check that never fails is not a check.
+   The "covers its buttons" check stayed unproven because its layout cannot occur any more.
+4. **A mutation caught only by a unit test proves the function, not its wiring** (w19). Give the page test the data
+   that exercises the wire (an applied capture with a flag).
+5. **L-089 recurrence.** A vitest run was sent in the same message as the two edits it checked; it was re-run alone
+   and passed.
+
+### Code-map changes
+
+- **playwright-appian:** `FileUploadAddress` (`components/file-upload.ts`, `field.ts` `uploadFields`, section and
+  dialog `fileUpload`); taxonomy `FILE_UPLOAD_FIELD`, `SELECTORS.fileUploadField`; trace attribute
+  `upload_only_in_scope`; generator `GenStep.address`, `uploadAddress()`; D-125.
+- **genesis `domain/transitions.py`:** `restore`; `GRAPH_PLANNABLE` with stale.
+- **genesis `kb/flow_lifecycle.py`:** D66.
+- **genesis `kb/flow_model.py`:**
+  - `parse_link`, `link_names`, `link_code`, `link_template`, `link_problem`;
+  - `indistinguishable_pairs`, `INDISTINGUISHABLE_REASONS`, `GraphState.assertions_hash`;
+  - `landing_unusable` (issue kind);
+  - `ScreenFile.add_checks`, `set_input_defaults`, `_single_quoted`.
+- **genesis `kb/flow_store.py`:** `unadopted`, the state hash in `_view`.
+- **genesis `kb/testexec_store.py`:** six `CAPTURE_FLAG_KINDS` (checks_pass_elsewhere, picked_check_failed,
+  duplicate_state, new_states_on_stored_screen, parallel_action, input_has_no_value).
+- **genesis `testexec/capture_checks.py`:** `reused_screen_flags`, `checks_pass_elsewhere`, `picked_checks_failed`,
+  `input_value_flags`, `_bound_link`, `check_proposals(arrivals=)`, `graph_snapshot` `path`.
+- **genesis `testexec/capture_apply.py`:** `_remove_checks`, map_states, reuse_stored / keep_new_action,
+  link_input / give_value.
+- **genesis `testexec/proposals.py`:** `_parallel_actions`, `_values_written`, template link choices.
+- **genesis `testexec/planner.py`:** `stale_on_route`, `landing_warnings`, `PlanGraph.landing_problems` / `unadopted`,
+  the `overrides` step key, `FLOW_STATUSES`.
+- **Other genesis `testexec/` modules:**
+  - `graph_adapter.py`: overrides, the stale floor;
+  - `routed.py`: `Link`, `plain_error`, the landing skip, `PW_SHIM_JS.skip`;
+  - `recording.py`: `STATE_CHECKS`, `CAPTURE_WORKFLOW_VERSION` 0.10.0;
+  - `picked_checks.py`: `mark_checks`;
+  - `flow_index.py`: `FLOW_INDEX_VERSION` 7;
+  - `route_service.py`: `landing_problems`, `unadopted`, plan `warnings`.
+- **genesis web:**
+  - `CaptureGraph.tsx` (open zoom, Controls / MiniMap, dim by border);
+  - `capture-graph.ts` (`isSelected`, `cardOrder`, `warningsByCard`, `captureTitle`);
+  - `ProposalsReview` (`order`, `selected`, `onCardClick`, `cardWarnings`, `finishedAt`, read-only);
+  - `CaptureDetails` (`FlagRow` / `PickedRow` read-only, `StateMap` for map_states);
+  - `InputLinks` (templates, no-value rows, read-only), `input-links.ts` (`optionLabel`, `isTemplate`,
+    `noValueResolutions`);
+  - `capture-flags.ts`, `badges.tsx` (`CaptureFlagBadge` 12 px, `LandingBadge className`);
+  - `meta.ts` (D66 words), `PacksSection` / `PlanPanel` (`FixtureStatus`) / `AddToRegressionDialog` notes;
+  - `shared/ui/select.tsx` `LIST_MAX`, `VerificationSection` stats grid;
+  - types `CAPTURE_FLAG_KINDS`, `PlanWarning`, `FLOW_STATUSES`, `FlowReading.stale?`, `InputLinkRow.no_value`.
+- **genesis `scripts/probes/phase57-product.mjs`:** `pageAnswer`, `measureText`, the six pages, cut labels.
+- **genesis-workflows `action-capture/graph.py` 0.10.0:** `upload_problems`, `trace_upload_addresses`,
+  `state_checks_ts`, `STATE_CHECKS_TS`, `stateResults` / `arrive(states, data)`, `_link`, the `state_checks_path`
+  input, prompt lines. `skills/genesis-test-authoring/SKILL.md` 0.11.0.
+
+### What reaches the fleet
+
+The fleet runs the dev checkout's editable venv. The rebuilt `web/static` is served to main and userb at once, against
+server processes still running the old Python until a restart (none from this session).
+
+- **Over the old backend:** the review page reads the fields it already sends, and the new flag kinds and `stale` are
+  absent. A pre-D66 flow status "stale" shows as broken, and plan `warnings` are optional.
+- **After a restart:**
+  - D66, the new flags and bound links take effect.
+  - `FLOW_INDEX_VERSION` 7 re-indexes each application on first read.
+  - Recording needs action-capture 0.10.0 (`CAPTURE_WORKFLOW_VERSION`), with the words in `OLD_CAPTURE_WORKFLOW`.
+- **apwt:** D-125 reaches runs only with an apwt built from playwright-appian `554ac7b` or later (57-13 releases
+  v0.4.0).
+
+### Notes for 57-12 part 7
+
+- Install action-capture 0.10.0 and genesis-test-authoring 0.11.0.
+- Use the proof apwt from playwright-appian HEAD (`554ac7b`). Never press *Update testing runtime* after it.
+- The copy re-indexes on first read (version 7) and stays at DB v33 (no migration).
+- Revert `7724495` (the `fixture()` workaround) through the Library before any row.
+- Re-record R2's upload (P6-F1): the trace should carry `instructions` or `upload_only_in_scope`.
+- Judge the review page in a real browser (U1–U8). Deviations 15 and 16 are for the user's call.
+- The app-wide badge contrast (deviation 17) is a backlog item.
+
+### Review
+
+*(below, after genesis-review)*
 
 ## Context manifest
 

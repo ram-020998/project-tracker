@@ -1,0 +1,87 @@
+{
+ "results": {
+  "capture-review-state-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 51
+    }
+   ],
+   "tailwind_ok": true,
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 3.4106063842693275,
+    "low": [
+     "cards: \"my-activities\" 3.70:1 (fg 127,133,151 on 255,255,255, opacity 0.70)",
+     "cards: \"Where: page my-activities of site source\" 3.70:1 (fg 127,133,151 on 255,255,255, opacity 0.70)",
+     "cards: \"my-activities · home → create-evaluation\" 3.70:1 (fg 127,133,151 on 255,255,255, opacity 0.70)",
+     "cards: \"Show code\" 3.41:1 (fg 132,126,237 on 255,255,255, opacity 0.70)",
+     "cards: \"sha256 6bbaa7e4c5f9\" 3.70:1 (fg 127,133,151 on 255,255,255, opacity 0.70)",
+     "cards: \"create-evaluation · form-open → create-e\" 3.70:1 (fg 127,133,151 on 255,255,255, opacity 0.70)",
+     "cards: \"Show code\" 3.41:1 (fg 132,126,237 on 255,255,255, opacity 0.70)",
+     "cards: \"sha256 d334c0c8d655\" 3.70:1 (fg 127,133,151 on 255,255,255, opacity 0.70)",
+     "cards: \"create-evaluation · filled → evaluation-\" 3.70:1 (fg 127,133,151 on 255,255,255, opacity 0.70)",
+     "cards: \"Show code\" 3.41:1 (fg 132,126,237 on 255,255,255, opacity 0.70)",
+     "cards: \"sha256 90af1eb10121\" 3.70:1 (fg 127,133,151 on 255,255,255, opacity 0.70)",
+     "cards: \"evaluation-created\" 3.70:1 (fg 127,133,151 on 255,255,255, opacity 0.70)"
+    ],
+    "measured": 167,
+    "list": null
+   }
+  },
+  "capture-review-state-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 51
+    }
+   ],
+   "tailwind_ok": true,
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 3.695918083719351,
+    "low": [
+     "cards: \"Show code\" 3.70:1 (fg 108,104,176 on 18,21,28, opacity 0.70)",
+     "cards: \"Show code\" 3.70:1 (fg 108,104,176 on 18,21,28, opacity 0.70)",
+     "cards: \"Show code\" 3.70:1 (fg 108,104,176 on 18,21,28, opacity 0.70)"
+    ],
+    "measured": 167,
+    "list": null
+   }
+  }
+ },
+ "errors": [],
+ "leaked": []
+}

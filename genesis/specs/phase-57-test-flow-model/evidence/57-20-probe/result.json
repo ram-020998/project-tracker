@@ -1,0 +1,2610 @@
+{
+ "results": {
+  "flow-landing-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 3,
+     "visible_cards": 3,
+     "edges_drawn": 8,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 3,
+     "route_steps_in_view": 0,
+     "layout_ms": 56
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-group-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.7,
+     "cards": 4,
+     "visible_cards": 4,
+     "edges_drawn": 7,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 1,
+     "route_steps_in_view": 0,
+     "layout_ms": 48
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-group-inspector-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 1,
+     "visible_cards": 1,
+     "edges_drawn": 3,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 42
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-run-overlay-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 2,
+     "visible_cards": 2,
+     "edges_drawn": 5,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 50
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-coverage-overlay-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 2,
+     "visible_cards": 2,
+     "edges_drawn": 5,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 52
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-route-overlay-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 5,
+     "edges_drawn": 9,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 5,
+     "layout_ms": 78
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "capture-review-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 49
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 5.181960465178752,
+    "low": [],
+    "measured": 165,
+    "list": null
+   }
+  },
+  "capture-review-state-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 50
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 5.181960465178752,
+    "low": [],
+    "measured": 165,
+    "list": null
+   }
+  },
+  "capture-review-text-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 54
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 5.181960465178752,
+    "low": [],
+    "measured": 166,
+    "list": null
+   }
+  },
+  "capture-review-action-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 49
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 5.181960465178752,
+    "low": [],
+    "measured": 165,
+    "list": null
+   }
+  },
+  "library-review-rows-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "capture-review-applied-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 59
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 6.287528596095884,
+    "low": [],
+    "measured": 142,
+    "list": null
+   }
+  },
+  "capture-review-list-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 52
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 5.181960465178752,
+    "low": [],
+    "measured": 165,
+    "list": {
+     "width": 512,
+     "right": 1280,
+     "window": 1280,
+     "covers": []
+    }
+   }
+  },
+  "scenario-plan-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "case-page-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "regression-packs-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "verification-section-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "schedules-pack-picker-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "execution-page-1280-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-landing-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 4,
+     "visible_cards": 4,
+     "edges_drawn": 9,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 4,
+     "route_steps_in_view": 0,
+     "layout_ms": 59
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-group-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.7,
+     "cards": 4,
+     "visible_cards": 4,
+     "edges_drawn": 7,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 1,
+     "route_steps_in_view": 0,
+     "layout_ms": 50
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-group-first-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 3,
+     "visible_cards": 3,
+     "edges_drawn": 6,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 53
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-group-inspector-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 2,
+     "visible_cards": 2,
+     "edges_drawn": 5,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 51
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-run-overlay-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 3,
+     "visible_cards": 3,
+     "edges_drawn": 6,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 52
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-coverage-overlay-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 3,
+     "visible_cards": 3,
+     "edges_drawn": 6,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 51
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-route-overlay-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 5,
+     "edges_drawn": 9,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 5,
+     "layout_ms": 79
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-list-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-zoomed-out-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.462963,
+     "cards": 4,
+     "visible_cards": 4,
+     "edges_drawn": 7,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 43
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-large-landing-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.921368,
+     "cards": 2,
+     "visible_cards": 2,
+     "edges_drawn": 3,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 2,
+     "route_steps_in_view": 0,
+     "layout_ms": 44
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-large-group-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 3,
+     "visible_cards": 3,
+     "edges_drawn": 8,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 189
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "capture-review-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 52
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 5.181960465178752,
+    "low": [],
+    "measured": 167,
+    "list": null
+   }
+  },
+  "capture-review-state-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 50
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 5.181960465178752,
+    "low": [],
+    "measured": 167,
+    "list": null
+   }
+  },
+  "capture-review-text-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 53
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 5.181960465178752,
+    "low": [],
+    "measured": 168,
+    "list": null
+   }
+  },
+  "capture-review-action-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 53
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 5.181960465178752,
+    "low": [],
+    "measured": 167,
+    "list": null
+   }
+  },
+  "library-review-rows-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "capture-review-applied-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 58
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 6.287528596095884,
+    "low": [],
+    "measured": 144,
+    "list": null
+   }
+  },
+  "capture-review-list-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 52
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 5.181960465178752,
+    "low": [],
+    "measured": 167,
+    "list": {
+     "width": 512,
+     "right": 1440,
+     "window": 1440,
+     "covers": []
+    }
+   }
+  },
+  "scenario-plan-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "case-page-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "regression-packs-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "verification-section-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "schedules-pack-picker-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "execution-page-1440-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-landing-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 4,
+     "visible_cards": 4,
+     "edges_drawn": 9,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 4,
+     "route_steps_in_view": 0,
+     "layout_ms": 62
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-group-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.7,
+     "cards": 5,
+     "visible_cards": 5,
+     "edges_drawn": 8,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 1,
+     "route_steps_in_view": 0,
+     "layout_ms": 50
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-group-inspector-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 2,
+     "visible_cards": 2,
+     "edges_drawn": 5,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 52
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-run-overlay-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 3,
+     "visible_cards": 3,
+     "edges_drawn": 6,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 42
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-coverage-overlay-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 3,
+     "visible_cards": 3,
+     "edges_drawn": 6,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 43
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-route-overlay-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.639108,
+     "cards": 5,
+     "visible_cards": 5,
+     "edges_drawn": 9,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 5,
+     "layout_ms": 77
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "capture-review-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 54
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 5.181960465178752,
+    "low": [],
+    "measured": 170,
+    "list": null
+   }
+  },
+  "capture-review-state-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 52
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 5.181960465178752,
+    "low": [],
+    "measured": 170,
+    "list": null
+   }
+  },
+  "capture-review-action-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 54
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 5.181960465178752,
+    "low": [],
+    "measured": 170,
+    "list": null
+   }
+  },
+  "library-review-rows-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "capture-review-applied-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 57
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 6.287528596095884,
+    "low": [],
+    "measured": 147,
+    "list": null
+   }
+  },
+  "capture-review-list-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 52
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 5.181960465178752,
+    "low": [],
+    "measured": 170,
+    "list": {
+     "width": 512,
+     "right": 1920,
+     "window": 1920,
+     "covers": []
+    }
+   }
+  },
+  "scenario-plan-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "case-page-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "regression-packs-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "verification-section-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "schedules-pack-picker-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "execution-page-1920-light": {
+   "page_hscroll": false,
+   "html_class": "theme-light",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-landing-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 3,
+     "visible_cards": 3,
+     "edges_drawn": 8,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 3,
+     "route_steps_in_view": 0,
+     "layout_ms": 63
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-group-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.7,
+     "cards": 4,
+     "visible_cards": 4,
+     "edges_drawn": 7,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 1,
+     "route_steps_in_view": 0,
+     "layout_ms": 50
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-group-inspector-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 1,
+     "visible_cards": 1,
+     "edges_drawn": 3,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 49
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-run-overlay-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 2,
+     "visible_cards": 2,
+     "edges_drawn": 5,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 51
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-coverage-overlay-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 2,
+     "visible_cards": 2,
+     "edges_drawn": 5,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 50
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-route-overlay-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 5,
+     "edges_drawn": 9,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 5,
+     "layout_ms": 79
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "capture-review-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 53
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 4.61488627794374,
+    "low": [],
+    "measured": 165,
+    "list": null
+   }
+  },
+  "capture-review-state-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 53
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 4.61488627794374,
+    "low": [],
+    "measured": 165,
+    "list": null
+   }
+  },
+  "capture-review-text-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 46
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 4.61488627794374,
+    "low": [],
+    "measured": 166,
+    "list": null
+   }
+  },
+  "capture-review-action-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 53
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 4.61488627794374,
+    "low": [],
+    "measured": 165,
+    "list": null
+   }
+  },
+  "library-review-rows-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "capture-review-applied-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 60
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 6.279457738136363,
+    "low": [],
+    "measured": 142,
+    "list": null
+   }
+  },
+  "capture-review-list-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 53
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 4.61488627794374,
+    "low": [],
+    "measured": 165,
+    "list": {
+     "width": 512,
+     "right": 1280,
+     "window": 1280,
+     "covers": []
+    }
+   }
+  },
+  "scenario-plan-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "case-page-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "regression-packs-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "verification-section-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "schedules-pack-picker-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "execution-page-1280-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-landing-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 4,
+     "visible_cards": 4,
+     "edges_drawn": 9,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 4,
+     "route_steps_in_view": 0,
+     "layout_ms": 61
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-group-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.7,
+     "cards": 4,
+     "visible_cards": 4,
+     "edges_drawn": 7,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 1,
+     "route_steps_in_view": 0,
+     "layout_ms": 40
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-group-first-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 3,
+     "visible_cards": 3,
+     "edges_drawn": 6,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 39
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-group-inspector-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 2,
+     "visible_cards": 2,
+     "edges_drawn": 5,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 38
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-run-overlay-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 3,
+     "visible_cards": 3,
+     "edges_drawn": 6,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 39
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-coverage-overlay-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 3,
+     "visible_cards": 3,
+     "edges_drawn": 6,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 46
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-route-overlay-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 5,
+     "visible_cards": 5,
+     "edges_drawn": 9,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 5,
+     "layout_ms": 80
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-list-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-zoomed-out-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.462963,
+     "cards": 4,
+     "visible_cards": 4,
+     "edges_drawn": 7,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 54
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-large-landing-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.921368,
+     "cards": 2,
+     "visible_cards": 2,
+     "edges_drawn": 3,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 2,
+     "route_steps_in_view": 0,
+     "layout_ms": 46
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-large-group-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 3,
+     "visible_cards": 3,
+     "edges_drawn": 8,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 182
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "capture-review-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 58
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 4.61488627794374,
+    "low": [],
+    "measured": 167,
+    "list": null
+   }
+  },
+  "capture-review-state-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 51
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 4.61488627794374,
+    "low": [],
+    "measured": 167,
+    "list": null
+   }
+  },
+  "capture-review-text-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 57
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 4.61488627794374,
+    "low": [],
+    "measured": 168,
+    "list": null
+   }
+  },
+  "capture-review-action-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 53
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 4.61488627794374,
+    "low": [],
+    "measured": 167,
+    "list": null
+   }
+  },
+  "library-review-rows-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "capture-review-applied-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 59
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 6.279457738136363,
+    "low": [],
+    "measured": 144,
+    "list": null
+   }
+  },
+  "capture-review-list-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 52
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 4.61488627794374,
+    "low": [],
+    "measured": 167,
+    "list": {
+     "width": 512,
+     "right": 1440,
+     "window": 1440,
+     "covers": []
+    }
+   }
+  },
+  "scenario-plan-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "case-page-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "regression-packs-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "verification-section-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "schedules-pack-picker-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "execution-page-1440-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-landing-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.55,
+     "cards": 4,
+     "visible_cards": 4,
+     "edges_drawn": 9,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 4,
+     "route_steps_in_view": 0,
+     "layout_ms": 66
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-group-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.7,
+     "cards": 5,
+     "visible_cards": 5,
+     "edges_drawn": 8,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 1,
+     "route_steps_in_view": 0,
+     "layout_ms": 55
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-group-inspector-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 2,
+     "visible_cards": 2,
+     "edges_drawn": 5,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 52
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-run-overlay-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 3,
+     "visible_cards": 3,
+     "edges_drawn": 6,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 51
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-coverage-overlay-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.8,
+     "cards": 3,
+     "visible_cards": 3,
+     "edges_drawn": 6,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 43
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "flow-route-overlay-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 0.639108,
+     "cards": 5,
+     "visible_cards": 5,
+     "edges_drawn": 9,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 5,
+     "layout_ms": 78
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "capture-review-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 53
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 4.61488627794374,
+    "low": [],
+    "measured": 170,
+    "list": null
+   }
+  },
+  "capture-review-state-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 53
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 4.61488627794374,
+    "low": [],
+    "measured": 170,
+    "list": null
+   }
+  },
+  "capture-review-action-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 53
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 4.61488627794374,
+    "low": [],
+    "measured": 170,
+    "list": null
+   }
+  },
+  "library-review-rows-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "capture-review-applied-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 59
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 6.279457738136363,
+    "low": [],
+    "measured": 147,
+    "list": null
+   }
+  },
+  "capture-review-list-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [
+    {
+     "zoom": 1,
+     "cards": 5,
+     "visible_cards": 2,
+     "edges_drawn": 4,
+     "overlaps": 0,
+     "edges_through_cards": 0,
+     "through": [],
+     "label_hit_count": 0,
+     "label_hits": [],
+     "group_cards_in_view": 0,
+     "route_steps_in_view": 0,
+     "layout_ms": 53
+    }
+   ],
+   "tailwind_ok": true,
+   "cut_labels": [],
+   "text": {
+    "zoom": 1,
+    "min_font_px": 12,
+    "small": [],
+    "min_contrast": 4.61488627794374,
+    "low": [],
+    "measured": 170,
+    "list": {
+     "width": 512,
+     "right": 1920,
+     "window": 1920,
+     "covers": []
+    }
+   }
+  },
+  "scenario-plan-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "case-page-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "regression-packs-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "verification-section-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "schedules-pack-picker-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  },
+  "execution-page-1920-dark": {
+   "page_hscroll": false,
+   "html_class": "theme-dark",
+   "overflow": [],
+   "clipped_text": [],
+   "maps": [],
+   "tailwind_ok": true,
+   "cut_labels": []
+  }
+ },
+ "errors": [],
+ "leaked": []
+}
