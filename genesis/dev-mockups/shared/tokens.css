@@ -1,0 +1,137 @@
+/*
+ * Genesis design tokens, copied from genesis/web/src/styles/tokens.css (v0.85.0) so the mockups use the real
+ * palette. Additions for the mockups only are marked "mockup".
+ */
+:root {
+  --brand: #4f46e5; /* Indigo 600, the shipped knob */
+  --brand-secondary: #475569;
+}
+html[data-brand="appian"] {
+  --brand: #2322f0; /* the Appian blue explored in 56-02 */
+}
+
+:root,
+.theme-light {
+  --bg: #f4f6fa;
+  --surface-1: #ffffff;
+  --surface-2: #eef1f6;
+  --surface-3: #e3e8f1;
+  --border: #e7ebf2;
+  --border-strong: #d3dae6;
+  --fg: #111726;
+  --fg-muted: #48506a;
+  --fg-subtle: #5b6480;
+  --primary: var(--brand);
+  --primary-fg: #ffffff;
+  --primary-subtle: color-mix(in srgb, var(--primary) 10%, transparent);
+  --secondary: var(--brand-secondary);
+  --secondary-fg: #ffffff;
+  --accent: var(--brand-secondary);
+  --success: #15803d;
+  --success-subtle: rgb(21 128 61 / 0.12);
+  --warning: #a16207;
+  --warning-subtle: rgb(161 98 7 / 0.13);
+  --danger: #b91c1c;
+  --danger-subtle: rgb(185 28 28 / 0.1);
+  --info: var(--brand-secondary);
+  --info-subtle: rgb(71 85 105 / 0.12);
+  --focus: var(--primary);
+  --grad-brand: linear-gradient(135deg, color-mix(in srgb, var(--primary) 72%, #000) 0%, var(--primary) 48%, color-mix(in srgb, var(--primary) 58%, #fff) 100%);
+  --grad-brand-soft: linear-gradient(135deg, color-mix(in srgb, var(--primary) 14%, transparent), color-mix(in srgb, var(--primary) 4%, transparent));
+  --shadow-e1: 0 1px 2px 0 rgb(17 23 38 / 0.06), 0 1px 3px 0 rgb(17 23 38 / 0.05);
+  --shadow-e2: 0 14px 30px -12px rgb(17 23 38 / 0.16), 0 4px 10px -6px rgb(17 23 38 / 0.08);
+  --shadow-e3: 0 30px 60px -18px rgb(17 23 38 / 0.24);
+  /* mockup: the tonal navigation surface (a step off the canvas, no border) */
+  --nav: #eceff5;
+  --nav-active: #ffffff;
+  color-scheme: light;
+}
+
+.theme-dark {
+  --bg: #0b0d12;
+  --surface-1: #12151c;
+  --surface-2: #181d27;
+  --surface-3: #222836;
+  --border: #242b39;
+  --border-strong: #333c4e;
+  --fg: #eef1f7;
+  --fg-muted: #a2acbe;
+  --fg-subtle: #7c869b;
+  --primary: color-mix(in srgb, var(--brand) 62%, #ffffff);
+  --primary-fg: #0b0d12;
+  --primary-subtle: color-mix(in srgb, var(--primary) 18%, transparent);
+  --secondary: color-mix(in srgb, var(--brand-secondary) 55%, #ffffff);
+  --secondary-fg: #0b0d12;
+  --accent: var(--secondary);
+  --success: #3fb950;
+  --success-subtle: rgb(63 185 80 / 0.16);
+  --warning: #d29922;
+  --warning-subtle: rgb(210 153 34 / 0.16);
+  --danger: #f85149;
+  --danger-subtle: rgb(248 81 73 / 0.16);
+  --info: var(--secondary);
+  --info-subtle: rgb(148 163 184 / 0.16);
+  --focus: var(--primary);
+  --grad-brand: linear-gradient(135deg, color-mix(in srgb, var(--primary) 78%, #000) 0%, var(--primary) 50%, color-mix(in srgb, var(--primary) 62%, #fff) 100%);
+  --grad-brand-soft: linear-gradient(135deg, color-mix(in srgb, var(--primary) 22%, transparent), color-mix(in srgb, var(--primary) 6%, transparent));
+  --shadow-e1: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+  --shadow-e2: 0 4px 12px -2px rgb(0 0 0 / 0.45);
+  --shadow-e3: 0 16px 40px -8px rgb(0 0 0 / 0.6);
+  --nav: #08090d;
+  --nav-active: #1c2230;
+  color-scheme: dark;
+}
+
+* { border-color: var(--border); }
+
+/*
+ * mockup: colour themes. Each theme sets the brand (buttons, links, focus, hero) and a deep rail colour, a dark
+ * tint of the same hue rather than black, so the rail frames the page without the weight of pure black.
+ * Rail text is white at 62 % (>= 6.5:1 on every rail colour, so 10.5 px labels pass WCAG AA).
+ */
+:root { --rail: #181b34; }
+html[data-palette="indigo"] { --brand: #4f46e5; --rail: #181b34; }
+html[data-palette="appian"] { --brand: #2322f0; --rail: #0e1638; }
+html[data-palette="ocean"] { --brand: #0e7490; --rail: #0c2530; }
+html[data-palette="forest"] { --brand: #047857; --rail: #0d241d; }
+html[data-palette="plum"] { --brand: #7c3aed; --rail: #1e1433; }
+html[data-palette="ember"] { --brand: #c2410c; --rail: #24150f; }
+html[data-palette="graphite"] { --brand: #2563eb; --rail: #17191e; }
+:root {
+  --rail-bg: var(--rail);
+  --rail-fg: rgb(255 255 255 / 0.66);
+  --rail-label: rgb(255 255 255 / 0.62);
+  --rail-hover: rgb(255 255 255 / 0.08);
+  --rail-active: color-mix(in srgb, var(--brand) 55%, var(--rail));
+  --rail-line: rgb(255 255 255 / 0.09);
+}
+/* In the dark theme the rail goes one step deeper than its light-theme colour, so it still reads as the frame. */
+.theme-dark { --rail-bg: color-mix(in srgb, var(--rail) 72%, #000); --rail-active: color-mix(in srgb, var(--brand) 50%, var(--rail-bg)); }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Poppins", Inter, ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+/* mockup: the font comparison (Inter is denser than the shipped Poppins) */
+html[data-font="inter"] body { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; font-feature-settings: "cv11", "ss01"; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tabular { font-variant-numeric: tabular-nums; }
+.grad-brand { background-image: var(--grad-brand); }
+.grad-brand-soft { background-image: var(--grad-brand-soft); }
+
+@keyframes pulse-dot { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 60%, transparent); } 70% { box-shadow: 0 0 0 6px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.live-dot { animation: pulse-dot 1.8s cubic-bezier(.2,0,0,1) infinite; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.anim-in { animation: fade-up .32s cubic-bezier(.2,0,0,1) both; }
+@keyframes slide-in { from { transform: translateX(100%); } to { transform: none; } }
+.anim-drawer { animation: slide-in .24s cubic-bezier(.2,0,0,1) both; }
+@keyframes bar { from { background-position: 0 0; } to { background-position: 28px 0; } }
+.progress-live { background-image: linear-gradient(45deg, rgb(255 255 255 / .22) 25%, transparent 25%, transparent 50%, rgb(255 255 255 / .22) 50%, rgb(255 255 255 / .22) 75%, transparent 75%); background-size: 14px 14px; animation: bar 1s linear infinite; }
+.nav-scroll { overscroll-behavior: contain; scrollbar-width: thin; }
+.fade-edge { mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 16px), transparent 100%); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}

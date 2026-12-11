@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Genesis mockup A · Command center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="shared/tw-config.js"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+  <script src="shared/kit.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+/*
+ * Direction A, "Command center" (Linear / Vercel style).
+ * Navigation: a tonal sidebar in six zones (header with the environment, search + New, primary, labelled groups,
+ * a Pinned section, a quiet utility zone, a one-row account footer). Collapses to a 64 px rail from a header button
+ * or ⌘B. Home: what needs you first (gates, failures), what is running, a compact week, then the applications as
+ * a sortable, filterable table (grid optional), worst health first.
+ */
+const { cn, Icon, health, useData, useMock, MockControls, Dot, HealthIcon, Badge, Kbd, GenesisMark, AppTile, Sparkline, useHotkey, Palette, Onboarding, USER, SHELL, TONE_TEXT, TONE_SUBTLE } = GX;
+
+const PRIMARY = [
+  { id: "home", label: "Home", icon: "home" },
+  { id: "chat", label: "Chat", icon: "chat" },
+];
+const GROUPS = [
+  { id: "delivery", label: "Delivery", items: [
+    { id: "workbench", label: "Workbench", icon: "kanban" },
+    { id: "runs", label: "Runs", icon: "rocket" },
+    { id: "schedules", label: "Schedules", icon: "calendar" },
+  ] },
+  { id: "library", label: "Library", items: [
+    { id: "catalog", label: "Catalog", icon: "workflow" },
+    { id: "documents", label: "Documents", icon: "file" },
+    { id: "memory", label: "Memory", icon: "box" },
+  ] },
+];
+const ALL_NAV = [...PRIMARY, ...GROUPS.flatMap((g) => g.items), { id: "settings", label: "Settings", icon: "settings" }];
+
+function usePersist(key, initial) {
+  const [v, setV] = React.useState(() => { const s = localStorage.getItem(key); return s == null ? initial : JSON.parse(s); });
+  React.useEffect(() => localStorage.setItem(key, JSON.stringify(v)), [key, v]);
+  return [v, setV];
+}
+
+/** Closes on outside click and Escape. */
+function Popover({ open, onClose, className, children }) {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    if (!open) return undefined;
+    const click = (e) => { if (ref.current && !ref.current.contains(e.target)) onClose(); };
+    const key = (e) => { if (e.key === "Escape") onClose(); };
+    setTimeout(() => window.addEventListener("click", click));
+    window.addEventListener("keydown", key);
+    return () => { window.removeEventListener("click", click); window.removeEventListener("keydown", key); };
+  }, [open, onClose]);
+  if (!open) return null;
+  return <div ref={ref} className={cn("anim-in absolute z-40 rounded-xl border border-border bg-surface-1 p-1.5 shadow-e3", className)}>{children}</div>;
+}
+
+function MenuItem({ icon, children, hint, onClick }) {
+  return (
+    <button type="button" onClick={onClick} className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-fg-muted hover:bg-surface-2 hover:text-fg">
+      {icon && <Icon name={icon} className="h-4 w-4" />}
+      <span className="flex-1">{children}</span>
+      {hint && <span className="text-[11px] text-fg-subtle">{hint}</span>}
+    </button>
+  );
+}
+
+// ── Sidebar ───────────────────────────────────────────────────────────────────────────────────────────────────
+
+function NavItem({ item, active, collapsed, onSelect, trailing, dotBadge }) {
+  return (
+    <button type="button" onClick={() => onSelect(item.id)} aria-current={active ? "page" : undefined}
+      title={collapsed ? item.label : undefined}
+      className={cn("group relative flex h-9 w-full items-center gap-3 rounded-lg text-sm transition-colors duration-150",
+        collapsed ? "justify-center px-0" : "px-2.5",
+        active ? "bg-nav-active font-semibold text-fg shadow-e1" : "font-medium text-fg-muted hover:bg-surface-3 hover:text-fg")}>
+      <span className="relative">
+        <Icon name={item.icon} className={cn("h-[18px] w-[18px]", active && "text-primary")} />
+        {collapsed && dotBadge}
+      </span>
+      {!collapsed && <span className="flex-1 truncate text-left">{item.label}</span>}
+      {!collapsed && trailing}
+    </button>
+  );
+}
+
+function GroupLabel({ label, open, onToggle, action }) {
+  return (
+    <div className="group flex h-7 items-center gap-1 px-2.5 pt-1">
+      <button type="button" onClick={onToggle} aria-expanded={open}
+        className="flex flex-1 items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-fg-subtle hover:text-fg-muted">
+        {label}
+        <Icon name="down" className={cn("h-3 w-3 opacity-0 transition group-hover:opacity-100", !open && "-rotate-90 opacity-100")} />
+      </button>
+      {action}
+    </div>
+  );
+}
+
+function Sidebar({ page, setPage, collapsed, setCollapsed, openPalette }) {
+  const data = useData();
+  const [mock, setMock] = useMock();
+  const [open, setOpen] = usePersist("a-groups", { delivery: true, library: true, pinned: true });
+  const [boardsOpen, setBoardsOpen] = usePersist("a-boards", false);
+  const [envOpen, setEnvOpen] = React.useState(false);
+  const [newOpen, setNewOpen] = React.useState(false);
+  const [meOpen, setMeOpen] = React.useState(false);
+  const [updateHidden, setUpdateHidden] = usePersist("a-update-hidden", false);
+  const needs = data.needsYou.length;
+  const live = data.running.length;
+  const pinned = data.apps.filter((a) => a.pinned);
+  const toggle = (id) => setOpen({ ...open, [id]: !open[id] });
+
+  const homeTrailing = needs > 0 && <span className="rounded-full bg-warning-subtle px-1.5 text-[11px] font-semibold tabular text-warning" aria-label={`${needs} need you`}>{needs}</span>;
+  const runsTrailing = live > 0 && <span className="flex items-center gap-1.5 text-[11px] font-medium tabular text-fg-subtle" aria-label={`${live} running`}><span className="live-dot h-1.5 w-1.5 rounded-full bg-primary" />{live}</span>;
+  const cornerDot = (tone) => <span className={cn("absolute -right-1 -top-1 h-2 w-2 rounded-full ring-2 ring-[var(--nav)]", tone)} />;
+
+  return (
+    <aside aria-label="Sidebar" className={cn("relative flex h-full shrink-0 flex-col bg-nav transition-[width] duration-200", collapsed ? "w-16" : "w-[260px]")}>
+      {/* ① header: who/where (the dev environment) + the collapse control */}
+      <div className={cn("relative flex items-center gap-1 pt-3", collapsed ? "flex-col px-2" : "px-3")}>
+        <button type="button" onClick={() => setEnvOpen(!envOpen)} aria-haspopup="dialog" aria-expanded={envOpen}
+          className={cn("flex min-w-0 items-center gap-2.5 rounded-lg p-1.5 text-left hover:bg-surface-3", !collapsed && "flex-1")}>
+          <span className="relative">
+            <GenesisMark size={30} />
+            {collapsed && <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[var(--nav)] bg-success" />}
+          </span>
+          {!collapsed && (
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold leading-tight text-fg">Genesis</span>
+              <span className="flex items-center gap-1.5 text-[11px] text-fg-muted"><Dot tone="success" className="h-1.5 w-1.5" /><span className="truncate">{SHELL.env}</span></span>
+            </span>
+          )}
+          {!collapsed && <Icon name="updown" className="h-3.5 w-3.5 text-fg-subtle" />}
+        </button>
+        <button type="button" onClick={() => setCollapsed(!collapsed)} title={(collapsed ? "Expand" : "Collapse") + " sidebar (⌘B)"} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          className="grid h-8 w-8 place-items-center rounded-lg text-fg-subtle hover:bg-surface-3 hover:text-fg">
+          <Icon name="panel" className="h-4 w-4" />
+        </button>
+        <Popover open={envOpen} onClose={() => setEnvOpen(false)} className="left-3 top-14 w-72">
+          <div className="px-2.5 pb-2 pt-1.5">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-fg-subtle">Environments</div>
+          </div>
+          {[["MergeAssist Dev", "dev", "Reachable · checked 1 min ago", "success"], ["MergeAssist QA", "qa", "Tests and browser sessions run here", "success"], ["MergeAssist Prod", "", "Read-only reference", "info"]].map(([n, tag, d, t]) => (
+            <div key={n} className="flex items-start gap-2.5 rounded-lg px-2.5 py-2 hover:bg-surface-2">
+              <Dot tone={t} className="mt-1.5" />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5 text-sm font-medium text-fg">{n}{tag && <Badge tone={tag === "dev" ? "primary" : "info"}>{tag}</Badge>}</div>
+                <div className="text-xs text-fg-subtle">{d}</div>
+              </div>
+            </div>
+          ))}
+          <div className="my-1 border-t border-border" />
+          <MenuItem icon="settings">Manage environments</MenuItem>
+        </Popover>
+      </div>
+
+      {/* ② search + one create button */}
+      <div className={cn("relative mt-3 flex gap-2", collapsed ? "flex-col items-center px-2" : "px-3")}>
+        <button type="button" onClick={openPalette} title={collapsed ? "Search (⌘K)" : undefined}
+          className={cn("flex h-9 items-center gap-2 rounded-lg border border-border bg-surface-1 text-sm text-fg-subtle shadow-e1 hover:border-border-strong hover:text-fg-muted",
+            collapsed ? "w-9 justify-center" : "flex-1 px-2.5")}>
+          <Icon name="search" className="h-4 w-4" />
+          {!collapsed && <><span className="flex-1 text-left">Search</span><Kbd>⌘K</Kbd></>}
+        </button>
+        <button type="button" onClick={() => setNewOpen(!newOpen)} aria-label="Create" aria-expanded={newOpen} title="Create (C)"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary text-primary-fg shadow-e1 hover:opacity-90">
+          <Icon name="plus" className="h-4 w-4" />
+        </button>
+        <Popover open={newOpen} onClose={() => setNewOpen(false)} className={cn("top-11 w-60", collapsed ? "left-2" : "right-3")}>
+          <MenuItem icon="app" hint="A">Add application</MenuItem>
+          <MenuItem icon="play" hint="R">Run a workflow…</MenuItem>
+          <MenuItem icon="chat" hint="N">New chat</MenuItem>
+          <MenuItem icon="calendar">New schedule</MenuItem>
+        </Popover>
+      </div>
+
+      {/* ③–⑤ the scrolling middle: primary, groups, pinned */}
+      <nav aria-label="Primary" className="nav-scroll fade-edge mt-3 flex-1 space-y-0.5 overflow-y-auto px-3 pb-3">
+        {PRIMARY.map((it) => (
+          <NavItem key={it.id} item={it} active={page === it.id} collapsed={collapsed} onSelect={setPage}
+            trailing={it.id === "home" ? homeTrailing : null} dotBadge={it.id === "home" && needs > 0 ? cornerDot("bg-warning") : null} />
+        ))}
+
+        {GROUPS.map((g) => (
+          <div key={g.id} className={cn(collapsed ? "mt-2 border-t border-border pt-2" : "pt-3")}>
+            {!collapsed && <GroupLabel label={g.label} open={open[g.id]} onToggle={() => toggle(g.id)} />}
+            {(open[g.id] || collapsed) && (
+              <div className="space-y-0.5">
+                {g.items.map((it) => (
+                  <React.Fragment key={it.id}>
+                    <NavItem item={it} active={page === it.id} collapsed={collapsed} onSelect={setPage}
+                      trailing={it.id === "runs" ? runsTrailing : it.id === "workbench" && data.boards.length ? (
+                        <span role="button" tabIndex={0} aria-label={boardsOpen ? "Hide boards" : "Show boards"} aria-expanded={boardsOpen}
+                          onClick={(e) => { e.stopPropagation(); setBoardsOpen(!boardsOpen); }}
+                          onKeyDown={(e) => { if (e.key === "Enter") { e.stopPropagation(); setBoardsOpen(!boardsOpen); } }}
+                          className="grid h-5 w-5 place-items-center rounded text-fg-subtle hover:bg-surface-2 hover:text-fg">
+                          <Icon name="down" className={cn("h-3.5 w-3.5 transition", !boardsOpen && "-rotate-90")} />
+                        </span>) : null}
+                      dotBadge={it.id === "runs" && live > 0 ? cornerDot("bg-primary live-dot") : null} />
+                    {it.id === "workbench" && boardsOpen && !collapsed && data.boards.length > 0 && (
+                      <div className="relative ml-[21px] space-y-0.5 border-l border-border-strong pl-2">
+                        {data.boards.slice(0, 4).map((b) => (
+                          <button key={b.app} type="button" onClick={() => setPage("workbench")}
+                            className="flex h-8 w-full items-center gap-2 rounded-lg px-2 text-[13px] text-fg-muted hover:bg-surface-3 hover:text-fg">
+                            <span className="flex-1 truncate text-left">{b.app}</span>
+                            {b.attention > 0 && <Dot tone="warning" className="h-1.5 w-1.5" />}
+                            <span className="text-[11px] tabular text-fg-subtle">{b.total}</span>
+                          </button>
+                        ))}
+                        {data.boards.length > 4 && <button type="button" className="h-7 px-2 text-[12px] font-medium text-fg-subtle hover:text-fg">Show all {data.boards.length}</button>}
+                      </div>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+
+        <div className={cn(collapsed ? "mt-2 border-t border-border pt-2" : "pt-3")}>
+          {!collapsed && <GroupLabel label="Pinned" open={open.pinned} onToggle={() => toggle("pinned")} />}
+          {(open.pinned || collapsed) && (pinned.length ? pinned.map((a) => {
+            const hh = health(a);
+            return (
+              <button key={a.id} type="button" onClick={() => setPage("app:" + a.id)} title={collapsed ? `${a.name} · ${hh.label}` : undefined}
+                aria-current={page === "app:" + a.id ? "page" : undefined}
+                className={cn("flex h-9 w-full items-center gap-2.5 rounded-lg text-sm", collapsed ? "justify-center" : "px-2",
+                  page === "app:" + a.id ? "bg-nav-active font-semibold text-fg shadow-e1" : "font-medium text-fg-muted hover:bg-surface-3 hover:text-fg")}>
+                <span className="relative"><AppTile name={a.name} size={22} />{hh.tone !== "success" && cornerDot(GX.TONE_BG[hh.tone])}</span>
+                {!collapsed && <span className="flex-1 truncate text-left">{a.name}</span>}
+                {!collapsed && hh.tone !== "success" && <span className="sr-only">{hh.label}</span>}
+                {!collapsed && hh.tone !== "success" && <HealthIcon tone={hh.tone} className="h-3.5 w-3.5" />}
+              </button>
+            );
+          }) : !collapsed && <p className="px-2.5 py-1.5 text-xs text-fg-subtle">Star an application on Home to pin it here.</p>)}
+        </div>
+      </nav>
+
+      {/* ⑥ utility zone + one-row account footer */}
+      <div className={cn("space-y-1 pb-3", collapsed ? "px-2" : "px-3")}>
+        {!updateHidden && !collapsed && (
+          <div className="flex items-center gap-2 rounded-lg border border-border bg-surface-1 px-2.5 py-2 text-xs">
+            <Icon name="gift" className="h-4 w-4 text-primary" />
+            <span className="flex-1 text-fg-muted"><span className="font-medium text-fg">v{SHELL.update}</span> available</span>
+            <button type="button" className="font-semibold text-primary hover:underline">Update</button>
+            <button type="button" aria-label="Dismiss" onClick={() => setUpdateHidden(true)} className="text-fg-subtle hover:text-fg"><Icon name="x" className="h-3.5 w-3.5" /></button>
+          </div>
+        )}
+        <NavItem item={{ id: "settings", label: "Settings", icon: "settings" }} active={page === "settings"} collapsed={collapsed} onSelect={setPage} />
+        <div className="relative">
+          <button type="button" onClick={() => setMeOpen(!meOpen)} aria-expanded={meOpen} title={collapsed ? `Kiro · ${USER.email}` : undefined}
+            className={cn("flex w-full items-center gap-2.5 rounded-lg py-1.5 hover:bg-surface-3", collapsed ? "justify-center" : "px-1.5")}>
+            <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-surface-3 text-xs font-semibold text-fg">
+              {USER.initials}<span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[var(--nav)] bg-success" />
+            </span>
+            {!collapsed && (
+              <span className="min-w-0 flex-1 text-left">
+                <span className="block truncate text-[13px] font-medium text-fg">{USER.email}</span>
+                <span className="block text-[11px] text-fg-subtle">Kiro signed in · v{SHELL.version}</span>
+              </span>
+            )}
+            {!collapsed && <Icon name="updown" className="h-3.5 w-3.5 text-fg-subtle" />}
+          </button>
+          <Popover open={meOpen} onClose={() => setMeOpen(false)} className="bottom-12 left-0 w-60">
+            <MenuItem icon={mock.theme === "dark" ? "sun" : "moon"} hint="⇧⌘L" onClick={() => setMock({ theme: mock.theme === "dark" ? "light" : "dark" })}>
+              {mock.theme === "dark" ? "Light theme" : "Dark theme"}
+            </MenuItem>
+            <MenuItem icon="help">Keyboard shortcuts</MenuItem>
+            <MenuItem icon="book">What's new in {SHELL.version}</MenuItem>
+            <div className="my-1 border-t border-border" />
+            <MenuItem icon="x">Sign out of Kiro</MenuItem>
+          </Popover>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+// ── Home ──────────────────────────────────────────────────────────────────────────────────────────────────────
+
+const KIND = {
+  gate: { icon: "shield", tone: "warning", label: "Approval gate" },
+  pre_mutation: { icon: "shield", tone: "warning", label: "Confirm before changes" },
+  failed: { icon: "xcircle", tone: "danger", label: "Failed" },
+  regression: { icon: "flask", tone: "danger", label: "Regression" },
+};
+
+function Card({ title, count, action, children, className }) {
+  return (
+    <section aria-label={title} className={cn("rounded-xl border border-border bg-surface-1", className)}>
+      <header className="flex h-12 items-center gap-2 border-b border-border px-4">
+        <h2 className="text-sm font-semibold text-fg">{title}</h2>
+        {count != null && <span className="text-sm text-fg-subtle tabular">{count}</span>}
+        <div className="ml-auto">{action}</div>
+      </header>
+      {children}
+    </section>
+  );
+}
+
+function Chips({ value, onChange, options }) {
+  return (
+    <div role="group" className="flex items-center gap-1">
+      {options.map(([v, l, n]) => (
+        <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}
+          className={cn("h-7 rounded-md px-2 text-xs font-medium", value === v ? "bg-surface-2 text-fg" : "text-fg-subtle hover:text-fg")}>
+          {l}{n != null && <span className="ml-1 tabular text-fg-subtle">{n}</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function NeedsYou({ items }) {
+  const [f, setF] = React.useState("all");
+  const gates = items.filter((i) => i.kind === "gate" || i.kind === "pre_mutation");
+  const shown = f === "gates" ? gates : f === "failures" ? items.filter((i) => !gates.includes(i)) : items;
+  return (
+    <Card title="Needs you" count={items.length || null}
+      action={items.length > 0 && <Chips value={f} onChange={setF} options={[["all", "All", items.length], ["gates", "Gates", gates.length], ["failures", "Failures", items.length - gates.length]]} />}>
+      {items.length === 0 ? (
+        <div className="flex items-center gap-3 px-4 py-6">
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-success-subtle text-success"><Icon name="tick" className="h-5 w-5" /></span>
+          <div><div className="text-sm font-medium text-fg">You're all caught up</div><div className="text-xs text-fg-subtle">No gates are waiting and nothing failed since you last looked.</div></div>
+        </div>
+      ) : (
+        <ul className="divide-y divide-border">
+          {shown.map((it, i) => {
+            const k = KIND[it.kind];
+            return (
+              <li key={it.id} className="group flex items-center gap-3 px-4 py-3 hover:bg-surface-2">
+                <span className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-lg", TONE_SUBTLE[k.tone], TONE_TEXT[k.tone])}><Icon name={k.icon} className="h-[18px] w-[18px]" /></span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <span className="truncate text-sm font-medium text-fg">{it.title}</span>
+                    <span className={cn("hidden text-[11px] font-medium sm:inline", TONE_TEXT[k.tone])}>{k.label}</span>
+                  </div>
+                  <div className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-fg-subtle">
+                    <AppTile name={it.app} size={14} /><span className="shrink-0 text-fg-muted">{it.app}</span><span>·</span><span className="truncate">{it.detail}</span>
+                  </div>
+                </div>
+                <span className="hidden shrink-0 items-center gap-1 text-xs tabular text-fg-subtle md:flex" title="Waiting for"><Icon name="clock" className="h-3.5 w-3.5" />{it.waited}</span>
+                <button type="button" className={cn("h-8 shrink-0 rounded-lg px-3 text-[13px] font-medium",
+                  i === 0 ? "bg-primary text-primary-fg hover:opacity-90" : "border border-border bg-surface-1 text-fg hover:bg-surface-3")}>{it.action}</button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
+function RunningNow({ runs }) {
+  return (
+    <Card title="Running now" count={runs.length || null} action={<button type="button" className="text-xs font-medium text-primary hover:underline">All runs</button>}>
+      {runs.length === 0 ? <p className="px-4 py-5 text-sm text-fg-subtle">Nothing is running.</p> : (
+        <ul className="divide-y divide-border">
+          {runs.map((r) => (
+            <li key={r.id} className="px-4 py-3 hover:bg-surface-2">
+              <div className="flex items-center gap-2">
+                <span className="live-dot h-2 w-2 rounded-full bg-primary" />
+                <span className="truncate text-sm font-medium text-fg">{r.workflow}</span>
+                <span className="ml-auto text-xs tabular text-fg-subtle">{r.elapsed}</span>
+              </div>
+              <div className="mt-0.5 truncate pl-4 text-xs text-fg-subtle">{r.app} · <span className="text-fg-muted">{r.node}</span></div>
+              <div className="mt-2 flex items-center gap-2 pl-4">
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-valuenow={r.step} aria-valuemax={r.of} aria-label={`Step ${r.step} of ${r.of}`}>
+                  <div className="progress-live h-full rounded-full bg-primary" style={{ width: `${(r.step / r.of) * 100}%` }} />
+                </div>
+                <span className="text-[11px] tabular text-fg-subtle">{r.step}/{r.of}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
+function Week({ week }) {
+  const [range, setRange] = React.useState("7");
+  return (
+    <Card title="Activity" action={<Chips value={range} onChange={setRange} options={[["1", "24h"], ["7", "7d"], ["30", "30d"]]} />}>
+      <div className="grid grid-cols-3 divide-x divide-border">
+        {[["Runs", week.runs, week.runsDelta], ["Succeeded", week.success, week.successDetail], ["Credits", week.credits + "*", "partial"]].map(([l, v, d]) => (
+          <div key={l} className="px-4 py-3">
+            <div className="text-[11px] font-medium text-fg-subtle">{l}</div>
+            <div className="mt-0.5 text-lg font-semibold tabular tracking-tight text-fg">{v}</div>
+            <div className="text-[11px] text-fg-subtle">{d}</div>
+          </div>
+        ))}
+      </div>
+      <div className="border-t border-border px-4 pb-2 pt-3"><Sparkline data={week.spark} width={300} height={36} className="w-full text-primary" /></div>
+    </Card>
+  );
+}
+
+const SORTS = [["health", "Health"], ["work", "Open work"], ["name", "Name"]];
+/** A menu, not a native <select> (ADR-093). */
+function SortMenu({ value, onChange }) {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <div className="relative">
+      <button type="button" onClick={() => setOpen(!open)} aria-haspopup="menu" aria-expanded={open}
+        className="flex h-8 items-center gap-1.5 rounded-lg border border-border bg-surface-1 px-2.5 text-xs text-fg-subtle hover:border-border-strong">
+        Sort <span className="font-medium text-fg">{SORTS.find(([v]) => v === value)[1]}</span><Icon name="down" className="h-3.5 w-3.5" />
+      </button>
+      <Popover open={open} onClose={() => setOpen(false)} className="right-0 top-9 w-44">
+        {SORTS.map(([v, l]) => (
+          <button key={v} type="button" onClick={() => { onChange(v); setOpen(false); }}
+            className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-sm text-fg-muted hover:bg-surface-2 hover:text-fg">
+            {l}{v === value && <Icon name="tick" className="h-4 w-4 text-primary" />}
+          </button>
+        ))}
+      </Popover>
+    </div>
+  );
+}
+
+function AppsSection({ apps }) {
+  const [q, setQ] = React.useState("");
+  const [f, setF] = React.useState("all");
+  const [view, setView] = React.useState("table");
+  const [sort, setSort] = React.useState("health");
+  const [pins, setPins] = React.useState(() => Object.fromEntries(apps.map((a) => [a.id, a.pinned])));
+  const attention = apps.filter((a) => health(a).rank === 0);
+  let rows = apps.filter((a) => a.name.toLowerCase().includes(q.toLowerCase()));
+  if (f === "attention") rows = rows.filter((a) => health(a).rank <= 1);
+  if (f === "pinned") rows = rows.filter((a) => pins[a.id]);
+  rows = [...rows].sort(sort === "name" ? (a, b) => a.name.localeCompare(b.name)
+    : sort === "work" ? (a, b) => (b.features + b.stories) - (a.features + a.stories)
+    : (a, b) => health(a).rank - health(b).rank || (b.features + b.stories) - (a.features + a.stories));
+
+  return (
+    <section aria-label="Applications">
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <h2 className="mr-2 text-base font-semibold text-fg">Applications <span className="font-normal text-fg-subtle tabular">{apps.length}</span></h2>
+        <Chips value={f} onChange={setF} options={[["all", "All"], ["attention", "Needs attention", attention.length], ["pinned", "Pinned"]]} />
+        <div className="ml-auto flex items-center gap-2">
+          <label className="flex h-8 items-center gap-2 rounded-lg border border-border bg-surface-1 px-2.5 text-sm text-fg-subtle focus-within:border-primary">
+            <Icon name="search" className="h-3.5 w-3.5" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter" aria-label="Filter applications" className="w-32 bg-transparent text-fg outline-none placeholder:text-fg-subtle" />
+          </label>
+          <SortMenu value={sort} onChange={setSort} />
+          <div role="group" aria-label="View" className="flex rounded-lg border border-border bg-surface-1 p-0.5">
+            {[["table", "list"], ["grid", "grid"]].map(([v, ic]) => (
+              <button key={v} type="button" aria-pressed={view === v} aria-label={v + " view"} onClick={() => setView(v)}
+                className={cn("grid h-7 w-7 place-items-center rounded-md", view === v ? "bg-surface-2 text-fg" : "text-fg-subtle hover:text-fg")}><Icon name={ic} className="h-3.5 w-3.5" /></button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {view === "table" ? (
+        <div className="overflow-hidden rounded-xl border border-border bg-surface-1">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-border text-left text-[11px] font-semibold uppercase tracking-wider text-fg-subtle">
+                <th className="py-2.5 pl-4 pr-2 font-semibold">Application</th>
+                <th className="px-2 font-semibold">Health</th>
+                <th className="px-2 font-semibold">Open work</th>
+                <th className="hidden px-2 font-semibold lg:table-cell">Knowledge base</th>
+                <th className="hidden px-2 font-semibold md:table-cell">Last activity</th>
+                <th className="w-28" />
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {rows.map((a) => {
+                const hh = health(a);
+                return (
+                  <tr key={a.id} className="group cursor-pointer hover:bg-surface-2">
+                    <td className="py-2.5 pl-4 pr-2">
+                      <div className="flex items-center gap-3">
+                        <AppTile name={a.name} size={30} />
+                        <div className="min-w-0">
+                          <div className="truncate font-medium text-fg">{a.name}</div>
+                          <div className="text-xs text-fg-subtle">{a.release ? <span className="font-mono">{a.release}</span> : "No release"}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-2"><span className="inline-flex items-center gap-1.5 text-[13px] text-fg-muted"><HealthIcon tone={hh.tone} className="h-3.5 w-3.5" />{hh.label}</span></td>
+                    <td className="px-2 text-[13px] text-fg-muted">
+                      {a.features + a.stories === 0 ? <span className="text-fg-subtle">None</span> : <><span className="font-medium tabular text-fg">{a.features}</span> features · <span className="font-medium tabular text-fg">{a.stories}</span> stories</>}
+                    </td>
+                    <td className="hidden px-2 text-[13px] text-fg-muted lg:table-cell">
+                      <span className="tabular">{a.objects.toLocaleString()}</span> objects
+                      {a.orphaned > 0 && <span className="ml-1.5 text-xs text-warning">· {a.orphaned} orphaned</span>}
+                    </td>
+                    <td className="hidden px-2 text-[13px] text-fg-subtle md:table-cell">{a.activity || "No activity yet"}</td>
+                    <td className="pr-3">
+                      <div className="flex items-center justify-end gap-0.5">
+                        <span className="flex gap-0.5 opacity-0 transition group-focus-within:opacity-100 group-hover:opacity-100">
+                          <button type="button" title="Open board" aria-label={`Open ${a.name} board`} className="grid h-7 w-7 place-items-center rounded-md text-fg-subtle hover:bg-surface-3 hover:text-fg"><Icon name="kanban" className="h-4 w-4" /></button>
+                          <button type="button" title="Sync now" aria-label={`Sync ${a.name}`} className="grid h-7 w-7 place-items-center rounded-md text-fg-subtle hover:bg-surface-3 hover:text-fg"><Icon name="refresh" className="h-4 w-4" /></button>
+                        </span>
+                        <button type="button" aria-pressed={!!pins[a.id]} aria-label={pins[a.id] ? `Unpin ${a.name}` : `Pin ${a.name}`} title={pins[a.id] ? "Unpin" : "Pin to sidebar"}
+                          onClick={(e) => { e.stopPropagation(); setPins({ ...pins, [a.id]: !pins[a.id] }); }}
+                          className={cn("grid h-7 w-7 place-items-center rounded-md hover:bg-surface-3", pins[a.id] ? "text-warning" : "text-fg-subtle opacity-0 group-hover:opacity-100")}>
+                          <Icon name="star" className="h-4 w-4" fill={pins[a.id] ? "currentColor" : "none"} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          {rows.length === 0 && <p className="px-4 py-6 text-center text-sm text-fg-subtle">No applications match.</p>}
+        </div>
+      ) : (
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {rows.map((a) => {
+            const hh = health(a);
+            return (
+              <article key={a.id} className="group cursor-pointer rounded-xl border border-border bg-surface-1 p-4 transition hover:border-border-strong hover:shadow-e2">
+                <div className="flex items-start gap-3">
+                  <AppTile name={a.name} size={36} />
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate font-semibold text-fg">{a.name}</div>
+                    <div className="mt-0.5 flex items-center gap-1.5 text-xs text-fg-muted"><HealthIcon tone={hh.tone} className="h-3.5 w-3.5" />{hh.label}{a.release && <span className="font-mono text-fg-subtle">· {a.release}</span>}</div>
+                  </div>
+                  <Icon name="star" className={cn("h-4 w-4", pins[a.id] ? "text-warning" : "text-fg-subtle opacity-0 group-hover:opacity-100")} fill={pins[a.id] ? "currentColor" : "none"} />
+                </div>
+                <div className="mt-4 flex items-end justify-between gap-3">
+                  <div className="text-[13px] text-fg-muted">
+                    {a.features + a.stories === 0 ? <span className="text-fg-subtle">No open work</span> : <><b className="font-semibold tabular text-fg">{a.features}</b> features · <b className="font-semibold tabular text-fg">{a.stories}</b> stories</>}
+                    <div className="text-xs text-fg-subtle">{a.activity ? `Active ${a.activity}` : "No activity yet"}</div>
+                  </div>
+                  <Sparkline data={a.trend} width={88} height={28} className={hh.rank === 0 ? "text-danger" : "text-primary"} />
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function Home() {
+  const data = useData();
+  const g = new Date().getHours() < 12 ? "Good morning" : new Date().getHours() < 18 ? "Good afternoon" : "Good evening";
+  const today = new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
+  const summary = [data.needsYou.length && `${data.needsYou.length} things need you`, data.running.length && `${data.running.length} runs in progress`].filter(Boolean).join(" · ");
+  return (
+    <div className="mx-auto w-full max-w-[1320px] px-8 pb-16 pt-8">
+      <div className="anim-in flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-sm text-fg-subtle">{today}</p>
+          <h1 className="mt-0.5 text-[26px] font-semibold tracking-tight text-fg">{g}, {USER.name}</h1>
+          <p className="mt-1 text-sm text-fg-muted">{data.first ? "Let's get your first application into Genesis." : summary || "Nothing needs you right now."}</p>
+        </div>
+        {!data.first && (
+          <div className="flex gap-2">
+            <button type="button" className="flex h-9 items-center gap-2 rounded-lg border border-border bg-surface-1 px-3 text-sm font-medium text-fg hover:bg-surface-2"><Icon name="play" className="h-3.5 w-3.5" />Run a workflow</button>
+            <button type="button" className="flex h-9 items-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-primary-fg hover:opacity-90"><Icon name="plus" className="h-4 w-4" />Add application</button>
+          </div>
+        )}
+      </div>
+
+      {data.first ? <div className="mt-8"><Onboarding /></div> : (
+        <>
+          <div className="anim-in mt-8 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px]" style={{ animationDelay: "60ms" }}>
+            <NeedsYou items={data.needsYou} />
+            <div className="space-y-5">
+              <RunningNow runs={data.running} />
+              <Week week={data.week} />
+            </div>
+          </div>
+          <div className="anim-in mt-10" style={{ animationDelay: "120ms" }}><AppsSection apps={data.apps} /></div>
+          <p className="mt-6 text-xs text-fg-subtle">* Credits are metered by Kiro; "partial" means some runs reported no usage (ADR-032).</p>
+        </>
+      )}
+    </div>
+  );
+}
+
+function Placeholder({ page }) {
+  const item = ALL_NAV.find((n) => n.id === page);
+  const app = page.startsWith("app:") && GX.APPS.find((a) => "app:" + a.id === page);
+  return (
+    <div className="grid h-full place-items-center p-8 text-center">
+      <div>
+        <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-xl bg-surface-2 text-fg-muted">{app ? <AppTile name={app.name} size={32} /> : <Icon name={item ? item.icon : "app"} className="h-6 w-6" />}</div>
+        <h1 className="text-lg font-semibold text-fg">{app ? app.name : item ? item.label : page}</h1>
+        <p className="mt-1 max-w-sm text-sm text-fg-muted">This mockup draws Home and the navigation only. This page keeps its current design.</p>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [page, setPage] = usePersist("a-page", "home");
+  const [collapsed, setCollapsed] = usePersist("a-collapsed", false);
+  const [palette, setPalette] = React.useState(false);
+  useHotkey("b", React.useCallback(() => setCollapsed((c) => !c), []));
+  useHotkey("k", React.useCallback(() => setPalette(true), []));
+  return (
+    <div className="flex h-full">
+      <Sidebar page={page} setPage={setPage} collapsed={collapsed} setCollapsed={setCollapsed} openPalette={() => setPalette(true)} />
+      <main className="min-w-0 flex-1 overflow-y-auto bg-surface-1">
+        {page === "home" ? <Home /> : <Placeholder page={page} />}
+      </main>
+      <Palette open={palette} onClose={() => setPalette(false)} items={ALL_NAV.map((n) => ({ label: n.label, icon: n.icon }))} />
+      <MockControls note="A · Command center. ⌘B collapses the sidebar, ⌘K opens search. Try Data → All clear and First run." />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

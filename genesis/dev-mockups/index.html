@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Genesis · Home + navigation mockups</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="shared/tw-config.js"></script>
+  <style>
+    .frame { width: 1440px; height: 900px; transform: scale(var(--s)); transform-origin: 0 0; border: 0; pointer-events: none; }
+    .frame-box { height: calc(900px * var(--s)); overflow: hidden; --s: .42; }
+    li + li { margin-top: .35rem; }
+  </style>
+</head>
+<body class="theme-light">
+<main class="mx-auto max-w-[1180px] px-8 py-12 text-[15px] leading-relaxed text-fg-muted">
+  <p class="text-sm font-medium text-primary">Temporary · dev-mockups</p>
+  <h1 class="mt-1 text-3xl font-semibold tracking-tight text-fg">Home and navigation: three directions</h1>
+  <p class="mt-3 max-w-3xl">
+    Three clickable mockups of a new left navigation and Home page for Genesis. Each one uses the real design tokens
+    (<code>genesis/web/src/styles/tokens.css</code>, v0.85.0), the same Tailwind token names as the app, and mock data
+    shaped like <code>GET /applications</code>, <code>/home</code>, <code>/notifications</code> and <code>/runs</code>.
+    Every mockup has a <b class="text-fg">Mockup</b> button (bottom right) to switch light/dark, the brand colour,
+    the font (Poppins or Inter) and the data state (busy, all clear, first run).
+  </p>
+  <p class="mt-2 text-sm text-fg-subtle">They load React, Tailwind and fonts from CDNs, so opening them needs internet access. Nothing here is product code.</p>
+
+  <!-- ── Directions ─────────────────────────────────────────────────────────────────────────────────────── -->
+  <h2 class="mt-12 text-xl font-semibold text-fg">The directions</h2>
+  <div class="mt-5 space-y-10">
+
+    <section class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_605px]">
+      <div>
+        <h3 class="text-lg font-semibold text-fg"><a class="hover:text-primary" href="a-command-center.html">A · Command center →</a></h3>
+        <p class="mt-1 text-sm text-fg-subtle">Modelled on Linear and Vercel</p>
+        <ul class="mt-3 list-disc pl-5 text-sm">
+          <li><b class="text-fg">Navigation:</b> a tonal sidebar in six zones. The header shows the dev environment and holds the collapse button (⌘B). Below it sit Search ⌘K and one <b>+</b> create menu. Home and Chat come next, then the <i>Delivery</i> and <i>Library</i> groups, which collapse, then <i>Pinned</i> applications. Settings and a one-row Kiro account footer sit at the bottom.</li>
+          <li>Counts show only where they mean "act": Home shows how many things need you, and Runs shows a live dot while runs are going. Workbench boards fold under a chevron and show at most four.</li>
+          <li><b class="text-fg">Home:</b> a one-line greeting and summary, then <i>Needs you</i>: gates, failed syncs and failed regressions, each with one action. Beside it, <i>Running now</i> shows each run's progress, and a compact activity card replaces the 4 KPI tiles. Under that, the applications appear as a table sorted worst health first, with filters, search, pin and hover actions. A grid view is still available.</li>
+        </ul>
+        <p class="mt-3 text-sm"><b class="text-fg">Cost:</b> medium. The sidebar is UI only. The <i>Needs you</i> list needs one new read that brings together runs waiting at a gate, failed syncs and failed regressions. Today the bell only carries schedule notices.</p>
+      </div>
+      <a href="a-command-center.html" class="frame-box block overflow-hidden rounded-xl border border-border shadow-e2"><iframe class="frame" src="a-command-center.html" title="Preview A" tabindex="-1"></iframe></a>
+    </section>
+
+    <section class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_605px]">
+      <div>
+        <h3 class="text-lg font-semibold text-fg"><a class="hover:text-primary" href="b-rail-and-panel.html">B · Rail + context panel (revision 2, chosen) →</a></h3>
+        <p class="mt-1 text-sm text-fg-subtle">Modelled on Slack and Supabase, with an assistant-first Home</p>
+        <ul class="mt-3 list-disc pl-5 text-sm">
+          <li><b class="text-fg">Navigation:</b> a 72 px dark rail (a deep tint of the colour theme's hue, never pure black) with Home, Boards, Chat, Runs, Schedules, Knowledge and Catalog, each labelled under its icon. There is no Apps section, because the applications live on Home. A 248 px panel opens for the sections that list things (Boards, Chat, Runs, Knowledge, Catalog, Settings); ⌘\ hides it. Home and Schedules are full pages with no panel.</li>
+          <li><b class="text-fg">Colour themes</b> (Settings → Appearance, or the swatches under Mockup): Indigo, Appian, Ocean, Forest, Plum, Ember and Graphite. Each sets the brand colour (buttons, links, focus, Home banner) and a rail of the same hue. Rail labels measure 6.9–7.4 : 1 and white-on-brand buttons 5.2–8.2 : 1, so all pass WCAG AA. They work with both light and dark.</li>
+          <li><b class="text-fg">Search:</b> a Search item at the top of the rail. It, ⌘K or / drops the search palette down from the top, so the top of every page is free.</li>
+          <li><b class="text-fg">Notifications:</b> two placements to compare (Mockup → Alerts). <i>Corner bell</i>: a faint bell with the unread count in the bottom-right corner, opening a panel upwards. <i>Edge tab</i>: a slim tab on the right edge that slides out a full-height drawer. Both have All/Unread, Mark all read, Clear read and the update notice.</li>
+          <li><b class="text-fg">Home:</b> a hero banner (greeting, status line, your applications orbiting the Genesis mark), with the "Ask Genesis" composer overlapping its bottom edge. Below come the "needs you" strip that opens a drawer and every application with filters (three per row).</li>
+          <li><b class="text-fg">Schedules</b> is its own page with a toggle per schedule; system jobs are marked and cannot be deleted. <b class="text-fg">Knowledge</b> has a panel with two entries, Documents and Memory, each its own page.</li>
+          <li><b class="text-fg">An application:</b> clicking an app card (or an app in search) opens it. The panel becomes the app's section tree, with a Home link and an app switcher at the top: Summary (Overview, Business Map, Object Wiki), Features, Quality (Library, Regression, Executions, Test Impact, Setup), Operate (Syncs, Releases) and Business Artifacts. Rows show a badge only for a problem or live work. The chosen section shows on the right.</li>
+          <li><b class="text-fg">Settings:</b> the same section tree replaces today's tabs: General (Appearance, Kiro, Storage, Chat copilot, Updates), Integrations (MCP servers, CLI tools, GitLab), Environments and Collaboration. MCP servers and CLI tools keep their list-and-detail layout on the right.</li>
+        </ul>
+        <p class="mt-3 text-sm"><b class="text-fg">Cost:</b> medium. It needs a way to open Chat with a prompt filled in. It also needs the same "needs you" read as A, and Documents and Memory merged into one route.</p>
+      </div>
+      <a href="b-rail-and-panel.html" class="frame-box block overflow-hidden rounded-xl border border-border shadow-e2"><iframe class="frame" src="b-rail-and-panel.html" title="Preview B" tabindex="-1"></iframe></a>
+    </section>
+
+    <section class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_605px]">
+      <div>
+        <h3 class="text-lg font-semibold text-fg"><a class="hover:text-primary" href="c-app-workspace.html">C · Application workspace →</a></h3>
+        <p class="mt-1 text-sm text-fg-subtle">Modelled on the shadcn inset sidebar, Vercel and Notion</p>
+        <ul class="mt-3 list-disc pl-5 text-sm">
+          <li><b class="text-fg">Navigation:</b> the sidebar sits on the tonal canvas and the page floats in a raised card. The top slot is an <b>application switcher</b>. On <i>All applications</i> the sidebar holds the global pages. After you pick an application, the sidebar shows that application's sections, the same list as <code>appSections.ts</code>: Understand, Build (including its Board), Quality and Operate. The global pages fold into a "Genesis" group below.</li>
+          <li>The Application page loses its group-tab row and sub-tab row, because those sections now live in the sidebar.</li>
+          <li><b class="text-fg">Home ("Portfolio"):</b> a health bar that also works as a filter, the things that need you as a short row of cards, then one card per application. Each card leads with its single next step ("Sync failed. Retry it", "1 story is waiting for your confirm"). A one-line 7-day summary replaces the KPI tiles.</li>
+        </ul>
+        <p class="mt-3 text-sm"><b class="text-fg">Cost:</b> high. This is the largest change to the information architecture: the app section navigation moves into the shell, and every app link has to land on the right scope. The next step on each card can be worked out in the client from signals that already exist.</p>
+      </div>
+      <a href="c-app-workspace.html" class="frame-box block overflow-hidden rounded-xl border border-border shadow-e2"><iframe class="frame" src="c-app-workspace.html" title="Preview C" tabindex="-1"></iframe></a>
+    </section>
+  </div>
+
+  <!-- ── Findings ────────────────────────────────────────────────────────────────────────────────────────── -->
+  <h2 class="mt-14 text-xl font-semibold text-fg">What is wrong with today's Home and navigation</h2>
+  <p class="mt-1 text-sm text-fg-subtle">From <code>ApplicationsPage.tsx</code>, <code>Sidebar.tsx</code>, <code>NavBrand.tsx</code> and the Phase 56 evidence screens (<code>specs/phase-56-ui-modernisation/evidence/56-02/home-a-*</code>).</p>
+  <div class="mt-4 grid gap-6 md:grid-cols-2">
+    <div>
+      <h3 class="font-semibold text-fg">Home</h3>
+      <ul class="mt-2 list-disc pl-5 text-sm">
+        <li>The page opens with a 188 px hero that holds a greeting and a count. The one fact you can act on, "3 need attention", is not a link and does not say what is wrong.</li>
+        <li>Gates waiting for you and failed runs, the reason a supervisor opens Genesis, are not on Home at all. They live in Runs and the bell.</li>
+        <li>Ten cards give every application the same weight: two stat boxes, two or three badges and a sync footer, even when every number is 0. A failing app stands out only by a red border. You cannot sort or filter the cards.</li>
+        <li>The "At a glance" rail shows four all-time KPIs and a sparkline. It reports numbers but offers nothing to do next.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-semibold text-fg">Left navigation</h3>
+      <ul class="mt-2 list-disc pl-5 text-sm">
+        <li>Eight items sit under one "Workspace" label, and the "System" group holds only Settings. A group with a single item is really a primary item.</li>
+        <li>No item tells you anything. Runs does not show that a gate is waiting, and Home does not show how many things need you.</li>
+        <li>Workbench boards expand inline with no limit, so the list grows with every board.</li>
+        <li>Search lives in the top bar, away from the navigation. The collapse control is a small handle on the edge, which is hard to discover.</li>
+        <li>The brand header and the footer's decorative Appian panel take about 140 px to show the environment, the version and the Kiro status.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── Research ────────────────────────────────────────────────────────────────────────────────────────── -->
+  <h2 class="mt-14 text-xl font-semibold text-fg">What the research says (and how the mockups apply it)</h2>
+  <ul class="mt-4 list-disc pl-5 text-sm">
+    <li><b class="text-fg">Six zones, each with one job:</b> header (where am I), search or command, primary items, labelled groups, user-made sections (pinned, recent), a quiet utility zone, and a one-row account footer. Put the collapse toggle in the header, not on an edge handle, and print its shortcut in the tooltip. Use badges sparingly, because when many items carry one, none stands out. Keep labels on a rail when the sections are abstract. (<a class="text-primary hover:underline" href="https://www.setproduct.com/blog/sidebar-navigation-ui-design">Setproduct, sidebar patterns and teardowns</a>.) A applies all of this. B keeps a label under each rail icon.</li>
+    <li><b class="text-fg">Keep the daily destinations to about five to nine</b>, group the rest under short labels, and let a command palette cover the rarely used ones. (<a class="text-primary hover:underline" href="https://www.saasframe.io/blog/minimalist-navigation-less-is-more">SaaSFrame, minimalist navigation</a>.) B goes from nine top-level items to seven.</li>
+    <li><b class="text-fg">Lower the visual noise and raise the hierarchy</b> in the sidebar, headers and panels. (<a class="text-primary hover:underline" href="https://linear.app/blog/how-we-redesigned-the-linear-ui">Linear, how we redesigned the Linear UI</a>.) The mockups use a tonal surface instead of a border plus shadow, show the active item as a raised pill, use fewer tints, and put one accent on one action.</li>
+    <li><b class="text-fg">Pick the navigation model by depth:</b> a simple list, grouped sections, two tiers, or a slim rail. (<a class="text-primary hover:underline" href="https://www.untitledui.com/components/sidebar-navigations">Untitled UI, sidebar navigations</a>.) A uses grouped sections, B uses a rail with a panel, and C uses two tiers scoped by application.</li>
+    <li><b class="text-fg">The home page is a daily command center.</b> It should surface issues and guide the next step, and it should not lead with vanity metrics. (<a class="text-primary hover:underline" href="https://peterdraw.webflow.io/blog/dashboard-ui-for-saas">Peterdraw, dashboard UI for SaaS</a>.) All three lead with what needs you. C goes further and gives every card its next step.</li>
+    <li><b class="text-fg">Type:</b> Poppins is a wide geometric face, which costs density in tables and the sidebar. Toggle <i>Font → Inter</i> in any mockup to compare. Changing the font is optional and separate from choosing a direction.</li>
+  </ul>
+  <p class="mt-2 text-xs text-fg-subtle">Sources were paraphrased.</p>
+
+  <!-- ── Constraints ─────────────────────────────────────────────────────────────────────────────────────── -->
+  <h2 class="mt-14 text-xl font-semibold text-fg">Decision rules these touch</h2>
+  <ul class="mt-4 list-disc pl-5 text-sm">
+    <li><b class="text-fg">ADR-049</b> fixes the primary navigation as built (Home · Workbench · Chat · Runs · Schedules · Catalog · Documents · Memory, Settings pinned). Every direction changes that, so building one needs an ADR-049 amendment through a spec. C also changes how the Application page is navigated.</li>
+    <li><b class="text-fg">ADR-055 / ADR-027:</b> the mockups stay light-first and use only the existing tokens. <code>--nav</code> and <code>--nav-active</code> are the only new tokens.</li>
+    <li><b class="text-fg">ADR-093:</b> the mockups use no native select, date input or confirm dialog. Sort and pickers are menus.</li>
+    <li><b class="text-fg">ADR-031 / ADR-033 and L-106:</b> B's composer only opens Chat, which stays read-only. A gate is never approved from Home. Its action opens the gate in its run, where the full prompt is shown.</li>
+    <li><b class="text-fg">ADR-032:</b> credits keep their provenance ("metered, partial").</li>
+  </ul>
+
+  <h2 class="mt-14 text-xl font-semibold text-fg">Decision</h2>
+  <p class="mt-3 max-w-3xl text-sm">
+    The user chose <b class="text-fg">B</b> and asked for eight changes, now in revision 2. Before it is built, it needs a spec and an ADR-049 amendment covering the new rail
+    (no Apps page, Schedules and Knowledge as their own pages, the floating search and bell).
+  </p>
+</main>
+</body>
+</html>

@@ -1,0 +1,1924 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Genesis mockup B · Rail + context panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="shared/tw-config.js"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+  <script>window.GX_PALETTES = true;</script>
+  <script src="shared/kit.js"></script>
+  <style>
+    /* The rail: a deep tint of the theme's hue (tokens.css --rail-*), white icons and labels at reduced opacity, and
+       the active item lit with the brand colour. */
+    .rail { background: var(--rail-bg); }
+    .rail-ico { color: var(--rail-fg); transition: background-color .15s, color .15s; }
+    .rail-item:hover .rail-ico, .rail-item:focus-visible .rail-ico { background: var(--rail-hover); color: #fff; }
+    .rail-item[aria-current="page"] .rail-ico { background: var(--rail-active); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1), 0 4px 12px -4px rgb(0 0 0 / .5); }
+    .rail-label { color: var(--rail-label); }
+    .rail-item:hover .rail-label, .rail-item[aria-current="page"] .rail-label { color: #fff; }
+    .rail-line { border-color: var(--rail-line); }
+    .rail-avatar { background: rgb(255 255 255 / .12); color: #fff; }
+    .rail :focus-visible { outline-color: #fff; }
+  </style>
+  <style>
+    /* The floating search and bell at rest: barely there until hovered or opened. */
+    .float-light {
+      background: color-mix(in srgb, var(--surface-1) 55%, transparent);
+      border: 1px solid color-mix(in srgb, var(--border-strong) 55%, transparent);
+      -webkit-backdrop-filter: blur(12px) saturate(1.4);
+      backdrop-filter: blur(12px) saturate(1.4);
+      color: var(--fg-subtle);
+      opacity: .78;
+      transition: opacity .2s, background-color .2s, box-shadow .2s, border-color .2s;
+    }
+    .float-light:hover, .float-light:focus-visible { opacity: 1; background: color-mix(in srgb, var(--surface-1) 85%, transparent); box-shadow: var(--shadow-e2); }
+    @keyframes drop-in { from { transform: translate(-50%, -48px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+    .anim-drop { animation: drop-in .6s cubic-bezier(.2, 0, 0, 1) .25s both; }
+    .search-shell { transition: top .38s cubic-bezier(.2, 0, 0, 1), width .38s cubic-bezier(.2, 0, 0, 1); }
+    .search-box { transition: border-radius .38s cubic-bezier(.2, 0, 0, 1), background-color .25s, box-shadow .38s, opacity .25s; }
+    .search-row { transition: height .38s cubic-bezier(.2, 0, 0, 1); }
+    .search-results { display: grid; transition: grid-template-rows .38s cubic-bezier(.2, 0, 0, 1); }
+
+    /* Notifications: the edge tab hugs the right edge (no right border, left corners rounded) and slides out a little
+       on hover; the corner bell sits bottom right. Both are as faint as the old floating pill until hovered. */
+    .edge-tab { width: 30px; border-right: 0; border-radius: 12px 0 0 12px; transition: width .2s cubic-bezier(.2, 0, 0, 1), opacity .2s, box-shadow .2s, background-color .2s; }
+    .edge-tab:hover, .edge-tab:focus-visible { width: 38px; }
+    @keyframes bell-ring { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(14deg); } 30% { transform: rotate(-12deg); } 45% { transform: rotate(8deg); } 60% { transform: rotate(-4deg); } }
+    .corner-bell svg, .edge-tab svg { animation: bell-ring 1.2s ease-in-out 1.2s 1; transform-origin: 50% 0; }
+
+    /* The Home hero: built only from the brand knob (so it re-themes with it) and white/black. */
+    .hero-bg {
+      background:
+        radial-gradient(55% 90% at 88% 15%, color-mix(in srgb, var(--brand) 45%, #fff) 0%, transparent 60%),
+        radial-gradient(45% 80% at 62% 120%, color-mix(in srgb, var(--brand-secondary) 55%, var(--brand)) 0%, transparent 65%),
+        linear-gradient(120deg, color-mix(in srgb, var(--brand) 62%, #000) 0%, color-mix(in srgb, var(--brand) 88%, #000) 45%, var(--brand) 100%);
+    }
+    .hero-dots { background-image: radial-gradient(rgb(255 255 255 / .22) 1px, transparent 1px); background-size: 18px 18px; mask-image: linear-gradient(to left, #000 0%, transparent 65%); }
+    @keyframes drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-24px, 14px) scale(1.08); } }
+    .blob { animation: drift 14s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .bob { animation: bob 5s ease-in-out infinite; }
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+    .orbit { animation: spin-slow 60s linear infinite; }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+/*
+ * Direction B, "Rail + context panel", revision 2 (the user's eight changes, 2026-12).
+ * - Rail: Home · Boards · Chat · Runs · Schedules · Knowledge · Catalog, then Settings, theme and the account.
+ *   No Apps section: the applications live on Home.
+ * - The context panel opens for sections that list things (Boards, Chat, Runs, Knowledge, Catalog); Home and
+ *   Schedules are full pages with no panel. Opening an application turns the panel into that app's section tree
+ *   (Summary, Features, Quality, Operate, Business Artifacts) and shows the chosen section on the right.
+ * - A floating search pill sits at the top centre, very light. Clicking it (or ⌘K, or "/") drops it down and widens
+ *   it into the search palette. The bell floats at the top right and opens the notifications.
+ * - Home: a hero banner, the composer overlapping its bottom edge, the "needs you" strip and every application.
+ */
+const { cn, Icon, health, useData, useMock, MockControls, Dot, HealthIcon, Badge, Kbd, GenesisMark, AppTile, Sparkline, useHotkey, Onboarding, USER, SHELL, TONE_TEXT, TONE_SUBTLE, TONE_BG, APPS, PALETTES } = GX;
+
+const SECTIONS = [
+  { id: "home", label: "Home", icon: "home" },
+  { id: "work", label: "Boards", icon: "kanban" },
+  { id: "chat", label: "Chat", icon: "chat" },
+  { id: "runs", label: "Runs", icon: "rocket" },
+  { id: "schedules", label: "Schedules", icon: "calendar" },
+  { id: "knowledge", label: "Knowledge", icon: "layers" },
+  { id: "catalog", label: "Catalog", icon: "workflow" },
+];
+const HAS_PANEL = new Set(["work", "chat", "runs", "knowledge", "catalog", "settings"]);
+const RAIL_W = 72;
+const PANEL_W = 248;
+
+/** The page's top padding: the top of the page is free (search is in the rail, notifications on the right). */
+function useTopPad(home) {
+  return home ? "pt-6" : "pt-9";
+}
+
+function usePersist(key, initial) {
+  const [v, setV] = React.useState(() => { const s = localStorage.getItem(key); return s == null ? initial : JSON.parse(s); });
+  React.useEffect(() => localStorage.setItem(key, JSON.stringify(v)), [key, v]);
+  return [v, setV];
+}
+
+function useEscape(active, fn) {
+  React.useEffect(() => {
+    if (!active) return undefined;
+    const k = (e) => { if (e.key === "Escape") fn(); };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [active, fn]);
+}
+
+// ── Notifications (shaped like GET /notifications: kind, title, body, link, created_at, read_at) ─────────────────
+
+const NOTIFS = [
+  { id: 1, kind: "needs_you", title: "Gate waiting: approve the design for GNS_000142", body: "story-design-analysis · Vendor Onboarding", ago: "18 min", when: "Today", unread: true },
+  { id: 2, kind: "failed", title: "Regression pack failed on Contract Lifecycle", body: "3 of 41 scenarios failed · scheduled Mon 07:00", ago: "1 h", when: "Today", unread: true },
+  { id: 3, kind: "needs_you", title: "Confirm implementation of GNS_000139", body: "story-implementation · Case Management", ago: "2 h", when: "Today", unread: true },
+  { id: 4, kind: "failed", title: "Scheduled KB sync failed for Vendor Onboarding", body: "Dev MCP timed out after 120 s", ago: "2 h", when: "Today", unread: true },
+  { id: 5, kind: "auto_paused", title: "Schedule paused after 3 failures", body: "Weekly status summary · resume it from Schedules", ago: "Yesterday", when: "Earlier", unread: false },
+  { id: 6, kind: "missed", title: "Missed run: Memory distillation", body: "Genesis was not running at 14:00", ago: "Yesterday", when: "Earlier", unread: false },
+];
+const NOTIF_KIND = {
+  needs_you: { icon: "shield", tone: "warning", label: "Needs you" },
+  failed: { icon: "xcircle", tone: "danger", label: "Failed" },
+  auto_paused: { icon: "pause", tone: "warning", label: "Paused" },
+  missed: { icon: "clock", tone: "info", label: "Missed" },
+};
+
+function useNotifications() {
+  const [mock] = useMock();
+  const base = mock.data === "first" ? [] : mock.data === "clear" ? NOTIFS.slice(4) : NOTIFS;
+  const [read, setRead] = React.useState({});
+  const [cleared, setCleared] = React.useState(false);
+  React.useEffect(() => { setRead({}); setCleared(false); }, [mock.data]);
+  const items = base.filter((n) => !(cleared && (!n.unread || read[n.id]))).map((n) => ({ ...n, unread: n.unread && !read[n.id] }));
+  return {
+    items,
+    unread: items.filter((n) => n.unread).length,
+    markRead: (id) => setRead((r) => ({ ...r, [id]: true })),
+    markAll: () => setRead(Object.fromEntries(base.map((n) => [n.id, true]))),
+    clearRead: () => setCleared(true),
+  };
+}
+
+// ── Rail ──────────────────────────────────────────────────────────────────────────────────────────────────────
+
+function RailButton({ s, active, onClick, badge }) {
+  return (
+    <button type="button" onClick={onClick} aria-current={active ? "page" : undefined} className="rail-item flex w-full flex-col items-center gap-1 py-1.5">
+      <span className="rail-ico relative grid h-8 w-11 place-items-center rounded-lg">
+        <Icon name={s.icon} className="h-[19px] w-[19px]" />
+        {badge}
+      </span>
+      <span className={cn("rail-label text-[10.5px] leading-none", active ? "font-semibold" : "font-medium")}>{s.label}</span>
+    </button>
+  );
+}
+
+/** A dot on a rail icon, ringed in the rail colour so it reads on any theme. */
+const RailDot = ({ color, title }) => <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full ring-2 ring-[var(--rail-bg)]" style={{ background: color }} title={title} />;
+const BRIGHT = "color-mix(in srgb, var(--brand) 45%, #fff)";
+
+function Rail({ section, go, openSearch }) {
+  const data = useData();
+  const [mock, setMock] = useMock();
+  const needs = data.needsYou.length;
+  const countBadge = (n, tone) => n > 0 && <span className={cn("absolute -right-1.5 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full px-1 text-[10px] font-bold tabular text-white ring-2 ring-[var(--rail-bg)]", tone)}>{n}</span>;
+  return (
+    <nav aria-label="Sections" className="rail relative z-20 flex h-full shrink-0 flex-col items-center py-3" style={{ width: RAIL_W }}>
+      <button type="button" onClick={() => go("home")} aria-label="Genesis home" className="relative mb-4">
+        <GenesisMark size={34} />
+        <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[var(--rail-bg)] bg-success" title={`${SHELL.env} reachable`} />
+      </button>
+      <div className="rail-line mb-2 w-full border-b pb-2">
+        <RailButton s={{ id: "search", label: "Search", icon: "search" }} active={false} onClick={openSearch} />
+      </div>
+      <div className="w-full space-y-0.5">
+        {SECTIONS.map((s) => (
+          <RailButton key={s.id} s={s} active={section === s.id} onClick={() => go(s.id)}
+            badge={s.id === "runs" ? countBadge(needs, "bg-warning")
+              : s.id === "schedules" && mock.data === "busy" ? <RailDot color="var(--warning)" title="A schedule is paused" /> : null} />
+        ))}
+      </div>
+      <div className="mt-auto w-full space-y-1">
+        <RailButton s={{ id: "settings", label: "Settings", icon: "settings" }} active={section === "settings"} onClick={() => go("settings")}
+          badge={<RailDot color={BRIGHT} title={`v${SHELL.update} available`} />} />
+        <button type="button" onClick={() => setMock({ theme: mock.theme === "dark" ? "light" : "dark" })} title="Toggle theme" aria-label="Toggle theme"
+          className="rail-item mx-auto grid w-full place-items-center">
+          <span className="rail-ico grid h-8 w-8 place-items-center rounded-lg"><Icon name={mock.theme === "dark" ? "sun" : "moon"} className="h-4 w-4" /></span>
+        </button>
+        <span className="rail-avatar relative mx-auto grid h-8 w-8 place-items-center rounded-full text-[11px] font-semibold" title={`Kiro · ${USER.email}`}>
+          {USER.initials}<span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[var(--rail-bg)] bg-success" />
+        </span>
+      </div>
+    </nav>
+  );
+}
+
+// ── Context panel (Boards, Chat, Runs, Catalog only) ──────────────────────────────────────────────────────────
+
+function PanelLabel({ children, action }) {
+  return <div className="flex items-center px-4 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-fg-subtle"><span className="flex-1">{children}</span>{action}</div>;
+}
+function Row({ icon, tile, label, meta, trailing, active, onClick }) {
+  return (
+    <button type="button" onClick={onClick} aria-current={active ? "page" : undefined}
+      className={cn("mx-2 flex w-[calc(100%-16px)] items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm",
+        active ? "bg-primary-subtle font-medium text-primary" : "text-fg-muted hover:bg-surface-2 hover:text-fg")}>
+      {tile ? <AppTile name={tile} size={22} /> : icon && <Icon name={icon} className="h-4 w-4" />}
+      <span className="min-w-0 flex-1"><span className="block truncate">{label}</span>{meta && <span className={cn("block truncate text-[11px]", active ? "text-primary" : "text-fg-subtle")}>{meta}</span>}</span>
+      {trailing}
+    </button>
+  );
+}
+const SmallAdd = ({ label }) => <button type="button" aria-label={label} title={label} className="grid h-5 w-5 place-items-center rounded text-fg-subtle hover:bg-surface-2 hover:text-fg"><Icon name="plus" className="h-3.5 w-3.5" /></button>;
+
+function Panel({ section, onHide, kTab, setKTab }) {
+  const data = useData();
+  let body = null;
+  if (section === "knowledge") {
+    body = (<>
+      <PanelLabel>Knowledge</PanelLabel>
+      <Row icon="file" label="Documents" meta={data.first ? "None yet" : `${DOCS.length} documents`} active={kTab === "documents"} onClick={() => setKTab("documents")} />
+      <Row icon="box" label="Memory" meta={data.first ? "None yet" : `${MEMS.length} memories`} active={kTab === "memory"} onClick={() => setKTab("memory")} />
+    </>);
+  } else if (section === "work") {
+    body = (<>
+      <PanelLabel action={<SmallAdd label="Add a board" />}>Boards</PanelLabel>
+      {data.boards.length ? data.boards.map((b) => <Row key={b.app} tile={b.app} label={b.app} trailing={<span className="flex items-center gap-1.5 text-[11px] tabular text-fg-subtle">{b.attention > 0 && <Dot tone="warning" className="h-1.5 w-1.5" />}{b.total}</span>} />)
+        : <p className="px-4 text-xs text-fg-subtle">Finalize stories in a feature to start a board.</p>}
+    </>);
+  } else if (section === "chat") {
+    body = (<>
+      <div className="px-3 pb-1"><button type="button" className="flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-primary text-sm font-medium text-primary-fg hover:opacity-90"><Icon name="plus" className="h-4 w-4" />New chat</button></div>
+      <PanelLabel>Today</PanelLabel>
+      {["Why did the Vendor Onboarding sync fail?", "Explain the Case Management data model"].map((t) => <Row key={t} icon="chat" label={t} />)}
+      <PanelLabel>This week</PanelLabel>
+      {["Draft a spec: Renewal reminders", "Which interfaces use CL_getContract?", "Summarise BRD v4 changes"].map((t) => <Row key={t} icon="chat" label={t} />)}
+    </>);
+  } else if (section === "runs") {
+    body = (<>
+      <PanelLabel>Views</PanelLabel>
+      <Row icon="shield" label="Needs you" trailing={data.needsYou.length > 0 && <Badge tone="warning">{data.needsYou.length}</Badge>} />
+      <Row icon="activity" label="Running" trailing={data.running.length > 0 && <span className="flex items-center gap-1.5 text-[11px] text-fg-subtle"><span className="live-dot h-1.5 w-1.5 rounded-full bg-primary" />{data.running.length}</span>} />
+      <Row icon="xcircle" label="Failed" />
+      <Row icon="list" label="All runs" />
+      <PanelLabel>By workflow</PanelLabel>
+      {["Technical design", "Regression pack", "KB sync", "Story design analysis"].map((w) => <Row key={w} icon="workflow" label={w} />)}
+    </>);
+  } else if (section === "catalog") {
+    body = (<>
+      <PanelLabel>Catalog</PanelLabel>
+      <Row icon="workflow" label="Workflows" meta="19 installed · 3 updates" />
+      <Row icon="zap" label="Skills" meta="7 available" />
+      <Row icon="git" label="Library source" meta="genesis-workflows v0.29.0" />
+    </>);
+  }
+  const title = { work: "Boards", chat: "Chat", runs: "Runs", catalog: "Catalog", knowledge: "Knowledge" }[section];
+  return (
+    <aside aria-label={`${title} panel`} className="anim-in relative z-10 flex h-full shrink-0 flex-col border-r border-border bg-surface-1" style={{ width: PANEL_W }}>
+      <div className="flex h-14 shrink-0 items-center gap-2 px-4">
+        <h2 className="flex-1 text-[15px] font-semibold tracking-tight text-fg">{title}</h2>
+        <button type="button" onClick={onHide} aria-label="Hide panel" title="Hide panel (⌘\)" className="grid h-7 w-7 place-items-center rounded-md text-fg-subtle hover:bg-surface-2 hover:text-fg"><Icon name="panel" className="h-4 w-4" /></button>
+      </div>
+      <div className="nav-scroll flex-1 overflow-y-auto pb-4">{body}</div>
+    </aside>
+  );
+}
+
+// ── Floating search: a light pill at rest that drops down and widens into the palette ─────────────────────────
+
+function FloatingSearch({ left, open, setOpen, go, openApp }) {
+  const [q, setQ] = React.useState("");
+  const [idx, setIdx] = React.useState(0);
+  const input = React.useRef(null);
+  const close = React.useCallback(() => setOpen(false), [setOpen]);
+  useEscape(open, close);
+  React.useEffect(() => { if (open) { const t = setTimeout(() => input.current && input.current.focus(), 120); return () => clearTimeout(t); } setQ(""); setIdx(0); return undefined; }, [open]);
+
+  const groups = [
+    ["Pages", SECTIONS.concat([{ id: "settings", label: "Settings", icon: "settings" }]).map((s) => ({ label: s.label, icon: s.icon, hint: "Page", run: () => go(s.id) }))],
+    ["Applications", APPS.map((a) => ({ label: a.name, tile: a.name, hint: health(a).label, run: () => openApp(a.id) }))],
+    ["Actions", [
+      { label: "Add application", icon: "plus", hint: "A", run: () => {} },
+      { label: "Run a workflow…", icon: "play", hint: "R", run: () => {} },
+      { label: "New schedule", icon: "calendar", run: () => go("schedules") },
+      { label: "Ask Genesis in Chat", icon: "sparkles", hint: "N", run: () => go("chat") },
+    ]],
+  ].map(([g, list]) => [g, list.filter((i) => i.label.toLowerCase().includes(q.trim().toLowerCase())).slice(0, q ? 8 : 4)]).filter(([, l]) => l.length);
+  const flat = groups.flatMap(([, l]) => l);
+  const pick = (item) => { item.run(); close(); };
+  const onKey = (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); setIdx((i) => Math.min(flat.length - 1, i + 1)); }
+    if (e.key === "ArrowUp") { e.preventDefault(); setIdx((i) => Math.max(0, i - 1)); }
+    if (e.key === "Enter" && flat[idx]) pick(flat[idx]);
+  };
+  let n = -1;
+  // Opened from the rail's Search item, ⌘K or "/": the palette waits above the top edge and drops down into view.
+  return (
+    <>
+      <div onClick={close} aria-hidden className={cn("fixed inset-0 z-40 bg-black/30 backdrop-blur-[2px] transition-opacity duration-300", open ? "opacity-100" : "pointer-events-none opacity-0")} />
+      <div className="search-shell fixed z-50" aria-hidden={!open ? true : undefined}
+        style={{ left: `calc(${left}px + (100vw - ${left}px) / 2)`, top: open ? "12vh" : -72, width: open ? 640 : 260, transform: "translateX(-50%)" }}>
+        <div role={open ? "dialog" : undefined} aria-label={open ? "Search" : undefined} style={{ borderRadius: open ? 16 : 18 }}
+          className={cn("search-box overflow-hidden", open ? "border border-border bg-surface-1 shadow-e3" : "float-light")}>
+          {open ? (
+            <div className="search-row flex items-center gap-3 px-4" style={{ height: 56 }}>
+              <Icon name="search" className="h-5 w-5 text-fg-subtle" />
+              <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); setIdx(0); }} onKeyDown={onKey}
+                placeholder="Search pages, applications and actions…" aria-label="Search"
+                className="h-full flex-1 bg-transparent text-[15px] text-fg outline-none placeholder:text-fg-subtle" />
+              <Kbd>Esc</Kbd>
+            </div>
+          ) : (
+            <button type="button" onClick={() => setOpen(true)} tabIndex={-1} className="search-row flex w-full items-center gap-2.5 px-4 text-[13px]" style={{ height: 36 }}>
+              <Icon name="search" className="h-4 w-4" /><span className="flex-1 text-left">Search Genesis</span><Kbd>⌘K</Kbd>
+            </button>
+          )}
+          <div className="search-results" style={{ gridTemplateRows: open ? "1fr" : "0fr" }}>
+            <div className="min-h-0 overflow-hidden">
+              <div className="max-h-[52vh] overflow-y-auto border-t border-border p-2">
+                {groups.length === 0 && <p className="px-3 py-6 text-center text-sm text-fg-subtle">Nothing matches "{q}".</p>}
+                {groups.map(([g, list]) => (
+                  <div key={g} className="mb-1">
+                    <div className="px-2.5 pb-1 pt-2 text-[11px] font-semibold text-fg-subtle">{g}</div>
+                    {list.map((i) => { n += 1; const me = n; return (
+                      <button key={g + i.label} type="button" onMouseEnter={() => setIdx(me)} onClick={() => pick(i)}
+                        className={cn("flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm", idx === me ? "bg-surface-2 text-fg" : "text-fg-muted")}>
+                        {i.tile ? <AppTile name={i.tile} size={20} /> : <Icon name={i.icon} className="h-4 w-4" />}
+                        <span className="flex-1 truncate">{i.label}</span>
+                        {i.hint && <span className="text-[11px] text-fg-subtle">{i.hint}</span>}
+                        {idx === me && <Icon name="arrow" className="h-3.5 w-3.5 text-fg-subtle" />}
+                      </button>); })}
+                  </div>
+                ))}
+              </div>
+              <div className="flex items-center gap-4 border-t border-border px-4 py-2 text-[11px] text-fg-subtle">
+                <span><Kbd>↑</Kbd> <Kbd>↓</Kbd> move</span><span><Kbd>↵</Kbd> open</span><span className="ml-auto">Type <Kbd>/</Kbd> or <Kbd>⌘K</Kbd> anywhere</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ── Notifications: a light bell at the top right, opening a panel ─────────────────────────────────────────────
+
+function Bell({ notif, open, setOpen, go, place }) {
+  const [tab, setTab] = React.useState("all");
+  const ref = React.useRef(null);
+  const close = React.useCallback(() => setOpen(false), [setOpen]);
+  useEscape(open, close);
+  React.useEffect(() => {
+    if (!open) return undefined;
+    const c = (e) => { if (ref.current && !ref.current.contains(e.target)) close(); };
+    setTimeout(() => window.addEventListener("click", c));
+    return () => window.removeEventListener("click", c);
+  }, [open, close]);
+  const list = notif.items.filter((x) => tab === "all" || x.unread);
+  const groups = ["Today", "Earlier"].map((w) => [w, list.filter((x) => x.when === w)]).filter(([, l]) => l.length);
+  const edge = place === "edge";
+  const count = notif.unread > 0 && <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-danger px-1 text-[10px] font-bold tabular text-white">{notif.unread}</span>;
+  return (
+    <div ref={ref} className={edge ? "" : "fixed bottom-5 right-5 z-30"}>
+      {edge ? (
+        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={`Notifications, ${notif.unread} unread`}
+          className={cn("edge-tab float-light fixed right-0 top-[38%] z-30 flex flex-col items-center gap-1.5 py-3", open && "pointer-events-none opacity-0")}>
+          <Icon name="bell" className="h-4 w-4" />{count}
+        </button>
+      ) : (
+        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={`Notifications, ${notif.unread} unread`}
+          className={cn("corner-bell flex h-10 items-center gap-2 rounded-full pl-3 pr-3 text-[13px] font-medium", open ? "border border-border bg-surface-1 text-fg shadow-e2" : "float-light")}>
+          <Icon name="bell" className="h-[18px] w-[18px]" />{count}
+        </button>
+      )}
+      {open && edge && <div className="fixed inset-0 z-40 bg-black/20" onClick={close} aria-hidden />}
+      {open && (
+        <section aria-label="Notifications" className={cn("flex flex-col overflow-hidden border-border bg-surface-1 shadow-e3",
+          edge ? "anim-drawer fixed right-0 top-0 z-50 h-full w-[420px] border-l" : "anim-in absolute bottom-14 right-0 max-h-[72vh] w-[400px] rounded-2xl border")}>
+          <header className="flex items-center gap-2 px-4 pb-2 pt-3.5">
+            <h2 className="flex-1 text-[15px] font-semibold text-fg">Notifications</h2>
+            <button type="button" onClick={notif.markAll} disabled={!notif.unread} className="text-xs font-medium text-primary hover:underline disabled:text-fg-subtle disabled:no-underline">Mark all read</button>
+            {edge && <button type="button" onClick={close} aria-label="Close" className="grid h-7 w-7 place-items-center rounded-md text-fg-subtle hover:bg-surface-2 hover:text-fg"><Icon name="x" className="h-4 w-4" /></button>}
+          </header>
+          <div role="group" aria-label="Show" className="mx-4 mb-2 inline-flex w-max rounded-lg bg-surface-2 p-0.5">
+            {[["all", "All"], ["unread", `Unread ${notif.unread || ""}`]].map(([v, l]) => (
+              <button key={v} type="button" aria-pressed={tab === v} onClick={() => setTab(v)}
+                className={cn("h-7 rounded-md px-3 text-xs font-medium", tab === v ? "bg-surface-1 text-fg shadow-e1" : "text-fg-muted hover:text-fg")}>{l}</button>
+            ))}
+          </div>
+          <div className="mx-3 mb-2 flex items-center gap-2.5 rounded-xl bg-primary-subtle px-3 py-2.5 text-xs">
+            <Icon name="gift" className="h-4 w-4 text-primary" />
+            <span className="flex-1 text-fg"><b className="font-semibold">Genesis v{SHELL.update}</b> is available <span className="text-fg-muted">· you have v{SHELL.version}</span></span>
+            <button type="button" className="font-semibold text-primary hover:underline">What's new</button>
+          </div>
+          <div className="flex-1 overflow-y-auto pb-2">
+            {groups.length === 0 && (
+              <div className="px-4 py-10 text-center">
+                <span className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-success-subtle text-success"><Icon name="tick" className="h-5 w-5" /></span>
+                <p className="mt-2 text-sm font-medium text-fg">{tab === "unread" ? "No unread notifications" : "No notifications yet"}</p>
+                <p className="text-xs text-fg-subtle">Gates, failures and schedule notices show up here.</p>
+              </div>
+            )}
+            {groups.map(([w, l]) => (
+              <div key={w}>
+                <div className="px-4 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-fg-subtle">{w}</div>
+                <ul>
+                  {l.map((x) => { const k = NOTIF_KIND[x.kind]; return (
+                    <li key={x.id}>
+                      <button type="button" onClick={() => { notif.markRead(x.id); close(); go(x.kind === "needs_you" || x.kind === "failed" ? "runs" : "schedules"); }}
+                        className="group flex w-full items-start gap-3 px-4 py-2.5 text-left hover:bg-surface-2">
+                        <span className={cn("mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg", TONE_SUBTLE[k.tone], TONE_TEXT[k.tone])}><Icon name={k.icon} className="h-4 w-4" /></span>
+                        <span className="min-w-0 flex-1">
+                          <span className={cn("block text-[13px] leading-snug", x.unread ? "font-semibold text-fg" : "text-fg-muted")}>{x.title}</span>
+                          <span className="mt-0.5 block truncate text-xs text-fg-subtle">{x.body}</span>
+                          <span className="mt-1 flex items-center gap-1.5 text-[11px] text-fg-subtle"><span className={TONE_TEXT[k.tone]}>{k.label}</span>· {x.ago}</span>
+                        </span>
+                        {x.unread && <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" aria-label="Unread" />}
+                      </button>
+                    </li>); })}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <footer className="flex items-center justify-between border-t border-border px-4 py-2.5 text-xs">
+            <button type="button" onClick={notif.clearRead} className="font-medium text-fg-muted hover:text-fg">Clear read</button>
+            <button type="button" onClick={() => { close(); go("settings"); }} className="font-medium text-fg-muted hover:text-fg">Notification settings</button>
+          </footer>
+        </section>
+      )}
+    </div>
+  );
+}
+
+// ── Home ──────────────────────────────────────────────────────────────────────────────────────────────────────
+
+function Constellation({ apps }) {
+  const shown = apps.slice(0, 6);
+  const spots = [[8, 22], [78, 6], [92, 58], [64, 88], [14, 78], [40, 0]];
+  return (
+    <div className="relative hidden h-[190px] w-[300px] shrink-0 lg:block" aria-hidden>
+      <div className="orbit absolute left-1/2 top-1/2 h-[170px] w-[170px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/25" />
+      <div className="absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" />
+      <div className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-2xl border border-white/30 bg-white/15 text-2xl font-bold text-white shadow-e3 backdrop-blur">G</div>
+      {shown.length === 0 && spots.slice(0, 4).map((s, i) => (
+        <div key={i} className="bob absolute" style={{ left: `${s[0]}%`, top: `${s[1]}%`, animationDelay: `${i * -0.8}s` }}>
+          <span className="grid h-10 w-10 place-items-center rounded-xl border border-dashed border-white/40 text-white/70"><Icon name="plus" className="h-4 w-4" /></span>
+        </div>
+      ))}
+      {shown.map((a, i) => { const hh = health(a); return (
+        <div key={a.id} className="bob absolute" style={{ left: `${spots[i][0]}%`, top: `${spots[i][1]}%`, animationDelay: `${i * -0.8}s` }}>
+          <span className="relative grid h-10 w-10 place-items-center rounded-xl bg-white shadow-e2"><AppTile name={a.name} size={30} />
+            {hh.tone !== "success" && <span className={cn("absolute -right-1 -top-1 h-3 w-3 rounded-full ring-2 ring-white", TONE_BG[hh.tone])} />}
+          </span>
+        </div>); })}
+    </div>
+  );
+}
+
+function Hero({ data }) {
+  const h = new Date().getHours();
+  const g = h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+  const today = new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
+  const healthy = data.apps.filter((a) => health(a).rank === 3).length;
+  const line = data.first
+    ? "Add an application from your dev environment and Genesis builds its knowledge base, specs and tests from there."
+    : `${data.running.length} run${data.running.length === 1 ? "" : "s"} in progress and ${healthy} of ${data.apps.length} applications healthy. Ask anything below, or pick up where things need you.`;
+  return (
+    <section aria-label="Welcome" className="anim-in relative overflow-hidden rounded-[28px] px-10 pb-[84px] pt-9 text-white shadow-e2">
+      <div className="hero-bg absolute inset-0" aria-hidden />
+      <div className="hero-dots absolute inset-0" aria-hidden />
+      <div className="blob absolute -right-16 -top-24 h-72 w-72 rounded-full bg-white/20 blur-3xl" aria-hidden />
+      <div className="blob absolute bottom-[-120px] left-1/3 h-64 w-64 rounded-full bg-white/10 blur-3xl" style={{ animationDelay: "-6s" }} aria-hidden />
+      <div className="relative flex items-center justify-between gap-8">
+        <div className="max-w-xl">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-medium backdrop-blur">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />{SHELL.env} connected<span className="text-white/60">·</span>{today}
+          </span>
+          <h1 className="mt-4 text-[34px] font-semibold leading-tight tracking-tight">{data.first ? `Welcome to Genesis, ${USER.name}` : `${g}, ${USER.name}`}</h1>
+          <p className="mt-2 text-[15px] leading-relaxed text-white/85">{line}</p>
+          {!data.first && (
+            <div className="mt-5 flex flex-wrap gap-2">
+              {[["rocket", `${data.running.length} running`], ["check", `${healthy} healthy apps`], ["refresh", "Last sync 2 min ago"]].map(([ic, l]) => (
+                <span key={l} className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium backdrop-blur"><Icon name={ic} className="h-3.5 w-3.5" />{l}</span>
+              ))}
+            </div>
+          )}
+        </div>
+        <Constellation apps={data.apps} />
+      </div>
+    </section>
+  );
+}
+
+function Composer({ apps, suggestions }) {
+  const [text, setText] = React.useState("");
+  const [ctx, setCtx] = React.useState(null);
+  const [pick, setPick] = React.useState(false);
+  return (
+    <div className="relative z-10 mx-6 -mt-14">
+      <div className="rounded-2xl border border-border bg-surface-1 shadow-e3 transition focus-within:border-primary">
+        <textarea value={text} onChange={(e) => setText(e.target.value)} rows={2} aria-label="Ask Genesis"
+          placeholder="What would you like to work on? Ask about an application, a document or a run…"
+          className="block w-full resize-none rounded-t-2xl bg-transparent px-5 pb-2 pt-4 text-[15px] text-fg outline-none placeholder:text-fg-subtle" />
+        <div className="flex items-center gap-1.5 px-3 pb-3">
+          <div className="relative">
+            <button type="button" onClick={() => setPick(!pick)} aria-expanded={pick}
+              className="flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium text-fg-muted hover:bg-surface-2">
+              {ctx ? <AppTile name={ctx} size={16} /> : <Icon name="app" className="h-3.5 w-3.5" />}{ctx || "All applications"}<Icon name="down" className="h-3 w-3" />
+            </button>
+            {pick && (
+              <div className="anim-in absolute left-0 top-9 z-30 max-h-64 w-64 overflow-y-auto rounded-xl border border-border bg-surface-1 p-1.5 shadow-e3">
+                {[null, ...apps.map((a) => a.name)].map((n) => (
+                  <button key={n || "all"} type="button" onClick={() => { setCtx(n); setPick(false); }} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm text-fg-muted hover:bg-surface-2 hover:text-fg">
+                    {n ? <AppTile name={n} size={18} /> : <Icon name="app" className="h-4 w-4" />}{n || "All applications"}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          <button type="button" className="flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium text-fg-muted hover:bg-surface-2"><Icon name="zap" className="h-3.5 w-3.5" />Skill</button>
+          <button type="button" aria-label="Attach a file" className="grid h-8 w-8 place-items-center rounded-lg text-fg-subtle hover:bg-surface-2 hover:text-fg"><Icon name="paperclip" className="h-4 w-4" /></button>
+          <span className="ml-auto hidden text-[11px] text-fg-subtle sm:block">Opens in Chat · <Kbd>↵</Kbd></span>
+          <button type="button" aria-label="Ask" disabled={!text.trim()} className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-fg transition disabled:opacity-40"><Icon name="up" className="h-4 w-4" /></button>
+        </div>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {suggestions.map((s) => (
+          <button key={s} type="button" onClick={() => setText(s)} className="flex items-center gap-1.5 rounded-full border border-border bg-surface-1 px-3 py-1.5 text-xs text-fg-muted hover:border-border-strong hover:text-fg">
+            <Icon name="sparkles" className="h-3.5 w-3.5 text-primary" />{s}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const KIND = {
+  gate: { icon: "shield", tone: "warning", label: "Approval gate" },
+  pre_mutation: { icon: "shield", tone: "warning", label: "Confirm before changes" },
+  failed: { icon: "xcircle", tone: "danger", label: "Failed" },
+  regression: { icon: "flask", tone: "danger", label: "Regression" },
+};
+
+function NeedsStrip({ items, onOpen }) {
+  if (!items.length) return (
+    <div className="flex items-center gap-3 rounded-xl border border-border bg-surface-1 px-4 py-3 text-sm">
+      <span className="grid h-7 w-7 place-items-center rounded-full bg-success-subtle text-success"><Icon name="tick" className="h-4 w-4" /></span>
+      <span className="text-fg-muted"><span className="font-medium text-fg">All caught up.</span> No gates waiting, nothing failed.</span>
+    </div>
+  );
+  const gates = items.filter((i) => i.kind === "gate" || i.kind === "pre_mutation").length;
+  return (
+    <button type="button" onClick={onOpen} className="group relative flex w-full items-center gap-4 overflow-hidden rounded-xl border border-border bg-surface-1 py-3 pl-5 pr-4 text-left transition hover:border-border-strong hover:shadow-e2">
+      <span className="absolute inset-y-0 left-0 w-1 bg-warning" aria-hidden />
+      <span className="flex -space-x-2">
+        {items.slice(0, 4).map((it) => { const k = KIND[it.kind]; return <span key={it.id} className={cn("grid h-8 w-8 place-items-center rounded-full border-2 border-surface-1", TONE_SUBTLE[k.tone], TONE_TEXT[k.tone])}><Icon name={k.icon} className="h-4 w-4" /></span>; })}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-semibold text-fg">{items.length} things need you</span>
+        <span className="block truncate text-xs text-fg-muted">{gates} gates waiting · {items.length - gates} failures · oldest waiting 2 h</span>
+      </span>
+      <span className="flex items-center gap-1 text-sm font-semibold text-fg">Review <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-0.5" /></span>
+    </button>
+  );
+}
+
+function Drawer({ items, onClose }) {
+  useEscape(true, onClose);
+  return (
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/25" onClick={onClose}>
+      <aside role="dialog" aria-label="Needs you" onClick={(e) => e.stopPropagation()} className="anim-drawer flex h-full w-[440px] max-w-[92vw] flex-col bg-surface-1 shadow-e3">
+        <div className="flex h-14 items-center gap-2 border-b border-border px-5">
+          <h2 className="flex-1 text-[15px] font-semibold text-fg">Needs you <span className="font-normal text-fg-subtle">{items.length}</span></h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="grid h-8 w-8 place-items-center rounded-lg text-fg-subtle hover:bg-surface-2 hover:text-fg"><Icon name="x" className="h-4 w-4" /></button>
+        </div>
+        <ul className="flex-1 space-y-3 overflow-y-auto p-4">
+          {items.map((it) => { const k = KIND[it.kind]; return (
+            <li key={it.id} className="rounded-xl border border-border p-4">
+              <div className={cn("flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider", TONE_TEXT[k.tone])}><Icon name={k.icon} className="h-3.5 w-3.5" />{k.label}<span className="ml-auto flex items-center gap-1 font-medium normal-case tracking-normal text-fg-subtle"><Icon name="clock" className="h-3 w-3" />{it.waited}</span></div>
+              <div className="mt-1.5 text-sm font-semibold text-fg">{it.title}</div>
+              <div className="mt-0.5 text-xs text-fg-muted">{it.detail}</div>
+              <div className="mt-3 flex items-center gap-2">
+                <AppTile name={it.app} size={18} /><span className="flex-1 truncate text-xs text-fg-subtle">{it.app}</span>
+                <button type="button" className="h-8 rounded-lg bg-primary px-3 text-[13px] font-medium text-primary-fg hover:opacity-90">{it.action}</button>
+              </div>
+            </li>); })}
+        </ul>
+        <p className="border-t border-border px-5 py-3 text-[11px] text-fg-subtle">A gate opens in its run, with the full prompt, before you answer.</p>
+      </aside>
+    </div>
+  );
+}
+
+function AppCard({ a, onOpen }) {
+  const hh = health(a);
+  const [pin, setPin] = React.useState(a.pinned);
+  const stop = (fn) => (e) => { e.stopPropagation(); if (fn) fn(); };
+  return (
+    <article onClick={() => onOpen(a.id)} onKeyDown={(e) => { if (e.key === "Enter" && e.target === e.currentTarget) onOpen(a.id); }} tabIndex={0} aria-label={`Open ${a.name}`}
+      className="group cursor-pointer rounded-xl border border-border bg-surface-1 p-4 transition hover:-translate-y-0.5 hover:border-border-strong hover:shadow-e2">
+      <div className="flex items-start gap-3">
+        <AppTile name={a.name} size={36} />
+        <div className="min-w-0 flex-1">
+          <h3 className="truncate text-sm font-semibold text-fg">{a.name}</h3>
+          <div className="mt-0.5 flex items-center gap-1.5 text-xs text-fg-muted"><HealthIcon tone={hh.tone} className="h-3.5 w-3.5" />{hh.label}{a.release && <span className="font-mono text-fg-subtle">· {a.release}</span>}</div>
+        </div>
+        <button type="button" onClick={stop(() => setPin(!pin))} aria-pressed={pin} aria-label={pin ? `Unpin ${a.name}` : `Pin ${a.name}`} className={cn("grid h-7 w-7 place-items-center rounded-md hover:bg-surface-2", pin ? "text-warning" : "text-fg-subtle opacity-0 group-hover:opacity-100")}>
+          <Icon name="star" className="h-4 w-4" fill={pin ? "currentColor" : "none"} />
+        </button>
+      </div>
+      <div className="mt-4 flex items-end justify-between">
+        <dl className="flex gap-5">
+          <div><dt className="text-[11px] text-fg-subtle">Features</dt><dd className="text-lg font-semibold tabular text-fg">{a.features}</dd></div>
+          <div><dt className="text-[11px] text-fg-subtle">Stories</dt><dd className="text-lg font-semibold tabular text-fg">{a.stories}</dd></div>
+          <div><dt className="text-[11px] text-fg-subtle">Objects</dt><dd className="text-lg font-semibold tabular text-fg">{a.objects >= 1000 ? (a.objects / 1000).toFixed(1) + "K" : a.objects}</dd></div>
+        </dl>
+        <Sparkline data={a.trend} width={88} height={30} className={hh.rank === 0 ? "text-danger" : "text-primary"} />
+      </div>
+      <div className="mt-3 flex items-center gap-1 border-t border-border pt-3">
+        {[["kanban", "Board", null], ["sparkles", "Ask", null], ["refresh", "Sync", "syncs"]].map(([ic, l, to]) => (
+          <button key={l} type="button" onClick={stop(to ? () => onOpen(a.id, to) : null)} className="flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-fg-muted hover:bg-surface-2 hover:text-fg"><Icon name={ic} className="h-3.5 w-3.5" />{l}</button>
+        ))}
+        <span className="ml-auto text-[11px] text-fg-subtle">{a.activity ? `Active ${a.activity}` : "No activity"}</span>
+      </div>
+    </article>
+  );
+}
+
+/** Every application lives here now that there is no Apps page: filter, a health filter, pinned first. */
+function Applications({ apps, openApp }) {
+  const [q, setQ] = React.useState("");
+  const [f, setF] = React.useState("all");
+  const [all, setAll] = React.useState(false);
+  const attention = apps.filter((a) => health(a).rank <= 1).length;
+  let list = apps.filter((a) => a.name.toLowerCase().includes(q.toLowerCase()));
+  if (f === "attention") list = list.filter((a) => health(a).rank <= 1);
+  if (f === "pinned") list = list.filter((a) => a.pinned);
+  list = [...list].sort((a, b) => (b.pinned - a.pinned) || health(a).rank - health(b).rank);
+  const shown = all || q || f !== "all" ? list : list.slice(0, 6);
+  return (
+    <section aria-label="Applications">
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <h2 className="mr-1 text-sm font-semibold text-fg">Applications <span className="font-normal text-fg-subtle">{apps.length}</span></h2>
+        <div role="group" aria-label="Show" className="flex items-center gap-1">
+          {[["all", "All"], ["attention", `Needs attention ${attention}`], ["pinned", "Pinned"]].map(([v, l]) => (
+            <button key={v} type="button" aria-pressed={f === v} onClick={() => setF(v)}
+              className={cn("h-7 rounded-md px-2 text-xs font-medium", f === v ? "bg-surface-1 text-fg shadow-e1" : "text-fg-subtle hover:text-fg")}>{l}</button>
+          ))}
+        </div>
+        <div className="ml-auto flex items-center gap-2">
+          <label className="flex h-8 items-center gap-2 rounded-lg border border-border bg-surface-1 px-2.5 text-sm text-fg-subtle focus-within:border-primary">
+            <Icon name="search" className="h-3.5 w-3.5" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter" aria-label="Filter applications" className="w-28 bg-transparent text-fg outline-none placeholder:text-fg-subtle" />
+          </label>
+          <button type="button" className="flex h-8 items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-medium text-primary-fg hover:opacity-90"><Icon name="plus" className="h-3.5 w-3.5" />Add application</button>
+        </div>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{shown.map((a) => <AppCard key={a.id} a={a} onOpen={openApp} />)}</div>
+      {shown.length === 0 && <p className="rounded-xl border border-dashed border-border-strong py-6 text-center text-sm text-fg-subtle">No applications match.</p>}
+      {!all && !q && f === "all" && list.length > 6 && (
+        <button type="button" onClick={() => setAll(true)} className="mt-3 w-full rounded-xl border border-dashed border-border-strong py-2.5 text-sm font-medium text-fg-muted hover:bg-surface-1 hover:text-fg">Show all {list.length} applications</button>
+      )}
+    </section>
+  );
+}
+
+function Home({ openApp }) {
+  const pad = useTopPad(true);
+  const data = useData();
+  const [drawer, setDrawer] = React.useState(false);
+  const suggestions = data.needsYou.length
+    ? ["Why did the Vendor Onboarding sync fail?", "What broke in Contract Lifecycle's regression?", "Summarise this week in Case Management", "Draft a spec from a document"]
+    : ["Summarise this week in Case Management", "Which objects changed in the last sync?", "Draft a spec from a document", "Explain the Claims Intake data model"];
+  return (
+    <div className={cn("mx-auto w-full max-w-[1160px] px-8 pb-16", pad)}>
+      <Hero data={data} />
+      {data.first ? <div className="mt-8"><Onboarding /></div> : (
+        <>
+          <div className="anim-in" style={{ animationDelay: "60ms" }}><Composer apps={data.apps} suggestions={suggestions} /></div>
+          <div className="anim-in mt-8" style={{ animationDelay: "100ms" }}><NeedsStrip items={data.needsYou} onOpen={() => setDrawer(true)} /></div>
+          <div className="anim-in mt-8" style={{ animationDelay: "140ms" }}>
+            <Applications apps={data.apps} openApp={openApp} />
+          </div>
+        </>
+      )}
+      {drawer && <Drawer items={data.needsYou} onClose={() => setDrawer(false)} />}
+    </div>
+  );
+}
+
+// ── Schedules page (its own page, ADR-087: system jobs editable, not deletable) ───────────────────────────────
+
+const SCHEDULES = [
+  { id: 1, name: "KB sync, all applications", runs: "Workflow · kb-sync", kind: "System", cadence: "Daily at 09:00", next: "Tomorrow 09:00", last: { tone: "danger", label: "1 app failed" }, on: true },
+  { id: 2, name: "Memory distillation", runs: "Workflow · memory-distill", kind: "System", cadence: "Every hour", next: "In 22 min", last: { tone: "warning", label: "Missed at 14:00" }, on: true },
+  { id: 3, name: "Retention cleanup", runs: "Program · retention", kind: "System", cadence: "Daily at 02:00", next: "Tonight 02:00", last: { tone: "success", label: "Succeeded" }, on: true },
+  { id: 4, name: "Regression pack: Contract Lifecycle", runs: "Regression suite · 41 scenarios", kind: "Yours", cadence: "Mondays at 07:00", next: "Mon 07:00", last: { tone: "danger", label: "3 of 41 failed" }, on: true },
+  { id: 5, name: "Regression pack: Vendor Onboarding", runs: "Regression suite · 26 scenarios", kind: "Yours", cadence: "Weekdays at 06:30", next: "Running now", last: { tone: "info", label: "Running" }, on: true },
+  { id: 6, name: "Weekly status summary", runs: "Agent prompt · Chat", kind: "Yours", cadence: "Fridays at 16:00", next: "Paused", last: { tone: "warning", label: "Paused after 3 failures" }, on: false },
+];
+
+function Switch({ on, onChange, label }) {
+  return (
+    <button type="button" role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)}
+      className={cn("relative h-5 w-9 rounded-full transition-colors", on ? "bg-primary" : "bg-surface-3")}>
+      <span className={cn("absolute top-0.5 h-4 w-4 rounded-full bg-white shadow-e1 transition-[left]", on ? "left-[18px]" : "left-0.5")} />
+    </button>
+  );
+}
+
+function SchedulesPage() {
+  const pad = useTopPad(false);
+  const [mock] = useMock();
+  const [f, setF] = React.useState("all");
+  const [on, setOn] = React.useState(() => Object.fromEntries(SCHEDULES.map((s) => [s.id, s.on])));
+  const rows = (mock.data === "first" ? SCHEDULES.filter((s) => s.kind === "System") : SCHEDULES).filter((s) => f === "all" || s.kind.toLowerCase() === f);
+  return (
+    <div className={cn("mx-auto w-full max-w-[1160px] px-8 pb-16", pad)}>
+      <div className="anim-in flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">Schedules</h1>
+          <p className="mt-1 text-sm text-fg-muted">What Genesis runs for you, and when. System jobs can be edited and paused but not deleted.</p>
+        </div>
+        <button type="button" className="flex h-9 items-center gap-2 rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-fg hover:opacity-90"><Icon name="plus" className="h-4 w-4" />New schedule</button>
+      </div>
+      <div className="anim-in mt-6 grid gap-3 sm:grid-cols-3" style={{ animationDelay: "40ms" }}>
+        {[["calendar", "Next up", "Memory distillation", "in 22 min", "primary"], ["xcircle", "Failing", "2 schedules", "last run failed", "danger"], ["pause", "Paused", "1 schedule", "Weekly status summary", "warning"]].map(([ic, l, v, d, t]) => (
+          <div key={l} className="flex items-center gap-3 rounded-xl border border-border bg-surface-1 p-4">
+            <span className={cn("grid h-10 w-10 place-items-center rounded-xl", TONE_SUBTLE[t], TONE_TEXT[t])}><Icon name={ic} className="h-5 w-5" /></span>
+            <div><div className="text-[11px] font-medium text-fg-subtle">{l}</div><div className="text-sm font-semibold text-fg">{v}</div><div className="text-xs text-fg-subtle">{d}</div></div>
+          </div>
+        ))}
+      </div>
+      <div className="anim-in mt-6 overflow-hidden rounded-xl border border-border bg-surface-1" style={{ animationDelay: "80ms" }}>
+        <div className="flex items-center gap-1 border-b border-border px-3 py-2">
+          {[["all", "All"], ["yours", "Yours"], ["system", "System"]].map(([v, l]) => (
+            <button key={v} type="button" aria-pressed={f === v} onClick={() => setF(v)} className={cn("h-7 rounded-md px-2.5 text-xs font-medium", f === v ? "bg-surface-2 text-fg" : "text-fg-subtle hover:text-fg")}>{l}</button>
+          ))}
+        </div>
+        <table className="w-full text-sm">
+          <thead><tr className="border-b border-border text-left text-[11px] font-semibold uppercase tracking-wider text-fg-subtle">
+            <th className="py-2.5 pl-4 font-semibold">Schedule</th><th className="px-2 font-semibold">When</th><th className="px-2 font-semibold">Next run</th><th className="px-2 font-semibold">Last result</th><th className="px-2 font-semibold">On</th><th className="w-12" />
+          </tr></thead>
+          <tbody className="divide-y divide-border">
+            {rows.map((s) => (
+              <tr key={s.id} className="group hover:bg-surface-2">
+                <td className="py-3 pl-4">
+                  <div className="flex items-center gap-2 font-medium text-fg">{s.name}{s.kind === "System" && <Badge tone="info">System</Badge>}</div>
+                  <div className="text-xs text-fg-subtle">{s.runs}</div>
+                </td>
+                <td className="px-2 text-[13px] text-fg-muted">{s.cadence}</td>
+                <td className="px-2 text-[13px] text-fg-muted">{on[s.id] ? s.next : "Paused"}</td>
+                <td className="px-2"><span className="inline-flex items-center gap-1.5 text-[13px] text-fg-muted"><HealthIcon tone={s.last.tone} className="h-3.5 w-3.5" />{s.last.label}</span></td>
+                <td className="px-2"><Switch on={on[s.id]} onChange={(v) => setOn({ ...on, [s.id]: v })} label={`${s.name} on`} /></td>
+                <td className="pr-3 text-right"><button type="button" aria-label={`More for ${s.name}`} className="grid h-7 w-7 place-items-center rounded-md text-fg-subtle opacity-0 hover:bg-surface-3 hover:text-fg group-hover:opacity-100"><Icon name="more" className="h-4 w-4" /></button></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+// ── Knowledge page (Documents + Memory on one page) ───────────────────────────────────────────────────────────
+
+const DOCS = [
+  { name: "Case intake BRD v4", src: "Google Docs", apps: ["Case Management"], updated: "2 d ago", size: "38 pages" },
+  { name: "Vendor scoring rules", src: "Google Docs", apps: ["Vendor Onboarding"], updated: "5 d ago", size: "12 pages" },
+  { name: "Contract renewal process.pdf", src: "Upload", apps: ["Contract Lifecycle"], updated: "1 w ago", size: "2.4 MB" },
+  { name: "Claims triage SOP", src: "Google Drive", apps: ["Claims Intake", "Case Management"], updated: "2 w ago", size: "21 pages" },
+  { name: "Procurement policy 2026", src: "Google Docs", apps: ["Procurement Requests"], updated: "3 w ago", size: "17 pages" },
+];
+const MEMS = [
+  { text: "Vendor Onboarding scores suppliers on 5 weighted criteria; the weights live in the VO_SCORING constant.", scope: "Shared", tags: ["Vendor Onboarding", "Record type"], ago: "2 h" },
+  { text: "Ram prefers specs that list acceptance criteria as numbered clauses.", scope: "Personal", tags: ["Preference"], ago: "1 d" },
+  { text: "Contract Lifecycle renewals need legal review above $250K.", scope: "Shared", tags: ["Contract Lifecycle", "Business rule"], ago: "3 d" },
+  { text: "Case Management's intake form is reused by Claims Intake through APPREF.", scope: "Shared", tags: ["Case Management", "Claims Intake"], ago: "4 d" },
+  { text: "The QA environment's test users are qa.reviewer and qa.submitter.", scope: "Personal", tags: ["Testing"], ago: "1 w" },
+  { text: "Grants Portal regression is blocked until the QA site has the v3.2 package.", scope: "Shared", tags: ["Grants Portal"], ago: "1 w" },
+];
+
+function KnowledgePage({ tab }) {
+  const pad = useTopPad(false);
+  const [mock] = useMock();
+  const [q, setQ] = React.useState("");
+  React.useEffect(() => setQ(""), [tab]);
+  const empty = mock.data === "first";
+  const docs = empty ? [] : DOCS.filter((d) => d.name.toLowerCase().includes(q.toLowerCase()));
+  const mems = empty ? [] : MEMS.filter((m) => m.text.toLowerCase().includes(q.toLowerCase()));
+  return (
+    <div className={cn("mx-auto w-full max-w-[1160px] px-8 pb-16", pad)}>
+      <div className="anim-in flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-xs font-medium text-fg-subtle">Knowledge</p>
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-fg">{tab === "documents" ? "Documents" : "Memory"}</h1>
+          <p className="mt-1 text-sm text-fg-muted">{tab === "documents" ? "The documents linked into your applications. One copy of each, linked to as many apps as use it." : "What Genesis has learned from your chats and runs."}</p>
+        </div>
+        <div className="flex items-center gap-2">
+          <label className="flex h-9 w-64 items-center gap-2 rounded-lg border border-border bg-surface-1 px-3 text-sm text-fg-subtle focus-within:border-primary">
+            <Icon name="search" className="h-4 w-4" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tab === "documents" ? "Search documents" : "Search memories"} aria-label="Search knowledge" className="w-full bg-transparent text-fg outline-none placeholder:text-fg-subtle" />
+          </label>
+          <button type="button" className="flex h-9 items-center gap-2 rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-fg hover:opacity-90"><Icon name="plus" className="h-4 w-4" />{tab === "documents" ? "Add document" : "Add memory"}</button>
+        </div>
+      </div>
+      <div className="anim-in mt-6" key={tab}>
+        {tab === "documents" ? (
+          docs.length === 0 ? <p className="rounded-xl border border-dashed border-border-strong py-10 text-center text-sm text-fg-subtle">{empty ? "No documents yet. Add a Google Doc or upload a file and link it to an application." : "No documents match."}</p> : (
+            <div className="overflow-hidden rounded-xl border border-border bg-surface-1">
+              <table className="w-full text-sm">
+                <thead><tr className="border-b border-border text-left text-[11px] font-semibold uppercase tracking-wider text-fg-subtle">
+                  <th className="py-2.5 pl-4 font-semibold">Document</th><th className="px-2 font-semibold">Source</th><th className="px-2 font-semibold">Linked to</th><th className="px-2 font-semibold">Updated</th>
+                </tr></thead>
+                <tbody className="divide-y divide-border">
+                  {docs.map((d) => (
+                    <tr key={d.name} className="cursor-pointer hover:bg-surface-2">
+                      <td className="py-3 pl-4"><div className="flex items-center gap-3"><span className="grid h-8 w-8 place-items-center rounded-lg bg-info-subtle text-info"><Icon name="file" className="h-4 w-4" /></span><div><div className="font-medium text-fg">{d.name}</div><div className="text-xs text-fg-subtle">{d.size}</div></div></div></td>
+                      <td className="px-2 text-[13px] text-fg-muted">{d.src}</td>
+                      <td className="px-2"><div className="flex items-center gap-1.5">{d.apps.map((a) => <span key={a} className="inline-flex items-center gap-1.5 rounded-full border border-border px-2 py-0.5 text-[11px] text-fg-muted"><AppTile name={a} size={14} />{a}</span>)}</div></td>
+                      <td className="px-2 text-[13px] text-fg-subtle">{d.updated}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )
+        ) : (
+          mems.length === 0 ? <p className="rounded-xl border border-dashed border-border-strong py-10 text-center text-sm text-fg-subtle">{empty ? "Genesis learns from your chats and runs. Memories show up here." : "No memories match."}</p> : (
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {mems.map((m) => (
+                <article key={m.text} className="flex flex-col rounded-xl border border-border bg-surface-1 p-4 transition hover:border-border-strong hover:shadow-e2">
+                  <div className="flex items-center gap-2"><Badge tone={m.scope === "Personal" ? "primary" : "info"}>{m.scope}</Badge><span className="ml-auto text-[11px] text-fg-subtle">{m.ago} ago</span></div>
+                  <p className="mt-2.5 flex-1 text-[13px] leading-relaxed text-fg">{m.text}</p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">{m.tags.map((t) => <span key={t} className="rounded-md bg-surface-2 px-1.5 py-0.5 text-[11px] text-fg-muted">{t}</span>)}</div>
+                </article>
+              ))}
+            </div>
+          )
+        )}
+      </div>
+      <p className="mt-4 text-xs text-fg-subtle">Personal memories stay on this machine and are never shared (ADR-053).</p>
+    </div>
+  );
+}
+
+// ── Application workspace: the section tree in the panel, one page per section on the right ────────────────────
+
+const APP_TREE = [
+  { id: "summary", label: "Summary", icon: "dashboard", children: [
+    { id: "overview", label: "Overview" }, { id: "business-map", label: "Business Map" }, { id: "object-wiki", label: "Object Wiki" },
+  ] },
+  { id: "features", label: "Features", icon: "bulb" },
+  { id: "quality", label: "Quality", icon: "flask", children: [
+    { id: "library", label: "Library" }, { id: "regression", label: "Regression" }, { id: "executions", label: "Executions" },
+    { id: "test-impact", label: "Test Impact" }, { id: "setup", label: "Setup" },
+  ] },
+  { id: "operate", label: "Operate", icon: "activity", children: [
+    { id: "syncs", label: "Syncs" }, { id: "releases", label: "Releases" },
+  ] },
+  { id: "business-artifacts", label: "Business Artifacts", icon: "file" },
+];
+const PAGE_META = Object.fromEntries(APP_TREE.flatMap((n) => n.children
+  ? n.children.map((c) => [c.id, { label: c.label, group: n.label, groupId: n.id }])
+  : [[n.id, { label: n.label, group: null, groupId: n.id }]]));
+
+const prefix = (a) => a.name.split(/\s+/).filter((w) => /[A-Za-z]/.test(w[0])).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+const failing = (a) => (a.regression === "failed" ? 3 : 0);
+const suiteSize = (a) => 18 + (a.objects % 27);
+
+/** The badge a tree row carries: only when it says something (a problem, live work, or a count of open items). */
+function treeBadge(a, id) {
+  if (id === "regression" && a.regression === "failed") return <span className="rounded-full bg-danger-subtle px-1.5 text-[10px] font-semibold text-danger" title="Failing scenarios">{failing(a)}</span>;
+  if (id === "regression" && a.regression === "error") return <HealthIcon tone="danger" className="h-3.5 w-3.5" />;
+  if (id === "setup" && a.regression === "blocked") return <HealthIcon tone="warning" className="h-3.5 w-3.5" />;
+  if (id === "executions" && a.regression === "running") return <span className="live-dot h-1.5 w-1.5 rounded-full bg-primary" title="Running" />;
+  if (id === "syncs" && a.sync === "failed") return <HealthIcon tone="danger" className="h-3.5 w-3.5" />;
+  if (id === "syncs" && a.sync === "syncing") return <span className="live-dot h-1.5 w-1.5 rounded-full bg-primary" title="Syncing" />;
+  if (id === "syncs" && a.sync === "never") return <HealthIcon tone="warning" className="h-3.5 w-3.5" />;
+  if (id === "features" && a.features > 0) return <span className="text-[11px] tabular text-fg-subtle">{a.features}</span>;
+  return null;
+}
+
+/** The section tree used by an application and by Settings: groups with elbow-connected children, or single rows.
+ *  Groups remember open/closed in localStorage; a closed group shows its first child badge. */
+function Tree({ label, nodes, page, setPage, badge, storeKey }) {
+  const [open, setOpen] = usePersist(storeKey, {});
+  const activeGroup = (nodes.find((n) => n.children && n.children.some((c) => c.id === page)) || {}).id;
+  return (
+    <nav aria-label={label} className="nav-scroll mt-2 flex-1 overflow-y-auto px-2 pb-4">
+      {nodes.map((node) => {
+        if (!node.children) {
+          const on = page === node.id;
+          return (
+            <button key={node.id} type="button" onClick={() => setPage(node.id)} aria-current={on ? "page" : undefined}
+              className={cn("mt-0.5 flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-sm",
+                on ? "bg-primary-subtle font-semibold text-primary" : "font-medium text-fg-muted hover:bg-surface-2 hover:text-fg")}>
+              <Icon name={node.icon} className="h-4 w-4" /><span className="flex-1 truncate text-left">{node.label}</span>{badge(node.id)}
+            </button>
+          );
+        }
+        const isOpen = open[node.id] !== false;
+        const holdsActive = activeGroup === node.id;
+        const childBadges = node.children.map((c) => badge(c.id)).filter(Boolean);
+        return (
+          <div key={node.id} className="mt-0.5">
+            <button type="button" onClick={() => setOpen({ ...open, [node.id]: !isOpen })} aria-expanded={isOpen}
+              className={cn("flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-sm hover:bg-surface-2",
+                holdsActive ? "font-semibold text-fg" : "font-medium text-fg-muted hover:text-fg")}>
+              <Icon name={node.icon} className={cn("h-4 w-4", holdsActive && "text-primary")} />
+              <span className="flex-1 truncate text-left">{node.label}</span>
+              {!isOpen && childBadges[0]}
+              <Icon name="down" className={cn("h-3.5 w-3.5 text-fg-subtle transition", !isOpen && "-rotate-90")} />
+            </button>
+            {isOpen && (
+              <ul className="ml-[17px]">
+                {node.children.map((c, i) => {
+                  const on = page === c.id;
+                  const last = i === node.children.length - 1;
+                  return (
+                    <li key={c.id} className="relative pl-4">
+                      {!last && <span className="absolute bottom-0 left-0 top-0 border-l border-border-strong" aria-hidden />}
+                      <span className="absolute left-0 top-0 h-1/2 w-3 rounded-bl-md border-b border-l border-border-strong" aria-hidden />
+                      <button type="button" onClick={() => setPage(c.id)} aria-current={on ? "page" : undefined}
+                        className={cn("my-px flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-[13px]",
+                          on ? "bg-primary-subtle font-semibold text-primary" : "text-fg-muted hover:bg-surface-2 hover:text-fg")}>
+                        <span className="flex-1 truncate text-left">{c.label}</span>{badge(c.id)}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        );
+      })}
+    </nav>
+  );
+}
+
+function AppPanel({ app, apps, page, setPage, onSwitch, onBack, onHide }) {
+  const [pick, setPick] = React.useState(false);
+  const hh = health(app);
+  return (
+    <aside aria-label={`${app.name} sections`} className="anim-in relative z-10 flex h-full shrink-0 flex-col border-r border-border bg-surface-1" style={{ width: PANEL_W }}>
+      <div className="px-3 pt-3">
+        <div className="flex items-center justify-between">
+          <button type="button" onClick={onBack} className="flex h-7 items-center gap-1 rounded-md px-1.5 text-xs font-medium text-fg-subtle hover:bg-surface-2 hover:text-fg"><Icon name="left" className="h-3.5 w-3.5" />Home</button>
+          <button type="button" onClick={onHide} aria-label="Hide panel" title="Hide panel (⌘\)" className="grid h-7 w-7 place-items-center rounded-md text-fg-subtle hover:bg-surface-2 hover:text-fg"><Icon name="panel" className="h-4 w-4" /></button>
+        </div>
+        <div className="relative mt-1">
+          <button type="button" onClick={() => setPick(!pick)} aria-haspopup="listbox" aria-expanded={pick}
+            className="flex w-full items-center gap-2.5 rounded-xl p-1.5 text-left hover:bg-surface-2">
+            <AppTile name={app.name} size={34} />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-semibold text-fg">{app.name}</span>
+              <span className="flex items-center gap-1 text-[11px] text-fg-muted"><HealthIcon tone={hh.tone} className="h-3 w-3" />{hh.label}</span>
+            </span>
+            <Icon name="updown" className="h-3.5 w-3.5 text-fg-subtle" />
+          </button>
+          {pick && (<>
+            <div className="fixed inset-0 z-30" onClick={() => setPick(false)} aria-hidden />
+            <div className="anim-in absolute left-0 top-12 z-40 max-h-80 w-64 overflow-y-auto rounded-xl border border-border bg-surface-1 p-1.5 shadow-e3">
+              <div className="px-2 pb-1 pt-1 text-[11px] font-semibold text-fg-subtle">Switch application</div>
+              {apps.map((a) => { const h2 = health(a); return (
+                <button key={a.id} type="button" onClick={() => { onSwitch(a.id); setPick(false); }}
+                  className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-fg-muted hover:bg-surface-2 hover:text-fg">
+                  <AppTile name={a.name} size={20} /><span className="flex-1 truncate text-left">{a.name}</span>
+                  {h2.tone !== "success" && <HealthIcon tone={h2.tone} className="h-3.5 w-3.5" />}
+                  {a.id === app.id && <Icon name="tick" className="h-4 w-4 text-primary" />}
+                </button>); })}
+            </div>
+          </>)}
+        </div>
+      </div>
+
+      <Tree label="Application sections" nodes={APP_TREE} page={page} setPage={setPage} badge={(id) => treeBadge(app, id)} storeKey="b-app-tree" />
+    </aside>
+  );
+}
+
+// Shared pieces of the application pages.
+const Btn = ({ primary, icon, children, onClick }) => (
+  <button type="button" onClick={onClick} className={cn("flex h-9 items-center gap-2 rounded-lg px-3.5 text-sm font-medium",
+    primary ? "bg-primary text-primary-fg hover:opacity-90" : "border border-border bg-surface-1 text-fg hover:bg-surface-2")}>
+    {icon && <Icon name={icon} className="h-4 w-4" />}{children}
+  </button>
+);
+const Box = ({ title, action, children, className }) => (
+  <section aria-label={title} className={cn("overflow-hidden rounded-xl border border-border bg-surface-1", className)}>
+    {title && <header className="flex h-11 items-center gap-2 border-b border-border px-4"><h2 className="flex-1 text-sm font-semibold text-fg">{title}</h2>{action}</header>}
+    {children}
+  </section>
+);
+const TH = "border-b border-border text-left text-[11px] font-semibold uppercase tracking-wider text-fg-subtle";
+const Result = ({ tone, children }) => <span className="inline-flex items-center gap-1.5 text-[13px] text-fg-muted"><HealthIcon tone={tone} className="h-3.5 w-3.5" />{children}</span>;
+const Empty = ({ icon, title, body, cta }) => (
+  <div className="rounded-xl border border-dashed border-border-strong bg-surface-1 px-6 py-12 text-center">
+    <span className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-surface-2 text-fg-muted"><Icon name={icon} className="h-5 w-5" /></span>
+    <p className="mt-3 text-sm font-semibold text-fg">{title}</p>
+    <p className="mx-auto mt-1 max-w-sm text-sm text-fg-muted">{body}</p>
+    {cta && <div className="mt-4 flex justify-center"><Btn primary icon="plus">{cta}</Btn></div>}
+  </div>
+);
+function Chips({ value, onChange, options }) {
+  return (
+    <div role="group" className="flex items-center gap-1">
+      {options.map(([v, l]) => (
+        <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}
+          className={cn("h-7 rounded-md px-2.5 text-xs font-medium", value === v ? "bg-surface-1 text-fg shadow-e1" : "text-fg-subtle hover:text-fg")}>{l}</button>
+      ))}
+    </div>
+  );
+}
+
+function PageHead({ app, page, desc, actions }) {
+  const m = PAGE_META[page];
+  return (
+    <div className="anim-in flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-fg-subtle">
+          <span>{app.name}</span>{m.group && <><Icon name="right" className="h-3 w-3" /><span>{m.group}</span></>}
+        </nav>
+        <h1 className="mt-1 text-2xl font-semibold tracking-tight text-fg">{m.label}</h1>
+        {desc && <p className="mt-1 max-w-2xl text-sm text-fg-muted">{desc}</p>}
+      </div>
+      {actions && <div className="flex items-center gap-2">{actions}</div>}
+    </div>
+  );
+}
+
+function appSignal(a) {
+  if (a.sync === "failed") return { tone: "danger", text: "The last sync failed 2 h ago: the Dev MCP timed out after 120 s.", cta: "Open Syncs", page: "syncs" };
+  if (a.regression === "failed") return { tone: "danger", text: `${failing(a)} of ${suiteSize(a)} regression scenarios are failing.`, cta: "Open Regression", page: "regression" };
+  if (a.regression === "error") return { tone: "danger", text: "The last regression run errored before it finished.", cta: "Open Executions", page: "executions" };
+  if (a.regression === "blocked") return { tone: "warning", text: "Regression is blocked: the QA site does not have this release yet.", cta: "Open Setup", page: "setup" };
+  if (a.sync === "never") return { tone: "warning", text: "This application has never synced, so its knowledge base is empty.", cta: "Open Syncs", page: "syncs" };
+  if (a.sync === "syncing") return { tone: "info", text: "Syncing now, started 2 min ago.", cta: null };
+  return { tone: "success", text: `Healthy. Synced ${a.syncAgo}, and nothing needs you here.`, cta: null };
+}
+
+function OverviewPage({ app, setPage }) {
+  const s = appSignal(app);
+  const p = prefix(app);
+  const types = [["Expression rules", 0.34], ["Interfaces", 0.28], ["Constants", 0.17], ["Process models", 0.1], ["Record types", 0.06], ["Integrations", 0.05]];
+  const deps = [[`${p} Request`, "Record type", 84], [`${p}_getUserDetails`, "Expression rule", 61], [`${p}_CONSTANTS`, "Constant", 57], [`${p}_headerCard`, "Interface", 33], [`${p} Main Process`, "Process model", 21]];
+  return (
+    <>
+      <PageHead app={app} page="overview" actions={<><Btn icon="sparkles">Ask about this app</Btn><Btn primary icon="plus">New feature</Btn></>} />
+      <div className={cn("anim-in mt-6 flex items-center gap-3 rounded-xl px-4 py-3 text-sm", TONE_SUBTLE[s.tone])}>
+        <HealthIcon tone={s.tone} className="h-4 w-4" /><span className="flex-1 font-medium text-fg">{s.text}</span>
+        {s.cta && <button type="button" onClick={() => setPage(s.page)} className="h-8 rounded-lg bg-surface-1 px-3 text-[13px] font-medium text-fg shadow-e1">{s.cta}</button>}
+      </div>
+      <div className="anim-in mt-5 grid gap-3 sm:grid-cols-4">
+        {[["Open features", app.features, "features"], ["Stories in progress", app.stories, "features"], ["Objects", app.objects.toLocaleString(), "object-wiki"], ["Bundles", app.bundles, "business-map"]].map(([l, v, to]) => (
+          <button key={l} type="button" onClick={() => setPage(to)} className="rounded-xl border border-border bg-surface-1 p-4 text-left transition hover:border-border-strong hover:shadow-e1">
+            <div className="text-xs text-fg-subtle">{l}</div><div className="mt-1 text-2xl font-semibold tabular tracking-tight text-fg">{v}</div>
+          </button>
+        ))}
+      </div>
+      <div className="anim-in mt-5 grid gap-5 lg:grid-cols-2">
+        <Box title="Objects by type">
+          <ul className="space-y-3 p-4">
+            {types.map(([t, f]) => (
+              <li key={t}>
+                <div className="flex justify-between text-[13px]"><span className="text-fg-muted">{t}</span><span className="tabular font-medium text-fg">{Math.round(app.objects * f).toLocaleString()}</span></div>
+                <div className="mt-1 h-1.5 rounded-full bg-surface-2"><div className="h-full rounded-full bg-primary" style={{ width: `${f * 280}%`, maxWidth: "100%" }} /></div>
+              </li>
+            ))}
+          </ul>
+        </Box>
+        <Box title="Most depended on" action={<button type="button" onClick={() => setPage("object-wiki")} className="text-xs font-medium text-primary hover:underline">Object Wiki</button>}>
+          <ul className="divide-y divide-border">
+            {deps.map(([n, t, c]) => (
+              <li key={n} className="flex items-center gap-3 px-4 py-2.5">
+                <div className="min-w-0 flex-1"><div className="truncate font-mono text-[13px] text-fg">{n}</div><div className="text-[11px] text-fg-subtle">{t}</div></div>
+                <span className="text-xs tabular text-fg-muted"><b className="font-semibold text-fg">{c}</b> objects use it</span>
+              </li>
+            ))}
+          </ul>
+        </Box>
+      </div>
+      {app.orphaned > 0 && <p className="mt-4 text-xs text-fg-subtle"><span className="font-medium text-warning">{app.orphaned} orphaned objects</span> sit in no bundle. They are listed in the Business Map.</p>}
+    </>
+  );
+}
+
+const STAGES = [
+  { name: "Intake", caps: [["Capture the request", 14], ["Validate details", 9]] },
+  { name: "Assess", caps: [["Score and rank", 22], ["Check compliance", 11], ["Gather documents", 8]] },
+  { name: "Decide", caps: [["Approve or reject", 17], ["Escalate", 6]] },
+  { name: "Fulfil", caps: [["Provision access", 12], ["Notify parties", 7]] },
+  { name: "Close", caps: [["Archive the record", 5], ["Report", 10]] },
+];
+
+function BusinessMapPage({ app }) {
+  const [sel, setSel] = React.useState("Score and rank");
+  const [view, setView] = React.useState("stream");
+  const p = prefix(app);
+  const cap = STAGES.flatMap((s) => s.caps.map((c) => ({ stage: s.name, name: c[0], n: c[1] }))).find((c) => c.name === sel);
+  return (
+    <>
+      <PageHead app={app} page="business-map" desc="How the application's objects group into the work the business does, built from the knowledge base." actions={<Chips value={view} onChange={setView} options={[["stream", "Value stream"], ["caps", "Capabilities"]]} />} />
+      <div className="anim-in mt-6 overflow-x-auto rounded-xl border border-border bg-surface-1 p-5">
+        <div className="grid min-w-[820px] grid-cols-5 gap-3">
+          {STAGES.map((s, i) => (
+            <div key={s.name}>
+              <div className={cn("grid h-10 place-items-center text-[13px] font-semibold", i === 1 ? "bg-primary text-primary-fg" : "bg-primary-subtle text-primary")}
+                style={{ clipPath: i === 0 ? "polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%)" : "polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%, 8% 50%)" }}>{s.name}</div>
+              <div className="mt-3 space-y-2">
+                {s.caps.map(([c, n]) => (
+                  <button key={c} type="button" onClick={() => setSel(c)} aria-pressed={sel === c}
+                    className={cn("w-full rounded-lg border p-3 text-left transition", sel === c ? "border-primary bg-primary-subtle" : "border-border hover:border-border-strong")}>
+                    <div className="text-[13px] font-medium text-fg">{c}</div><div className="mt-0.5 text-[11px] text-fg-subtle">{n} objects</div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      {cap && (
+        <Box title={`${cap.name} · ${cap.stage}`} className="anim-in mt-5" action={<button type="button" className="text-xs font-medium text-primary hover:underline">Ask about this capability</button>}>
+          <div className="grid gap-4 p-4 sm:grid-cols-3">
+            {[["Interfaces", Math.ceil(cap.n * 0.35), [`${p}_scoreForm`, `${p}_scoreSummary`]], ["Expression rules", Math.ceil(cap.n * 0.45), [`${p}_calcScore`, `${p}_getWeights`]], ["Records and processes", Math.max(1, Math.floor(cap.n * 0.2)), [`${p} Score`, `${p} Score Process`]]].map(([t, n, ex]) => (
+              <div key={t}><div className="text-xs text-fg-subtle">{t}</div><div className="text-lg font-semibold tabular text-fg">{n}</div>
+                <div className="mt-1 space-y-0.5">{ex.map((e) => <div key={e} className="truncate font-mono text-[12px] text-fg-muted">{e}</div>)}</div></div>
+            ))}
+          </div>
+        </Box>
+      )}
+    </>
+  );
+}
+
+function ObjectWikiPage({ app }) {
+  const p = prefix(app);
+  const objs = [[`${p} Request`, "Record type", 9], [`${p}_getUserDetails`, "Expression rule", 4], [`${p}_calcScore`, "Expression rule", 6], [`${p}_headerCard`, "Interface", 3], [`${p}_scoreForm`, "Interface", 5], [`${p} Main Process`, "Process model", 7], [`${p}_CONSTANTS`, "Constant", 2]];
+  const [q, setQ] = React.useState("");
+  const [sel, setSel] = React.useState(objs[2][0]);
+  const list = objs.filter((o) => o[0].toLowerCase().includes(q.toLowerCase()));
+  const o = objs.find((x) => x[0] === sel) || objs[0];
+  const ledger = [
+    ["Today", "Changed by story GNS_000142", "Weights now come from a constant instead of being hard-coded.", "primary"],
+    ["5 d ago", "Changed by story GNS_000131", "Added a tie-break on the submission date.", "primary"],
+    ["2 w ago", "Seen in sync", "First recorded when the application was added.", "info"],
+  ];
+  return (
+    <>
+      <PageHead app={app} page="object-wiki" desc="An append-only history of every design object: what changed, by which story, and why." />
+      <div className="anim-in mt-6 grid gap-5 lg:grid-cols-[320px_minmax(0,1fr)]">
+        <Box>
+          <div className="border-b border-border p-3"><label className="flex h-8 items-center gap-2 rounded-lg bg-surface-2 px-2.5 text-sm text-fg-subtle"><Icon name="search" className="h-3.5 w-3.5" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find an object" aria-label="Find an object" className="w-full bg-transparent text-fg outline-none placeholder:text-fg-subtle" /></label></div>
+          <ul className="max-h-[480px] overflow-y-auto p-1.5">
+            {list.map(([n, t, c]) => (
+              <li key={n}><button type="button" onClick={() => setSel(n)} aria-current={sel === n ? "true" : undefined}
+                className={cn("flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left", sel === n ? "bg-primary-subtle" : "hover:bg-surface-2")}>
+                <span className="min-w-0 flex-1"><span className={cn("block truncate font-mono text-[13px]", sel === n ? "text-primary" : "text-fg")}>{n}</span><span className="block text-[11px] text-fg-subtle">{t}</span></span>
+                <span className="text-[11px] tabular text-fg-subtle">{c}</span>
+              </button></li>
+            ))}
+          </ul>
+        </Box>
+        <Box title={o[0]} action={<span className="text-xs text-fg-subtle">{o[1]} · latest 3 of {o[2]} entries</span>}>
+          <ol className="relative m-5 space-y-5 border-l border-border pl-5">
+            {ledger.map(([when, who, what, tone]) => (
+              <li key={when} className="relative">
+                <span className={cn("absolute -left-[27px] top-1 h-3 w-3 rounded-full ring-4 ring-[var(--surface-1)]", TONE_BG[tone])} />
+                <div className="text-[11px] text-fg-subtle">{when} · {who}</div>
+                <div className="mt-0.5 text-sm text-fg">{what}</div>
+              </li>
+            ))}
+          </ol>
+          <div className="border-t border-border px-5 py-3 text-xs text-fg-subtle">Entries are never edited or removed. Add a note to correct one.</div>
+        </Box>
+      </div>
+    </>
+  );
+}
+
+const FEATURE_NAMES = ["Renewal reminders", "Bulk approvals", "Self-service portal", "Audit trail export", "SLA dashboard", "Document checklist"];
+const FEATURE_STAGES = ["Spec", "UX", "Technical design", "Breakdown", "Stories", "Test design"];
+
+function FeaturesPage({ app }) {
+  const list = FEATURE_NAMES.slice(0, app.features).map((n, i) => ({ name: n, at: (i * 2 + 1) % 6, stories: i === 0 ? app.stories : (i * 3) % 7, ago: ["20 min", "2 h", "1 d", "3 d", "1 w", "2 w"][i] }));
+  return (
+    <>
+      <PageHead app={app} page="features" desc="Each feature moves through its stages, from spec to test design. Stages advance on their own." actions={<Btn primary icon="plus">New feature</Btn>} />
+      <div className="anim-in mt-6">
+        {list.length === 0 ? <Empty icon="bulb" title="No features yet" body="Start a feature from a document or a conversation. Genesis drafts the spec with you in Chat." cta="New feature" /> : (
+          <Box>
+            <table className="w-full text-sm">
+              <thead><tr className={TH}><th className="py-2.5 pl-4">Feature</th><th className="px-2">Stages</th><th className="px-2">Stories</th><th className="px-2">Updated</th></tr></thead>
+              <tbody className="divide-y divide-border">
+                {list.map((f) => (
+                  <tr key={f.name} className="cursor-pointer hover:bg-surface-2">
+                    <td className="py-3 pl-4"><div className="font-medium text-fg">{f.name}</div><div className="text-xs text-fg-subtle">{FEATURE_STAGES[f.at]} in progress</div></td>
+                    <td className="px-2">
+                      <div className="flex gap-1" aria-label={`${f.at} of ${FEATURE_STAGES.length} stages done`}>
+                        {FEATURE_STAGES.map((s, i) => <span key={s} title={s} className={cn("h-1.5 w-8 rounded-full", i < f.at ? "bg-success" : i === f.at ? "progress-live bg-primary" : "bg-surface-3")} />)}
+                      </div>
+                    </td>
+                    <td className="px-2 tabular text-fg-muted">{f.stories}</td>
+                    <td className="px-2 text-fg-subtle">{f.ago} ago</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Box>
+        )}
+      </div>
+    </>
+  );
+}
+
+function LibraryPage({ app }) {
+  const p = prefix(app);
+  const [kind, setKind] = React.useState("all");
+  const [q, setQ] = React.useState("");
+  const items = [
+    ["ACT-001", "Action", "Log in as a role", "Shell", "Any", "Ready", 38, "success"],
+    ["ACT-004", "Action", "Open the request list", "Navigation", "Submitter", "Ready", 21, "success"],
+    ["ACT-007", "Action", `Create a ${p} request`, "Intake", "Submitter", "Ready", 17, app.regression === "failed" ? "danger" : "success"],
+    ["ACT-011", "Action", "Approve as reviewer", "Decide", "Reviewer", "Ready", 12, "success"],
+    ["ACT-015", "Action", "Upload a supporting document", "Assess", "Submitter", "Draft", 0, "info"],
+    ["SET-002", "Data setup", "A request waiting for review", "Assess", "Reviewer", "Ready", 9, "success"],
+    ["SET-005", "Data setup", "A rejected request", "Decide", "Submitter", "Ready", 4, "success"],
+  ].filter((r) => (kind === "all" || (kind === "action" ? r[1] === "Action" : r[1] === "Data setup")) && r[2].toLowerCase().includes(q.toLowerCase()));
+  return (
+    <>
+      <PageHead app={app} page="library" desc="Reusable test actions and data setups. Scenarios reference them, so a fix in one place reaches every test." actions={<><Btn icon="play">Record workflow</Btn><Btn primary icon="plus">New action</Btn></>} />
+      <Box className="anim-in mt-6">
+        <div className="flex items-center gap-2 border-b border-border bg-surface-2 px-3 py-2">
+          <Chips value={kind} onChange={setKind} options={[["all", "All"], ["action", "Actions"], ["setup", "Data setups"]]} />
+          <label className="ml-auto flex h-8 w-56 items-center gap-2 rounded-lg border border-border bg-surface-1 px-2.5 text-sm text-fg-subtle"><Icon name="search" className="h-3.5 w-3.5" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search the library" aria-label="Search the library" className="w-full bg-transparent text-fg outline-none placeholder:text-fg-subtle" /></label>
+        </div>
+        <table className="w-full text-sm">
+          <thead><tr className={TH}><th className="py-2.5 pl-4">Key</th><th className="px-2">Name</th><th className="px-2">Area</th><th className="px-2">Role</th><th className="px-2">Status</th><th className="px-2">Used by</th><th className="px-2">Last run</th></tr></thead>
+          <tbody className="divide-y divide-border">
+            {items.map(([k, kd, n, area, role, st, used, tone]) => (
+              <tr key={k} className="cursor-pointer hover:bg-surface-2">
+                <td className="py-2.5 pl-4 font-mono text-xs text-fg-muted">{k}</td>
+                <td className="px-2"><div className="font-medium text-fg">{n}</div><div className="text-[11px] text-fg-subtle">{kd}</div></td>
+                <td className="px-2 text-fg-muted">{area}</td><td className="px-2 text-fg-muted">{role}</td>
+                <td className="px-2"><Badge tone={st === "Ready" ? "success" : "info"}>{st}</Badge></td>
+                <td className="px-2 tabular text-fg-muted">{used} scenarios</td>
+                <td className="px-2">{tone === "info" ? <span className="inline-flex items-center gap-1.5 text-[13px] text-fg-subtle"><Icon name="clock" className="h-3.5 w-3.5" />Not run</span> : <Result tone={tone}>{tone === "danger" ? "Failed" : "Passed"}</Result>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Box>
+    </>
+  );
+}
+
+function RegressionPage({ app }) {
+  const total = suiteSize(app);
+  const fail = failing(app);
+  if (!app.regression) return (
+    <>
+      <PageHead app={app} page="regression" />
+      <div className="mt-6"><Empty icon="flask" title="No regression pack yet" body="Pick the scenarios that guard this application and Genesis runs them on a schedule on the QA environment." cta="Create a pack" /></div>
+    </>
+  );
+  const latest = { failed: [`${fail} of ${total} failed`, "danger"], error: ["Errored at step 9", "danger"], blocked: ["Blocked: QA site out of date", "warning"], running: [`Running · ${Math.round(total * 0.6)} of ${total}`, "info"], passed: [`${total} of ${total} passed`, "success"] }[app.regression];
+  const packs = [["Smoke", 8, 0], ["Approvals", 14, app.regression === "failed" ? 2 : 0], ["Full regression", total, fail]];
+  return (
+    <>
+      <PageHead app={app} page="regression" desc="Packs of scenarios that run on the QA environment as the app's test users." actions={<><Btn icon="calendar">Schedule</Btn><Btn primary icon="play">Run pack</Btn></>} />
+      <div className="anim-in mt-6 grid gap-3 sm:grid-cols-3">
+        <div className="rounded-xl border border-border bg-surface-1 p-4"><div className="text-xs text-fg-subtle">Latest run · today 07:00</div><div className="mt-1.5"><Result tone={latest[1]}><span className="text-sm font-semibold text-fg">{latest[0]}</span></Result></div></div>
+        <div className="flex items-end justify-between rounded-xl border border-border bg-surface-1 p-4"><div><div className="text-xs text-fg-subtle">Pass rate · 14 runs</div><div className="mt-1 text-xl font-semibold tabular text-fg">{app.regression === "passed" ? "98%" : "86%"}</div></div><Sparkline data={(app.regression === "passed" ? [90, 94, 96, 95, 98, 100, 98] : [100, 98, 97, 95, 92, 90, 86]).map((v) => v - 80)} width={110} height={34} className={app.regression === "passed" ? "text-success" : "text-danger"} /></div>
+        <div className="rounded-xl border border-border bg-surface-1 p-4"><div className="text-xs text-fg-subtle">Next run</div><div className="mt-1 text-sm font-semibold text-fg">Monday 07:00</div><div className="text-xs text-fg-subtle">Set on the Schedules page</div></div>
+      </div>
+      <Box title="Packs" className="anim-in mt-5">
+        <ul className="divide-y divide-border">
+          {packs.map(([n, size, f]) => (
+            <li key={n} className="flex items-center gap-4 px-4 py-3">
+              <div className="w-40"><div className="text-sm font-medium text-fg">{n}</div><div className="text-[11px] text-fg-subtle">{size} scenarios</div></div>
+              <div className="flex flex-1 flex-wrap gap-[3px]" aria-label={`${size - f} passed, ${f} failed`}>
+                {Array.from({ length: size }, (_, i) => <span key={i} className={cn("h-3.5 w-2.5 rounded-sm", i >= size - f ? "bg-danger" : "bg-success")} />)}
+              </div>
+              <Result tone={f ? "danger" : "success"}>{f ? `${f} failed` : "All passed"}</Result>
+              <button type="button" aria-label={`Run ${n}`} className="grid h-8 w-8 place-items-center rounded-lg border border-border text-fg-muted hover:bg-surface-2 hover:text-fg"><Icon name="play" className="h-3.5 w-3.5" /></button>
+            </li>
+          ))}
+        </ul>
+      </Box>
+      {fail > 0 && (
+        <Box title="Failing scenarios" className="anim-in mt-5">
+          <ul className="divide-y divide-border">
+            {[["TS-0031", "Renewal approval", "Step 6: the Approve button is missing for the reviewer"], ["TS-0034", "Amendments", "Step 3: the amount field rejects a valid value"], ["TS-0040", "Bulk renewal", "Step 11: timed out waiting for the confirmation"]].map(([k, n, why]) => (
+              <li key={k} className="flex items-center gap-3 px-4 py-3 hover:bg-surface-2">
+                <HealthIcon tone="danger" className="h-4 w-4" />
+                <div className="min-w-0 flex-1"><div className="text-sm font-medium text-fg"><span className="mr-2 font-mono text-xs text-fg-subtle">{k}</span>{n}</div><div className="truncate text-xs text-fg-muted">{why}</div></div>
+                <button type="button" className="text-xs font-semibold text-primary hover:underline">Open report</button>
+              </li>
+            ))}
+          </ul>
+        </Box>
+      )}
+    </>
+  );
+}
+
+function ExecutionsPage({ app }) {
+  const total = suiteSize(app);
+  const rows = [
+    ...(app.regression === "running" ? [["EX-0419", "Full regression pack", "Schedule", "Now", "12 min so far", "info", "Running"]] : []),
+    ["EX-0418", "Full regression pack", "Schedule", "Today 07:00", "18 min", app.regression === "failed" ? "danger" : app.regression === "error" ? "danger" : "success", app.regression === "failed" ? `${failing(app)} of ${total} failed` : app.regression === "error" ? "Errored" : "Passed"],
+    ["EX-0415", "TS-0031 Renewal approval", "Story verification · GNS_000138", "Yesterday 16:20", "2 min", "success", "Passed"],
+    ["EX-0411", "Approvals pack", "Manual", "Yesterday 11:05", "6 min", "success", "Passed"],
+    ["EX-0406", "Full regression pack", "Schedule", "Mon 07:00", "17 min", "success", "Passed"],
+    ["EX-0399", "TS-0027 Supplier invite", "Manual", "Fri 15:42", "1 min", "warning", "Blocked"],
+  ];
+  return (
+    <>
+      <PageHead app={app} page="executions" desc="Every test run on the QA environment, with its report and evidence." />
+      <Box className="anim-in mt-6">
+        <table className="w-full text-sm">
+          <thead><tr className={TH}><th className="py-2.5 pl-4">Execution</th><th className="px-2">What ran</th><th className="px-2">Started by</th><th className="px-2">When</th><th className="px-2">Took</th><th className="px-2">Result</th></tr></thead>
+          <tbody className="divide-y divide-border">
+            {rows.map(([id, what, by, when, took, tone, res]) => (
+              <tr key={id} className="cursor-pointer hover:bg-surface-2">
+                <td className="py-2.5 pl-4 font-mono text-xs text-fg-muted">{id}</td><td className="px-2 font-medium text-fg">{what}</td>
+                <td className="px-2 text-fg-muted">{by}</td><td className="px-2 text-fg-muted">{when}</td><td className="px-2 tabular text-fg-subtle">{took}</td>
+                <td className="px-2">{tone === "info" ? <span className="inline-flex items-center gap-1.5 text-[13px] text-fg-muted"><span className="live-dot h-2 w-2 rounded-full bg-primary" />{res}</span> : <Result tone={tone}>{res}</Result>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Box>
+    </>
+  );
+}
+
+function TestImpactPage({ app }) {
+  const p = prefix(app);
+  const changed = [[`${p}_calcScore`, "Expression rule", 4, 7], [`${p}_scoreForm`, "Interface", 2, 3], [`${p} Request`, "Record type", 6, 14], [`${p}_CONSTANTS`, "Constant", 1, 9]];
+  const [on, setOn] = React.useState({ 0: true, 1: true });
+  const picked = changed.filter((_, i) => on[i]);
+  const direct = picked.reduce((s, c) => s + c[2], 0);
+  const hops = picked.reduce((s, c) => s + c[3], 0);
+  return (
+    <>
+      <PageHead app={app} page="test-impact" desc="Pick changed objects to see which test cases they reach, directly or within two dependency hops." />
+      <div className="anim-in mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <Box title="Changed in the last sync" action={<span className="text-xs text-fg-subtle">{app.syncAgo || "never"}</span>}>
+          <ul className="divide-y divide-border">
+            {changed.map(([n, t, d, h], i) => (
+              <li key={n}><label className="flex cursor-pointer items-center gap-3 px-4 py-3 hover:bg-surface-2">
+                <input type="checkbox" checked={!!on[i]} onChange={() => setOn({ ...on, [i]: !on[i] })} className="h-4 w-4 accent-[var(--primary)]" />
+                <span className="min-w-0 flex-1"><span className="block truncate font-mono text-[13px] text-fg">{n}</span><span className="text-[11px] text-fg-subtle">{t}</span></span>
+                <span className="text-xs text-fg-muted"><b className="font-semibold text-fg">{d}</b> direct · {h} within 2 hops</span>
+              </label></li>
+            ))}
+          </ul>
+        </Box>
+        <Box title="Impact">
+          <div className="grid grid-cols-2 divide-x divide-border border-b border-border">
+            <div className="p-4"><div className="text-xs text-fg-subtle">Cases hit directly</div><div className="text-2xl font-semibold tabular text-fg">{direct}</div></div>
+            <div className="p-4"><div className="text-xs text-fg-subtle">Within 2 hops</div><div className="text-2xl font-semibold tabular text-fg">{hops}</div></div>
+          </div>
+          <ul className="space-y-1.5 p-4 text-[13px]">
+            {["TC-0102 Score a new supplier", "TC-0108 Re-score after edit", "TC-0115 Reviewer sees the score"].slice(0, Math.min(3, direct)).map((c) => <li key={c} className="flex items-center gap-2 text-fg-muted"><Icon name="crosshair" className="h-3.5 w-3.5 text-primary" />{c}</li>)}
+            {direct === 0 && <li className="text-fg-subtle">Pick at least one object.</li>}
+          </ul>
+          <div className="border-t border-border p-3"><Btn primary icon="play">Run the {direct + hops} cases</Btn></div>
+        </Box>
+      </div>
+    </>
+  );
+}
+
+function SetupPage({ app }) {
+  const blocked = app.regression === "blocked";
+  const items = [
+    ["QA environment", "MergeAssist QA is reachable", "success", null],
+    ["QA site", blocked ? `The QA site does not have ${app.release || "the current release"} yet. Deploy it there before running regression.` : "The site loads for the test users", blocked ? "warning" : "success", blocked ? "Recheck" : null],
+    ["Test users", "qa.submitter and qa.reviewer sign in", "success", "Manage"],
+    ["Regression schedule", "Mondays at 07:00", "success", "Edit on Schedules"],
+    ["Testing runtime", "apwt 0.3.1 · Chromium installed", "success", null],
+    ["Test workspace", "Git workspace, last commit 2 d ago", "success", "Open folder"],
+  ];
+  return (
+    <>
+      <PageHead app={app} page="setup" desc="What testing needs before scenarios can run. Credentials stay in Settings and never reach an agent." />
+      <Box className="anim-in mt-6">
+        <ul className="divide-y divide-border">
+          {items.map(([t, d, tone, cta]) => (
+            <li key={t} className="flex items-center gap-4 px-4 py-3.5">
+              <span className={cn("grid h-8 w-8 place-items-center rounded-full", TONE_SUBTLE[tone])}><HealthIcon tone={tone} className="h-4 w-4" /></span>
+              <div className="min-w-0 flex-1"><div className="text-sm font-medium text-fg">{t}</div><div className="text-xs text-fg-muted">{d}</div></div>
+              {cta && <button type="button" className="h-8 rounded-lg border border-border px-3 text-[13px] font-medium text-fg hover:bg-surface-2">{cta}</button>}
+            </li>
+          ))}
+        </ul>
+      </Box>
+    </>
+  );
+}
+
+function SyncsPage({ app }) {
+  const rows = app.sync === "never" ? [] : [
+    ...(app.sync === "syncing" ? [["Now", "Incremental", "…", "2 min so far", "info", "Running"]] : []),
+    ...(app.sync === "failed" ? [["Today 09:00", "Incremental", "0", "2 min", "danger", "Dev MCP timed out after 120 s"]] : []),
+    ["Yesterday 09:00", "Incremental", "38", "1 min", "success", "Succeeded"],
+    ["Mon 09:00", "Incremental", "12", "1 min", "success", "Succeeded"],
+    ["Fri 14:12", "Full refresh", app.objects.toLocaleString(), "9 min", "success", "Succeeded"],
+  ];
+  return (
+    <>
+      <PageHead app={app} page="syncs" desc="Genesis copies the app's structure (never its code) from the dev environment into the local knowledge base." actions={<><Btn icon="refresh">Full refresh</Btn><Btn primary icon="refresh">Sync now</Btn></>} />
+      <p className="anim-in mt-4 text-xs text-fg-subtle">Runs daily at 09:00 as a system schedule. Only objects changed since the last sync are read.</p>
+      <div className="anim-in mt-4">
+        {rows.length === 0 ? <Empty icon="refresh" title="Never synced" body="Run the first sync to build this application's knowledge base. It takes a few minutes." /> : (
+          <Box>
+            <table className="w-full text-sm">
+              <thead><tr className={TH}><th className="py-2.5 pl-4">Started</th><th className="px-2">Kind</th><th className="px-2">Objects changed</th><th className="px-2">Took</th><th className="px-2">Result</th></tr></thead>
+              <tbody className="divide-y divide-border">
+                {rows.map(([when, kind, n, took, tone, res]) => (
+                  <tr key={when} className="hover:bg-surface-2">
+                    <td className="py-2.5 pl-4 text-fg">{when}</td><td className="px-2 text-fg-muted">{kind}</td><td className="px-2 tabular text-fg-muted">{n}</td><td className="px-2 tabular text-fg-subtle">{took}</td>
+                    <td className="px-2">{tone === "info" ? <span className="inline-flex items-center gap-1.5 text-[13px] text-fg-muted"><span className="live-dot h-2 w-2 rounded-full bg-primary" />{res}</span> : <Result tone={tone}>{res}</Result>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Box>
+        )}
+      </div>
+    </>
+  );
+}
+
+function ReleasesPage({ app }) {
+  const cur = app.release;
+  const rows = cur ? [[cur, "Current", "2 w ago", 14, 86, "success"], ["Previous", "Superseded", "2 mo ago", 22, 131, "info"]] : [];
+  return (
+    <>
+      <PageHead app={app} page="releases" desc="The releases recorded for this application and the stories each one carried." actions={<Btn primary icon="plus">Record a release</Btn>} />
+      <div className="anim-in mt-6">
+        {rows.length === 0 ? <Empty icon="rocket" title="No releases recorded" body="Record a release to track which stories and objects went out together." /> : (
+          <div className="grid gap-3 md:grid-cols-2">
+            {rows.map(([tag, st, when, stories, objs, tone]) => (
+              <article key={tag} className="rounded-xl border border-border bg-surface-1 p-4">
+                <div className="flex items-center gap-2"><span className="font-mono text-sm font-semibold text-fg">{tag}</span><Badge tone={tone}>{st}</Badge><span className="ml-auto text-xs text-fg-subtle">{when}</span></div>
+                <div className="mt-3 flex gap-6 text-xs text-fg-subtle"><div><b className="block text-lg font-semibold tabular text-fg">{stories}</b>stories</div><div><b className="block text-lg font-semibold tabular text-fg">{objs}</b>objects</div></div>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
+
+function BusinessArtifactsPage({ app }) {
+  const arts = [
+    ["Business understanding", "What the application is for, who uses it and how work flows through it.", "Updated 2 d ago", "success"],
+    ["Glossary", "The terms the application and its documents use, with their meaning.", "Updated 2 d ago", "success"],
+    ["Process catalogue", "Each process model, explained in business terms.", "Out of date · 38 objects changed", "warning"],
+    ["Roles and personas", "Who does what, from groups and record-level security.", "Not generated yet", "info"],
+  ];
+  return (
+    <>
+      <PageHead app={app} page="business-artifacts" desc="Documents Genesis writes from the knowledge base, grounded in the app's own objects." actions={<Btn primary icon="sparkles">Generate</Btn>} />
+      <div className="anim-in mt-6 grid gap-4 md:grid-cols-2">
+        {arts.map(([t, d, st, tone]) => (
+          <article key={t} className="flex flex-col rounded-xl border border-border bg-surface-1 p-5 transition hover:border-border-strong hover:shadow-e2">
+            <div className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-lg bg-primary-subtle text-primary"><Icon name="file" className="h-4 w-4" /></span><h2 className="flex-1 text-[15px] font-semibold text-fg">{t}</h2></div>
+            <p className="mt-3 flex-1 text-sm text-fg-muted">{d}</p>
+            <div className="mt-4 flex items-center justify-between"><Result tone={tone}>{st}</Result>
+              <button type="button" className="text-xs font-semibold text-primary hover:underline">{tone === "info" ? "Generate" : tone === "warning" ? "Regenerate" : "Open"}</button></div>
+          </article>
+        ))}
+      </div>
+    </>
+  );
+}
+
+const APP_PAGES = {
+  overview: OverviewPage, "business-map": BusinessMapPage, "object-wiki": ObjectWikiPage, features: FeaturesPage,
+  library: LibraryPage, regression: RegressionPage, executions: ExecutionsPage, "test-impact": TestImpactPage, setup: SetupPage,
+  syncs: SyncsPage, releases: ReleasesPage, "business-artifacts": BusinessArtifactsPage,
+};
+
+function AppPage({ app, page, setPage }) {
+  const P = APP_PAGES[page] || OverviewPage;
+  const pad = useTopPad(false);
+  return <div key={app.id + page} className={cn("mx-auto w-full max-w-[1160px] px-8 pb-16", pad)}><P app={app} setPage={setPage} /></div>;
+}
+
+// ── Settings: the same tree in the panel, one page per section ──────────────────────────────────────────────
+
+const SETTINGS_TREE = [
+  { id: "general", label: "General", icon: "settings", children: [
+    { id: "appearance", label: "Appearance" }, { id: "kiro", label: "Kiro" }, { id: "storage", label: "Storage" },
+    { id: "copilot", label: "Chat copilot" }, { id: "updates", label: "Updates" },
+  ] },
+  { id: "integrations", label: "Integrations", icon: "zap", children: [
+    { id: "mcp", label: "MCP servers" }, { id: "cli", label: "CLI tools" }, { id: "gitlab", label: "GitLab" },
+  ] },
+  { id: "environments", label: "Environments", icon: "layers" },
+  { id: "collaboration", label: "Collaboration", icon: "git" },
+];
+const SET_META = Object.fromEntries(SETTINGS_TREE.flatMap((n) => n.children
+  ? n.children.map((c) => [c.id, { label: c.label, group: n.label }]) : [[n.id, { label: n.label, group: null }]]));
+
+function settingsBadge(id) {
+  if (id === "updates") return <span className="rounded-full bg-primary-subtle px-1.5 text-[10px] font-semibold text-primary">New</span>;
+  if (id === "mcp") return <HealthIcon tone="warning" className="h-3.5 w-3.5" />;
+  return null;
+}
+
+function SettingsPanel({ page, setPage, onHide }) {
+  return (
+    <aside aria-label="Settings sections" className="anim-in relative z-10 flex h-full shrink-0 flex-col border-r border-border bg-surface-1" style={{ width: PANEL_W }}>
+      <div className="flex h-14 shrink-0 items-center gap-2 px-4">
+        <h2 className="flex-1 text-[15px] font-semibold tracking-tight text-fg">Settings</h2>
+        <button type="button" onClick={onHide} aria-label="Hide panel" title="Hide panel (⌘\)" className="grid h-7 w-7 place-items-center rounded-md text-fg-subtle hover:bg-surface-2 hover:text-fg"><Icon name="panel" className="h-4 w-4" /></button>
+      </div>
+      <Tree label="Settings sections" nodes={SETTINGS_TREE} page={page} setPage={setPage} badge={settingsBadge} storeKey="b-settings-tree" />
+      <div className="border-t border-border px-4 py-3 text-[11px] text-fg-subtle">Genesis v{SHELL.version} · local, single user</div>
+    </aside>
+  );
+}
+
+function SetHead({ page, desc, actions }) {
+  const m = SET_META[page];
+  return (
+    <div className="anim-in flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-fg-subtle"><span>Settings</span>{m.group && <><Icon name="right" className="h-3 w-3" /><span>{m.group}</span></>}</nav>
+        <h1 className="mt-1 text-2xl font-semibold tracking-tight text-fg">{m.label}</h1>
+        {desc && <p className="mt-1 max-w-2xl text-sm text-fg-muted">{desc}</p>}
+      </div>
+      {actions && <div className="flex items-center gap-2">{actions}</div>}
+    </div>
+  );
+}
+
+function Field({ label, value, hint, mono, secret, wide }) {
+  return (
+    <label className={cn("block", wide && "sm:col-span-2")}>
+      <span className="text-xs font-medium text-fg-muted">{label}</span>
+      <span className="mt-1 flex h-9 items-center gap-2 rounded-lg border border-border bg-surface-1 px-3 text-sm focus-within:border-primary">
+        {secret && <Icon name="shield" className="h-3.5 w-3.5 text-success" />}
+        <input defaultValue={value} readOnly={secret} className={cn("w-full bg-transparent text-fg outline-none", mono && "font-mono text-[13px]")} />
+        {secret && <button type="button" className="shrink-0 text-xs font-medium text-primary hover:underline">Replace</button>}
+      </span>
+      {hint && <span className="mt-1 block text-[11px] text-fg-subtle">{hint}</span>}
+    </label>
+  );
+}
+
+function Row2({ title, desc, children }) {
+  return (
+    <div className="flex items-center gap-4 px-4 py-3.5">
+      <div className="min-w-0 flex-1"><div className="text-sm font-medium text-fg">{title}</div>{desc && <div className="text-xs text-fg-muted">{desc}</div>}</div>
+      {children}
+    </div>
+  );
+}
+
+function AppearanceSet() {
+  const [mock, setMock] = useMock();
+  const opts = [["light", "Light", "#f4f6fa", "#ffffff"], ["dark", "Dark", "#0b0d12", "#12151c"]];
+  return (
+    <>
+      <SetHead page="appearance" desc="How Genesis looks on this machine." />
+      <Box title="Theme" className="anim-in mt-6">
+        <div className="grid gap-4 p-4 sm:grid-cols-3">
+          {opts.map(([v, l, bg, card]) => (
+            <button key={v} type="button" onClick={() => setMock({ theme: v })} aria-pressed={mock.theme === v}
+              className={cn("rounded-xl border p-3 text-left transition", mock.theme === v ? "border-primary ring-2 ring-[var(--primary-subtle)]" : "border-border hover:border-border-strong")}>
+              <div className="flex h-20 gap-1.5 overflow-hidden rounded-lg p-2" style={{ background: bg }}>
+                <div className="w-5 rounded" style={{ background: card, opacity: 0.7 }} />
+                <div className="flex-1 space-y-1.5"><div className="h-5 rounded" style={{ background: "var(--brand)" }} /><div className="h-8 rounded" style={{ background: card }} /></div>
+              </div>
+              <div className="mt-2 flex items-center justify-between text-sm font-medium text-fg">{l}{mock.theme === v && <Icon name="tick" className="h-4 w-4 text-primary" />}</div>
+            </button>
+          ))}
+        </div>
+      </Box>
+      <Box title="Colour theme" className="anim-in mt-5" action={<span className="text-xs text-fg-subtle">Sets the rail, buttons, links and the Home banner</span>}>
+        <div className="grid gap-4 p-4 sm:grid-cols-2 xl:grid-cols-4">
+          {PALETTES.map((p) => {
+            const on = mock.palette === p.id;
+            return (
+              <button key={p.id} type="button" onClick={() => setMock({ palette: p.id })} aria-pressed={on}
+                className={cn("rounded-xl border p-3 text-left transition", on ? "border-primary ring-2 ring-[var(--primary-subtle)]" : "border-border hover:border-border-strong")}>
+                <div className="flex h-[88px] overflow-hidden rounded-lg border border-border" style={{ background: mock.theme === "dark" ? "#0b0d12" : "#f4f6fa" }} aria-hidden>
+                  <div className="flex w-7 flex-col items-center gap-1.5 pt-2" style={{ background: p.rail }}>
+                    <span className="h-3.5 w-3.5 rounded" style={{ background: p.brand }} />
+                    {[0, 1, 2, 3].map((i) => <span key={i} className="h-1.5 w-3.5 rounded-sm" style={{ background: i === 1 ? `color-mix(in srgb, ${p.brand} 55%, ${p.rail})` : "rgb(255 255 255 / .28)" }} />)}
+                  </div>
+                  <div className="flex-1 space-y-1.5 p-2">
+                    <div className="h-7 rounded" style={{ background: `linear-gradient(120deg, color-mix(in srgb, ${p.brand} 62%, #000), ${p.brand})` }} />
+                    <div className="flex gap-1.5"><div className="h-6 flex-1 rounded" style={{ background: mock.theme === "dark" ? "#12151c" : "#fff" }} /><div className="h-6 flex-1 rounded" style={{ background: mock.theme === "dark" ? "#12151c" : "#fff" }} /></div>
+                    <div className="h-2 w-10 rounded-full" style={{ background: p.brand }} />
+                  </div>
+                </div>
+                <div className="mt-2.5 flex items-center justify-between text-sm font-medium text-fg">{p.name}{on && <Icon name="tick" className="h-4 w-4 text-primary" />}</div>
+                <div className="text-xs text-fg-subtle">{p.note}</div>
+              </button>
+            );
+          })}
+        </div>
+      </Box>
+    </>
+  );
+}
+
+function KiroSet() {
+  return (
+    <>
+      <SetHead page="kiro" desc="Kiro is the agent engine Genesis drives. Sign in with your AWS IAM Identity Center account." actions={<Btn>Sign out</Btn>} />
+      <div className="anim-in mt-6 flex items-center gap-4 rounded-xl border border-border bg-surface-1 p-4">
+        <span className="relative grid h-11 w-11 place-items-center rounded-full bg-surface-3 text-sm font-semibold text-fg">{USER.initials}<span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[var(--surface-1)] bg-success" /></span>
+        <div className="flex-1"><div className="text-sm font-semibold text-fg">Signed in</div><div className="text-xs text-fg-muted">{USER.email}</div></div>
+        <Badge tone="success">kiro-cli 2.37.1 · verified</Badge>
+      </div>
+      <Box title="Sign-in details" className="anim-in mt-5"><div className="grid gap-4 p-4 sm:grid-cols-2"><Field label="Start URL" value="https://stratus.awsapps.com/start" mono /><Field label="Region" value="us-east-1" mono /></div></Box>
+      <Box title="kiro-cli checks" className="anim-in mt-5">
+        <ul className="divide-y divide-border">
+          {[["kiro-cli is installed", "Found at ~/.local/bin/kiro-cli", "success"], ["This version is verified", "Genesis was tested with 2.37.1", "success"], ["v3 agent engine available", "Required for Genesis agents", "success"]].map(([t, d, tone]) => (
+            <li key={t} className="flex items-center gap-3 px-4 py-3"><HealthIcon tone={tone} className="h-4 w-4" /><div><div className="text-sm text-fg">{t}</div><div className="text-xs text-fg-subtle">{d}</div></div></li>
+          ))}
+        </ul>
+      </Box>
+    </>
+  );
+}
+
+function StorageSet() {
+  const parts = [["Run artifacts", 3.1, "primary"], ["Database (genesis.db)", 0.84, "info"], ["Memory (memory.db)", 0.21, "success"], ["Test reports", 0.62, "warning"]];
+  const total = parts.reduce((s, p) => s + p[1], 0);
+  return (
+    <>
+      <SetHead page="storage" desc="Where Genesis keeps run artifacts, and how long it keeps them." actions={<Btn icon="refresh">Reclaim space</Btn>} />
+      <Box title="Artifacts on disk" className="anim-in mt-6" action={<span className="text-sm font-semibold tabular text-fg">{total.toFixed(1)} GB</span>}>
+        <div className="p-4">
+          <div className="flex h-3 gap-0.5 overflow-hidden rounded-full">{parts.map(([l, v, t]) => <div key={l} className={TONE_BG[t]} style={{ flex: v }} title={l} />)}</div>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">{parts.map(([l, v, t]) => <li key={l} className="flex items-center gap-2 text-[13px] text-fg-muted"><Dot tone={t} />{l}<span className="ml-auto tabular font-medium text-fg">{v.toFixed(2)} GB</span></li>)}</ul>
+        </div>
+      </Box>
+      <Box title="Retention" className="anim-in mt-5">
+        <div className="grid gap-4 p-4 sm:grid-cols-2">
+          <Field label="Artifacts root" value="~/.genesis/artifacts" mono hint="Set with GENESIS_ARTIFACTS_DIR." />
+          <Field label="Keep finished runs for (days)" value="30" hint="Older finished runs lose their events and files; the run record stays." />
+        </div>
+      </Box>
+    </>
+  );
+}
+
+function CopilotSet() {
+  const [on, setOn] = React.useState(true);
+  return (
+    <>
+      <SetHead page="copilot" desc="The chat copilot can start, pause and resume runs when you confirm. It never answers a workflow's gate for you." />
+      <Box className="anim-in mt-6"><Row2 title="Copilot enabled" desc="Lets Chat propose run actions. Every action still asks you first."><Switch on={on} onChange={setOn} label="Copilot enabled" /></Row2></Box>
+      <Box title="Limits" className="anim-in mt-5">
+        <div className="grid gap-4 p-4 sm:grid-cols-3">
+          <Field label="Max concurrent runs" value="3" /><Field label="Starts per minute" value="2" /><Field label="Gate SLA (minutes, 0 = off)" value="30" />
+          <Field label="Workflow allow-list" value="" hint="Ids, comma-separated. Empty means all." wide /><Field label="Workflow deny-list" value="kb-sync" />
+        </div>
+      </Box>
+      <Box title="Copilot activity" className="anim-in mt-5">
+        <table className="w-full text-sm">
+          <thead><tr className={TH}><th className="py-2.5 pl-4">When</th><th className="px-2">Action</th><th className="px-2">Outcome</th></tr></thead>
+          <tbody className="divide-y divide-border">
+            {[["Today 11:20", "Start technical-design on Claims Intake", "success", "Allowed"], ["Today 10:02", "Pause regression pack run", "success", "Allowed"], ["Yesterday", "Start kb-sync", "danger", "Denied (deny-list)"]].map(([w, a, t, o]) => (
+              <tr key={w + a}><td className="py-2.5 pl-4 text-fg-muted">{w}</td><td className="px-2 text-fg">{a}</td><td className="px-2"><Result tone={t}>{o}</Result></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </Box>
+    </>
+  );
+}
+
+function UpdatesSet() {
+  return (
+    <>
+      <SetHead page="updates" desc="Genesis updates itself from its git tags. Running workflows resume after the restart." actions={<Btn primary icon="refresh">Update to v{SHELL.update}</Btn>} />
+      <div className="anim-in mt-6 grid gap-3 sm:grid-cols-2">
+        <div className="rounded-xl border border-border bg-surface-1 p-4"><div className="text-xs text-fg-subtle">Installed</div><div className="mt-1 font-mono text-lg font-semibold text-fg">v{SHELL.version}</div></div>
+        <div className="rounded-xl border border-primary bg-primary-subtle p-4"><div className="text-xs text-primary">Available</div><div className="mt-1 font-mono text-lg font-semibold text-fg">v{SHELL.update}</div></div>
+      </div>
+      <Box title={`What's new in v${SHELL.update}`} className="anim-in mt-5">
+        <ul className="list-disc space-y-1.5 p-4 pl-9 text-sm text-fg-muted">
+          <li>A new navigation rail, with search in the rail and notifications on the right edge.</li>
+          <li>Applications and Settings use one section tree.</li>
+          <li>Faster incremental KB sync for large applications.</li>
+        </ul>
+      </Box>
+    </>
+  );
+}
+
+const MCPS = [
+  { id: "appian-dev", name: "Appian Dev MCP", tier: "Curated", status: "warning", note: "v1.9.2 installed · v1.10.0 available", tools: ["get_object", "list_objects", "get_dependencies", "export_package"], cfg: [["LCP_URL", "https://mergeassist-dev.appiancloud.com"], ["LCP_USERNAME", "ramaswamy.u"], ["LCP_PASSWORD", "secret"]], cfgNote: "Read from the dev-tagged environment. Change them in Environments." },
+  { id: "appian-devops", name: "Appian DevOps MCP", tier: "Curated", status: "success", note: "v0.6.1", tools: ["get_deployment", "list_deployments"], cfg: [["DEVOPS_API_KEY", "secret"]] },
+  { id: "genesis-memory", name: "Genesis memory", tier: "Built-in", status: "success", note: "Read-only", tools: ["search_memory", "get_memory"], cfg: [] },
+  { id: "jira", name: "Jira", tier: "Custom", status: "success", note: "npx @acme/jira-mcp", tools: ["get_issue", "search_issues"], cfg: [["JIRA_URL", "https://appian.atlassian.net"], ["JIRA_TOKEN", "secret"]] },
+];
+
+function MasterDetail({ items, sel, setSel, detail, addLabel }) {
+  const it = items.find((x) => x.id === sel) || items[0];
+  return (
+    <div className="anim-in mt-6 grid gap-5 lg:grid-cols-[300px_minmax(0,1fr)]">
+      <Box>
+        <ul className="p-1.5">
+          {items.map((x) => (
+            <li key={x.id}><button type="button" onClick={() => setSel(x.id)} aria-current={it.id === x.id ? "true" : undefined}
+              className={cn("flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left", it.id === x.id ? "bg-primary-subtle" : "hover:bg-surface-2")}>
+              <HealthIcon tone={x.status} className="h-3.5 w-3.5" />
+              <span className="min-w-0 flex-1"><span className={cn("block truncate text-sm font-medium", it.id === x.id ? "text-primary" : "text-fg")}>{x.name}</span><span className="block truncate text-[11px] text-fg-subtle">{x.note}</span></span>
+              <Badge tone={x.tier === "Custom" ? "primary" : "info"}>{x.tier}</Badge>
+            </button></li>
+          ))}
+        </ul>
+        <div className="border-t border-border p-2"><button type="button" className="flex h-8 w-full items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-primary hover:bg-surface-2"><Icon name="plus" className="h-4 w-4" />{addLabel}</button></div>
+      </Box>
+      {detail(it)}
+    </div>
+  );
+}
+
+function McpSet() {
+  const [sel, setSel] = React.useState("appian-dev");
+  return (
+    <>
+      <SetHead page="mcp" desc="The MCP servers Genesis can give an agent step. Curated servers come from the library and are read-only; custom ones are yours." />
+      <MasterDetail items={MCPS} sel={sel} setSel={setSel} addLabel="Add custom server" detail={(m) => (
+        <div className="space-y-5">
+          {m.status === "warning" && <div className="flex items-center gap-3 rounded-xl bg-warning-subtle px-4 py-3 text-sm"><HealthIcon tone="warning" className="h-4 w-4" /><span className="flex-1 font-medium text-fg">{m.note}.</span><button type="button" className="h-8 rounded-lg bg-surface-1 px-3 text-[13px] font-medium text-fg shadow-e1">Update</button></div>}
+          <Box title={m.name} action={<Badge tone={m.tier === "Custom" ? "primary" : "info"}>{m.tier}</Badge>}>
+            <div className="p-4">
+              <div className="text-xs font-medium text-fg-muted">Allowed tools</div>
+              <div className="mt-2 flex flex-wrap gap-1.5">{m.tools.map((t) => <span key={t} className="rounded-md bg-surface-2 px-2 py-1 font-mono text-[12px] text-fg">{t}</span>)}</div>
+              <p className="mt-2 text-[11px] text-fg-subtle">An agent gets a tool only if its step asks for it and it is on this list.</p>
+            </div>
+          </Box>
+          <Box title="Configuration">
+            {m.cfg.length === 0 ? <p className="p-4 text-sm text-fg-subtle">Nothing to configure.</p> : (
+              <div className="grid gap-4 p-4 sm:grid-cols-2">{m.cfg.map(([k, v]) => v === "secret" ? <Field key={k} label={k} value="•••••••• (set)" secret /> : <Field key={k} label={k} value={v} mono />)}
+                {m.cfgNote && <p className="text-[11px] text-fg-subtle sm:col-span-2">{m.cfgNote}</p>}</div>
+            )}
+          </Box>
+        </div>
+      )} />
+    </>
+  );
+}
+
+const CLIS = [
+  { id: "apwt", name: "apwt", tier: "Built-in", status: "success", note: "v0.3.1 · browser testing", path: "testexec/vendor/apwt" },
+  { id: "gws", name: "Google Workspace (gws)", tier: "Curated", status: "success", note: "v0.22.5 · documents", path: "~/.genesis/bin/gws" },
+  { id: "sail", name: "SAIL CLI", tier: "Curated", status: "success", note: "v2.4.0 · expression checks", path: "~/.genesis/bin/sail" },
+];
+
+function CliSet() {
+  const [sel, setSel] = React.useState("apwt");
+  return (
+    <>
+      <SetHead page="cli" desc="Command-line tools Genesis runs for you. Each is a managed, versioned install." />
+      <MasterDetail items={CLIS} sel={sel} setSel={setSel} addLabel="Add custom CLI" detail={(c) => (
+        <Box title={c.name} action={<Badge tone="info">{c.tier}</Badge>}>
+          <div className="grid gap-4 p-4 sm:grid-cols-2"><Field label="Installed at" value={c.path} mono /><Field label="Version" value={c.note.split(" · ")[0]} mono /></div>
+          <div className="flex gap-2 border-t border-border p-3"><Btn icon="refresh">Check for update</Btn>{c.id === "gws" && <Btn>Connect Google account</Btn>}</div>
+        </Box>
+      )} />
+    </>
+  );
+}
+
+function GitlabSet() {
+  return (
+    <>
+      <SetHead page="gitlab" desc="Genesis pulls workflows from the shared library on GitLab with your token." actions={<Btn icon="refresh">Test connection</Btn>} />
+      <div className="anim-in mt-6 flex items-center gap-3 rounded-xl bg-success-subtle px-4 py-3 text-sm"><HealthIcon tone="success" className="h-4 w-4" /><span className="font-medium text-fg">Connected as ramaswamy.u · checked 4 min ago</span></div>
+      <Box title="Library" className="anim-in mt-5">
+        <div className="grid gap-4 p-4 sm:grid-cols-2">
+          <Field label="GitLab token" value="•••••••• (set)" secret />
+          <Field label="GitLab URL" value="https://gitlab.appian-stratus.com" mono />
+          <Field label="Library repository" value="ramaswamy.u/genesis-workflows" mono />
+          <Field label="Pinned ref" value="v0.29.0" mono hint="Installs are pinned in the lockfile." />
+        </div>
+      </Box>
+    </>
+  );
+}
+
+function EnvironmentsSet() {
+  const envs = [
+    ["MergeAssist Dev", "dev", "https://mergeassist-dev.appiancloud.com", "Reachable · checked 1 min ago", "success", "The knowledge base syncs from here. Dev MCP credentials set."],
+    ["MergeAssist QA", "qa", "https://mergeassist-qa.appiancloud.com", "Reachable · checked 3 min ago", "success", "Tests and browser sessions run here, as the test users."],
+    ["MergeAssist Prod", null, "https://mergeassist.appiancloud.com", "Not checked", "info", "Reference only. Genesis never writes here."],
+  ];
+  return (
+    <>
+      <SetHead page="environments" desc="The Appian environments Genesis knows. One is tagged dev (the KB source) and one qa (where tests run)." actions={<Btn primary icon="plus">Add environment</Btn>} />
+      <div className="anim-in mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {envs.map(([n, tag, url, st, tone, note]) => (
+          <article key={n} className="flex flex-col rounded-xl border border-border bg-surface-1 p-4 transition hover:border-border-strong hover:shadow-e2">
+            <div className="flex items-center gap-2"><span className="text-[15px] font-semibold text-fg">{n}</span>{tag && <Badge tone={tag === "dev" ? "primary" : "info"}>{tag}</Badge>}</div>
+            <div className="mt-1 truncate font-mono text-[12px] text-fg-subtle">{url}</div>
+            <p className="mt-3 flex-1 text-[13px] text-fg-muted">{note}</p>
+            <div className="mt-4 flex items-center justify-between border-t border-border pt-3"><Result tone={tone}>{st}</Result><button type="button" className="text-xs font-semibold text-primary hover:underline">Edit</button></div>
+          </article>
+        ))}
+      </div>
+      <p className="mt-4 text-xs text-fg-subtle">Credentials are stored per environment in your secret store, never in environments.json.</p>
+    </>
+  );
+}
+
+function CollaborationSet() {
+  const [on, setOn] = React.useState(true);
+  return (
+    <>
+      <SetHead page="collaboration" desc="Share chosen work with your team through the Genesis Hub. Everything else stays on this machine." />
+      <Box className="anim-in mt-6">
+        <div className="divide-y divide-border">
+          <Row2 title="Collaboration available" desc="GENESIS_COLLAB_ENABLED is on for this environment."><HealthIcon tone="success" className="h-4 w-4" /></Row2>
+          <Row2 title="Hub reachable" desc="Genesis Hub on MergeAssist Dev"><HealthIcon tone="success" className="h-4 w-4" /></Row2>
+          <Row2 title="Enable collaboration on this Genesis" desc="Both this switch and the environment flag must be on."><Switch on={on} onChange={setOn} label="Enable collaboration" /></Row2>
+        </div>
+      </Box>
+      <div className="anim-in mt-5 grid gap-5 lg:grid-cols-2">
+        <Box title="Your identity"><div className="grid gap-4 p-4"><Field label="Name" value="Ram" /><Field label="Appian username" value="ramaswamy.u" mono /></div></Box>
+        <Box title="Your team" action={<button type="button" className="text-xs font-medium text-primary hover:underline">Create a team</button>}>
+          <ul className="divide-y divide-border">{[["Ram", "You"], ["Priya", "Member"], ["Arjun", "Member"]].map(([n, r]) => <li key={n} className="flex items-center gap-3 px-4 py-2.5"><span className="grid h-7 w-7 place-items-center rounded-full bg-surface-3 text-[11px] font-semibold text-fg">{n[0]}</span><span className="flex-1 text-sm text-fg">{n}</span><span className="text-xs text-fg-subtle">{r}</span></li>)}</ul>
+        </Box>
+      </div>
+    </>
+  );
+}
+
+const SETTINGS_PAGES = {
+  appearance: AppearanceSet, kiro: KiroSet, storage: StorageSet, copilot: CopilotSet, updates: UpdatesSet,
+  mcp: McpSet, cli: CliSet, gitlab: GitlabSet, environments: EnvironmentsSet, collaboration: CollaborationSet,
+};
+
+function SettingsView({ page }) {
+  const P = SETTINGS_PAGES[page] || AppearanceSet;
+  const pad = useTopPad(false);
+  return <div key={page} className={cn("mx-auto w-full max-w-[1160px] px-8 pb-16", pad)}><P /></div>;
+}
+
+// ── App ───────────────────────────────────────────────────────────────────────────────────────────────────────
+
+function App() {
+  const data = useData();
+  const [mock] = useMock();
+  const [section, setSection] = usePersist("b-section", "home");
+  const [panelOpen, setPanelOpen] = usePersist("b-panel", true);
+  const [appId, setAppId] = usePersist("b-app", null);
+  const [appPage, setAppPage] = usePersist("b-app-page", "overview");
+  const [kTab, setKTab] = usePersist("b-knowledge-tab", "documents");
+  const [setPage, setSetPage] = usePersist("b-settings-page", "appearance");
+  const [search, setSearch] = React.useState(false);
+  const [bell, setBell] = React.useState(false);
+  const notif = useNotifications();
+  const app = appId ? data.apps.find((a) => a.id === appId) : null;
+  const safe = app ? "home" : SECTIONS.some((s) => s.id === section) || section === "settings" ? section : "home";
+  const showPanel = (app || HAS_PANEL.has(safe)) && panelOpen;
+  const go = React.useCallback((id) => { setAppId(null); setSection(id); if (HAS_PANEL.has(id)) setPanelOpen(true); }, []);
+  const openApp = React.useCallback((id, page = "overview") => { setAppId(id); setAppPage(page); setSection("home"); setPanelOpen(true); }, []);
+  useHotkey("\\", React.useCallback(() => setPanelOpen((o) => !o), []));
+  useHotkey("k", React.useCallback(() => setSearch(true), []));
+  React.useEffect(() => {
+    const k = (e) => { if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); setSearch(true); } };
+    window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
+  }, []);
+  const left = RAIL_W + (showPanel ? PANEL_W : 0);
+  return (
+    <div className="flex h-full">
+      <Rail section={safe} go={go} openSearch={() => setSearch(true)} />
+      {showPanel && (app
+        ? <AppPanel app={app} apps={data.apps} page={appPage} setPage={setAppPage} onSwitch={(id) => setAppId(id)} onBack={() => go("home")} onHide={() => setPanelOpen(false)} />
+        : safe === "settings" ? <SettingsPanel page={setPage} setPage={setSetPage} onHide={() => setPanelOpen(false)} />
+        : <Panel section={safe} onHide={() => setPanelOpen(false)} kTab={kTab} setKTab={setKTab} />)}
+      <main className="min-w-0 flex-1 overflow-y-auto bg-bg">
+        {app ? <AppPage app={app} page={appPage} setPage={setAppPage} />
+          : safe === "home" ? <Home openApp={openApp} />
+          : safe === "schedules" ? <SchedulesPage />
+          : safe === "knowledge" ? <KnowledgePage tab={kTab} />
+          : safe === "settings" ? <SettingsView page={setPage} />
+          : (
+            <div className="grid h-full place-items-center p-8 text-center">
+              <div>
+                <h1 className="text-lg font-semibold text-fg">{(SECTIONS.find((s) => s.id === safe) || { label: "Settings" }).label}</h1>
+                <p className="mt-1 max-w-sm text-sm text-fg-muted">This page keeps its current design. {HAS_PANEL.has(safe) ? (showPanel ? "The panel on the left shows what this section lists." : "Press ⌘\\ to show its panel.") : ""}</p>
+              </div>
+            </div>
+          )}
+      </main>
+      <FloatingSearch left={left} open={search} setOpen={setSearch} go={go} openApp={openApp} />
+      <Bell notif={notif} open={bell} setOpen={setBell} go={go} place={mock.notif === "edge" ? "edge" : "corner"} />
+      <MockControls palettes pos={{ left: left + 16, bottom: 16 }} extras={[{ key: "notif", label: "Alerts", options: [["corner", "Corner bell"], ["edge", "Edge tab"]] }]}
+        note="B · Rail + panel (rev 5). Search is in the rail (or ⌘K or /). Mockup → Alerts compares the two notification placements: a faint bell in the bottom-right corner, or a tab on the right edge that slides out a drawer. ⌘\ hides the panel." />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

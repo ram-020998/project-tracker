@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Genesis mockup C · Application workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="shared/tw-config.js"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+  <script src="shared/kit.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+/*
+ * Direction C, "Application workspace" (shadcn inset sidebar / Vercel / Notion style).
+ * Navigation: the sidebar sits on the tonal canvas and the page floats in a raised card beside it. The top slot is an
+ * application switcher (like a workspace switcher): on "All applications" the sidebar holds the global pages; pick an
+ * application and the sidebar becomes that application's sections (Understand, Build, Quality, Operate, the same list
+ * as appSections.ts), with the global pages folded into one group below. The Application page then needs no
+ * group-tab + sub-tab rows. ⌘B collapses to a rail.
+ * Home ("Portfolio"): a health bar that doubles as a filter, the things that need you as a short row, then one card
+ * per application with its single most useful next step.
+ */
+const { cn, Icon, health, useData, useMock, MockControls, Dot, HealthIcon, Badge, Kbd, GenesisMark, AppTile, Sparkline, useHotkey, Palette, Onboarding, USER, SHELL, TONE_TEXT, TONE_SUBTLE, TONE_BG } = GX;
+
+const GLOBAL = [
+  { group: "Workspace", items: [
+    { id: "home", label: "Home", icon: "home" },
+    { id: "workbench", label: "Workbench", icon: "kanban" },
+    { id: "chat", label: "Chat", icon: "chat" },
+    { id: "runs", label: "Runs", icon: "rocket" },
+    { id: "schedules", label: "Schedules", icon: "calendar" },
+  ] },
+  { group: "Library", items: [
+    { id: "catalog", label: "Catalog", icon: "workflow" },
+    { id: "documents", label: "Documents", icon: "file" },
+    { id: "memory", label: "Memory", icon: "box" },
+  ] },
+];
+// The Application page's sections (web/src/features/applications/appSections.ts), plus its board.
+const APP_NAV = [
+  { group: "Understand", items: [
+    { id: "overview", label: "Overview", icon: "dashboard" },
+    { id: "business-map", label: "Business Map", icon: "workflow" },
+    { id: "object-wiki", label: "Object Wiki", icon: "book" },
+  ] },
+  { group: "Build", items: [
+    { id: "features", label: "Features", icon: "bulb" },
+    { id: "board", label: "Board", icon: "kanban" },
+    { id: "business-artifacts", label: "Business Artifacts", icon: "file" },
+  ] },
+  { group: "Quality", items: [
+    { id: "testing", label: "Testing", icon: "flask" },
+    { id: "test-impact", label: "Test Impact", icon: "crosshair" },
+  ] },
+  { group: "Operate", items: [
+    { id: "syncs", label: "Syncs", icon: "refresh" },
+    { id: "releases", label: "Releases", icon: "rocket" },
+  ] },
+];
+
+function usePersist(key, initial) {
+  const [v, setV] = React.useState(() => { const s = localStorage.getItem(key); return s == null ? initial : JSON.parse(s); });
+  React.useEffect(() => localStorage.setItem(key, JSON.stringify(v)), [key, v]);
+  return [v, setV];
+}
+
+/** The one next step an app card leads with (derived from the same signals as health()). */
+function nextStep(a) {
+  if (a.sync === "failed") return { tone: "danger", text: "Sync failed. Retry it", cta: "Retry sync" };
+  if (a.regression === "failed") return { tone: "danger", text: "3 regression scenarios failing", cta: "Open results" };
+  if (a.regression === "error") return { tone: "danger", text: "Regression run errored", cta: "Open results" };
+  if (a.regression === "blocked") return { tone: "warning", text: "Regression blocked on a test user", cta: "Unblock" };
+  if (a.sync === "never") return { tone: "warning", text: "Not synced yet", cta: "Run first sync" };
+  if (a.sync === "syncing") return { tone: "info", text: "Syncing now · started 2 min ago", cta: null };
+  if (a.id === "cm") return { tone: "warning", text: "1 story is waiting for your confirm", cta: "Review" };
+  if (a.stories > 0) return { tone: "info", text: `${a.stories} stories in progress`, cta: "Open board" };
+  if (a.features > 0) return { tone: "info", text: `${a.features} open feature${a.features > 1 ? "s" : ""}`, cta: "Open" };
+  return { tone: "success", text: a.activity ? "Nothing open" : "Quiet for 9 days", cta: null };
+}
+
+// ── Sidebar ───────────────────────────────────────────────────────────────────────────────────────────────────
+
+function Item({ it, active, collapsed, onClick, trailing }) {
+  return (
+    <button type="button" onClick={onClick} aria-current={active ? "page" : undefined} title={collapsed ? it.label : undefined}
+      className={cn("relative flex h-8 w-full items-center gap-2.5 rounded-lg text-[13.5px] transition-colors",
+        collapsed ? "justify-center" : "px-2.5",
+        active ? "bg-surface-1 font-semibold text-fg shadow-e1" : "font-medium text-fg-muted hover:bg-surface-3 hover:text-fg")}>
+      <Icon name={it.icon} className={cn("h-4 w-4", active && "text-primary")} />
+      {!collapsed && <span className="flex-1 truncate text-left">{it.label}</span>}
+      {!collapsed && trailing}
+    </button>
+  );
+}
+
+function ScopeSwitcher({ scope, setScope, collapsed, apps }) {
+  const [open, setOpen] = React.useState(false);
+  const [q, setQ] = React.useState("");
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    if (!open) return undefined;
+    const c = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    const k = (e) => e.key === "Escape" && setOpen(false);
+    setTimeout(() => window.addEventListener("click", c)); window.addEventListener("keydown", k);
+    return () => { window.removeEventListener("click", c); window.removeEventListener("keydown", k); };
+  }, [open]);
+  const app = apps.find((a) => a.id === scope);
+  const hh = app && health(app);
+  const list = apps.filter((a) => a.name.toLowerCase().includes(q.toLowerCase()));
+  return (
+    <div ref={ref} className="relative">
+      <button type="button" onClick={() => setOpen(!open)} aria-haspopup="listbox" aria-expanded={open} title={collapsed ? (app ? app.name : "All applications") : undefined}
+        className={cn("flex w-full items-center gap-2.5 rounded-xl p-1.5 text-left hover:bg-surface-3", collapsed && "justify-center")}>
+        {app ? <AppTile name={app.name} size={32} /> : <GenesisMark size={32} />}
+        {!collapsed && (
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-semibold leading-tight text-fg">{app ? app.name : "All applications"}</span>
+            <span className="flex items-center gap-1.5 truncate text-[11px] text-fg-muted">
+              {app ? <><HealthIcon tone={hh.tone} className="h-3 w-3" />{hh.label}</> : <><Dot tone="success" className="h-1.5 w-1.5" />Genesis · {SHELL.env}</>}
+            </span>
+          </span>
+        )}
+        {!collapsed && <Icon name="updown" className="h-3.5 w-3.5 text-fg-subtle" />}
+      </button>
+      {open && (
+        <div className="anim-in absolute left-0 top-12 z-40 w-72 rounded-xl border border-border bg-surface-1 p-1.5 shadow-e3">
+          <label className="mb-1 flex h-8 items-center gap-2 rounded-lg bg-surface-2 px-2.5 text-sm text-fg-subtle">
+            <Icon name="search" className="h-3.5 w-3.5" /><input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find an application" className="w-full bg-transparent text-fg outline-none placeholder:text-fg-subtle" />
+          </label>
+          <button type="button" onClick={() => { setScope(null); setOpen(false); }} className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-fg hover:bg-surface-2">
+            <GenesisMark size={20} /><span className="flex-1 text-left font-medium">All applications</span>{!scope && <Icon name="tick" className="h-4 w-4 text-primary" />}
+          </button>
+          <div className="my-1 border-t border-border" />
+          <div className="max-h-72 overflow-y-auto">
+            {list.map((a) => { const h2 = health(a); return (
+              <button key={a.id} type="button" onClick={() => { setScope(a.id); setOpen(false); }} className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-fg-muted hover:bg-surface-2 hover:text-fg">
+                <AppTile name={a.name} size={20} /><span className="flex-1 truncate text-left">{a.name}</span>
+                {h2.tone !== "success" && <HealthIcon tone={h2.tone} className="h-3.5 w-3.5" />}
+                {scope === a.id && <Icon name="tick" className="h-4 w-4 text-primary" />}
+              </button>); })}
+          </div>
+          <div className="my-1 border-t border-border" />
+          <button type="button" className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm font-medium text-primary hover:bg-surface-2"><Icon name="plus" className="h-4 w-4" />Add application</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Sidebar({ scope, setScope, page, setPage, collapsed, setCollapsed, openPalette }) {
+  const data = useData();
+  const [mock, setMock] = useMock();
+  const [globalOpen, setGlobalOpen] = usePersist("c-global-open", false);
+  const needs = data.needsYou.length;
+  const live = data.running.length;
+  const trailing = (id) => id === "runs" && (needs || live) ? (
+    <span className="flex items-center gap-1.5">
+      {needs > 0 && <span className="rounded-full bg-warning-subtle px-1.5 text-[11px] font-semibold tabular text-warning" title={`${needs} need you`}>{needs}</span>}
+      {live > 0 && <span className="live-dot h-1.5 w-1.5 rounded-full bg-primary" title={`${live} running`} />}
+    </span>) : null;
+  const groups = (list, keyPrefix) => list.map((g) => (
+    <div key={keyPrefix + g.group} className={cn(collapsed ? "mt-2 border-t border-border pt-2" : "mt-4")}>
+      {!collapsed && <div className="px-2.5 pb-1 text-[11px] font-semibold text-fg-subtle">{g.group}</div>}
+      <div className="space-y-0.5">
+        {g.items.map((it) => <Item key={it.id} it={it} active={page === it.id} collapsed={collapsed} onClick={() => setPage(it.id)} trailing={trailing(it.id)} />)}
+      </div>
+    </div>
+  ));
+  return (
+    <aside aria-label="Sidebar" className={cn("flex h-full shrink-0 flex-col py-2 transition-[width] duration-200", collapsed ? "w-[64px] px-2" : "w-[252px] px-3")}>
+      <ScopeSwitcher scope={scope} setScope={(s) => { setScope(s); setPage(s ? "overview" : "home"); }} collapsed={collapsed} apps={data.apps} />
+      <div className={cn("mt-2 flex gap-1.5", collapsed && "flex-col items-center")}>
+        <button type="button" onClick={openPalette} title="Search (⌘K)"
+          className={cn("flex h-8 items-center gap-2 rounded-lg text-[13px] text-fg-subtle hover:bg-surface-3 hover:text-fg", collapsed ? "w-8 justify-center" : "flex-1 px-2.5")}>
+          <Icon name="search" className="h-4 w-4" />{!collapsed && <><span className="flex-1 text-left">Search</span><Kbd>⌘K</Kbd></>}
+        </button>
+        <button type="button" onClick={() => setCollapsed(!collapsed)} title={(collapsed ? "Expand" : "Collapse") + " (⌘B)"} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          className="grid h-8 w-8 place-items-center rounded-lg text-fg-subtle hover:bg-surface-3 hover:text-fg"><Icon name="panel" className="h-4 w-4" /></button>
+      </div>
+
+      <nav aria-label={scope ? "Application" : "Primary"} className="nav-scroll -mx-1 mt-1 flex-1 overflow-y-auto px-1 pb-2">
+        {scope ? (
+          <>
+            {groups(APP_NAV, "app")}
+            <div className={cn(collapsed ? "mt-2 border-t border-border pt-2" : "mt-5 border-t border-border pt-3")}>
+              {!collapsed && (
+                <button type="button" onClick={() => setGlobalOpen(!globalOpen)} aria-expanded={globalOpen} className="flex w-full items-center gap-1 px-2.5 pb-1 text-[11px] font-semibold text-fg-subtle hover:text-fg-muted">
+                  <Icon name="down" className={cn("h-3 w-3 transition", !globalOpen && "-rotate-90")} />Genesis
+                  {needs > 0 && !globalOpen && <span className="ml-auto rounded-full bg-warning-subtle px-1.5 text-[10px] font-semibold text-warning">{needs}</span>}
+                </button>
+              )}
+              {(globalOpen || collapsed) && <div className="space-y-0.5">{GLOBAL.flatMap((g) => g.items).map((it) => <Item key={it.id} it={it} active={false} collapsed={collapsed} onClick={() => { setScope(null); setPage(it.id); }} trailing={trailing(it.id)} />)}</div>}
+            </div>
+          </>
+        ) : groups(GLOBAL, "g")}
+      </nav>
+
+      <div className="space-y-0.5 pt-2">
+        <Item it={{ id: "settings", label: "Settings", icon: "settings" }} active={page === "settings"} collapsed={collapsed} onClick={() => { setScope(null); setPage("settings"); }}
+          trailing={<span className="rounded-full bg-primary-subtle px-1.5 text-[10px] font-semibold text-primary" title={`v${SHELL.update} available`}>Update</span>} />
+        <div className={cn("flex items-center gap-2.5 rounded-lg py-1.5", collapsed ? "flex-col" : "px-1.5")}>
+          <span className="relative grid h-7 w-7 shrink-0 place-items-center rounded-full bg-surface-3 text-[11px] font-semibold text-fg" title={`Kiro · ${USER.email}`}>
+            {USER.initials}<span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[var(--nav)] bg-success" />
+          </span>
+          {!collapsed && <span className="min-w-0 flex-1 truncate text-xs text-fg-muted">{USER.email}</span>}
+          <button type="button" onClick={() => setMock({ theme: mock.theme === "dark" ? "light" : "dark" })} aria-label="Toggle theme" title="Toggle theme"
+            className="grid h-7 w-7 place-items-center rounded-md text-fg-subtle hover:bg-surface-3 hover:text-fg"><Icon name={mock.theme === "dark" ? "sun" : "moon"} className="h-4 w-4" /></button>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+// ── Home (Portfolio) ──────────────────────────────────────────────────────────────────────────────────────────
+
+const BUCKETS = [
+  { id: "danger", label: "Failing", tone: "danger" },
+  { id: "warning", label: "Needs a look", tone: "warning" },
+  { id: "info", label: "In progress", tone: "info" },
+  { id: "success", label: "Healthy", tone: "success" },
+];
+
+function HealthBar({ apps, filter, setFilter }) {
+  const counts = Object.fromEntries(BUCKETS.map((b) => [b.id, apps.filter((a) => health(a).tone === b.id).length]));
+  return (
+    <div className="rounded-xl border border-border p-4">
+      <div className="flex h-2.5 gap-1 overflow-hidden rounded-full" aria-hidden>
+        {BUCKETS.filter((b) => counts[b.id]).map((b) => <div key={b.id} className={cn("h-full rounded-full transition-opacity", TONE_BG[b.tone], filter && filter !== b.id && "opacity-25")} style={{ flex: counts[b.id] }} />)}
+      </div>
+      <div role="group" aria-label="Filter by health" className="mt-3 flex flex-wrap gap-1">
+        {BUCKETS.map((b) => (
+          <button key={b.id} type="button" aria-pressed={filter === b.id} onClick={() => setFilter(filter === b.id ? null : b.id)} disabled={!counts[b.id]}
+            className={cn("flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-medium disabled:opacity-40", filter === b.id ? "bg-surface-2 text-fg" : "text-fg-muted hover:bg-surface-2 hover:text-fg")}>
+            <HealthIcon tone={b.tone} className="h-3.5 w-3.5" />{b.label}<span className="tabular text-fg-subtle">{counts[b.id]}</span>
+          </button>
+        ))}
+        {filter && <button type="button" onClick={() => setFilter(null)} className="ml-auto h-7 px-2 text-xs font-medium text-primary hover:underline">Clear filter</button>}
+      </div>
+    </div>
+  );
+}
+
+const KIND = {
+  gate: { icon: "shield", tone: "warning", label: "Approval gate" },
+  pre_mutation: { icon: "shield", tone: "warning", label: "Confirm before changes" },
+  failed: { icon: "xcircle", tone: "danger", label: "Sync failed" },
+  regression: { icon: "flask", tone: "danger", label: "Regression failed" },
+};
+
+function NeedsRow({ items }) {
+  if (!items.length) return null;
+  return (
+    <section aria-label="Needs you">
+      <div className="mb-2 flex items-center gap-2"><h2 className="text-sm font-semibold text-fg">Needs you</h2><Badge tone="warning">{items.length}</Badge><button type="button" className="ml-auto text-xs font-medium text-primary hover:underline">Open in Runs</button></div>
+      <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-4">
+        {items.map((it) => { const k = KIND[it.kind]; return (
+          <article key={it.id} className="flex flex-col rounded-xl border border-border p-3.5 transition hover:border-border-strong hover:shadow-e1">
+            <div className={cn("flex items-center gap-1.5 text-[11px] font-semibold", TONE_TEXT[k.tone])}><Icon name={k.icon} className="h-3.5 w-3.5" />{k.label}<span className="ml-auto font-medium text-fg-subtle">{it.waited}</span></div>
+            <div className="mt-1.5 line-clamp-2 text-[13px] font-medium text-fg">{it.title}</div>
+            <div className="mt-auto flex items-center gap-1.5 pt-3">
+              <AppTile name={it.app} size={16} /><span className="flex-1 truncate text-xs text-fg-subtle">{it.app}</span>
+              <button type="button" className="text-xs font-semibold text-primary hover:underline">{it.action}</button>
+            </div>
+          </article>); })}
+      </div>
+    </section>
+  );
+}
+
+function AppCard({ a, onOpen }) {
+  const hh = health(a);
+  const n = nextStep(a);
+  return (
+    <article onClick={onOpen} className="group relative cursor-pointer overflow-hidden rounded-xl border border-border bg-surface-1 transition hover:-translate-y-0.5 hover:border-border-strong hover:shadow-e2">
+      <div className={cn("h-1", TONE_BG[hh.tone])} aria-hidden />
+      <div className="p-4">
+        <div className="flex items-start gap-3">
+          <AppTile name={a.name} size={38} />
+          <div className="min-w-0 flex-1">
+            <h3 className="truncate text-[15px] font-semibold text-fg">{a.name}</h3>
+            <div className="mt-0.5 flex items-center gap-1.5 text-xs text-fg-subtle">
+              <span className={TONE_TEXT[hh.tone]}><HealthIcon tone={hh.tone} className="h-3.5 w-3.5" /></span>{hh.label}
+              {a.release && <><span>·</span><span className="font-mono">{a.release}</span></>}
+            </div>
+          </div>
+          {a.pinned && <Icon name="star" className="h-4 w-4 text-warning" fill="currentColor" />}
+        </div>
+        <div className={cn("mt-4 flex items-center gap-2 rounded-lg px-3 py-2 text-[13px]", TONE_SUBTLE[n.tone])}>
+          <span className="flex-1 font-medium text-fg">{n.text}</span>
+          {n.cta && <span className={cn("flex items-center gap-1 text-xs font-semibold", TONE_TEXT[n.tone === "success" ? "primary" : n.tone])}>{n.cta}<Icon name="arrow" className="h-3.5 w-3.5" /></span>}
+        </div>
+        <div className="mt-4 flex items-end justify-between text-xs text-fg-subtle">
+          <div className="space-y-0.5">
+            <div><span className="font-semibold tabular text-fg">{a.features}</span> features · <span className="font-semibold tabular text-fg">{a.stories}</span> stories</div>
+            <div><span className="tabular">{a.objects.toLocaleString()}</span> objects · synced {a.syncAgo || "never"}</div>
+          </div>
+          <Sparkline data={a.trend} width={80} height={26} className={hh.rank === 0 ? "text-danger" : "text-primary"} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Home({ openApp }) {
+  const data = useData();
+  const [filter, setFilter] = React.useState(null);
+  const apps = data.apps.filter((a) => !filter || health(a).tone === filter).sort((a, b) => health(a).rank - health(b).rank || (b.pinned - a.pinned));
+  return (
+    <div className="mx-auto w-full max-w-[1240px] px-10 pb-14 pt-9">
+      <div className="anim-in flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">Applications</h1>
+          <p className="mt-1 text-sm text-fg-muted">{data.first ? "Nothing tracked yet." : `${data.apps.length} tracked from ${SHELL.env}. Pick one to work inside it.`}</p>
+        </div>
+        {!data.first && <button type="button" className="flex h-9 items-center gap-2 rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-fg hover:opacity-90"><Icon name="plus" className="h-4 w-4" />Add application</button>}
+      </div>
+      {data.first ? <div className="mt-8"><Onboarding /></div> : (
+        <div className="mt-7 space-y-8">
+          <div className="anim-in" style={{ animationDelay: "40ms" }}><HealthBar apps={data.apps} filter={filter} setFilter={setFilter} /></div>
+          <div className="anim-in" style={{ animationDelay: "80ms" }}><NeedsRow items={data.needsYou} /></div>
+          <section aria-label="All applications" className="anim-in" style={{ animationDelay: "120ms" }}>
+            <h2 className="mb-2 text-sm font-semibold text-fg">{filter ? BUCKETS.find((b) => b.id === filter).label : "All applications"} <span className="font-normal text-fg-subtle">{apps.length}</span></h2>
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{apps.map((a) => <AppCard key={a.id} a={a} onOpen={() => openApp(a.id)} />)}</div>
+          </section>
+          {data.week && (
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border pt-4 text-xs text-fg-subtle">
+              <span className="font-medium text-fg-muted">Last 7 days</span>
+              <span><b className="font-semibold tabular text-fg">{data.week.runs}</b> runs</span>
+              <span><b className="font-semibold tabular text-fg">{data.week.success}</b> succeeded</span>
+              <span><b className="font-semibold tabular text-fg">{data.week.credits}</b> credits (metered, partial)</span>
+              <span className="flex items-center gap-1.5"><span className="live-dot h-1.5 w-1.5 rounded-full bg-primary" />{data.running.length} running now</span>
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function AppOverview({ app }) {
+  const hh = health(app);
+  const n = nextStep(app);
+  return (
+    <div className="mx-auto w-full max-w-[1100px] px-10 pb-14 pt-9">
+      <div className="anim-in flex items-start gap-4">
+        <AppTile name={app.name} size={48} />
+        <div className="flex-1">
+          <h1 className="text-2xl font-semibold tracking-tight text-fg">{app.name}</h1>
+          <div className="mt-1 flex items-center gap-2 text-sm text-fg-muted"><HealthIcon tone={hh.tone} className="h-4 w-4" />{hh.label}{app.release && <><span className="text-fg-subtle">·</span><span className="font-mono text-xs">{app.release}</span></>}<span className="text-fg-subtle">· synced {app.syncAgo || "never"}</span></div>
+        </div>
+        <button type="button" className="flex h-9 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium text-fg hover:bg-surface-2"><Icon name="sparkles" className="h-4 w-4 text-primary" />Ask about this app</button>
+        <button type="button" className="flex h-9 items-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-primary-fg hover:opacity-90"><Icon name="plus" className="h-4 w-4" />New feature</button>
+      </div>
+      <div className={cn("anim-in mt-6 flex items-center gap-3 rounded-xl px-4 py-3 text-sm", TONE_SUBTLE[n.tone])}>
+        <HealthIcon tone={n.tone} className="h-4 w-4" /><span className="flex-1 font-medium text-fg">{n.text}</span>
+        {n.cta && <button type="button" className="h-8 rounded-lg bg-surface-1 px-3 text-[13px] font-medium text-fg shadow-e1">{n.cta}</button>}
+      </div>
+      <div className="anim-in mt-6 grid gap-4 sm:grid-cols-4">
+        {[["Open features", app.features], ["Stories in progress", app.stories], ["Objects", app.objects.toLocaleString()], ["Bundles", app.bundles]].map(([l, v]) => (
+          <div key={l} className="rounded-xl border border-border p-4"><div className="text-xs text-fg-subtle">{l}</div><div className="mt-1 text-2xl font-semibold tabular tracking-tight text-fg">{v}</div></div>
+        ))}
+      </div>
+      <p className="mt-8 text-sm text-fg-subtle">The rest of this page keeps the current Overview content. The sections that were group tabs and sub-tabs are now in the sidebar.</p>
+    </div>
+  );
+}
+
+function App() {
+  const [scope, setScope] = usePersist("c-scope", null);
+  const [page, setPage] = usePersist("c-page", "home");
+  const [collapsed, setCollapsed] = usePersist("c-collapsed", false);
+  const [palette, setPalette] = React.useState(false);
+  useHotkey("b", React.useCallback(() => setCollapsed((c) => !c), []));
+  useHotkey("k", React.useCallback(() => setPalette(true), []));
+  const data = useData();
+  const app = scope && data.apps.find((a) => a.id === scope);
+  const all = [...GLOBAL, ...APP_NAV].flatMap((g) => g.items);
+  return (
+    <div className="flex h-full bg-nav">
+      <Sidebar scope={app ? scope : null} setScope={setScope} page={page} setPage={setPage} collapsed={collapsed} setCollapsed={setCollapsed} openPalette={() => setPalette(true)} />
+      <main className="my-2 mr-2 min-w-0 flex-1 overflow-y-auto rounded-2xl border border-border bg-surface-1 shadow-e1">
+        {!app && page === "home" ? <Home openApp={(id) => { setScope(id); setPage("overview"); }} />
+          : app && page === "overview" ? <AppOverview app={app} />
+          : (
+            <div className="grid h-full place-items-center p-8 text-center">
+              <div><h1 className="text-lg font-semibold text-fg">{app ? `${app.name} · ` : ""}{(all.find((i) => i.id === page) || { label: "Settings" }).label}</h1>
+                <p className="mt-1 max-w-sm text-sm text-fg-muted">This mockup draws Home, an application's Overview and the navigation. This page keeps its current content.</p></div>
+            </div>
+          )}
+      </main>
+      <Palette open={palette} onClose={() => setPalette(false)} items={GLOBAL.flatMap((g) => g.items).map((i) => ({ label: i.label, icon: i.icon }))} />
+      <MockControls note="C · Application workspace. Click an application card (or the switcher at the top left) to scope the sidebar to it. ⌘B collapses, ⌘K searches." />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
