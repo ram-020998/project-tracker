@@ -52,7 +52,9 @@ Regression tree badge and the Overview banner instead.
   and ADR-093. Lessons from the As builts. Code map: the new shell (`Rail`, `ContextPanel`, `Tree`),
   `styles/themes.ts`, the page parts, the consistency guard, `GET /needs-you`, `GET /runs/counts`, the new fields.
   `progress/phase-58-ui-revamp.md`; `specs/backlog/phase-58-follow-ups.md` (the mockup's dropped data points in 58-01
-  §4 if the user wants them later).
+  §4 if the user wants them later; from 58-02's As built: `tests/test_config.py::test_server_readiness_probe` hangs
+  on a host docker keychain prompt — stub the handshake — and the
+  `test_run_liveness.py::test_live_reconnect_that_missed_nothing_gets_no_resync` timing flake under load).
 - Shared: `context/state/current.md` (one snapshot for v0.86.0), the changelog, both README rows (SHIPPED, with any
   open acceptance said plainly), tracker §6; `genesis-ctx lint` green.
 

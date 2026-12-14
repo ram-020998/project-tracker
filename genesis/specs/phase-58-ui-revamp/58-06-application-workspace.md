@@ -44,6 +44,9 @@ endpoints plus 58-02's fields; nothing the API lacks is shown (D1).
 - Old forms still resolve: `?tab=testing` → `library`; `?tab=testing&view=<library|regression|executions|setup>` →
   that section; `?tab=flow-map` → the Flow map route; every other current id unchanged. One resolver in
   `appSections.ts` (L-109), tested for every old and new form. `appSectionPath()` builds only new forms.
+- **Badge data (58-02 As built):** `quality.failing_count` belongs to the regression signal's execution
+  (`regression.key`); show it only when non-null. The Executions live dot links `executionPath(appUuid,
+  quality.active_execution.key)`; `GET …/testing/summary` `active` is now the same object (any kind, running first).
 - The last section per group is still remembered (`genesis.app-section-by-group`).
 
 ## 4. Section pages (D10: the mockup's layout where the data exists; every current view, filter and action kept)
@@ -73,6 +76,14 @@ Every page uses 58-03's parts: `PageHeader` with crumbs `<app> › <group>`, `Se
 - **Features.** A table: Feature (name; "<stage> in progress" or "Done" under it; today's description as the row's
   second line when there is no stage line), Stages (six segments from 58-02 §5: done = success, current = `progress-
   live` primary, not started = surface-3; `aria-label` "<n> of 6 stages done"), Stories (`story_count`), Updated.
+  **As built (58-02):** `FeatureSummary.stages` is always five `{kind, status, run_status}` in the order spec,
+  ux_design, technical_design, breakdown, test_design; `status` ∈ `draft | in-progress | in-review | completed |
+  under-change | not-started`. The six segments are the five stages with "Stories" inserted after Breakdown (done when
+  `stories_finalized_at` is set, else not started). Segment rule: `completed` → done; `not-started` → not started;
+  any other status → in progress (`under-change` in the warning tone, the others primary `progress-live`); a
+  `run_status` of `failed` marks that segment danger. The line under the name names the first segment that is not done
+  and not not-started ("<stage> in progress", "<stage> under change"), else the first not-started one ("Next: <stage>"),
+  else "Done". Stubs use `progress()` from `@/test/fixtures/progress`.
   Action "New feature". Row → the feature page. Empty state as the mockup.
 - **Library.** The mockup table over Phase 51/57's one combined grid of actions and data setups: Key (mono), Name +
   kind, Area, Role, Status badge, Used by (`where_used_count`, labelled "used in <n> places" because the count spans

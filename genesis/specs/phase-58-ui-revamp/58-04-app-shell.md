@@ -30,7 +30,8 @@
 - Bottom: Settings (a dot when `shell-status.update.available`, D20 (6)), the theme toggle (sun/moon, 58-03 `toggle()`),
   and the account avatar (D16: initials from the collaboration display name, else the Kiro email's local part; tooltip
   "Kiro · <email>"; signed out → a muted user icon linking `/settings/kiro`).
-- Badges (D20 (6)): Runs = `GET /needs-you` `counts.total` (a warning count pill, hidden at 0); Schedules = a dot when
+- Badges (D20 (6)): Runs = `GET /needs-you` `counts.total` (a warning count pill, hidden at 0; `needsYouApi.needsYou()`,
+  query key `qk.needsYou`, polled every 30 s here, 15 s on Home — one key, 58-02 As built); Schedules = a dot when
   any schedule is `failing` or paused by failures.
 - "Active" for nested routes: `/applications/**` → Home; `/workbench/**` → Boards; `/documents/**` and `/memory` →
   Knowledge; `/catalog/**` → Catalog; `/settings/**` → Settings.

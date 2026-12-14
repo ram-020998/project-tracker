@@ -8,7 +8,9 @@
 ## 1. Boards (`features/workbench/**`)
 
 - **Panel.** "Boards" + an add button (today's `AddApplicationsDialog`); one row per board: `AppTile`, app name, a
-  warning dot when `attention > 0` (58-02 §6), the total. Empty: "Finalize stories in a feature to start a board."
+  warning dot when `attention > 0` (58-02 §6; As built: `workbenchApi.listBoards()` → `BoardSummary.attention: number`
+  = cards with a failed or cancelled design/implementation run, a run at a gate, or a failed verification while in
+  Verification; each board-detail card also carries `attention: boolean` by the same rule), the total. Empty: "Finalize stories in a feature to start a board."
   The sidebar's board sub-links are gone (58-04).
 - `/workbench` with boards opens the first board (today's behaviour); the Kanban, Import stories, Remove board and the
   application link are kept, under a `PageHeader`. Board membership stays explicit (ADR-061).

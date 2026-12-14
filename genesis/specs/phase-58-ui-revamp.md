@@ -95,7 +95,7 @@ not have to and leaves page bodies to 58-05..58-08 and 58-11.
 | Sub-phase | Repo | Content |
 |---|---|---|
 | 58-01 | project-tracker | Findings, research, decisions D1–D20 |
-| 58-02 | genesis (`genesis/api/`, `genesis/kb/`, `genesis/runs/`, `web/src/types`, `web/src/lib/api`) | `GET /needs-you`, `GET /runs/counts`, the `GET /applications`, features-list and boards fields; contract fixtures |
+| 58-02 | genesis (`genesis/api/`, `genesis/kb/`, `genesis/runs/`, `web/src/types`, `web/src/lib/api`) | `GET /needs-you`, `GET /runs/counts`, the `GET /applications`, features-list and boards fields; contract fixtures — **BUILT** 2026-12-14 (genesis `5896cad6`, `55d7513b`, `5ef4754d`, local; base `369ed680`; review SHIP at round 2; As built folded into 58-04..58-07, 58-10, 58-11) |
 | 58-03 | genesis (`web/src/styles/`, `web/src/stores/`, `web/index.html`, `web/src/shared/ui/`, `web/src/shared/layout/Page.tsx`, `web/src/shared/feedback/`) | Colour themes, Light/Dark/System, the page parts (evolving today's primitives), the consistency guard |
 | 58-04 | genesis (`web/src/shared/layout/`, `web/src/app/`, `web/src/features/notifications/`) | Rail, context panel, search, corner bell, responsive overlay |
 | 58-05 | genesis (`web/src/features/applications/` Home, `web/src/features/chat/` entry) | Home |

@@ -8,11 +8,16 @@
 
 ## 1. Runs (`features/runs/**`, `features/run-detail/**`)
 
-- **Panel.** "Views": Needs you (= the `awaiting_input:gate` filter, count from `GET /runs/counts`), Running (=
-  `active`, live dot + count), Failed (count), Done, Cancelled, All runs — every current status filter, now as rows
-  (D10). "By workflow": one row per installed workflow (today's workflow `Select` values); picking one sets the
+- **Panel.** "Views", each row with its count from `runsApi.runCounts()` (key `qk.runCounts`; each value is the `total`
+  of `GET /runs?status=<key>`, so a row sets exactly that filter — 58-02 As built): Needs you
+  (`awaiting_input:gate`), Running (`running`, live dot), Active (`active` — today's "Active" filter: pending,
+  running, paused or at a gate), Paused (`awaiting_input:paused`), Failed (`failed`), Done (`done`), Cancelled
+  (`cancelled`), All runs (`all`, no filter). Every current status filter stays (D10); Running and Paused are new rows
+  the counts now support. "By workflow": one row per installed workflow (today's workflow `Select` values); picking one sets the
   `workflow` filter. The active rows reflect the URL's query (`?status=`, `?workflow=`), so links and back/forward work;
-  the page's own status `SegmentedControl` and workflow `Select` are removed (their state lives in the panel).
+  the page's own status `SegmentedControl` and workflow `Select` are removed (their state lives in the panel). The
+  counts do not reconcile orphaned runs (only `GET /runs` does, on its page), so refetch `qk.runCounts` after each
+  runs-list fetch.
 - **Metrics strip (D5).** At the top of the Runs page: the "At a glance" figures from `GET /home?days=` — total runs
   (+ "<n> active now"), success rate, average duration, credits used with its provenance badge (ADR-032), the runs
   sparkline, the Today / 7 Days / 30 Days / All range (default 7 Days) and the auto-refresh chip. Move
