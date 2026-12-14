@@ -257,3 +257,170 @@ B1 must be fixed with its regression test: the U9 resolution fails on the pre-57
 green and the rest of the diff is sound. D66 goes through the one lifecycle authority, the readers are single, the
 mirrors and versions are in step, and the review page meets U1–U8 within the accepted deviations. m1 needs a
 genesis-spec decision before part 7. m2 should be fixed, or measured in part 7. m3 and m4 are small fixes.
+
+---
+
+# Round 2 — heads genesis `5b54e3a8` + `c12f62e8`, genesis-workflows `d755ef0`, project-tracker `0e26614` (genesis-review, 2026-12-11)
+
+Reviewed: the diffs `8930c352..5b54e3a8`, `9279d121..c12f62e8` and `5b042e8..d755ef0`, the callers of the changed
+functions (`ProposalService.apply` → `_reuse_edges_as_updates` / `_reuses_as_new` / `_parallel_actions` →
+`_values_written` → `_links_written`; `record_evidence`; the recorder's `scope` and the generator's upload scoping in
+playwright-appian `src/recorder/listener.ts:225-233`, `src/generator/analyze.ts:407-419`), and As built §10
+(decisions 20–23, Review). playwright-appian is unchanged (`554ac7b`).
+
+## Gates (re-run by the reviewer, one pytest at a time, trees left as found)
+
+| Gate | Result |
+|---|---|
+| genesis `pytest -q -p no:cacheprovider --deselect tests/test_config.py::test_server_readiness_probe` | **2943 passed, 5 skipped, 1 deselected** in 1264 s (`/tmp/57-20-review/r2-pytest.log`), matching the As built |
+| genesis `tests/test_testexec_state_checks.py` (the real-node m2 test, timing-based) run alone 6 times | 2 passed each time |
+| genesis `ruff check genesis` | All checks passed |
+| web `tsc --noEmit` / `eslint .` | exit 0 / 0 errors, 20 warnings (the pre-existing 20) |
+| web `vitest run` | **109 files, 1464 passed** |
+| web `npm run build`, then `git status --short --untracked-files=all` in a later message | **empty**. `c12f62e8` holds only `web/static/` (0 other paths) |
+| genesis-workflows `validate_library` / `validate_skills` | 19 / 5 PASSED |
+| genesis-workflows `pytest -q workflows --ignore=workflows/_fixtures`; `ruff check workflows/action-capture` | **762 passed**; clean |
+| probe `node scripts/probes/phase57-product.mjs --out /tmp/57-20-review/probe-r2` | **122 entries, all clean**, 0 page/console errors, 0 unstubbed reads; :5179 closed afterwards |
+| round-1 scratch `/tmp/57-20-review/test_scratch_m1_pre57.py` (the pre-57 shape) | **passes** now |
+| new scratch `/tmp/57-20-review/test_scratch_r2_d53.py` (the D53 shape) | **FAILS**: see R2-M1 |
+
+Afterwards all four trees had empty `git status`, and HEADs were unchanged (`c12f62e8`, `d755ef0`, `554ac7b`,
+`0e26614`). main (pid 50488, :8760) and userb (pid 41258, :8761) were not touched, and :8790 was not used. No mutation
+was run on a tree. Each mutation result below is the author's (As built), apart from the scratch tests.
+
+## Each round-1 finding
+
+- **B1: fixed for the F7 path, not for the D53 path.**
+  - F7 path: the pre-57 reuse that F7 turned into an update now takes its value in `applied_code` (`proposals.py:928-930`).
+    `test_57_20_review_b1_…` (`tests/test_testexec_links.py:825`) is the round-1 scratch case. It asserts the default,
+    the kept edge and the contract's default. The round-1 scratch passes too.
+  - D53 path: still broken. The fix says it covers a reuse resolved `as_new_action` (docstring `proposals.py:907-909`,
+    and As built Review "B1"), but nothing tests that, and it does not work. See **R2-M1**.
+- **m1: fixed, under the broader reading** (deviation 20, judged below).
+  - `record_evidence` sorts each instance's results by `index`. A boolean `tainted` is set from the first step with
+    `overrides` (`graph_adapter.py:94-100`). From that step on, a failing arrival is dropped and a failing replay is
+    skipped. A pass is still recorded, and so is the session landing.
+  - Test: `test_57_20_review_m1_a_later_failure_after_a_cases_own_data_is_the_cases_too` (`tests/test_testexec_routed.py:540`).
+    The override is on step 0 and step 1 fails, and the lifecycles stay unchanged. The control run without the
+    override demotes an element. The control's assertion is an `or` (state or transition stale), which is loose but
+    enough to prove the taint.
+  - The module docstring was not updated (**n7**).
+- **m2: fixed.**
+  - `arrive_ts(own, other, others)` fills `_ARRIVE_TEMPLATE`. I checked the seven `%` arguments against their
+    placeholders: three in the comment, then `Date.now() + others`, then `own`/`other`, then `ARRIVAL_TIMEOUT_MS`.
+    The order is correct.
+  - The own state is sorted first (`graph.py:747`). Own refs and `STATE_CHECKS` keys are both full `screen:state`
+    refs, which the real-node test proves: `evaluations-list:filtered` gets the own budget.
+  - A state the budget never reached is left out (`if (done)`).
+  - Worst case per arrival: the own state's checks × 5 s, then at most 20 s for the others. Against capture 12/14's
+    shape (8 arrivals × at most about 12 s), that is about 96 s instead of about 240 s within the 600 s test timeout.
+    The real number is still a part 7 measurement.
+  - Two wording gaps, both nits: **n8**.
+- **m3: fixed.**
+  - `trace_upload_addresses["only"]` now holds `(type, label)` from the action's `scope`, or `("page", None)`.
+  - The call's receiver is read by `_SCOPE_CALL`, anchored on `).` right before `fileUpload(` within 400 characters.
+  - This matches playwright-appian. Its generator scopes a `fileUpload` only for a labelled `section` / `dialog`
+    scope (`analyze.ts:407-419`), and the taxonomy has exactly those two scope types. So the workflow wants the same
+    call the generated spec writes.
+  - A scope held in a variable (`const docs = appian.section('Documents'); docs.fileUpload({ only: true })`) reads as
+    the page, so it is refused. That fails closed, and the agent is told the form to write. Acceptable.
+  - Test: the extended `test_57_20_the_label_and_only_forms_follow_the_trace` covers the page call and another
+    section (both refused) and a page-counted field (wants the page).
+- **m4: fixed.**
+  - After the background walk stops, a second loop multiplies the opacity of every ancestor up to the root
+    (`phase57-product.mjs:396-397`). When the first loop already reached the root, `e?.parentElement` skips the
+    second loop.
+  - The author's mutation p5 reports 2 entries. My probe re-run is clean.
+- **n1**: deviation 21. **n2**: `openingFocus` (`capture-graph.ts:209-215`) also counts a flagged edge's target, with
+  three cases pinned in `capture-graph.test.tsx:111`. **n3**: stated. **n4**: comment added (`ProposalsReview.tsx:187-188`).
+  **n5**: handed to genesis-docs in the Review section. All OK.
+
+## Findings (round 2)
+
+### Blockers
+- none.
+
+### Majors
+- R2-M1 **`give_value` is still refused for a reuse resolved `as_new_action` (D53), the half of B1 that the fix
+  claims to cover** (`genesis/testexec/proposals.py:928`, with the cause at `:856`).
+  - What: `_reuses_as_new` builds its output from `{k: v … if k not in ("key", "as_new_action")}` with `match: "new"`
+    and no `edge_written` (`:856-860`). By the time `_values_written` runs, the proposal carries neither marker. The
+    new `elif p.get("edge_written") or p.get("as_new_action")` is false for it, and `:932` raises.
+  - Case: the scratch test `/tmp/57-20-review/test_scratch_r2_d53.py` uses the repo's `real` fixture.
+    - It stores `SEARCH_CODE` with a `from`/`to` and an input with no default.
+    - It builds a reuse to a different state with `as_new_action: True` and `input_values`. This is the shape
+      `capture_apply._resolve_one` gives when *Save as a new action* and *Give it a value* are both chosen. Both flags
+      can sit on one reuse: `input_value_flags` checks only `match == "reuse"` and a `no_value` row
+      (`capture_checks.py:959-960`), and `reuse_to_differs` is independent of it.
+    - It then calls `_reuses_as_new` and then `_values_written`, the order `apply` uses (`:414-422`).
+    - The keys after D53 are `[applied_code, area, code, code_sha256, contract, from, id, input_values, kind, match,
+      name, path, replay, role, to]`, with `match: new`.
+    - Result: `LibraryError: proposal P1: its inputs cannot be given a value in the code (proposal P1: only a reused
+      stored action's input is given a value here) — edit it by hand, then apply again`.
+  - Problem: the person resolves both blocking flags, and Apply answers 400. The way out ("edit it by hand") is not
+    available on a read-only proposal. The claim in the docstring and in As built is untested.
+  - Fix (smallest): make the second branch match what `_links_written` does for every non-reuse proposal (`:887-889`).
+    Either replace the `elif` condition with `else` for a proposal that carries `code`, or have `_reuses_as_new` keep a
+    marker such as `"as_new_action": True` (check that no later reader treats that key as "not yet converted" first).
+    - Add a regression test that goes through `apply` with both resolutions (`reuse_to_differs: as_new_action` +
+      `input_has_no_value: give_value`), asserting the new file holds the default and the stored file is unchanged.
+    - Mutation-check the test.
+    - While there: the warning at `:937` uses `p.get('key')`, which is None after D53. It reads "None: input
+      searchTerm now has the value …". Use `p.get("key") or pid`, as `_links_written` does (`:894`).
+
+### Minors
+- none.
+
+### Nits
+- n6 **A refusal is wrapped twice** (`proposals.py:921-922, 932` inside the `try` that ends at `:933`).
+  - `LibraryError` subclasses `ValueError` (`library_service.LibraryError.__mro__`). Before this fix, the refusal
+    was raised outside the `try`. Now `except (OSError, ValueError)` catches it and re-wraps it as "its inputs cannot
+    be given a value in the code (proposal P1: only a reused …) — edit it by hand", which is the message R2-M1 shows.
+  - Fix: raise the refusals before the `try`, or add `except LibraryError: raise` first. `_links_written` has the same
+    pattern (`:880` inside the `try` at `:891`), which predates this fix.
+- n7 **`graph_adapter.py` module docstring (`:14-17`) still states the per-step reading** ("a step run with a case's
+  own data override … records no failure"). The code (`:90-100`) and deviation 20 now say "from that step on". Update
+  the docstring so the next reader does not "fix" the code back.
+- n8 **Decision 22 and decision 7 are not exact.**
+  - Decision 7 still says "5000 ms per check" with no pointer to decision 22.
+  - In `_ARRIVE_TEMPLATE`, `const others = Date.now() + OTHER_STATES_MS` is set before the own state runs
+    (`graph.py:746`). The own state's time therefore counts against the "20 000 ms together" for other states.
+  - A state reached with a sliver of budget (`Math.min(1500, others - Date.now())` of a few ms) is recorded with that
+    check failed, not "left out".
+  - Neither can raise a wrong flag. Both can only hide a look-alike.
+  - Fix: start the deadline after the own state, or say both in decision 22. Mark decision 7 "superseded by 22".
+
+## Deviations (asked)
+
+- **20 (an override taints the rest of its instance): acceptable, and the better reading.**
+  - D66's purpose is that a case's own data never demotes a shared element. The per-step reading only moved that harm
+    one step later, as the round-1 m1 case showed.
+  - The cost is lost negative evidence on the part of the route after an override, in that instance only. Passing
+    arrivals and replays still count, and default-data instances and other runs still see a real break.
+  - The alternative (taint only until a later step's state check passes) would need a judgement of which failures
+    the data could cause. Genesis cannot make that judgement from evidence, so the simple rule is right.
+  - One consequence to tell the user when they confirm it in part 7: a scenario whose every case overrides on its
+    first step never demotes anything on its route. Such a route's breakage is found only by other scenarios, packs
+    or a fixture run. Record that in the confirmation.
+- **21 (`SearchableSelect` capped at 32rem): acceptable.** It is now named as a shared-control change (round-1 n1).
+  The probe and vitest are green with it.
+- **22 (look-alike budgets): acceptable**, with n8's wording corrections. The own state keeps a full budget (it
+  decides `state_ok`), and the others are bounded. Leaving out an unreached state cannot raise a false flag.
+- **23 (`{ only: true }` on the counted scope): acceptable, and correct.** It agrees with playwright-appian's
+  generator (`analyze.ts:407-419`) and with D-125's "always writes its scope".
+
+## Not checked (round 2)
+- The author's mutations b1, m1x, m2a, m2b, m3a, p5 and n2a were not re-run. My writes to code trees are denied, so I
+  relied on the two scratch tests outside the trees instead.
+- Anything live (part 7): the real replay duration under the m2 budgets, and the m1 taint on a real case run.
+- `_locks_written` after a D53 conversion with `locks` (the same marker question as R2-M1). I did not probe it, and
+  it is worth one assertion in R2-M1's test.
+- CI (57-13).
+
+## Verdict (round 2): NEEDS_CHANGES
+
+R2-M1 must be fixed with a regression test through `apply`. The B1 fix covers the F7 (pre-57) path but not the
+D53 (`as_new_action`) path that its docstring and As built claim, and a scratch test proves that path still answers
+400. It is a one-branch change. m1–m4, n1–n5 and the n2 test are done. Every gate is green at the same counts as the
+As built (genesis 2943 / 5, vitest 1464, workflows 762, probe 122 clean, fresh bundle). Deviations 20–23 are
+acceptable. n6–n8 are small and can go with the R2-M1 commit.

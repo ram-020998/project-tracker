@@ -189,6 +189,8 @@ any change (logs `/tmp/57-20/baseline/`):
 | genesis | `5b54e3a8` | review round 1: B1, m1, m4, n2, n4 (below) |
 | genesis | `c12f62e8` | `web/static` alone: 88 files, all under `web/static/`. A rebuild afterwards, checked in a later message, left the tree clean; the entry chunk is free of the graph libraries. |
 | genesis-workflows | `d755ef0` | review round 1: m2, m3 |
+| genesis | `369ed680` | review round 2: R2-M1, n6, n7, the n8 test (no web change, so no bundle) |
+| genesis-workflows | `990d33a` | review round 2: n8 |
 
 ### Each fix, its test, its mutation
 
@@ -463,8 +465,8 @@ No schema change and no m0034: the DB stays v33.
 5. **`parallel_action` is raised only when the pair meets a stored action through a state map.**
    `new_states_on_stored_screen` is a non-blocking note.
 6. **A stored state's picked checks are appended to its screen file**; a label it already holds stays as it is.
-7. **The replay's state-check budget is 5000 ms per check**, and `state-checks.ts` is `// @ts-nocheck` (generated for
-   one replay, never committed).
+7. **The replay's state-check budgets are in decision 22** (review m2 replaced the first flat 5000 ms per check), and
+   `state-checks.ts` is `// @ts-nocheck` (generated for one replay, never committed).
 8. **The trace attribute is named `upload_only_in_scope`**, and the only-in-scope address always writes its scope.
 9. **m7: renamed the group.** `LINK_GROUP_LABEL.earlier` = "From this recording, or from steps a route can reach":
    the group holds `reachable_producers`, not "before this recording's start".
@@ -503,8 +505,10 @@ No schema change and no m0034: the DB stays v33.
     32rem, with each long option truncated and given a `title`. It is a shared-control change beside deviation 18.
 22. **The replay's look-alike budgets (review m2):**
     - the arrival's own state runs first, at 5000 ms per check;
-    - another state's checks get 1500 ms each and 20 000 ms together;
-    - a state the shared budget did not reach is left out of the arrival, so it can raise no flag;
+    - another state's checks get 1500 ms each and 20 000 ms together, a deadline that starts when the first other
+      state starts (the own state's time does not count against it, review round 2 n8);
+    - a state the shared budget did not reach, or one with a check that failed on less than its full 1500 ms, is left
+      out of the arrival (no verdict), so it can raise no flag;
     - a timed-out check is not cancelled (an `expect.poll` cannot be): it ends at its own timeout in the background.
 23. **`{ only: true }` must be called on the scope the recorder counted in (review m3):** `section('…')` /
     `dialog('…')` from the trace action's `scope`, else the page (`appian.fileUpload(…)`).
@@ -632,6 +636,40 @@ mutation, each run alone on the working copy.
 
 Lesson candidate 6: **a mutation that survives names a test that never exercised the clause** (m2b survived until the
 test gave the own state a check slower than the others' budget).
+
+Round 2 (same report): **NEEDS_CHANGES**, with R2-M1 major and n6–n8 nits. Deviations 20–23 were judged acceptable,
+22 once n8's wording is corrected. Fixes are in `369ed680` and `990d33a`:
+
+- **R2-M1.** B1's D53 half was still refused: `_reuses_as_new` drops `as_new_action` and returns `match: "new"`, so
+  the round-1 marker test never matched.
+  - Fix: `_values_written` now writes the values into the `applied_code` of every non-reuse action that carries them,
+    as `_links_written` does. Only the `input_has_no_value` resolution sets them, and only a reuse can have it.
+  - The warning names `key or pid`.
+  - Test: `test_57_20_review_r2_m1_give_value_on_a_reuse_saved_as_a_new_action`. It applies *Save as a new action*
+    and *Give it a value* together: the new file has the default and the new `to`, and the stored file is unchanged.
+  - Mutation r2m (the round-1 marker rule back) → 1.
+- **n6.** The not-an-action refusal moved out of the `try`, so it is no longer wrapped twice.
+- **n7.** The `graph_adapter` module docstring now says "from the first overridden step on".
+- **n8.**
+  - The shared deadline starts at the first other state. A failure on a cut-short budget is no verdict (the state is
+    left out).
+  - Decisions 7 and 22 are reworded.
+  - The real-node test now asserts that a state with only about 100 ms left is left out, and that the own state's
+    300 ms does not eat the others' budget.
+  - Mutations m2c (no cut-short rule) → 1; m2d (deadline before the own state) → 1.
+- **For the user (deviation 20):** a scenario whose every case overrides data on its first step never demotes
+  anything on its route.
+
+Gates after round 2:
+
+| Gate | Result |
+|---|---|
+| genesis pytest | 2944 passed, 5 skipped (`/tmp/57-20/full-genesis-4.log`) |
+| ruff genesis | clean |
+| genesis-workflows `pytest workflows` | 762 |
+| `validate_library` | 19 |
+| `ruff action-capture` | clean |
+| web | unchanged since `c12f62e8` |
 
 ## Context manifest
 
