@@ -151,3 +151,8 @@ Revisit when several branch values per form make the copies costly.
 the tone's tint. Elsewhere the shared warning and success badges read 4.16:1 and 4.27:1 in the light theme (about 330
 uses). Fix the shared badge tones once (ADR-027 tokens, L-123), extend the probe's contrast check to every page it
 visits, and re-run it at 1280/1440/1920 in both themes.
+
+**Closed for the shared Badge by 58-03 (2026-12-03):** every tone's text is its `--<tone>-on-subtle` token, ≥ 4.5:1 on
+the tint over surface-1 and surface-2 in every colour theme × mode (worst: warning 4.76, success 4.89; measured by
+`web/src/styles/themes.test.ts` and in Chromium by `scripts/probes/phase58-03-themes.mjs`). The every-page probe at
+1280/1440/1920 moves to 58-09.
