@@ -108,6 +108,7 @@ maintaining the model, which Genesis avoids by deriving the model from **recordi
 | D64 | No mockup for the capture review page and *Pick elements*: 57-19 builds from 57-03's approved patterns; the user judges them in part 6. |
 | D65 | A `start_of` naming a removed test user is a per-state warning (the role ignored, the screen kept); a change of the app's roles re-indexes (57-18 m2, built in 57-19). |
 | D66 | Runs may pass through a stale element as its re-check (at best Unverified; a pass restores it, a second failure makes it broken); a failure under a case's own data override is that case's, never the graph's (57-12 P6-F2). |
+| D67 | Once a step has used a case's own data, every later failure in that run is the case's, never the graph's (refines D66; 57-20 deviation 20). |
 | D62 | From the user's acceptance observations, 57-19 adds: the Library lists captures waiting for review; *Review* opens a separate review page with a graph of the recording, warning icons on flagged screens and states, and a details panel to resolve them; element-picked marks (D63) and value branches (D61). One acceptance run (part 6) after 57-18 and 57-19. |
 
 Defaults confirmed by the user (57-01 §5 closing exchange, 2026-12-02): story verification writes check-only case

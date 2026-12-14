@@ -49,7 +49,8 @@
 - `flow_lifecycle.decide` / `FlowIndexStore._lifecycle_event`: a passing arrival or replay on a stale element restores
   it (verified if it was verified at its current declaration, else accepted, D21 as built in 57-05); a failing one makes
   it broken. One authority (ADR-050).
-- **Case overrides:** `graph_adapter.record_evidence` records no failure against a graph element for a step whose
+- **Case overrides** (*widened by D67 as built: from the first overridden step to the end of the instance*):
+  `graph_adapter.record_evidence` records no failure against a graph element for a step whose
   inputs include a case `data` override (D10; the plan step knows which values came from the case); the case reads
   Failed (cause `assertion`) as today. A pass under an override still counts as an arrival.
 - Tests: a failing then a passing run through one state (stale, then restored); a second failure → broken and
