@@ -49,6 +49,11 @@
 
 ## 4. Tests and gates
 
+**Folded from 58-03's As built:** the metrics strip's figures are `StatTile`s; Run Detail renders `<Page
+layout="bleed">`; `Page` is 1160 px wide now (review m5): check the Runs and Schedules tables and the three-column
+schedule wizard at 1160 px; page-level empty states pass `EmptyState framed`; clear the 58-07 allow-list entries
+(`RunDetailPage` page, `ScheduleDetailPage` tables ×2) in the migrating commit.
+
 - Vitest + jest-axe per page: every panel row and its count, URL-driven selection (Runs filters, Catalog tabs), the
   metrics strip's range calls `GET /home?days=` with each value and keeps the provenance badge, the Schedules cards from
   fixtures (none / one / many), every kept filter and action (list them in As built).

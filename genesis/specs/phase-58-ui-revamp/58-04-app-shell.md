@@ -93,6 +93,17 @@ overlays never both close on one Esc.
 
 ## 8. Tests and gates
 
+**Folded from 58-03's As built (APIs in 58-03 §6 "For 58-04 …"):**
+- The rail's sun/moon calls `useTheme().toggle()`; rail classes are `bg-rail`, `text-rail-fg`, `text-rail-label`,
+  `bg-rail-hover`, `bg-rail-active`, `border-rail-line`; the bell's resting pill is `.float-light` / `bg-float` /
+  `border-float-border`.
+- `PageHeader` takes `useBreadcrumbs()` output (`{to,label}[]`) as `crumbs` directly; full-height pages render
+  `<Page layout="bleed">`.
+- **Add `.float-light` to this sub-spec's contrast probe (58-03 review N3):** it paints `fg-subtle` at opacity 0.78;
+  measure the bell's icon and count at rest on every theme × mode (≥ 3:1 for the icon, 4.5:1 for the count text).
+- Clear the guard allow-list entry for 58-04 (`CommandPalette` scrim colour) in the same commit
+  (`web/src/test/page-guard/allow-list.ts`).
+
 - Vitest + jest-axe: the rail (order, active state for nested routes, every badge state, signed-in/out avatar, three
   env-dot states), the panel (open/hide/persist, ⌘\, canvas pages start hidden, overlay below 1100 px with focus
   return — simulate `matchMedia`), search (three openers; "/" ignored in inputs; every group; no client re-filter of

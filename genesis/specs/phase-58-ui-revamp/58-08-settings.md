@@ -32,11 +32,12 @@
 - **Colour theme** box (header note "Sets the rail, buttons, links and the Home banner"): one card per theme in the
   58-03 list — the mockup's preview (a mini rail with brand pips, a hero gradient bar, two cards, a brand pill), the
   name, the note, a tick on the current one; 4 per row at xl, 2 at sm.
-- **Previews use tokens, not hex (ADR-097):** make the theme rules match a scoped attribute as well as `html`
-  (`[data-palette="<id>"]`, and the `theme-light`/`theme-dark` classes on an inner element), and render each preview
-  inside its own scoped element, so the preview is drawn by the same tokens it advertises. A test checks the previews
-  contain no colour literals.
-- Choices apply at once, across open tabs of the same origin on the next `storage` event (listen and re-apply).
+- **Previews use tokens, not hex (ADR-097):** built in 58-03 as `<ThemeScope mode="light|dark" palette={id}>` (the
+  palette rules match any element; rail, hero and float tokens are declared on every mode class). Render each preview
+  inside its own `ThemeScope`; System's split preview is two of them. The "no colour literals" test calls `scanSource`
+  from `web/src/test/page-guard/scan.ts`.
+- Choices apply at once; another tab's `storage` event already re-applies them (built in 58-03's store). Use
+  `useTheme()` (`mode`, `palette`, `setMode`, `setPalette`) and `THEMES` from `@/styles/themes`.
 
 ## 3. Updates (D12)
 
@@ -69,6 +70,9 @@
   identity", "Your team" with today's join/create team and pull/adopt. A member list only if the API returns one.
 
 ## 5. Tests and gates
+
+**Folded from 58-03's As built:** clear the 58-08 allow-list entries (`CopilotSection` table, `StorageSection` colour —
+its hand-made scrim) in the migrating commit; page-level empty states pass `EmptyState framed`.
 
 - Vitest + jest-axe: the path resolver (old and new); the tree and badges; Appearance (each card, store calls, the
   cross-tab `storage` event, no colour literals in previews); Updates (available / up to date, the update action);

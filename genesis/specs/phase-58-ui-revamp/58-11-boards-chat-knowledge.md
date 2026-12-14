@@ -40,6 +40,10 @@
 
 ## 4. Tests and gates
 
+**Folded from 58-03's As built:** Boards, Chat and Memory render `<Page layout="bleed">` where they are full height;
+page-level empty states pass `EmptyState framed`; clear the 58-11 allow-list entries (`WorkbenchPage` h1 + page,
+`ChatPage` page, `MemoryWorkspace` h1 + page, `CsvTable` and `SpreadsheetView` tables) in the migrating commit.
+
 - Vitest + jest-axe per page: every panel row and its count, chat grouping across midnight and week boundaries (a
   fixed clock), document app-name mapping incl. an unknown UUID, the Memory list cards with sort and Load more, every
   kept filter and action (list them in As built).

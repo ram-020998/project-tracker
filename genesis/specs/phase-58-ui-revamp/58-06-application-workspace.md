@@ -154,6 +154,20 @@ Overview health banner's CTA and the Regression tile; its label stays `regressio
 
 ## 7. Tests and gates
 
+**Folded from 58-03's As built (APIs in 58-03 §6):**
+- Overview tiles are `StatTile {label, value, to}`; boxes are `SectionBox`; tables are `DataTable` + `DataTableRow
+  {onOpen}`; markers are `HealthIcon` / `ResultLabel`; tone words on a tint use `text-<tone>-on-subtle`.
+- Page-level empty states (a section with nothing yet: no features, no releases, never synced, no regression pack)
+  pass `framed`; an empty state inside a box stays frameless (review m6).
+- `Page` is 1160 px wide now (review m5): check the widest views here at 1160 px with the panel open — the story page
+  grid, the Library and Executions tables, the Business Map canvas, the capture review page.
+- **Clear every 58-06 allow-list entry** (`web/src/test/page-guard/allow-list.ts`) in the commit that migrates it:
+  `ApplicationDetail` h1; `AnnotatablePreviewDialog`, `PulledChangeRequests`, `StageBuilderPage` colour (the white
+  iframe canvas — move it to a token); `StageBuilderPage` h1 ×3, `StageWorkspaceHeader` h1, `TestDesignEntry` h1;
+  tables in FeaturePage, StoriesTab, DocumentTable, ObjectWikiTable, CasesTable, TestCasePage, TestImpactTab,
+  ComposeDialog, ContractForm, ExecutionPage ×2, ExecutionsView, LibraryView, RegressionView, BindingsCard, PlanPanel,
+  UsersSection, StoryWorkspacePage; `StoryDesignChatPage` page (`layout="bleed"`).
+
 - Vitest + jest-axe: the resolver for every old and new `?tab=` form; the switcher keeps the section; ⋯ menu (copy,
   untrack confirm); every badge from fixture states (L-083); each section page's empty, loading, error and populated
   states; every kept filter and action is still reachable (a list in As built, one test per item); drill-down pages

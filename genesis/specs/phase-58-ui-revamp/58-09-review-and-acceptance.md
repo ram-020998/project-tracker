@@ -13,8 +13,13 @@
 3. **One CI run of the combined Phase 57 + Phase 58 candidate** before the release commit (L-112; D21: this is the
    first CI run of either phase's local work).
 4. Hardening checks:
-   - **ADR-097 guard:** its allow-list is empty except `/dev`, the parts' own files and the Home hero (with reasons);
-     the guard's positive and negative cases exist (L-088).
+   - **ADR-097 guard:** `web/src/test/page-guard/allow-list.ts` is **empty** (58-03 started it at 41 entries, each
+     owned by 58-04..58-11); `/dev`, the parts' own files and the Home hero are exempt by the scanner, not the list;
+     the guard's positive and negative cases exist (L-088); its known gaps (58-03 As built decision 1) are checked
+     by a manual search.
+   - **Badge and page contrast on real pages (from 58-03 and the Phase 57 backlog item 18):** run
+     `scripts/probes/phase58-03-themes.mjs` again and probe every migrated page at 1280 / 1440 / 1920 px in each
+     theme × mode for its badges, `fg-subtle` text and `HealthIcon`s.
    - **ADR-093:** no native select, date/time input or browser dialog crept in (the ESLint guard plus a search for
      the Phase 56 D31 gaps).
    - **Tokens only:** no hex / `rgb(` / `hsl(` / palette classes in `features/**` or the shell.
