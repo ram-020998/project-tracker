@@ -13,6 +13,10 @@
   pill and banner focus, `nav-collapsed` in `stores/prefs.ts`, the `rightRail` prop, `NavBrand`/`NavFooter`. Each gets a
   new home here, in 58-03's `PageHeader` (breadcrumbs) or in 58-08 (Updates, D12); record the mapping in As built.
 - `PreflightChecklist`, `OnboardingDialog`, `CollabAutoPull` and `CommandPalette` stay mounted.
+- **Folded from Phase 57:** keep every lazy route lazy (Run Detail, Workflow detail, the Business Map canvases, the Flow
+  map, the capture graph; the entry chunk fell from 4.42 MB to 2.72 MB in 57-11, L-015); record the entry-chunk size
+  before and after the shell change in As built. Phase 57's `RecordingBar` (bottom of the screen while a recording
+  runs) must not sit under the corner bell: place the bell above it while it shows.
 
 ## 2. The rail (`shared/layout/Rail.tsx`, `nav.ts`)
 
@@ -76,7 +80,10 @@
 
 The top bar's breadcrumbs move into `PageHeader` (58-03). `useBreadcrumbs`/`useSetCrumb` keep working as the data
 source; pages that set a crumb today show it in their header. Deep pages (Run Detail, story, feature) show the full
-trail (e.g. "Vendor Onboarding › Features › Renewal reminders").
+trail (e.g. "Vendor Onboarding › Features › Renewal reminders"). The crumb maps in `shared/layout/breadcrumbs.ts`
+follow the new tree names: Phase 57's `testing/captures/*` → "Application › Testing › Library" becomes "<app> ›
+Quality › Library", and every other "Testing" crumb becomes "Quality". The Flow map keeps its own canvas breadcrumb
+(application › group › screen › state) as its page's only trail, so the page never shows two breadcrumbs.
 
 ## 7. Hotkeys
 

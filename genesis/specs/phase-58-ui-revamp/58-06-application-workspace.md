@@ -3,8 +3,10 @@
 > **Status:** SPEC-DRAFTED 2026-12-03. Repo: genesis (`web/`). Parent: `specs/phase-58-ui-revamp.md`. Built by
 > **genesis-dev** after 58-05. Visual reference: the mockup's `AppPanel`, `Tree`, `treeBadge`, `appSignal`,
 > `PageHead` and the section pages (`OverviewPage` … `BusinessArtifactsPage`).
-> **Before building, read Phase 57's As built** (`specs/phase-57-test-flow-model/*`) and fold every Quality change
-> (sections, routes, components, badges) into §3 and §5; record what changed here (D2, D20 (7)).
+> **Phase 57's As built is folded in (2026-12-14, D2):** Phase 57 added no application section; it grew the four
+> Testing views, added the Flow map and capture review routes, the Captures panel, packs of flows, the outcome + cause
+> result model and the header `RegressionBadge` (57-17 D58). The rows and paragraphs below that say "Phase 57" carry
+> it. If a later Phase 57 patch changes these pages, fold it here again before building.
 
 ## 1. Scope
 
@@ -29,9 +31,9 @@ endpoints plus 58-02's fields; nothing the API lacks is shown (D1).
 | Summary | Business Map | `business-map` | `business-map/BusinessMap.tsx` | — |
 | Summary | Object Wiki | `object-wiki` | `object-wiki/ObjectWikiTab.tsx` | — |
 | — | Features | `features` | `features/FeaturesTab.tsx` | `open_features` count when > 0 |
-| Quality | Library | `library` | `testing/LibraryView` | — |
-| Quality | Regression | `regression` | `testing/RegressionView` (+ Phase 57 packs) | `quality.failing_count` (danger pill) when the regression signal is `failed`; a danger icon on `error` |
-| Quality | Executions | `executions` | `testing/ExecutionsView` | a live dot when `quality.active_execution` |
+| Quality | Library | `library` | `testing/LibraryView` + Phase 57's `CapturesPanel` | — |
+| Quality | Regression | `regression` | `testing/RegressionView` with Phase 57's `flow/PacksSection` leading and the Phase 51 suite beside it | `quality.failing_count` (danger pill) when the regression signal is `failed`; a danger icon on `error` |
+| Quality | Executions | `executions` | `testing/ExecutionsView` (kinds incl. Regression pack) | a live dot when `quality.active_execution` |
 | Quality | Flow map | `flow-map` → the existing route `…/testing/flow-map` | `testing/flow/FlowMapPage` | — |
 | Quality | Test Impact | `test-impact` | `test-design/TestImpactTab.tsx` | — |
 | Quality | Setup | `setup` | `testing/SetupView` | a warning icon when the regression signal is `blocked` or setup `readiness[]` is non-empty |
@@ -72,21 +74,37 @@ Every page uses 58-03's parts: `PageHeader` with crumbs `<app> › <group>`, `Se
   second line when there is no stage line), Stages (six segments from 58-02 §5: done = success, current = `progress-
   live` primary, not started = surface-3; `aria-label` "<n> of 6 stages done"), Stories (`story_count`), Updated.
   Action "New feature". Row → the feature page. Empty state as the mockup.
-- **Library.** The mockup table: Key (mono), Name + kind, Area, Role, Status badge, Used by (`where_used_count`, labelled
-  "used in <n> places" because the count spans actions, setups, cases and scenarios), Last run (`last_replay`: Passed,
-  Failed or "Not run"). Header: All · Actions · Data setups + search; today's area, role and status filters stay
-  beside them. Actions: today's (e.g. Record workflow, from Phase 57). Row → the library item page.
-- **Regression.** Three tiles: latest run (result + when), pass rate (the suite `trend[]` when it exists, "Pass rate ·
-  <n> runs" with a sparkline; omitted with no trend), next run (schedule summary + "Set on the Schedules page").
-  "Packs" box: one row per pack (name, flow/scenario count, the last run's result; the pass/fail bar only when the
-  last run's totals are known — no fetch per pack beyond the latest execution detail you already read), run action.
-  "Failing scenarios" box from the latest regression execution's detail (key, name, the first failing step's error,
-  "Open report" via `report_url` on the report origin, ADR-085). Kept: Phase 57's plan panel, flow proposals, add to
-  regression, the legacy suite items and the lazy `PassRateChart` (L-015). Actions: Schedule, Run pack (today's).
+- **Library.** The mockup table over Phase 51/57's one combined grid of actions and data setups: Key (mono), Name +
+  kind, Area, Role, Status badge, Used by (`where_used_count`, labelled "used in <n> places" because the count spans
+  actions, setups, cases and scenarios), Last run (`last_replay`, with Phase 57's outcome + cause words via
+  `LastResult`; "Not run" when none). Header: All · Actions · Data setups (= today's `?kind=` filter) + search; today's
+  area, role and status filters stay beside them. Actions: New action, New data setup and **Record workflow** (Phase
+  57's `RecordDialog`, including "Also make a data setup", the D52 "This flow continues another role's data" checkbox
+  and the 409 version refusals). Above the grid, Phase 57's **Captures panel** keeps its content (captures waiting
+  for review with proposals, flags and Review; status cards for recording / analysing / failed / gate with View run
+  and Discard; "Recent captures"; a composed setup's missing-step Record button), restyled into a `SectionBox`. The
+  floating `RecordingBar` stays (58-04 §1). Row → the library item page.
+- **Regression.** Three tiles: latest run (the regression signal: result, `regressionLabel` wording, when, linked to
+  the execution), suite pass rate (the Phase 51 suite `trend[]` when it exists, "Suite pass rate · <n> runs" with a
+  sparkline; packs have no trend, so no pack rate), next run (the pack's or suite's schedule summary + "Set on the
+  Schedules page"). **Packs** (Phase 57's `PacksSection`) lead the page: each pack is the mockup's row (name `RP-n`,
+  flow count, "<n> requests per run", the last run's result and its pass/fail bar from `GET …/testing/runs?kind=pack`
+  `summary.totals` — one call for all packs, run button) and expands into Phase 57's content (the first pack open):
+  each flow's `RouteStrip` with its `RF-n` key and valid/broken badge, role path, per-step outcomes, ride-along cases,
+  reorder and remove, the two coverage meters with "Coverage is information, not a failure", broken/stale reasons,
+  Adopt links, Rename, Retire, schedule link or New schedule. **Failing** box from the execution behind the regression
+  signal: for a suite run its failed scenarios (key, name, first failing step's error, "Open report" via `report_url`
+  on the report origin, ADR-085); for a pack run its not-passed flows and steps from `GET …/testing/runs/{key}/steps`
+  ("First not passed"). The Phase 51 suite part keeps its member grid, change notes, the lazy trend chart (L-015), Run
+  now, add reference, new scenario and reorder, in a `SectionBox` beside or below the packs. Flows are still added only
+  from the Flow map (Add to regression).
 - **Executions.** The mockup table: Execution (key, mono), What ran, Started by (`trigger.source`, plus the username),
-  When, Took (from timestamps), Result (a live dot while running). Kept: kind and status filters, search, row → the
-  execution page, report links.
-- **Flow map.** Today's lazy page, inside the shell, panel hidden on open (D11); its header uses `PageHeader`.
+  When, Took (from timestamps), Result (Phase 57's outcome + cause words; a live dot while queued or running). Kept:
+  kind (incl. Regression pack) and status filters, search, row → the execution page, report links.
+- **Flow map.** Today's lazy page, inside the shell, panel hidden on open (D11). Its canvas breadcrumb (application ›
+  group › screen › state) is the page's only trail (58-04 §6); its toolbar (search, Map/List, minimap, overlay
+  select, Re-index on 409 `index_stale` / 503 `index_unavailable`), docked 360 px inspector (Record from here, Add to
+  regression, Merge with…, Split, Deprecate) and keyboard model are kept and restyled with the page parts and tokens.
 - **Test Impact.** Two columns: the changed objects (default source: the latest sync, the mockup's "Changed in the last
   sync"; checkboxes with today's control) and the Impact box (cases hit directly, within <n> hops, the first cases,
   "Run the <n> cases" → today's run action). Kept: the Objects / Story / KB sync source switch and the 1–5 hop depth.
@@ -105,16 +123,23 @@ Every page uses 58-03's parts: `PageHeader` with crumbs `<app> › <group>`, `Se
 
 ## 5. Drill-down pages (D11, D10)
 
-Feature, stage, story (and design chat), test case, scenario, library item, case script, execution, capture review,
-Flow map, and an object's wiki page keep the app panel with their section selected (Features; the matching Quality
-child; Object Wiki). Their bodies keep today's layout; their chrome moves to the page parts (`PageHeader` with the full
-crumb trail, `SectionBox`, `DataTable`, `EmptyState`) so they match the sections. Canvas pages (Flow map, stage
-workspaces, story design chat) open with the panel hidden.
+Feature, stage, story (and design chat), test case (with Phase 57's `CaseFlowSection`: binding, target screen,
+effect, route values, fixtures, the Regression switch), scenario (with Phase 57's `PlanPanel`), library item, case
+script, execution (Phase 57's route strip, "First not passed", the Unverified / stale tile), **capture review**
+(`…/testing/captures/:captureId`, Phase 57: status card, lazy capture graph, step list, proposal cards with flags and
+resolutions, Apply / Accept all / Discard), Flow map, and an object's wiki page keep the app panel with their section
+selected (Features; the matching Quality child — capture review → Library; Object Wiki). Their bodies keep today's
+layout; their chrome moves to the page parts (`PageHeader` with the full crumb trail, `SectionBox`, `DataTable`,
+`EmptyState`) so they match the sections. Canvas pages (Flow map, stage workspaces, story design chat) open with the
+panel hidden. The capture review page keeps its own dimming rule (a lighter border on unselected cards, not an
+opacity dim, 57-20 deviation 16) so contrast holds.
 
 ## 6. Removed
 
-`ApplicationDetail`'s header (name, badges, four stats, Refresh / Full sync / Untrack, the sync banner) and
-`AppSectionNav`'s group tabs and sub-tabs. List every consumer before removing (L-094); each control has its D12 home.
+`ApplicationDetail`'s header (name, release badge, Phase 57's `RegressionBadge` (57-17 D58), four stats, Refresh /
+Full sync / Untrack, the sync banner) and `AppSectionNav`'s group tabs and sub-tabs. List every consumer before
+removing (L-094); each control has its D12 home. The `RegressionBadge`'s link to the regression execution moves to the
+Overview health banner's CTA and the Regression tile; its label stays `regressionLabel`.
 
 ## 7. Tests and gates
 

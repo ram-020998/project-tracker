@@ -1,11 +1,13 @@
 # Phase 58 — UI revamp: the rail and context panel, colour themes and consistent pages
 
-> **Status:** SPEC-DRAFTED 2026-12-03 (genesis-spec). Q&A complete: decisions D1–D20
-> (`phase-58-ui-revamp/58-01-findings.md` §5). Sub-specs: `phase-58-ui-revamp/58-01..58-11`. ADR drafts:
+> **Status:** SPEC-DRAFTED 2026-12-03 (genesis-spec). Q&A complete: decisions D1–D21
+> (`phase-58-ui-revamp/58-01-findings.md` §5). **D21 (2026-12-14): one combined release with Phase 57** (genesis
+> v0.86.0); Phase 57's As built is folded into 58-02..58-07 and 58-09/58-10. Sub-specs: `phase-58-ui-revamp/58-01..58-11`. ADR drafts:
 > `phase-58-ui-revamp/adr-drafts.md`.
-> Repo: **genesis** only (web + a few read-only API additions). genesis-workflows and playwright-appian unchanged.
-> **The build starts only after every Phase 57 sub-spec is built (D2)**; it builds on Phase 57's genesis (planned
-> v0.86.0, m0031). The approved design: `dev-mockups/b-rail-and-panel.html` (revision 5) with
+> Repo: **genesis** only for the build (web + a few read-only API additions); the combined release (58-10) also ships
+> Phase 57's playwright-appian v0.4.0 and genesis-workflows v0.30.0.
+> **Build gate met (D2):** every Phase 57 sub-spec is built (57-13 READY, D68); it builds on Phase 57's candidate
+> (genesis `369ed680`, DB v33). The approved design: `dev-mockups/b-rail-and-panel.html` (revision 5) with
 > `dev-mockups/shared/{tokens.css,kit.js,tw-config.js}`.
 
 ## 1. Why this phase exists
@@ -33,7 +35,7 @@ every page, drawn in the mockup or not, must look like it belongs to the same ap
 | # | Decision |
 |---|---|
 | D1 | Mockup B rev 5, exact look and feel; only data Genesis has; Light/Dark + seven colour themes in Settings → Appearance; the mockup controls panel is not design. |
-| D2 | Specced now; built after every Phase 57 sub-spec is built; released after Phase 57. The Flow map gets its own Quality node. |
+| D2 | Specced now; built after every Phase 57 sub-spec is built. The Flow map gets its own Quality node. *(Release half amended by D21.)* |
 | D3 | Notifications: the corner bell and a 400 px popover; no edge tab. |
 | D4 | Theme: Light · Dark · System (System follows the OS live); theme and colour theme in localStorage; the rail toggle switches light/dark and leaves System. |
 | D5 | The "At a glance" run metrics move from Home to a strip on the Runs page (ADR-049 amendment). |
@@ -51,7 +53,8 @@ every page, drawn in the mockup or not, must look like it belongs to the same ap
 | D17 | No new font dependency: code names keep the system monospace; body stays Poppins. |
 | D18 | ADR-049 amendment + new ADR-097 (colour themes + consistent pages; amends ADR-055, ADR-093). |
 | D19 | Below 1100 px the panel overlays the content; the rail stays; wide content scrolls in its own box. |
-| D20 | The eleven defaults (search groups, Indigo default, hero, app card, popover, rail badges, Quality tree order, panel memory, motion, AA contrast per theme, release shape). |
+| D20 | The eleven defaults (search groups, Indigo default, hero, app card, popover, rail badges, Quality tree order, panel memory, motion, AA contrast per theme, release shape — the release shape is amended by D21). |
+| D21 | One combined release with Phase 57: playwright-appian v0.4.0 → genesis v0.86.0 (Phase 57 + 58, DB v33) → genesis-workflows v0.30.0; 58-10 runs 57-13's steps; no early CI run or acceptance of Phase 57 — both phases meet CI (one run before the release commit) and live acceptance (58-09 incl. 57-12 part 7) at the end. |
 
 ## 4. Current state (code-grounded — detail in `58-01-findings.md` §3–§4, §6)
 
@@ -80,10 +83,10 @@ every page, drawn in the mockup or not, must look like it belongs to the same ap
 
 ## 6. Session plan
 
-Gate: every Phase 57 sub-spec BUILT (D2). Then, one at a time (they share the genesis checkout): S1 = 58-02 (API first,
+Gate: every Phase 57 sub-spec BUILT (D2) — **met 2026-12-14**. Then, one at a time (they share the genesis checkout): S1 = 58-02 (API first,
 so the UI has its fields) → S2 = 58-03 (tokens, themes, page parts) → S3 = 58-04 (shell) → S4 = 58-05 (Home) → S5 =
-58-06 (application workspace; first re-read Phase 57's As built and fold any Quality change into 58-06) → S6 = 58-07 →
-S6b = 58-11 → S7 = 58-08 → S8 = 58-09 (genesis-review + live acceptance) → S9 = 58-10 (genesis-release, then genesis-docs). Every
+58-06 (application workspace; Phase 57's As built already folded in) → S6 = 58-07 →
+S6b = 58-11 → S7 = 58-08 → S8 = 58-09 (genesis-review + live acceptance of both phases, D21) → S9 = 58-10 (the combined release, genesis-release, then genesis-docs). Every
 intermediate commit keeps the gates green; from 58-04 on, the old shell is gone, so 58-04 restyles nothing it does
 not have to and leaves page bodies to 58-05..58-08 and 58-11.
 
@@ -100,18 +103,20 @@ not have to and leaves page bodies to 58-05..58-08 and 58-11.
 | 58-07 | genesis (`web/src/features/{runs,run-detail,schedules,catalog,overview}/`) | Runs (+ metrics strip), Schedules, Catalog |
 | 58-11 | genesis (`web/src/features/{workbench,chat,library,memory}/`) | Boards, Chat, Knowledge (split from 58-07 for the pack budget) |
 | 58-08 | genesis (`web/src/features/settings/`, `web/src/features/collab/`) | Settings tree |
-| 58-09 | genesis | Review + gates + live acceptance |
-| 58-10 | genesis, project-tracker | Release genesis v0.87.0 + docs write-back |
+| 58-09 | genesis | Review + gates + live acceptance (incl. Phase 57's 57-12 part 7, D21) |
+| 58-10 | playwright-appian, genesis, genesis-workflows, project-tracker | The combined release (D21): playwright-appian v0.4.0 → genesis v0.86.0 → genesis-workflows v0.30.0 + both phases' docs write-back |
 
 API sub-spec: **58-02**.
 
 ## 8. Release plan
 
-One release after 58-09 = SHIP with its live acceptance done: **genesis v0.87.0** (app + the three packages at one
-shared version, ADR-080), after Phase 57's v0.86.0 (D2, D20). No migration (the DB stays at Phase 57's version). No new
-web dependency (D17). genesis-workflows and playwright-appian are not released. The built `web/static/` is committed
-(L-030). If the user chooses to release before the live acceptance, the release notes, README row and state say that
-acceptance is open (L-111).
+**One combined release with Phase 57 (D21)**, after 58-09 = SHIP with the live acceptance of both phases done:
+playwright-appian **v0.4.0** → genesis **v0.86.0** (Phase 57 + Phase 58; app + the three packages at one shared
+version, ADR-080; Phase 57's m0031–m0033, DB v33; no Phase 58 migration) → genesis-workflows **v0.30.0** (Phase 57's
+workflow changes; pins → `genesis.git@v0.86.0`, L-057). No new web dependency (D17). The built `web/static/` is
+committed (L-030). One CI run of the combined candidate before the release commit (L-112) — the first for either
+phase's local work. 58-10 gives the order and runs 57-13's steps. If the user chooses to release before the live
+acceptance, the release notes, README rows and state say that acceptance is open (L-111).
 
 ## 9. Scope
 
@@ -127,8 +132,11 @@ D20 in `58-01-findings.md` §5 (the eleven defaults).
 
 ## 11. Risks
 
-- **Phase 57 is still moving the Quality pages.** Mitigation: the build waits for it (D2); 58-06 starts by folding
-  Phase 57's As built into its section list.
+- **Phase 57 is still moving the Quality pages.** Mitigation: the build waits for it (D2); its As built is folded into
+  58-06 (2026-12-14); a later Phase 57 patch is folded again before 58-06 is built.
+- **The combined release (D21) puts two phases of local-only work in front of CI at once** (genesis is 94 commits ahead
+  of its remote before Phase 58 starts; L-112), and a Phase 58 defect holds back Phase 57. Mitigation: the one CI run
+  before the release commit is mandatory and budgeted for failures in either phase; 58-09 runs both acceptances.
 - **Removing the top bar, sidebar and update banner breaks things that hung off them** (breadcrumbs, the ⌘K button,
   the update flow, `useSetCrumb` callers; L-094). Mitigation: 58-04 lists every consumer before deleting and keeps
   their behaviour in the new homes (D12).
@@ -143,7 +151,7 @@ D20 in `58-01-findings.md` §5 (the eleven defaults).
 - **Old links stop resolving** after the Settings and Quality restructure. Mitigation: every current URL form has a
   test (D13).
 
-## 12. ADR summaries (D18; texts in `adr-drafts.md`, filed at 58-10)
+## 12. ADR summaries (D18; texts in `adr-drafts.md`, filed at 58-10 with Phase 57's ADR-095/096)
 
 - **ADR-049 amendment:** the rail navigation (Home · Boards · Chat · Runs · Schedules · Knowledge · Catalog; Settings,
   theme, account pinned), the context panel and section trees, run metrics on the Runs page, existing URLs kept.

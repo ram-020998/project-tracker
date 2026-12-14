@@ -2,7 +2,9 @@
 
 > **Status:** SPEC-DRAFTED 2026-12-03. Repo: genesis (`genesis/` backend, `web/src/types`, `web/src/lib/api`).
 > Parent: `specs/phase-58-ui-revamp.md`. Built by **genesis-dev** first in the phase (S1), after every Phase 57
-> sub-spec is built (D2). Read-only additions only: no write endpoint, no migration.
+> sub-spec is built (D2). Read-only additions only: no write endpoint, no migration (the DB stays at Phase 57's v33,
+> D21). **Folded from Phase 57's As built (2026-12-14):** the regression signal carries `source`/`key` and prefers
+> pack runs; `GET …/testing/summary` `active` covers only the suite; execution kinds include `regression_pack`.
 
 ## 1. Why
 
@@ -54,7 +56,9 @@ so the web can key rows and the drawer.
 3. **Failed syncs.** Each tracked app whose latest sync failed (the existing `app_signals` reader). `since` = that
    sync's time, `link` = `/applications/<uuid>?tab=syncs`, action "Open Syncs".
 4. **Failed regressions.** Each tracked app whose regression signal is `failed` or `error` (the same reader; Phase 57
-   prefers the newest pack run). `link` = the app's Regression section (`?tab=regression`, D13), action "Open results".
+   prefers the newest pack run; the signal is `{status, at, source: pack|suite, key}`). `link` = that execution's page
+   (`…/testing/executions/<key>`, the same target as Phase 57's `RegressionBadge`, L-109), action "Open results"; the
+   title uses Phase 57's `regressionLabel` wording ("Regression pack failed" / "Regression suite failed").
 5. **No duplicates (L-094).** A failed run whose failure is already an item of kind `failed_sync` or
    `failed_regression` (the KB sync workflow's run for that app; a test-execution run behind that app's regression
    signal) is not listed again as `failed_run`. List in As built every workflow id that produces a sync or regression
@@ -80,9 +84,12 @@ Each count must equal `GET /runs?status=<value>`'s `total` (a parity test over a
 Each item gains:
 - `sync_running: bool` — a KB sync run for the app is pending or running (the same reader `GET
   /applications/{uuid}/sync-status` uses).
-- `quality: {"active_execution": {"key": str, "status": str} | null, "failing_count": int | null}` —
-  `active_execution` from the reader behind `GET …/testing/summary` `active`; `failing_count` = the failed scenarios
-  of the execution behind the regression signal (pack or suite), `null` when there is no regression yet.
+- `quality: {"active_execution": {"key": str, "kind": str, "status": str} | null, "failing_count": int | null}` —
+  `active_execution` = the app's newest queued or running execution of **any** kind, regression packs included (today
+  `GET …/testing/summary` `active` carries only the suite's, per the Phase 57 survey; widen the shared reader, don't
+  add a second one); `failing_count` = the not-passed scenarios or flows of the execution behind the regression signal
+  (`regression.source` pack or suite, `regression.key`; Phase 57 prefers the newest `regression_pack` execution),
+  `null` when there is no regression yet.
 
 `GET /applications/{uuid}` returns the same fields from the same reader (L-039, L-109; a parity test).
 

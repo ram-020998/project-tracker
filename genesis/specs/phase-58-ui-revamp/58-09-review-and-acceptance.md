@@ -10,7 +10,8 @@
    N/A, with the file and line for each.
 2. Gates on a clean tree: backend `pytest` + `ruff`; web `npm run lint && npm run typecheck && npm test`; `npm run
    build`, then `git show --stat <sha> -- web/static` after the build has settled (L-089).
-3. One CI run (or the CI image) on the branch before the release commit (L-112).
+3. **One CI run of the combined Phase 57 + Phase 58 candidate** before the release commit (L-112; D21: this is the
+   first CI run of either phase's local work).
 4. Hardening checks:
    - **ADR-097 guard:** its allow-list is empty except `/dev`, the parts' own files and the Home hero (with reasons);
      the guard's positive and negative cases exist (L-088).
@@ -41,6 +42,7 @@
 | A12 | Reduced motion | With the OS setting on, no blob drift, orbit, bob, bell ring or fade-up |
 | A13 | Keyboard and axe | The whole flow by keyboard (rail, panel, tree, palette, drawer, popover); axe has no serious issue on each page |
 | A14 | Both fleet instances | main (:8760) and userb (:8761) each keep their own theme and pins (separate origins, D4/D15) |
+| A15 | Phase 57 part 7 (D21) | 57-12 part 7 runs on the combined candidate as `specs/phase-57-test-flow-model/57-12-review-and-acceptance.md` and 57-20 §9 define it (the rows 57-13 §1.5 lists as never run), with Phase 58's navigation: Testing is now the Quality tree, the header regression badge is the Regression tree badge and the Overview banner. Its verdict is recorded in 57-12's As built; a Phase 57 finding goes to a Phase 57 fix sub-spec, a Phase 58 finding to 58-12 |
 
 Screenshots attached to the review are redacted of real memories and document names before commit (L-129).
 Acceptance not run is reported as "Not run", never as passed (L-110, L-111).
@@ -51,6 +53,6 @@ Acceptance not run is reported as "Not run", never as passed (L-110, L-111).
 areas    = ["web-shell", "api", "web-runs"]
 adrs     = ["ADR-027", "ADR-049", "ADR-055", "ADR-093"]
 lessons  = ["L-011", "L-039", "L-088", "L-089", "L-090", "L-094", "L-109", "L-110", "L-111", "L-112", "L-123", "L-129"]
-docs     = ["tracker:specs/phase-58-ui-revamp.md", "tracker:specs/phase-58-ui-revamp/58-01-findings.md", "tracker:specs/phase-58-ui-revamp/adr-drafts.md", "tracker:dev-mockups/b-rail-and-panel.html"]
+docs     = ["tracker:specs/phase-58-ui-revamp.md", "tracker:specs/phase-58-ui-revamp/58-01-findings.md", "tracker:specs/phase-58-ui-revamp/adr-drafts.md", "tracker:dev-mockups/b-rail-and-panel.html", "tracker:specs/phase-57-test-flow-model/57-12-review-and-acceptance.md"]
 upstream = ["58-02", "58-03", "58-04", "58-05", "58-06", "58-07", "58-08", "58-11"]
 ```

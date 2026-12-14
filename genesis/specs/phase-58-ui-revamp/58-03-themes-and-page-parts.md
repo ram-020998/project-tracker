@@ -24,6 +24,10 @@
   (D20 (10)); record the final values and ratios in As built. Every theme × mode must give ≥ 4.5:1 for: white on brand,
   rail labels on the rail, dark primary-fg on primary, text-primary on primary-subtle over surface-1, white on the
   rail's active item.
+- **Fix the badge tones (folded from Phase 57, 57-20 deviations 17–18):** the shared `Badge` reads 4.16:1 (warning)
+  and 4.27:1 (success) in light mode, on about 330 badges. The restyled `Badge` (§3) must give ≥ 4.5:1 for every tone
+  (primary, info, success, warning, danger) in every theme × mode; adjust the tone's text colour or its `-subtle` tint,
+  measured on surface-1 and surface-2. Close the backlog item in As built.
 - Keep `--brand-secondary`, the status colours and the surfaces as they are (ADR-055: light stays the default).
 - `--primary-subtle` stays the tint for active states (L-123: no `bg-primary/NN`).
 

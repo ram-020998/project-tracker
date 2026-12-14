@@ -31,7 +31,9 @@
   (`LastResult` with `HealthIcon`), On (`Switch`), row menu. Kept: search, the five filters All · System · Yours (today's
   "Mine", relabelled as the mockup) · Paused · Failing, the failing-row tint, "N failures in a row". System jobs stay
   editable, not deletable (ADR-087, ADR-091).
-- The wizard and schedule detail are full pages with no panel, under `PageHeader`.
+- The wizard and schedule detail are full pages with no panel, under `PageHeader`. Phase 57's "Regression pack"
+  target is kept as built (the `PackPicker` of radio cards, one schedule per pack, "Already scheduled: …", the
+  `?type=regression_pack&app=&pack=` prefill, the detail's Pack row and TE- result links).
 
 ## 3. Catalog (`features/catalog/**`)
 

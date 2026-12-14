@@ -1,46 +1,71 @@
-# 58-10 — Release and onboarding
+# 58-10 — Combined release (Phase 57 + Phase 58) and onboarding
 
-> **Status:** SPEC-DRAFTED 2026-12-03. Repos: genesis, project-tracker. Parent: `specs/phase-58-ui-revamp.md`. Run
-> by **genesis-release** (asks before every tag and push), then **genesis-docs** for the write-back. Starts after
-> 58-09 = SHIP with its live acceptance done, and after Phase 57's release (D2).
+> **Status:** SPEC-DRAFTED 2026-12-03; **rewritten 2026-12-14 for D21** (one combined release). Repos:
+> playwright-appian, genesis, genesis-workflows, project-tracker. Parent: `specs/phase-58-ui-revamp.md`. Run by
+> **genesis-release** (asks before every tag and push), then **genesis-docs** for both phases' write-back. Starts after
+> 58-09 = SHIP with its live acceptance done, which includes Phase 57's 57-12 part 7 (D21), or an explicit user
+> decision to release first (then said plainly everywhere, L-111).
+> **Phase 57's steps stay in `specs/phase-57-test-flow-model/57-13-release-and-onboarding.md` (one home):** this
+> sub-spec gives the combined order and adds Phase 58's parts. Where the two disagree on a version, this one wins
+> (genesis carries both phases at v0.86.0).
 
-## 1. Release (genesis only)
+## 1. Release order
 
-1. Confirm Phase 57's genesis v0.86.0 is tagged and pushed, and this branch sits on it.
-2. Bump every version to **0.87.0** at once (app + `packages/` genesis-core, kiro-agent-sdk, parser; ADR-080);
-   `CORE_MAJOR` stays 1 (ADR-019); no migration (DB stays at Phase 57's version).
-3. Rebuild `web/static/` and commit it; check the release commit holds every changed file (L-056) and touches
-   `web/**` so the frontend job runs (L-030).
-4. Tag `v0.87.0` and push (ask first); watch CI master + tag green via `glab` (never call the CI variables API,
-   L-100).
-5. genesis-workflows and playwright-appian are not released; no pin moves (L-057 checked: nothing pins genesis to a
-   version this phase changes). The fleet updates through `genesis up` self-update (ADR-046).
-6. If the user chooses to release before live acceptance, say so in the release notes, README row and state (L-111).
+1. **playwright-appian v0.4.0** — 57-13 §1.1 as written (one suite run in the CI image before the release commit,
+   L-112; publish to the project 13864 registry). Phase 58 adds nothing here.
+2. **genesis v0.86.0 = Phase 57 + Phase 58** — 57-13 §1.2 as written (vendor apwt 0.4.0 with the shasum check, L-119;
+   template package data, L-048; migrations m0031–m0033, DB → v33, on online-backup store copies, L-125; the one
+   version for app + packages, ADR-080; `CORE_MAJOR` stays 1), plus for Phase 58:
+   - no further migration (Phase 58 adds none), no new web dependency (D17);
+   - `npm run build`, then commit `web/static/` separately (L-089); `git show --stat <sha> -- web/static` after the
+     build has settled; the release commit holds every changed file of both phases (L-056) and touches `web/**`
+     (L-030);
+   - **one CI run of the combined candidate before the release commit** (L-112; D21 skipped the early Phase 57 run,
+     so this is the first CI run of both phases' local work — budget time for failures in either);
+   - tag `v0.86.0`, push on the user's go-ahead; CI green (packages, genesis, frontend, clean-install).
+3. **genesis-workflows v0.30.0** — 57-13 §1.3 as written (pins and `registry.json` `genesis_core_version` →
+   `genesis.git@v0.86.0`, L-057; the workflow and skill versions from 57-20's As built; the CI-image run). Phase 58
+   changes no workflow.
+4. Never read CI variables through the API (L-100).
+5. **Release notes** = 57-13 §1.5 (everything there, including its acceptance-open list if any 57-12 part 7 row is
+   still not run) **plus Phase 58:** the new rail and context panel; Light · Dark · System and seven colour themes in
+   Settings → Appearance (stored per browser, so each instance and browser keeps its own); the Home composer opens
+   Chat; "needs you" on Home; the run metrics moved to Runs; Workbench is labelled Boards and Documents + Memory are
+   Knowledge, with every old URL still working; the update banner is gone (the Settings dot, the bell card and
+   Settings → Updates). Name every 58-09 row that did not run (L-111).
+6. 57-13 §1.6 and §1.7 (the TypeScript parse test, the readiness-probe backlog item) as written.
 
-Record the commits, tag, pipeline ids and the fleet update in **As run** below.
+## 2. Deploy
 
-## 2. Docs write-back (genesis-docs)
+57-13 §2 as written (never restart while a run is active; `gsm provision`, `gsm restart --all`; Catalog updates of the
+workflows; *Update testing runtime*; one full Sync per application, D39; the Flow map on each instance). Add: open Home,
+an application's Overview and Settings → Appearance on main and userb, and check each keeps its own theme (D4, 58-09
+A14). The Application header's regression badge that 57-13 §2 says to check no longer exists after Phase 58: check the
+Regression tree badge and the Overview banner instead.
 
-- File **ADR-097** and the **ADR-049 amendment** from `adr-drafts.md` with `genesis-ctx add adr`; amendment links on
-  ADR-055 and ADR-093.
-- Lessons from the As builts' candidates (`genesis-ctx add lesson`).
-- Code map: the new shell (`Rail`, `ContextPanel`, `Tree`), `styles/themes.ts`, the page parts, the consistency guard,
-  `GET /needs-you`, `GET /runs/counts`, the new fields.
-- `context/state/current.md`, `progress/phase-58-ui-revamp.md`, the changelog, the README row (SHIPPED), tracker §6;
-  `specs/backlog/phase-58-follow-ups.md` with every deferred item (the mockup's dropped data points in 58-01 §4 if the
-  user wants them later).
-- `genesis-ctx lint` green.
+## 3. Docs write-back (genesis-docs, both phases)
+
+- **Phase 57:** 57-13 §3 as written (ADR-095, ADR-096 and the ADR-078/081/084/087 amendments; lessons; code map;
+  progress; backlog; area routing).
+- **Phase 58:** file **ADR-097** and the **ADR-049 amendment** from `phase-58-ui-revamp/adr-drafts.md` with
+  `genesis-ctx add adr` (ADR-097 is the next free id after Phase 57's ADR-095/096; check); amendment links on ADR-055
+  and ADR-093. Lessons from the As builts. Code map: the new shell (`Rail`, `ContextPanel`, `Tree`),
+  `styles/themes.ts`, the page parts, the consistency guard, `GET /needs-you`, `GET /runs/counts`, the new fields.
+  `progress/phase-58-ui-revamp.md`; `specs/backlog/phase-58-follow-ups.md` (the mockup's dropped data points in 58-01
+  §4 if the user wants them later).
+- Shared: `context/state/current.md` (one snapshot for v0.86.0), the changelog, both README rows (SHIPPED, with any
+  open acceptance said plainly), tracker §6; `genesis-ctx lint` green.
 
 ## As run
 
-_(filled by genesis-release)_
+_(filled by genesis-release: tags, pipeline ids, deploy notes; genesis-docs: write-back commits)_
 
 ## Context manifest
 
 ```toml
 areas    = ["release-ci", "distribution", "web-shell"]
 adrs     = ["ADR-019", "ADR-046", "ADR-080"]
-lessons  = ["L-030", "L-056", "L-057", "L-089", "L-100", "L-111", "L-112"]
-docs     = ["tracker:specs/phase-58-ui-revamp.md", "tracker:specs/phase-58-ui-revamp/adr-drafts.md"]
-upstream = ["58-09"]
+lessons  = ["L-030", "L-033", "L-048", "L-056", "L-057", "L-089", "L-100", "L-111", "L-112", "L-119", "L-125"]
+docs     = ["tracker:specs/phase-58-ui-revamp.md", "tracker:specs/phase-58-ui-revamp/adr-drafts.md", "tracker:specs/phase-57-test-flow-model/57-13-release-and-onboarding.md", "tracker:specs/phase-57-test-flow-model/adr-drafts.md"]
+upstream = ["58-09", "57-13"]
 ```

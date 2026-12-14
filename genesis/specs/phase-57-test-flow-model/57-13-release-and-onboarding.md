@@ -1,5 +1,10 @@
 # 57-13 — Release and onboarding
 
+> **Combined with Phase 58 (2026-12-14, 58-01 D21):** this release now ships together with Phase 58 in one genesis
+> v0.86.0, run by `specs/phase-58-ui-revamp/58-10-release-and-onboarding.md` after 58-09 = SHIP. 57-12 part 7 runs with
+> 58-09 at the end. The steps below stay the home of Phase 57's release facts; 58-10 gives the combined order and adds
+> Phase 58's parts.
+>
 > **Status:** READY 2026-12-14 by **D68**: the user releases before 57-12 part 7, so live acceptance of 57-20 stays open
 > and is said plainly everywhere (§1.5, §3). Release candidate: genesis `369ed680`, genesis-workflows `990d33a`,
 > playwright-appian `554ac7b`. SPEC-DRAFTED 2026-12-02. Repos: playwright-appian, genesis, genesis-workflows, project-tracker. Parent:
