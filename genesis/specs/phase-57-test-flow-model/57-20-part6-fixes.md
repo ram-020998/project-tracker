@@ -160,7 +160,9 @@ after). Revert the hand edit `7724495` (the `fixture()` workaround) through the 
 4. **P6-F4:** *Open evaluation* and *Add task* links as templates; runs open the evaluation they created.
 5. **P6-F5:** the review page judged again (zoom, contrast, selection both ways, order, plain words, link list,
    read-only applied view, title); A12 with the six pages.
-6. **Not reached in part 6:** D61's *save as new action* (record a reuse with the other value), P3-F2's review-page path,
+6. **Replay time** under the look-alike budgets (5 s per own check; 1.5 s per other state's check, 20 s in total, As
+   built decision 22): record each capture's replay duration and whether any state was left out for time.
+7. **Not reached in part 6:** D61's *save as new action* (record a reuse with the other value), P3-F2's review-page path,
    R6/D65 (remove a test user), a start-page recording declaring no landing.
 
 ## 10. As built

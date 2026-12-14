@@ -144,3 +144,10 @@ with the deciding input locked, so the two copies must be kept in step. The clea
 transitions differ by an input condition: (action, from, condition) → to, the planner setting the input to the
 condition's value. It changes the transition key again (D53) and needs a schema change, so it was left out of Phase 57.
 Revisit when several branch values per form make the copies costly.
+
+## 18. App-wide badge contrast below 4.5:1 (57-20 As built deviation 17)
+
+57-20's probe measures text contrast on the capture review page, where badge words now use the normal text colour on
+the tone's tint. Elsewhere the shared warning and success badges read 4.16:1 and 4.27:1 in the light theme (about 330
+uses). Fix the shared badge tones once (ADR-027 tokens, L-123), extend the probe's contrast check to every page it
+visits, and re-run it at 1280/1440/1920 in both themes.
