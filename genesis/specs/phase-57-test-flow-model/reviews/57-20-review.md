@@ -424,3 +424,91 @@ D53 (`as_new_action`) path that its docstring and As built claim, and a scratch 
 400. It is a one-branch change. m1–m4, n1–n5 and the n2 test are done. Every gate is green at the same counts as the
 As built (genesis 2943 / 5, vitest 1464, workflows 762, probe 122 clean, fresh bundle). Deviations 20–23 are
 acceptable. n6–n8 are small and can go with the R2-M1 commit.
+
+---
+
+# Round 3 — heads genesis `369ed680`, genesis-workflows `990d33a`, project-tracker `53c89dc` (genesis-review, 2026-12-14)
+
+Reviewed: the diffs `c12f62e8..369ed680` (`proposals.py`, `graph_adapter.py`, two test files), `d755ef0..990d33a`
+(`workflows/action-capture/graph.py`), the As built changes in `53c89dc`, and the callers in `ProposalService.apply`
+(`proposals.py:409-430`: `_reuses_as_new` → `_values_written` → `_links_written` → `_locks_written`). The producer of
+`input_values` is the only one: `capture_apply.py:271-286` (`give_value`, raised only on a reuse's
+`input_has_no_value`). No web change (`web/static` stays `c12f62e8`); playwright-appian unchanged (`554ac7b`).
+
+## Gates (re-run by the reviewer, one pytest at a time, trees left as found)
+
+| Gate | Result |
+|---|---|
+| scratch `/tmp/57-20-review/test_scratch_r2_d53.py` (the D53 shape that failed in round 2) | **passes** |
+| scratch `/tmp/57-20-review/test_scratch_m1_pre57.py` (the pre-57 shape) | passes |
+| `tests/test_testexec_links.py` + `test_testexec_state_checks.py` + `test_testexec_routed.py` + both scratches | **122 passed** in 151 s |
+| `tests/test_testexec_state_checks.py` (timing-based) run alone 7 times in sequence | 2 passed each time (6.6–19.7 s) |
+| genesis full `pytest -q -p no:cacheprovider --deselect tests/test_config.py::test_server_readiness_probe` | **2944 passed, 5 skipped, 1 deselected** in 1280 s (`/tmp/57-20-review/r3-pytest.log`), matching the As built |
+| genesis `ruff check genesis` | All checks passed |
+| genesis-workflows `pytest -q workflows --ignore=workflows/_fixtures` | **762 passed** |
+| genesis-workflows `ruff check workflows/action-capture` | All checks passed |
+| genesis-workflows `python ci/validate_library.py` | LIBRARY VALIDATION PASSED (19) |
+
+Afterwards all four trees had empty `git status --untracked-files=all` and HEADs unchanged (`369ed680`, `990d33a`,
+`554ac7b`, `53c89dc`). main (pid 50488, :8760) and userb (pid 41258, :8761) were not touched; :8790 was not used. The
+mutations r2m, m2c and m2d are the author's (As built); my writes to code trees are denied, so the round-2 scratch,
+which failed on `5b54e3a8` and passes on `369ed680`, stands in for r2m.
+
+## Each round-2 finding
+
+- **R2-M1: fixed.**
+  - `_values_written` (`proposals.py:902-939`) now has two branches: a `reuse` becomes an update of the stored file
+    (unchanged), and every other action carrying `input_values` gets them in its `applied_code` (`:930-932`), the same
+    rule `_links_written` (`:888-890`) and `_locks_written` use. That covers both F7 (an update with `edge_written`)
+    and D53 (`match: "new"`, no marker). A non-reuse that did not come from a reuse cannot carry `input_values`: the
+    only writer is the `give_value` resolution (`capture_apply.py:285`), and its flag is raised only on a reuse.
+  - The warning uses `p.get("key") or pid` (`:936`); the test asserts it starts with `P1:`.
+  - Test: `test_57_20_review_r2_m1_give_value_on_a_reuse_saved_as_a_new_action` (`tests/test_testexec_links.py:858`)
+    goes through `apply` with both flags raised by the real `check_proposals` (asserted) and both resolutions. It
+    asserts the stored file is byte-identical, a new key, the default in the new file, the new `to`, and the warning.
+  - Round-2 "Not checked" item (`_locks_written` after D53): closed by reading. Its non-reuse branch (`:980-982`, the `else` after `locks = todo`)
+    writes into `applied_code` with no marker check, so a D53 conversion with `locks` is handled the same way.
+- **n6: fixed.** The not-an-action refusal is raised before the `try` (`proposals.py:920-923`), so it reaches the
+  person as written. `_links_written` (`:880-883`) and `_locks_written` (`:961-964`) keep the old pattern; that
+  predates 57-20 and is not a finding of this sub-spec.
+- **n7: fixed.** The `graph_adapter.py` module docstring (`:15-18`) now says "from the first step run with a case's own
+  data override … on", matching the code and deviation 20.
+- **n8: fixed.**
+  - `_ARRIVE_TEMPLATE` (`graph.py:747-761`): `others` starts at 0 and is set to `Date.now() + others_ms` when the
+    first other state starts (`:752`), so the own state's time no longer counts against it. A failed check on a
+    budget below `other_ms` breaks with `done = false` (`:757`), so a cut-short state is left out. A pass on a
+    cut-short budget is still recorded, which is right (a pass is a verdict).
+  - The template uses named placeholders (`:724`), which removes the seven-argument ordering risk I checked by hand in
+    round 2. Each placeholder is filled from the dict; the shipped `_ARRIVE_TS` and the real-node test both render.
+  - The test (`tests/test_testexec_state_checks.py:148-159`) gives the others 300 ms: `waiting` fails on its full
+    200 ms and is kept as a failure, `stuck` gets about 100 ms and is left out, and at `filtered` (own state, 300 ms
+    slow check) `list-open` still runs, which fails under the old start-of-arrival deadline (author's m2d → 1).
+  - Decision 7 now points at decision 22; decision 22 states the later deadline and the cut-short rule.
+
+## Findings (round 3)
+
+### Blockers
+- none.
+
+### Majors
+- none.
+
+### Minors
+- none.
+
+### Nits
+- none new.
+
+## Not checked (round 3)
+- The author's mutations r2m, m2c and m2d were not re-run (writes to code trees are denied); the round-2 scratch is
+  the independent evidence for r2m.
+- Anything live (part 7): the real replay duration under the m2/n8 budgets, the m1 taint on a real case run, and a
+  real *Save as a new action* + *Give it a value* apply from the review page.
+- CI (57-13).
+
+## Verdict (round 3): SHIP
+
+R2-M1 is fixed in the shared function with a regression test through `apply` that raises both flags for real, and
+the round-2 scratch that proved the bug now passes. n6–n8 are done, and n8's change is pinned by a test that the old
+deadline fails. Every gate is green at the As built counts (genesis 2944 / 5 skipped, ruff clean; workflows 762,
+`validate_library` 19, ruff clean). No new problem found. Live acceptance (part 7) is still open.

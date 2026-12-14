@@ -1,7 +1,7 @@
 # 57-20 — Fixes from live acceptance part 6: uploads, stale re-checks, look-alike states, bound links, the review page
 
-> **Status:** BUILT locally 2026-12-11 (genesis `8930c352` + `9279d121`, genesis-workflows `5b042e8`, playwright-appian
-> `554ac7b`; As built §10); SPEC-DRAFTED 2026-12-10 (D66). Repos: playwright-appian (`src/components/file-upload.ts`,
+> **Status:** BUILT locally, review SHIP (round 3) 2026-12-14 (genesis `8930c352`..`369ed680`, web/static `c12f62e8`, genesis-workflows `5b042e8`..`990d33a`,
+> playwright-appian `554ac7b`; As built §10); SPEC-DRAFTED 2026-12-10 (D66). Repos: playwright-appian (`src/components/file-upload.ts`,
 > `src/core/taxonomy.ts`, the codegen), genesis (`genesis/kb/flow_*.py`, `genesis/testexec/**`, the workspace `lib/`
 > templates, `web/src/features/testing/**`, `web/src/shared/ui/select.tsx`, `scripts/probes/phase57-product.mjs`),
 > genesis-workflows (`workflows/action-capture/**`, `skills/genesis-test-authoring/**`). Parent:
@@ -670,6 +670,15 @@ Gates after round 2:
 | `validate_library` | 19 |
 | `ruff action-capture` | clean |
 | web | unchanged since `c12f62e8` |
+
+Round 3 (same report): **SHIP**, with no new findings.
+- The reviewer re-ran: both scratch tests (both pass), the touched files (122 passed), the timing-based state-check
+  test 7 times (green each time), the full genesis suite (2944 / 5 skipped), ruff, workflows 762 and
+  `validate_library` 19.
+- `_locks_written` after a D53 conversion was closed by reading.
+- Not re-run by the reviewer: r2m, m2c and m2d (code-tree writes are denied to it); its round-2 scratch stands in for
+  r2m.
+- Live acceptance stays open: 57-12 part 7.
 
 ## Context manifest
 
