@@ -45,7 +45,8 @@
 | A10 | Settings | Each tree page; old `/settings/general` opens Appearance; Updates shows the real versions and the update action works on a test install |
 | A11 | Width probe (L-090) | 1024, 1280, 1440, 1920 px, light and dark, Indigo + two other themes: no clipped header, no table overflowing its box, the overlay panel below 1100 px with focus return |
 | A12 | Reduced motion | With the OS setting on, no blob drift, orbit, bob, bell ring or fade-up |
-| A13 | Keyboard and axe | The whole flow by keyboard (rail, panel, tree, palette, drawer, popover); axe has no serious issue on each page |
+| A13 | Keyboard and axe | The whole flow by keyboard (rail, panel, tree, palette, drawer, popover); axe has no serious issue on each page; a screen-reader pass (VoiceOver) over the rail badges' names and the tree (58-04 left it open) |
+| A16 | Browsers and the shell's leftovers (from 58-04's As built) | Safari and Firefox: the narrow overlay's focus return (Safari does not focus a clicked link), the palette and the bell; the rail dots' contrast (env, Schedules, Settings) on every theme × mode; the space under the corner bell on every page at 1024–1920 px |
 | A14 | Both fleet instances | main (:8760) and userb (:8761) each keep their own theme and pins (separate origins, D4/D15) |
 | A15 | Phase 57 part 7 (D21) | 57-12 part 7 runs on the combined candidate as `specs/phase-57-test-flow-model/57-12-review-and-acceptance.md` and 57-20 §9 define it (the rows 57-13 §1.5 lists as never run), with Phase 58's navigation: Testing is now the Quality tree, the header regression badge is the Regression tree badge and the Overview banner. Its verdict is recorded in 57-12's As built; a Phase 57 finding goes to a Phase 57 fix sub-spec, a Phase 58 finding to 58-12 |
 

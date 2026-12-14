@@ -168,6 +168,24 @@ Overview health banner's CTA and the Regression tile; its label stays `regressio
   ComposeDialog, ContractForm, ExecutionPage ×2, ExecutionsView, LibraryView, RegressionView, BindingsCard, PlanPanel,
   UsersSection, StoryWorkspacePage; `StoryDesignChatPage` page (`layout="bleed"`).
 
+**Folded from 58-04's As built (§9 "For 58-05 …"):**
+- **The app panel** is the `app` entry in `shared/layout/panel-registry.ts`; replace its minimal body ("All
+  applications" + the tracked apps) with §2's switcher, ⋯ menu and tree, built only from `PanelLabel`, `Row` and
+  `Tree` (`panel-parts.tsx`). The body receives `pathname` (it sits outside the routed page): derive the app UUID and
+  section with `matchPath`, not `useParams`.
+- **Tree:** `Tree {label, nodes, activeId, badge, storeKey, onPick}`; use one shared `storeKey="app"` (localStorage
+  `genesis.tree.app`), so a group closed in one application stays closed in the others (the mockup's single
+  `b-app-tree` key); replaces §2's `genesis.app-tree`.
+- **Canvas pages already declared** (`handle: CANVAS`): the Flow map, every stage workspace
+  (`…/features/:featureId/:stage`) and the story design chat; add the handle to any other canvas page here.
+- **Crumbs:** `PageHeader` shows the route trail by default; the Quality crumbs today use `appSectionPath(app,
+  "testing", { view })` — switch them to the new per-child `?tab=` ids (§3) in `shared/layout/breadcrumbs.ts`; a
+  feature trail already reads "<app> › Features › <feature>". The group crumb ("Summary", "Quality", "Operate") is a
+  `ROUTES` entry with `to` pointing at the group's first section. A hand-made header renders `<PageCrumbs
+  crumbs={usePageCrumbs()} />`.
+- Hand-made overlays use `useEscape(open, close)`; a fixed bottom bar calls `useBottomBar(showing)` (the bell sits above
+  it; Phase 57's `RecordingBar` already does).
+
 - Vitest + jest-axe: the resolver for every old and new `?tab=` form; the switcher keeps the section; ⋯ menu (copy,
   untrack confirm); every badge from fixture states (L-083); each section page's empty, loading, error and populated
   states; every kept filter and action is still reachable (a list in As built, one test per item); drill-down pages

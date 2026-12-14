@@ -44,6 +44,12 @@
 page-level empty states pass `EmptyState framed`; clear the 58-11 allow-list entries (`WorkbenchPage` h1 + page,
 `ChatPage` page, `MemoryWorkspace` h1 + page, `CsvTable` and `SpreadsheetView` tables) in the migrating commit.
 
+**Folded from 58-04's As built (§9 "For 58-05 …"):** the `boards`, `chat` and `knowledge` bodies exist in
+`shared/layout/panel-registry.ts` as minimal versions — Boards already lists the board rows with the attention dot,
+the total and "+"; Chat embeds today's `SessionList` (`ChatPage` no longer renders it); Knowledge lists Documents and
+Memory. Bring each to §1–§3 (Chat: New chat + the day groups; Knowledge: the counts) using only `PanelLabel` / `Row`.
+The SessionList rename field already calls `preventDefault()` on Esc (58-04 review fix); keep it.
+
 - Vitest + jest-axe per page: every panel row and its count, chat grouping across midnight and week boundaries (a
   fixed clock), document app-name mapping incl. an unknown UUID, the Memory list cards with sort and Load more, every
   kept filter and action (list them in As built).

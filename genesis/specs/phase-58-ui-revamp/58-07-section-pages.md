@@ -54,6 +54,16 @@ layout="bleed">`; `Page` is 1160 px wide now (review m5): check the Runs and Sch
 schedule wizard at 1160 px; page-level empty states pass `EmptyState framed`; clear the 58-07 allow-list entries
 (`RunDetailPage` page, `ScheduleDetailPage` tables ×2) in the migrating commit.
 
+**Folded from 58-04's As built (§9 "For 58-05 …"):**
+- Replace the `runs` and `catalog` bodies in `shared/layout/panel-registry.ts` (today: "All runs" only; Workflows ·
+  Skills · Agents) with §1's and §3's, from `PanelLabel` / `Row`; bodies get `pathname` (derive route params with `matchPath`, since
+  `useParams` is empty outside the routed page; `useSearchParams` still works there for `?status=` / `?workflow=`).
+  Remove the Catalog page's own tab bar now (the minimal body duplicated it until here).
+- **Run Detail has no breadcrumb yet** (its header is hand-made, with "Back to runs"): convert it to `PageHeader` (or
+  render `<PageCrumbs crumbs={usePageCrumbs()} />`) with the trail "Runs › <workflow> · <run id>" via `useSetCrumb`,
+  and drop "Back to runs".
+- Schedules has no panel (`PANELS` has no `schedules` entry); keep it that way.
+
 - Vitest + jest-axe per page: every panel row and its count, URL-driven selection (Runs filters, Catalog tabs), the
   metrics strip's range calls `GET /home?days=` with each value and keeps the provenance badge, the Schedules cards from
   fixtures (none / one / many), every kept filter and action (list them in As built).

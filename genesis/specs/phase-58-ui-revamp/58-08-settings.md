@@ -74,6 +74,18 @@
 **Folded from 58-03's As built:** clear the 58-08 allow-list entries (`CopilotSection` table, `StorageSection` colour —
 its hand-made scrim) in the migrating commit; page-level empty states pass `EmptyState framed`.
 
+**Folded from 58-04's As built (§9 "For 58-05 …"):**
+- **Updates:** the banner's one-click update now lives in `features/system/UpdateSection` (apply flow, version line,
+  `qk.systemUpdate`) under Settings → General; move it onto `/settings/updates` (§3). The bell card and the rail dot
+  already link `UPDATES_PATH`. Also show the running version in the blocked and applying states (58-04 review r2 n1).
+  Settings → General shows the running version today (58-04 review fix); keep the version visible on Updates and in
+  the panel footer.
+- **The panel:** replace the `settings` body in `shared/layout/panel-registry.ts` (today the six tabs through `Tree`,
+  `storeKey="settings"`, from `features/settings/tabs.ts`) with §1's tree; retire `tabs.ts`; every `/settings/:tab`
+  keeps resolving. Remove `SettingsPage`'s own tab bar (the minimal body duplicated it until here).
+- **Crumbs:** `/settings/:tab` pages show a "Settings" crumb above a "Settings" title today; the tree pages fix it
+  (crumbs "Settings › <group>", title = the page).
+
 - Vitest + jest-axe: the path resolver (old and new); the tree and badges; Appearance (each card, store calls, the
   cross-tab `storage` event, no colour literals in previews); Updates (available / up to date, the update action);
   every kept field and action per page (list them in As built); secrets never rendered.
