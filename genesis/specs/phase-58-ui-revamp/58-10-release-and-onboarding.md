@@ -32,7 +32,13 @@
    Settings → Appearance (stored per browser, so each instance and browser keeps its own); the Home composer opens
    Chat; "needs you" on Home; the run metrics moved to Runs; Workbench is labelled Boards and Documents + Memory are
    Knowledge, with every old URL still working; the update banner is gone (the Settings dot, the bell card and
-   Settings → Updates). Name every 58-09 row that did not run (L-111).
+   Settings → Updates). Settings (wording from 58-08's As built): "Settings is now a section tree in the side panel:
+   General (Appearance, Kiro, Storage, Chat copilot, Updates), Integrations (MCP servers, CLI tools, GitLab),
+   Environments and Collaboration. Old Settings links still work; Settings → General now opens Appearance. Appearance
+   has Light, Dark and System, and seven colour themes that change the rail, buttons, links and the Home banner at
+   once. Updates has its own page, and Genesis checks for a new release every 5 minutes on every page again. Kiro
+   sign-in has its own page, and the setup checklist's Kiro links open it. Secrets show only '•••• (set)' with
+   Replace." Name every 58-09 row that did not run (L-111).
 6. 57-13 §1.6 and §1.7 (the TypeScript parse test, the readiness-probe backlog item) as written.
 
 ## 2. Deploy
@@ -54,7 +60,9 @@ Regression tree badge and the Overview banner instead.
   `progress/phase-58-ui-revamp.md`; `specs/backlog/phase-58-follow-ups.md` (the mockup's dropped data points in 58-01
   §4 if the user wants them later; from 58-02's As built: `tests/test_config.py::test_server_readiness_probe` hangs
   on a host docker keychain prompt — stub the handshake — and the
-  `test_run_liveness.py::test_live_reconnect_that_missed_nothing_gets_no_resync` timing flake under load).
+  `test_run_liveness.py::test_live_reconnect_that_missed_nothing_gets_no_resync` timing flake under load; from 58-08:
+  the unused `update` field of `GET /system/shell-status`, if 58-09 leaves it; from 58-11: the Kanban lane background
+  `bg-surface-2/60` that generates no CSS (L-123) and the Documents description wrap, if 58-09 leaves them).
 - Shared: `context/state/current.md` (one snapshot for v0.86.0), the changelog, both README rows (SHIPPED, with any
   open acceptance said plainly), tracker §6; `genesis-ctx lint` green.
 

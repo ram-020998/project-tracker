@@ -2,7 +2,9 @@
 
 > **Status:** SPEC-DRAFTED 2026-12-03 (genesis-spec). Q&A complete: decisions D1–D27
 > (`phase-58-ui-revamp/58-01-findings.md` §5). **D21 (2026-12-14): one combined release with Phase 57** (genesis
-> v0.86.0); Phase 57's As built is folded into 58-02..58-07 and 58-09/58-10. Sub-specs: `phase-58-ui-revamp/58-01..58-11`. ADR drafts:
+> v0.86.0); Phase 57's As built is folded into 58-02..58-07 and 58-09/58-10. **All build sub-specs BUILT
+> 2026-12-14** (58-02..58-08, 58-11; genesis `369ed680..54b187fc`, local); next: 58-09 (review + live acceptance of
+> both phases), then 58-10 (the combined release). Sub-specs: `phase-58-ui-revamp/58-01..58-11`. ADR drafts:
 > `phase-58-ui-revamp/adr-drafts.md`.
 > Repo: **genesis** only for the build (web + a few read-only API additions); the combined release (58-10) also ships
 > Phase 57's playwright-appian v0.4.0 and genesis-workflows v0.30.0.
@@ -104,11 +106,11 @@ not have to and leaves page bodies to 58-05..58-08 and 58-11.
 | 58-02 | genesis (`genesis/api/`, `genesis/kb/`, `genesis/runs/`, `web/src/types`, `web/src/lib/api`) | `GET /needs-you`, `GET /runs/counts`, the `GET /applications`, features-list and boards fields; contract fixtures — **BUILT** 2026-12-14 (genesis `5896cad6`, `55d7513b`, `5ef4754d`, local; base `369ed680`; review SHIP at round 2; As built folded into 58-04..58-07, 58-10, 58-11) |
 | 58-03 | genesis (`web/src/styles/`, `web/src/stores/`, `web/index.html`, `web/src/shared/ui/`, `web/src/shared/layout/Page.tsx`, `web/src/shared/feedback/`) | Colour themes, Light/Dark/System, the page parts (evolving today's primitives), the consistency guard — **BUILT** 2026-12-03 (genesis `08fbb327`, `18d4f456`, `d7a9779a`, `7bbf3b58`, local; base `5ef4754d`; review SHIP at round 2; As built §6 holds the APIs for 58-04..58-11) |
 | 58-04 | genesis (`web/src/shared/layout/`, `web/src/app/`, `web/src/features/notifications/`) | Rail, context panel, search, corner bell, responsive overlay — **BUILT** 2026-12-14 (genesis `1e430982`, `1aeff214`, `4d2df6ad`, `3031fe74`, local; base `7bbf3b58`; review SHIP at round 2; As built §9 holds the shell APIs for 58-05..58-11) |
-| 58-05 | genesis (`web/src/features/applications/` Home, `web/src/features/chat/` entry) | Home |
-| 58-06 | genesis (`web/src/features/applications/`, `testing/`, `test-design/`, `object-wiki/`, `features/`, `library/`) | Application workspace |
-| 58-07 | genesis (`web/src/features/{runs,run-detail,schedules,catalog,overview}/`) | Runs (+ metrics strip), Schedules, Catalog |
-| 58-11 | genesis (`web/src/features/{workbench,chat,library,memory}/`) | Boards, Chat, Knowledge (split from 58-07 for the pack budget) |
-| 58-08 | genesis (`web/src/features/settings/`, `web/src/features/collab/`) | Settings tree |
+| 58-05 | genesis (`web/src/features/applications/` Home, `web/src/features/chat/` entry) | Home — **BUILT** 2026-12-14 (genesis `38dccd5f`..`2658ec80`, local; base `3031fe74`; review SHIP at round 2; D22–D24) |
+| 58-06 | genesis (`web/src/features/applications/`, `testing/`, `test-design/`, `object-wiki/`, `features/`, `library/`) | Application workspace — **BUILT** 2026-12-14 (genesis `2658ec80..396c8f08`, 24 commits, local; review SHIP; D25) |
+| 58-07 | genesis (`web/src/features/{runs,run-detail,schedules,catalog,overview}/`) | Runs (+ metrics strip), Schedules, Catalog — **BUILT** 2026-12-14 (genesis `396c8f08..6e32fe82`, local; review SHIP at round 2) |
+| 58-11 | genesis (`web/src/features/{workbench,chat,library,memory}/`) | Boards, Chat, Knowledge (split from 58-07 for the pack budget) — **BUILT** 2026-12-14 (genesis `01a23a93..4bc95f83`, local; base `6e32fe82`; review SHIP at round 2; D26) |
+| 58-08 | genesis (`web/src/features/settings/`, `web/src/features/collab/`, `genesis/runtime/preflight.py`) | Settings tree — **BUILT** 2026-12-14 (genesis `2fdf356b..54b187fc`, local; base `4bc95f83`; review SHIP at round 2; D27; guard allow-list empty) |
 | 58-09 | genesis | Review + gates + live acceptance (incl. Phase 57's 57-12 part 7, D21) |
 | 58-10 | playwright-appian, genesis, genesis-workflows, project-tracker | The combined release (D21): playwright-appian v0.4.0 → genesis v0.86.0 → genesis-workflows v0.30.0 + both phases' docs write-back |
 
