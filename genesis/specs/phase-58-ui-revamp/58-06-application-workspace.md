@@ -1,6 +1,6 @@
 # 58-06 — Application workspace: the section tree and every application page
 
-> **Status:** SPEC-DRAFTED 2026-12-03. Repo: genesis (`web/`). Parent: `specs/phase-58-ui-revamp.md`. Built by
+> **Status:** BUILT 2026-12-15 (genesis-dev; review SHIP after one round, `reviews/58-06-review.md`). Drafted 2026-12-03. Repo: genesis (`web/`). Parent: `specs/phase-58-ui-revamp.md`. Built by
 > **genesis-dev** after 58-05. Visual reference: the mockup's `AppPanel`, `Tree`, `treeBadge`, `appSignal`,
 > `PageHead` and the section pages (`OverviewPage` … `BusinessArtifactsPage`).
 > **Phase 57's As built is folded in (2026-12-14, D2):** Phase 57 added no application section; it grew the four
@@ -213,6 +213,228 @@ Overview health banner's CTA and the Regression tile; its label stays `regressio
 - `npm run lint && npm run typecheck && npm test`, `npm run build`, commit `web/static/` (L-089).
 - Real-browser probe of the Features, Library, Executions and Syncs tables at 1024 / 1280 / 1440 / 1920 px, light and
   dark, with the panel open and hidden; columns sized from the probe (L-090).
+
+## 8. As built
+
+**Base (for 58-09's `genesis-ctx check --since`):** genesis `2658ec80` (58-05's last commit; tree clean on master at
+start). HEAD `396c8f08`. Other repos untouched.
+
+**Commits (genesis master, local only; nothing pushed or tagged).** One commit per section, gates green after each.
+- `68932ea9` §0 D22 health swap · `cd06dab3` §2–§3 panel, tree, `?tab=` resolver (AppSectionNav and TestingTab
+  deleted) · `71320ca5` Overview · `8cf023ca` Business Map (+ the backend `uuids=` filter) · `4651184f` Object Wiki ·
+  `29bc9f50` Features · `e0337518` Library · `6bb9fcfb` Regression · `51d1bc20` Executions · `c22745cd` Flow map ·
+  `6ecfd2fc` Test Impact · `8a90e137` Setup · `4bd4b064` Syncs + Releases · `50cdb9d1` Business Artifacts ·
+  `39c86a08` §5 drill-down pages · `749e30b7` §5 follow-up (the tailwind `doc-canvas` colour) · `6a21a091` §6 header
+  removed · `af13f2da` web/static · `342fa59b` probe, probe-sized columns, `AppCrumbLabel` · `1f88659a` web/static ·
+  `6720889c` review fixes (M1, M2, m1, m4, n2) · `d40bcadb` web/static · `8f280898` review n3 · `396c8f08` web/static.
+- **n1 (commit hygiene):** `749e30b7` also carries the deletion of `testing/RegressionBadge.tsx` (staged early with
+  `git rm`, swept into the next commit), so that one commit does not typecheck on its own: `ApplicationDetail` still
+  imported it until `6a21a091`. History was not rewritten (local only; HEAD green).
+- Every bundle commit checked with `git show --stat <sha> -- web/static` after the build settled, and a rebuild left the
+  tree clean (L-089). Entry chunk `index-*.js` 2,800,267 B at the base → **2,828,063 B** (+27.8 KB, +1.0 %); the Flow
+  map and the suite trend chart stay lazy (L-015).
+
+**Changed.** 103 files (+5614 −2762) outside `web/static`.
+- **Backend (deviation 1):** `genesis/kb/_object_reads_mixin.py` `search_objects(…, uuids=)` (a `json_each(?)` filter,
+  de-duplicated, capped at `MAX_UUIDS = 500`); `genesis/api/applications.py` `list_objects(…, uuids: str | None)`. No
+  new endpoint, no migration.
+- **App panel and tree** (`features/applications/`): new `app-tree.ts` (`APP_SECTION_IDS`, `APP_TREE`,
+  `APP_SECTION_META`, `DEFAULT_SECTION = "overview"`, `resolveTab`, `normalizedQuery`, `sectionOfPath`,
+  `rememberSection` / `openingSection` (sessionStorage `genesis.app-section-by-group`), `sectionCrumbs`,
+  `OLD_TESTING_VIEWS`); `AppPanel.tsx` (`AppPanelLead` "← Home", `Switcher`, ⋯ `RowMenu`, `Tree storeKey="app"`,
+  `AppCrumbLabel`); `app-tree-badges.tsx` (`appTreeNodes`, `treeBadge`); `AppSectionHeader.tsx`; `appSections.ts`
+  (`AppSectionProps {appUuid, detail, app?}`, `SECTION_BODIES`); `app-signals.ts` `healthKind()` beside `appHealth`
+  (one rule), `appSectionPath(app, "flow-map")` → the Flow map route; `hooks.ts` `APP_LIST_POLL_MS = 15_000` (Home's
+  `HOME_POLL_MS` aliases it), `useObjectsByUuid`.
+- **Shell and parts:** `shared/layout/panel-parts.tsx` `Tree` gains `aside` (the Executions live link beside its row);
+  `panel-registry.ts` `PanelDef.Lead`; `ContextPanel.tsx` renders it; `AppShell.tsx` mounts `AppCrumbLabel` on the app
+  section; `breadcrumbs.ts` (the Quality crumbs on the new ids, the wiki trail Summary › Object Wiki, the design chat
+  trail Home › <app> › <story>); `shared/ui/data-table.tsx` `DataTableRow` opens on Space as well as Enter;
+  `shared/ui/icons.ts` `ChevronsUpDown`; tokens `--doc-canvas: #ffffff` + tailwind `doc-canvas`.
+- **Section pages:** `OverviewSection.tsx` (new); `business-map/BusinessMap.tsx`, `nodes.tsx`; `object-wiki/ObjectWikiTab.tsx`;
+  `features/FeaturesTab.tsx`, new `NewFeatureButton.tsx`, `stage-bar.ts`; `testing/LibraryView.tsx`, `RegressionView.tsx`,
+  `flow/PacksSection.tsx` (`PassFailBar`), `flow/hooks.ts` (`usePackRuns`), `flow/flow-logic.ts` (`runTotals`),
+  `logic.ts` (`nextRegressionRun`), `ExecutionsView.tsx`, `grid.tsx` (`SortTh` on `DataTableHeader`), `SetupView.tsx`,
+  `UsersSection.tsx`, `flow/FlowMapPage.tsx`, `paths.ts` (`testingViewPath` builds `?tab=<view>`; `TESTING_VIEWS`
+  re-exports `OLD_TESTING_VIEWS`); `test-design/TestImpactTab.tsx`; `AppSectionViews.tsx` (Syncs, Releases);
+  `library/BusinessArtifactsTab.tsx`, `documents/DocumentTable.tsx`; `chat/first-message.ts` `aboutCapability`.
+- **Drill-down pages:** DataTable in `features/FeaturePage.tsx`, `StoriesTab.tsx`, `test-design/CasesTable.tsx` (a
+  retired case on `bg-surface-2`), `TestCasePage.tsx`, `testing/ComposeDialog.tsx`, `ContractForm.tsx`,
+  `ExecutionPage.tsx` (the expand control is a chevron button with `aria-expanded`), `flow/BindingsCard.tsx`,
+  `flow/PlanPanel.tsx`, `workbench/StoryWorkspacePage.tsx`; h1 → h2 in `StageBuilderPage.tsx` (×3) and
+  `TestDesignEntry.tsx`; `StageWorkspaceHeader.tsx` on `PageHeading` over `bg-surface-1`; `bg-doc-canvas` in
+  `AnnotatablePreviewDialog.tsx`, `PulledChangeRequests.tsx`, `StageBuilderPage.tsx`; `workbench/StoryDesignChatPage.tsx`
+  `Page layout="bleed"` with the trail; `StoryDesignWorkspace.tsx` toolbar `bg-surface-1` (was `/80` + blur).
+- **Removed:** `AppSectionNav.tsx`, `testing/TestingTab.tsx` (+ `testingTab.test.tsx`), `object-wiki/ObjectWikiTable.tsx`,
+  `testing/RegressionBadge.tsx`; `ApplicationDetail`'s header card, stats, Refresh / Full sync / Untrack and sync bar.
+- `test/page-guard/allow-list.ts`: every 58-06 entry removed, each in the commit that migrated its page; the 58-06
+  section is empty.
+- Probe: new `scripts/probes/phase58-06-workspace.mjs` (`--quick` for two widths, light only).
+
+**Tests and counts.** Web vitest **127 files / 1813 tests**; lint 0 errors, 20 warnings (the base count); `tsc` clean;
+`npm run build`. Backend: full pytest **2982 passed, 5 skipped, 1 deselected** (`test_config.py::
+test_server_readiness_probe`, an environment probe) after the only backend change; new
+`tests/test_applications_api.py::test_objects_by_uuids_returns_exactly_those_past_the_page_cap` (past the 100-row cap,
+empty list, missing uuid, de-duplication, type filter); `ruff check genesis` clean.
+- New test files: `AppPanel.test.tsx` (36), `overview.test.tsx` (18 cases), `syncs.test.tsx` (11), `business-map/businessMap.test.tsx`,
+  `features/featuresTable.test.tsx` (11), `test-design/testImpact.test.tsx` (7), `library/businessArtifacts.test.tsx` (4),
+  plus `test/fixtures/app-detail.ts` (`appDetail(uuid, name)`, the recorded detail). Rewritten or extended:
+  `appSections.test.tsx` (every old and new `?tab=` form), `applications.test.tsx` (the headerless page),
+  `objectWiki.test.tsx`, `library.test.tsx`, `regression.test.tsx`, `executions.test.tsx`, `setup.test.tsx`,
+  `FlowMapPage.test.tsx`, `testDesign.test.tsx`, `breadcrumbs.test.tsx`, `page-parts.test.tsx` (Space on a row),
+  `phase49.test.tsx` (the header badge block removed: its states are the Overview banner's).
+- Regression tests that fail on the old code (checked by reverting the fix): the list polling (M1), the cleared object
+  staying listed and re-checkable (M2), Run off with nothing checked and a new selection dropping the result (m1).
+
+**Real-browser probe (L-090).** `node scripts/probes/phase58-06-workspace.mjs` → `/tmp/genesis-probes/phase58-06-workspace/`
+(`result.json` + 144 screenshots): Features, Library, Executions, Syncs, the story page, the Business Map (both views,
+and its flow canvas as an element shot, since `<main>` scrolls on its own) and the capture review page, at 1024 / 1280 /
+1440 / 1920 px, light and dark, panel open and hidden. Exit 0: no sideways page scroll, one h1 per page, the page column
+≤ 1160 px (1160 at 1920 with the panel open), and the tree selects the right node (story → Features, capture review →
+Library, Business Map → Business Map) wherever the panel is inline. At 1024 the panel is an overlay, so "open" and
+"hidden" measure the same column (952 px). Columns sized from each column's widest one-line content (text and inline
+boxes under `nowrap`):
+- Library: Key 104, Area 120 ("banking-details"), Role 152 ("compliance_officer"), Status 80 ("Retired"), Used by 136
+  ("used in 12 places"), Last run 144 ("about 2 hours ago"); Name takes the rest (150 px at 1024, 318 at 1440 with the
+  panel, 358 without). A long name wraps at 1024 (5 of 9 rows taller than one line), one at 1440.
+- Executions: Started by 160, When 156 ("about 11 hours ago" on one line; it wrapped at 132), Result 192 ("11 passed ·
+  2 failed · 1 blocked"); What ran takes the rest.
+- Syncs: Started 192 (185 needed), Kind 124; Features: Updated 168 (165 needed). The Feature name truncates with a
+  title at 1024 and 1280-with-panel (2 of 8 rows).
+- Kept as they were (bodies keep today's layout, §5): the story page's Objects changed table keeps its 600 px floor
+  (54-12 probe) and scrolls inside the DataTable's own box at 1024 (581 px) and at 1280 with the panel (587 px); the
+  Business Map flow canvas (fitView minZoom 0.4, unchanged) shows 4 of 6 stages at 1024 and pans to the rest (the
+  chevron row above lists all six). The probe lists the first in `EXPECTED_BOX_SCROLL`.
+- Found and fixed by the probe: a drill-down page opened directly read "Application" in its trail (`AppCrumbLabel`).
+  Probe-only artefact: Playwright's init script runs in every frame, so it now skips the sandboxed report iframe.
+
+**Review.** `specs/phase-58-ui-revamp/reviews/58-06-review.md`. Round 1 NEEDS_CHANGES (M1, M2, m1–m4, n1, n2); round 2
+**SHIP** (n3 new, fixed in `8f280898`). Fixes:
+- **M1** the workspace's health, the tree's live dots and the Overview banner read `GET /applications`, which did not
+  poll here, so they never saw a sync or an execution end (the old header followed the polling sync status). Fix:
+  `AppCrumbLabel` (mounted on every app page, panel shown or not) calls `useApplications(APP_LIST_POLL_MS)`, and the
+  Syncs page re-reads the list on a sync's start/end edge. Residual: an execution's dot clears up to 15 s after it
+  ends, as on Home.
+- **M2** Test Impact rebuilt the changed-objects list from each re-analysis, so a cleared object vanished. Fix: the
+  source's analysis (`analysed {key, changed}`) is kept apart from the latest result, set only from an Analyze or
+  arrival request's settled data; re-checking all re-sends the source request. The MSW stub now mirrors
+  `changed_from_objects` (exactly the posted objects, "picked").
+- **m1** Run is off with nothing checked; a new source, sync, story, objects or depth drops the old result. **m4** a
+  test for Space on a row. **n2** one list of the old Testing view ids. **n3** the request key sorts its fields.
+- **m2 (open, needs the user's yes):** the Library's Kind sort is gone (see D10 below). **m3:** this As built.
+
+**Before → after: every view, filter and action, with its test.**
+- *Old header (ApplicationDetail):* name h1 → the panel switcher (`AppPanel` "shows the app's tile, name and health…")
+  and each section's h1 (`applications` "58-06 §6: the app page draws no header of its own…"); release badge →
+  Overview's header line linked to Releases (`overview` "58-06 §6: the current release…"); RegressionBadge's link →
+  the Overview banner CTA (`overview` "regression failed: … the execution link", "regression error, blocked and
+  running…") and the Regression Latest run tile (`regression` "has the page header … the three tiles…"); stats →
+  Overview tiles (`overview` "four tiles link to their sections"); Refresh → Syncs "Sync now" (`syncs` "Sync now sends
+  mode auto"); Full sync + confirm → Syncs "Full refresh" (`syncs` "Full refresh opens today's confirm…"); Untrack +
+  confirm → ⋯ (`AppPanel` "Untrack opens today's ConfirmDialog…"); new Copy app UUID (`AppPanel` "Copy app UUID…");
+  sync-in-progress bar → the Overview banner (`overview` "syncing…", "a sync running behind a worse state…";
+  `applications` "a running sync shows on the Overview's banner…").
+- *AppSectionNav and the Testing tab:* group tabs, sub-tabs and the Library / Regression / Executions / Setup switch +
+  Flow map button → the tree (`AppPanel` "lists Summary · Features · Quality · Operate · Business Artifacts…",
+  `appSections` "lists the tree in the mockup's order…"); every old `?tab=` / `?tab=testing&view=` link resolves
+  (`appSections` FORMS, "an old form is rewritten…", "?tab=flow-map goes to the Flow map route").
+- *Overview:* tiles Objects (+ bundled) / Bundles / Orphaned / Dependencies → Open features, Stories in progress,
+  Objects (+ "n bundled"), Bundles, each linked; the orphaned figure and the dependency total kept (`overview` "keeps
+  today's Top bundles … and the orphaned figure", "most depended on…"); Objects by type → top six + Other; new Most
+  depended on, Ask about this app, New feature, health banner (`overview`, every state).
+- *Business Map:* header strip (domain, summary, coverage, credits, source sync, generated, Regenerate), stale banner,
+  Value stream | Capabilities, the per-stream buttons (now a "Value streams" segmented control), Clear focus, both
+  canvases, the stage and capability dialogs with Highlight its stages, absent / generating / failed — all kept
+  (`businessMap` tests of the same names); new chevron board, capability cards, the capability box from one `uuids=`
+  read, Ask about this capability.
+- *Object Wiki:* search, type and change filters, five sorts both ways (now Sort by + a direction button), Clear
+  filters, empty and error states kept (`objectWiki` "keeps today's type and change filters", "keeps today's five sorts
+  and both directions", "no match → … Clear filters resets"); a row now selects the object and its ledger shows beside
+  it; the object page opens from "Open full history" (`objectWiki` "Open full history opens the object's page").
+- *Features:* count, create (button now "New feature", same dialog), row → feature page, empty state kept
+  (`featuresTable` "New feature: today's dialog…", "a row opens the feature page", "no features: the framed empty
+  state…"); cards → a table with the stage bar.
+- *Library:* search, area, role and status filters, kind filter (now All · Actions · Data setups chips, `?kind=` kept),
+  N of M, sortable Key / Name / Area / Role / Status / Used by / Last run, pager, New action, New data setup (write or
+  compose), Record workflow, Captures, RecordingBar (`library` "58-06: All · Actions · Data setups…", "keeps today's
+  area, role and status filters and the search", "has the header … with Record workflow, New data setup and New
+  action", "the Captures panel is a SectionBox above the grid", "starts a recording…"); **the Kind column and its sort
+  are gone** (kind is a line under Name).
+- *Regression:* Phase 57 packs (strips, coverage, ride-along, schedule link, Run pack, create / retire / remove flow)
+  and the Phase 51 suite (notes, latest, trend, members with search and data-setup filter, Add reference, New
+  regression scenario, Run now, reorder) kept (`packs` tests; `regression` "the search and the data-setup filter…",
+  "Run now lists the not_run scenarios…", "an empty suite … disables Run now"); new tiles and the Failing box
+  (`regression` "Failing (suite run)…", "Failing (pack run)…").
+- *Executions:* kind (incl. Regression pack) and status filters, search, N of M, every sort, paging, 200+ cap, row
+  → execution page on click, Enter and Space (`executions` tests of the same names).
+- *Flow map:* toolbar (trail, Map / List, search, overlays), inspector, keyboard model, Re-index, `?scenario=` kept
+  (`FlowMapPage` tests).
+- *Test Impact:* Objects / Story / KB sync, pickers, 1–5 hop depth, Analyze, run impacted tests, the full result,
+  `?object=` pre-pick kept (`testImpact` "keeps today's sources and the 1–5 hop depth…", `testDesign` source tests);
+  new: the latest sync analysed on arrival, checkboxes, the Impact box (`testImpact` M2 / m1 tests).
+- *Setup:* site path and browser, test users (grid, search, edit), schedule pointer, runtime + Install Chromium,
+  workspace jobs kept as SectionBoxes (`setup` tests); new readiness rows and checklist ("each readiness problem is a
+  warning row at the top…").
+- *Syncs / Releases:* the run link, Hub version, fallback reason, export warnings, skipped objects (now a row
+  expansion), never synced kept; new cadence line (`syncs` tests). Releases: label, tagged time, notes, current
+  (`syncs` "one card per release…").
+- *Business Artifacts:* Sync all, Add documents, the five columns, row → document, Sync / Unlink / Remove
+  (`businessArtifacts` tests).
+- *Drill-down pages* select their tree node (`appSections` "the breadcrumbs name the same section as the tree on every
+  drill-down page…"; the probe) and keep their bodies; the capture review page keeps its border-dimming rule.
+
+**Decisions and deviations.**
+1. *Backend `uuids=` (deviation from a web-only change):* the Business Map's evidence list cannot be joined
+   client-side past the objects route's 100-row cap; an optional parameter on the existing route, no new endpoint
+   (review: accepted).
+2. ⋯ is the shared `RowMenu` (the icon trigger), not `MenuButton` (the labelled variant) as §7 said.
+3. Executions live dot is a link beside its tree row (`Tree aside`), never a link inside a link.
+4. Library "Last run" reads Passed / Failed / Errored + time: `last_replay` carries only `status`, not the outcome +
+   cause words §4 hoped for.
+5. `DataTableRow` opens on Space as well as Enter (the old grids did; tested).
+6. The release badge's home is Overview's header line ("Current release <link>").
+7. Old `?tab=` forms are rewritten once (history replace), keeping every other param; a group crumb opens the section
+   last used in that group this session.
+8. The Overview banner's failed-sync reason is the sync-status run's `detail` (kb_syncs stores none); every regression
+   state's CTA is its execution.
+9. Business Map nodes dim by border, not opacity (L-123); the view switch moved to the page header.
+10. **D10 deviation, awaiting the user's yes (review m2):** the Library's Kind sort is gone with its column; the kind
+    chips still separate actions from setups. If the answer is no, restoring `SortTh col="kind"` is a small follow-up
+    with its own test.
+11. The story table floor and the flow canvas fit at 1024 were kept as they were (above).
+
+**Lesson candidates.**
+- *Moving a live indicator moves its refresh too* (M1, a recurrence of 58-05 review M1): the old header's sync line
+  followed a polling read; its new homes read a list that nothing refreshed here. When a status moves to another
+  source, check that source's refresh on every page that shows it, and test the end transition.
+- *A stub that answers every request the same hides a UI built from the latest response* (M2; L-083/L-011 family):
+  make a stub answer from what was posted.
+- *TanStack v5 drops a per-call `mutate(…, {onSuccess})` when a later `mutate` supersedes it:* derive from
+  `data` + `variables` instead.
+- *Stage by file, and look at `git status` before each commit* (L-056 family): `git add web/src` missed
+  `web/tailwind.config.ts`, and an early `git rm` rode along in the next unrelated commit.
+- *Probe recipe:* Playwright's `addInitScript` runs in every frame, a sandboxed iframe included; guard storage writes
+  with `window === window.top`. `<main>` scrolls on its own, so shoot tall boxes as elements.
+
+**Code-map changes.** `features/applications/`: `app-tree.ts` (the one `?tab=` resolver, the tree, section meta and
+crumbs), `AppPanel.tsx` (the app panel: Lead, switcher, ⋯, tree; `AppCrumbLabel` keeps the list polling and names the
+app in trails), `app-tree-badges.tsx`, `AppSectionHeader.tsx`, `appSections.ts` (`SECTION_BODIES`), `OverviewSection.tsx`;
+`features/features/NewFeatureButton.tsx`, `stage-bar.ts`; `scripts/probes/phase58-06-workspace.mjs`. Gone:
+`AppSectionNav.tsx`, `testing/TestingTab.tsx`, `object-wiki/ObjectWikiTable.tsx`, `testing/RegressionBadge.tsx`.
+Backend: `search_objects(uuids=)` / `GET /applications/{uuid}/objects?uuids=`.
+
+**For 58-07 / 58-08 / 58-11 / 58-09.**
+- *58-07 (Runs, Schedules, Catalog):* a section panel body gets `pathname` and derives its ids with `matchPath`;
+  `PanelDef.Lead` puts a back link in the header row; `Tree aside` takes a control beside a row. A page that shows a
+  live list state needs a polling observer while it is open (M1). `DataTableRow` now opens on Space.
+- *58-08 (Settings):* the only 58-06 link into Settings is Setup's "Settings → Environments" for the QA environment;
+  keep that route.
+- *58-11:* the Phase 56 probe `scripts/probes/phase56-app-page.mjs` reads the removed header (`data-probe=app-header`)
+  and no longer runs; the 58-06 probe replaces it.
+- *58-09 (live acceptance):* on the fleet, check (1) a real sync ending while Syncs or Overview is open clears the
+  banner, the switcher and the tree dot (≤ 15 s; at once from Syncs); (2) the Business Map capability box on a real
+  map (evidence lists under 500 uuids); (3) the Regression Failing box for a real pack run's steps; (4) the panel's ⌘\
+  and overlay in a real browser; (5) both themes on every section; (6) the user's answer on the Library Kind sort.
 
 ## Context manifest
 
