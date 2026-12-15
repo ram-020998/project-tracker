@@ -1,6 +1,6 @@
 # Phase 58 — UI revamp: the rail and context panel, colour themes and consistent pages
 
-> **Status:** SPEC-DRAFTED 2026-12-03 (genesis-spec). Q&A complete: decisions D1–D21
+> **Status:** SPEC-DRAFTED 2026-12-03 (genesis-spec). Q&A complete: decisions D1–D24
 > (`phase-58-ui-revamp/58-01-findings.md` §5). **D21 (2026-12-14): one combined release with Phase 57** (genesis
 > v0.86.0); Phase 57's As built is folded into 58-02..58-07 and 58-09/58-10. Sub-specs: `phase-58-ui-revamp/58-01..58-11`. ADR drafts:
 > `phase-58-ui-revamp/adr-drafts.md`.
@@ -55,6 +55,9 @@ every page, drawn in the mockup or not, must look like it belongs to the same ap
 | D19 | Below 1100 px the panel overlays the content; the rail stays; wide content scrolls in its own box. |
 | D20 | The eleven defaults (search groups, Indigo default, hero, app card, popover, rail badges, Quality tree order, panel memory, motion, AA contrast per theme, release shape — the release shape is amended by D21). |
 | D21 | One combined release with Phase 57: playwright-appian v0.4.0 → genesis v0.86.0 (Phase 57 + 58, DB v33) → genesis-workflows v0.30.0; 58-10 runs 57-13's steps; no early CI run or acceptance of Phase 57 — both phases meet CI (one run before the release commit) and live acceptance (58-09 incl. 57-12 part 7) at the end. |
+| D22 | Health order: "syncing" before "never synced" (a just-added app reads Syncing…, not a warning); built as 58-06 §0. |
+| D23 | Composer chips: always four; a failure chip comes first and replaces the last general prompt. |
+| D24 | Home app grid follows the mockup: 2 per row below 1280 px, 3 from 1280 px (reverses 56-01 D16 for the new Home). |
 
 ## 4. Current state (code-grounded — detail in `58-01-findings.md` §3–§4, §6)
 

@@ -8,6 +8,14 @@
 > result model and the header `RegressionBadge` (57-17 D58). The rows and paragraphs below that say "Phase 57" carry
 > it. If a later Phase 57 patch changes these pages, fold it here again before building.
 
+## 0. Carry-overs (from 58-05)
+
+1. **D22 — health order:** in `appHealth` (`web/src/features/applications/app-signals.ts`) check `sync_running`
+   ("Syncing…", info) before `last_sync == null` ("Never synced", warning); the order is sync failed → regression
+   failed / error → regression blocked → syncing → never synced → regression running → healthy. Add the test row "a
+   just-added app (no completed sync, sync running) reads Syncing… and is not under Needs attention"; Home, the switcher
+   and the app tree follow it through the one helper.
+
 ## 1. Scope
 
 The application's context panel (switcher, ⋯ menu, tree), one page per section, the drill-down pages under an
@@ -185,6 +193,18 @@ Overview health banner's CTA and the Regression tile; its label stays `regressio
   crumbs={usePageCrumbs()} />`.
 - Hand-made overlays use `useEscape(open, close)`; a fixed bottom bar calls `useBottomBar(showing)` (the bell sits above
   it; Phase 57's `RecordingBar` already does).
+
+**Folded from 58-05's As built (§7 "For 58-06 …"):**
+- **Health:** `appHealth(app)` → `{tone, label, rank}` and `sortApps(apps, pinned)` from
+  `@/features/applications/app-signals`, drawn as `<HealthIcon tone={h.tone} />` + `h.label`. `ApplicationDetail.
+  application` has no typed `last_sync`: pass the list item to the switcher and the tree (or add the field to the
+  type), never a second rule.
+- **Switcher:** list apps with `sortApps(apps, usePins((s) => s.pinned))` (`@/stores/pins`), so pinned apps come
+  first, as on Home; `SelectOption.icon` takes an `AppTile` if the switcher is built on the shared `Select`.
+- **"Ask about this app" / "Ask about this capability":** `const ask = useAskInChat()` from
+  `@/features/chat/first-message`; `ask({ text: aboutApp(text, app) })` (Overview) and, for a capability, the same
+  with its own first line ("About the capability <name> of <app> (uuid <uuid>):"). One reader (`readFirstMessage`).
+- **⋯ menu:** build it with the shared `MenuButton` (labelled action menu) added in 58-05.
 
 - Vitest + jest-axe: the resolver for every old and new `?tab=` form; the switcher keeps the section; ⋯ menu (copy,
   untrack confirm); every badge from fixture states (L-083); each section page's empty, loading, error and populated
