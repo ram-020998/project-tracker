@@ -87,6 +87,10 @@ its hand-made scrim) in the migrating commit; page-level empty states pass `Empt
   (crumbs "Settings › <group>", title = the page).
 - **Folded from 58-06's As built:** the only 58-06 link into Settings is Setup's "Settings → Environments" (the QA
   environment); `/settings/environments` must keep resolving to the Environments page.
+- **Folded from 58-07's As built:** a `CatalogSection` component with local Workflows | Skills tabs still exists in
+  `features/settings/` (untouched by 58-07). Settings has had no Catalog tab since ADR-049's 27-11 refinement and the
+  §1 tree has none. Find every place it is mounted (L-094): if nothing reachable mounts it, delete it with its tests;
+  if something does, report it before changing anything — the Catalog lives at `/catalog` with its panel (58-07).
 
 - Vitest + jest-axe: the path resolver (old and new); the tree and badges; Appearance (each card, store calls, the
   cross-tab `storage` event, no colour literals in previews); Updates (available / up to date, the update action);

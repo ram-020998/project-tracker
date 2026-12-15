@@ -50,6 +50,12 @@ the total and "+"; Chat embeds today's `SessionList` (`ChatPage` no longer rende
 Memory. Bring each to §1–§3 (Chat: New chat + the day groups; Knowledge: the counts) using only `PanelLabel` / `Row`.
 The SessionList rename field already calls `preventDefault()` on Esc (58-04 review fix); keep it.
 
+**Folded from 58-07's As built (§ "For 58-11 …"):** reuse its pattern — panel selection from `useSearchParams` /
+`matchPath`; any count the panel shows (Documents, Memory, board totals) gets its own polling observer (58-07
+decision 2), not only the page's; derive any card or count from the same predicate as the filter beside it (L-109);
+mark measured elements with a `data-*` hook for the probe. The guard allow-list now holds only 58-08's and 58-11's
+entries.
+
 **Folded from 58-06's As built:** the Phase 56 probe `scripts/probes/phase56-app-page.mjs` reads the removed app
 header (`data-probe=app-header`) and no longer runs: delete it (the 58-06 probe `phase58-06-workspace.mjs` replaces it)
 and list any other probe that reads a removed shell or header element. Live list state (the Boards attention dots,
