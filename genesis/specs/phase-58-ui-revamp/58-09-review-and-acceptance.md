@@ -28,6 +28,14 @@
    - **Nothing lost (D10, D12):** every view, filter and action listed in the 58-05..58-08 and 58-11 As builts is reachable.
    - **Contract parity (L-011, L-039, L-109):** 58-02's list-vs-detail and counts-vs-list tests exist and pass.
    - **Secrets** never render in Settings (only "set" / Replace).
+   - **Stale probes (from 58-11's As built):** `scripts/probes/phase56-home-nav.mjs`, `phase56-memory.mjs` and
+     `phase56-tints.mjs` read removed shell or header elements: retire them or repoint them at the new shell (the
+     58-0x probes cover the same pages); `phase56-app-page.mjs` is already deleted.
+   - **Open nits to decide (58-11 review r2):** n1 record the `ConfirmDialog` opener in `onOpenAutoFocus` rather than
+     during render; n2 AppPanel's Untrack (menu → confirm) still drops focus on Cancel — move the "open the confirm
+     after the menu's close step" pattern into `RowMenu` and use it there. For the backlog: the Kanban lane background
+     `bg-surface-2/60` in `BoardColumn.tsx` generates no CSS (L-123; fixing it is a visible change); the Documents
+     page description wraps one word onto a second line at `max-w-2xl` (shared `PageHeader`).
 
 ## 2. Live acceptance (on the fleet's main instance after a store copy check; the user confirms the visual items)
 
@@ -47,6 +55,7 @@
 | A12 | Reduced motion | With the OS setting on, no blob drift, orbit, bob, bell ring or fade-up |
 | A13 | Keyboard and axe | The whole flow by keyboard (rail, panel, tree, palette, drawer, popover); axe has no serious issue on each page; a screen-reader pass (VoiceOver) over the rail badges' names and the tree (58-04 left it open) |
 | A16 | Browsers and the shell's leftovers (from 58-04's As built) | Safari and Firefox: the narrow overlay's focus return (Safari does not focus a clicked link), the palette and the bell; the rail dots' contrast (env, Schedules, Settings) on every theme × mode; the space under the corner bell on every page at 1024–1920 px |
+| A17 | Boards, Chat, Knowledge (from 58-11's As built) | On real data: the Boards dots after a design run fails (≤ 15 s); a Home composer question shows in the Chat panel at once; the Documents "Linked to" names for every tracked app and an untracked app's link ("Unknown app"); the Memory cards with real texts (screenshots redacted, L-129); Delete → Cancel returns focus to the opener in Chrome, Firefox and Safari (Safari: a mouse click does not focus a button, so focus may fall to `<body>` — record it); the empty Boards panel line (D26) |
 | A14 | Both fleet instances | main (:8760) and userb (:8761) each keep their own theme and pins (separate origins, D4/D15) |
 | A15 | Phase 57 part 7 (D21) | 57-12 part 7 runs on the combined candidate as `specs/phase-57-test-flow-model/57-12-review-and-acceptance.md` and 57-20 §9 define it (the rows 57-13 §1.5 lists as never run), with Phase 58's navigation: Testing is now the Quality tree, the header regression badge is the Regression tree badge and the Overview banner. Its verdict is recorded in 57-12's As built; a Phase 57 finding goes to a Phase 57 fix sub-spec, a Phase 58 finding to 58-12 |
 

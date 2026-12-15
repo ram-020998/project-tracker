@@ -102,6 +102,7 @@ chosen on the Settings page.
 | D23 | **Composer chips (2026-12-14):** always four suggestion chips; when an app's sync or regression failed, the chip naming it ("Why did <app>'s sync fail?") comes first and replaces the last general prompt (as built in 58-05, as the mockup draws it). | User, 2026-12-14: keeps one row at 1024 px. |
 | D24 | **App cards per row (2026-12-14):** Home's app grid follows the mockup — 2 per row below 1280 px, 3 from 1280 px (`sm:grid-cols-2 xl:grid-cols-3`) — reversing Phase 56's "3 per row at every width" (56-01 D16) for the new Home. | User, 2026-12-14: at 1024 px a third card (~285 px) cannot hold the card's counts and actions on one line. |
 | D25 | **Library kind sort (2026-12-14, from 58-06's review):** the Library shows the kind as a line under each name (the mockup), and the sort by kind is dropped — the one accepted exception to D10's "keep every action"; the All · Actions · Data setups chips still filter by kind, and search, area, role and status filters stay. | User, 2026-12-14: the chips show each kind on its own, so the sort added nothing. |
+| D26 | **Empty Boards panel (2026-12-14, from 58-11's review):** the line reads "Add an application with + to start its board." instead of the mockup's "Finalize stories in a feature to start a board." — finalizing stories does not create a board; boards are added only through "+" (ADR-061, explicit membership). | User, 2026-12-14: accurate and points at the control. |
 
 ## 6. Research and measurements
 

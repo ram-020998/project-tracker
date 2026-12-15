@@ -91,6 +91,10 @@ its hand-made scrim) in the migrating commit; page-level empty states pass `Empt
   `features/settings/` (untouched by 58-07). Settings has had no Catalog tab since ADR-049's 27-11 refinement and the
   §1 tree has none. Find every place it is mounted (L-094): if nothing reachable mounts it, delete it with its tests;
   if something does, report it before changing anything — the Catalog lives at `/catalog` with its panel (58-07).
+- **Folded from 58-11's As built:** the guard allow-list holds only this sub-spec's two entries (`CopilotSection`
+  table, `StorageSection` colour); it must be empty after 58-08. `ConfirmDialog` now returns focus to its opener:
+  move StorageSection's hand-made scrim and confirm onto it. If you touch `MenuButton`, align its `focusAfterPick`
+  with `RowMenu.focusAfterPick` (which returns an element; 58-11 review r2-n3).
 
 - Vitest + jest-axe: the path resolver (old and new); the tree and badges; Appearance (each card, store calls, the
   cross-tab `storage` event, no colour literals in previews); Updates (available / up to date, the update action);
