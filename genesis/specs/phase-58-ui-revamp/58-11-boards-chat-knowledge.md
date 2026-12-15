@@ -50,6 +50,12 @@ the total and "+"; Chat embeds today's `SessionList` (`ChatPage` no longer rende
 Memory. Bring each to §1–§3 (Chat: New chat + the day groups; Knowledge: the counts) using only `PanelLabel` / `Row`.
 The SessionList rename field already calls `preventDefault()` on Esc (58-04 review fix); keep it.
 
+**Folded from 58-06's As built:** the Phase 56 probe `scripts/probes/phase56-app-page.mjs` reads the removed app
+header (`data-probe=app-header`) and no longer runs: delete it (the 58-06 probe `phase58-06-workspace.mjs` replaces it)
+and list any other probe that reads a removed shell or header element. Live list state (the Boards attention dots,
+the Chat session list after a new session) needs a polling observer or an invalidation while the page is open
+(58-06 M1).
+
 - Vitest + jest-axe per page: every panel row and its count, chat grouping across midnight and week boundaries (a
   fixed clock), document app-name mapping incl. an unknown UUID, the Memory list cards with sort and Load more, every
   kept filter and action (list them in As built).

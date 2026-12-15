@@ -321,7 +321,7 @@ boxes under `nowrap`):
   `changed_from_objects` (exactly the posted objects, "picked").
 - **m1** Run is off with nothing checked; a new source, sync, story, objects or depth drops the old result. **m4** a
   test for Space on a row. **n2** one list of the old Testing view ids. **n3** the request key sorts its fields.
-- **m2 (open, needs the user's yes):** the Library's Kind sort is gone (see D10 below). **m3:** this As built.
+- **m2 (closed: accepted by the user, 58-01 D25):** the Library's Kind sort is gone (see D10 below). **m3:** this As built.
 
 **Before → after: every view, filter and action, with its test.**
 - *Old header (ApplicationDetail):* name h1 → the panel switcher (`AppPanel` "shows the app's tile, name and health…")
@@ -398,9 +398,8 @@ boxes under `nowrap`):
 8. The Overview banner's failed-sync reason is the sync-status run's `detail` (kb_syncs stores none); every regression
    state's CTA is its execution.
 9. Business Map nodes dim by border, not opacity (L-123); the view switch moved to the page header.
-10. **D10 deviation, awaiting the user's yes (review m2):** the Library's Kind sort is gone with its column; the kind
-    chips still separate actions from setups. If the answer is no, restoring `SortTh col="kind"` is a small follow-up
-    with its own test.
+10. **D10 deviation, accepted by the user (2026-12-14, 58-01 D25; review m2 closed):** the Library's Kind sort is gone
+    with its column; the kind chips still separate actions from setups.
 11. The story table floor and the flow canvas fit at 1024 were kept as they were (above).
 
 **Lesson candidates.**
@@ -434,7 +433,8 @@ Backend: `search_objects(uuids=)` / `GET /applications/{uuid}/objects?uuids=`.
 - *58-09 (live acceptance):* on the fleet, check (1) a real sync ending while Syncs or Overview is open clears the
   banner, the switcher and the tree dot (≤ 15 s; at once from Syncs); (2) the Business Map capability box on a real
   map (evidence lists under 500 uuids); (3) the Regression Failing box for a real pack run's steps; (4) the panel's ⌘\
-  and overlay in a real browser; (5) both themes on every section; (6) the user's answer on the Library Kind sort.
+  and overlay in a real browser; (5) both themes on every section; (6) ~~the user's answer on the Library Kind sort~~
+  — answered: accepted (58-01 D25).
 
 ## Context manifest
 

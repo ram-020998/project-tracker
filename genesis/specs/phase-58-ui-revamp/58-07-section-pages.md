@@ -54,6 +54,14 @@ layout="bleed">`; `Page` is 1160 px wide now (review m5): check the Runs and Sch
 schedule wizard at 1160 px; page-level empty states pass `EmptyState framed`; clear the 58-07 allow-list entries
 (`RunDetailPage` page, `ScheduleDetailPage` tables ×2) in the migrating commit.
 
+**Folded from 58-06's As built (§8 "For 58-07 …"):** a panel body derives its ids from `pathname` with `matchPath`;
+`PanelDef.Lead` puts a back link in the panel's header row (not needed for Runs: Run Detail's trail starts at
+"Runs"); `Tree aside` takes a control beside a row; `DataTableRow` now opens on Space as well as Enter. **A page that
+shows a live list state needs a polling observer while it is open** (58-06 M1): the Runs panel counts and the Runs
+table refresh together (`qk.runCounts` after each runs-list fetch), the Schedules cards refetch with the list, and a
+run started from a panel row shows up within one poll — test the end transition (a run finishing while the page is
+open).
+
 **Folded from 58-04's As built (§9 "For 58-05 …"):**
 - Replace the `runs` and `catalog` bodies in `shared/layout/panel-registry.ts` (today: "All runs" only; Workflows ·
   Skills · Agents) with §1's and §3's, from `PanelLabel` / `Row`; bodies get `pathname` (derive route params with `matchPath`, since

@@ -85,6 +85,8 @@ its hand-made scrim) in the migrating commit; page-level empty states pass `Empt
   keeps resolving. Remove `SettingsPage`'s own tab bar (the minimal body duplicated it until here).
 - **Crumbs:** `/settings/:tab` pages show a "Settings" crumb above a "Settings" title today; the tree pages fix it
   (crumbs "Settings › <group>", title = the page).
+- **Folded from 58-06's As built:** the only 58-06 link into Settings is Setup's "Settings → Environments" (the QA
+  environment); `/settings/environments` must keep resolving to the Environments page.
 
 - Vitest + jest-axe: the path resolver (old and new); the tree and badges; Appearance (each card, store calls, the
   cross-tab `storage` event, no colour literals in previews); Updates (available / up to date, the update action);
