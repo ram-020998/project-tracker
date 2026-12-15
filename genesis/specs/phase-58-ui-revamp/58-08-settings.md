@@ -95,6 +95,14 @@ its hand-made scrim) in the migrating commit; page-level empty states pass `Empt
   table, `StorageSection` colour); it must be empty after 58-08. `ConfirmDialog` now returns focus to its opener:
   move StorageSection's hand-made scrim and confirm onto it. If you touch `MenuButton`, align its `focusAfterPick`
   with `RowMenu.focusAfterPick` (which returns an element; 58-11 review r2-n3).
+- **D27 (2026-12-14):** (1) change the preflight "Fix" links for kiro-cli, kiro-cli-verified and kiro in
+  `genesis/runtime/preflight.py` to `/settings/kiro` and the hint to "Settings → General → Kiro", with a backend test
+  (the one backend change here; pytest + ruff join the gates); (2) the MCP badge and the Dev MCP banner read one hook,
+  `useDevMcpMismatch()`, that fetches `GET /config/devmcp/version` only on the MCP pages and only with the appian-dev
+  bundle installed, the badge elsewhere showing the cached answer; (3) mount the 5-minute `GET /system/update` query
+  once, headless, in `AppShell` (like `CollabAutoPull`); the Updates page, the rail dot, the bell card and the "New"
+  badge read that one key. `CatalogSection` lives in `features/catalog/`, is unmounted, and is deleted; GitLab shows
+  only the token state with Replace; Updates has no release link; Storage shows one total.
 
 - Vitest + jest-axe: the path resolver (old and new); the tree and badges; Appearance (each card, store calls, the
   cross-tab `storage` event, no colour literals in previews); Updates (available / up to date, the update action);
@@ -109,7 +117,7 @@ its hand-made scrim) in the migrating commit; page-level empty states pass `Empt
 areas    = ["web-shell", "config-secrets", "collaboration-hub", "distribution"]
 adrs     = ["ADR-029", "ADR-046", "ADR-048", "ADR-055", "ADR-065", "ADR-091", "ADR-093"]
 lessons  = ["L-012", "L-019", "L-069", "L-089", "L-090", "L-094", "L-109", "L-123"]
-code     = ["genesis/web/src/features/settings/**", "genesis/web/src/features/collab/**", "genesis/web/src/stores/theme.ts", "genesis/web/src/styles/**"]
+code     = ["genesis/web/src/features/settings/**", "genesis/web/src/features/collab/**", "genesis/web/src/stores/theme.ts", "genesis/web/src/styles/**", "genesis/genesis/runtime/preflight.py", "genesis/web/src/shared/layout/AppShell.tsx"]
 docs     = ["tracker:specs/phase-58-ui-revamp/58-01-findings.md", "tracker:specs/phase-58-ui-revamp/adr-drafts.md", "tracker:dev-mockups/b-rail-and-panel.html"]
 upstream = ["58-03", "58-04", "58-07", "58-11"]
 ```

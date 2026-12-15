@@ -1,6 +1,6 @@
 # Phase 58 — UI revamp: the rail and context panel, colour themes and consistent pages
 
-> **Status:** SPEC-DRAFTED 2026-12-03 (genesis-spec). Q&A complete: decisions D1–D26
+> **Status:** SPEC-DRAFTED 2026-12-03 (genesis-spec). Q&A complete: decisions D1–D27
 > (`phase-58-ui-revamp/58-01-findings.md` §5). **D21 (2026-12-14): one combined release with Phase 57** (genesis
 > v0.86.0); Phase 57's As built is folded into 58-02..58-07 and 58-09/58-10. Sub-specs: `phase-58-ui-revamp/58-01..58-11`. ADR drafts:
 > `phase-58-ui-revamp/adr-drafts.md`.
@@ -60,6 +60,7 @@ every page, drawn in the mockup or not, must look like it belongs to the same ap
 | D24 | Home app grid follows the mockup: 2 per row below 1280 px, 3 from 1280 px (reverses 56-01 D16 for the new Home). |
 | D25 | The Library's sort by kind is dropped (the kind shows under the name; the kind chips still filter) — the one accepted exception to D10. |
 | D26 | Empty Boards panel: "Add an application with + to start its board." (boards come only from "+", ADR-061). |
+| D27 | 58-08 rulings: preflight Kiro "Fix" links → `/settings/kiro` at their backend source; one `useDevMcpMismatch()` hook fetching only on the MCP pages; the 5-minute `GET /system/update` check mounted once in `AppShell`. |
 
 ## 4. Current state (code-grounded — detail in `58-01-findings.md` §3–§4, §6)
 
