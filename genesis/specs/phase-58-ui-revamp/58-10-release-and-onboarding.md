@@ -43,6 +43,14 @@
 
 ## 2. Deploy
 
+**Before the release (2026-12-16):** main runs the candidate genesis from the dev checkout, so the released v0.29.0
+workflows were refused ("update the action-capture workflow to 0.10.0 or later"). To unblock it, action-capture
+0.10.0, test-design-analysis 0.3.0 and story-verification 0.3.0 were installed on main from the local candidate
+(`gsm exec main -- install --from <genesis-workflows> …`, genesis-workflows `990d33a`, lock ref `local`; no run was
+active). After genesis-workflows v0.30.0 is tagged, update these three from the Catalog on main (and on any instance
+given the same local install) so the lockfile moves from `local` to the tag, and check the genesis-test-authoring
+skill is the library's 0.11.0.
+
 57-13 §2 as written (never restart while a run is active; `gsm provision`, `gsm restart --all`; Catalog updates of the
 workflows; *Update testing runtime*; one full Sync per application, D39; the Flow map on each instance). Add: open Home,
 an application's Overview and Settings → Appearance on main and userb, and check each keeps its own theme (D4, 58-09
