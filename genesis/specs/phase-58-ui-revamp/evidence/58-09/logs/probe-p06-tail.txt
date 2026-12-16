@@ -1,0 +1,6 @@
+syncs@1920/dark/panel-hidden                         Syncs                    1094/1094 cut 0 tall 0/9 · Started=192(185) Kind=124(117) Objects chan=160(57) Took=96(95) Result=522(184)
+story@1920/dark/panel-hidden                         Objects changed          720/720 cut 0 tall 2/5 · Object=156(293) Type=232(151) Action=120(105) New version=108(37) Status=104(95)
+UNANSWERED:
+GET /api/system/update
+no problems
+/tmp/genesis-review/58-09/probes/p06

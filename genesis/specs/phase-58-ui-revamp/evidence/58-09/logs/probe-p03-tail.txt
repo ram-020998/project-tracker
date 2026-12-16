@@ -1,0 +1,6 @@
+rail label on rail           worst 6.87:1 (ocean light rail label on rail)
+white on rail active         worst 8.88:1 (ocean light white on rail active)
+primary-fg on primary        worst 5.36:1 (ocean light primary-fg on primary)
+tile (worst hue)             worst 4.66:1 (indigo light tile 4 / surface-2)
+420 pairs measured
+no problems

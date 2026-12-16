@@ -1,0 +1,6 @@
+no-preference /applications  first 0.3 s: 10 [anim-in,drift,spin-slow,bob,bell-ring]  running at 2.8 s: 4 [drift@blob absolute -right-16 -top-24 h-72 w-7 drift@blob absolute bottom-[-120px] left-1/3 h spin-slow@orbit h-[170px] w-[170px] rounded-full b bob@bob absolute]  bell svg: bell-ring 1.2s
+no-preference /runs          first 0.3 s: 10 [anim-in,pulse,bell-ring]  running at 2.8 s: 0 []  bell svg: bell-ring 1.2s
+no-preference /schedules     first 0.3 s: 4 [anim-in,bell-ring]  running at 2.8 s: 0 []  bell svg: bell-ring 1.2s
+reduce        /applications  first 0.3 s: 5 [anim-in]  running at 2.8 s: 0 []  bell svg: bell-ring 1e-06s
+reduce        /runs          first 0.3 s: 3 [anim-in]  running at 2.8 s: 0 []  bell svg: bell-ring 1e-06s
+reduce        /schedules     first 0.3 s: 3 [anim-in]  running at 2.8 s: 0 []  bell svg: bell-ring 1e-06s

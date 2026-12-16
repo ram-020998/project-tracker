@@ -1,0 +1,12 @@
+== node v20.20.2 npm 10.8.2 registry https://registry.npmjs.org/ 2026-12-15T17:10:45Z
+npm ci exit=0
+npm error Exit handler never called!
+npm error This is an error with npm itself. Please report this error at:
+npm error   <https://github.com/npm/cli/issues>
+npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-15T17_10_45_847Z-debug-0.log
+lint exit=127
+typecheck exit=127
+vitest exit=127
+build exit=127
+stale-bundle diff exit=0 (0 = identical)
+== done 2026-12-15T17:12:16Z

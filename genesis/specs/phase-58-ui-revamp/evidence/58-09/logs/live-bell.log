@@ -1,0 +1,9 @@
+✗ run-detail@1024 bell [960,840,44,40] [{"tag":"div","label":"This run wrote no files.","box":[72,135,952,765],"overlap":[44,40]}]
+✗ chat@1024 bell [960,840,44,40] [{"tag":"textarea","label":"Message","box":[84,803,928,58],"overlap":[44,21]},{"tag":"button","label":"Send","box":[964,828,40,32],"overlap":[40,20]}]
+✗ run-detail@1280 bell [1216,840,44,40] [{"tag":"div","label":"This run wrote no files.","box":[320,135,960,765],"overlap":[44,40]}]
+✗ chat@1280 bell [1216,840,44,40] [{"tag":"textarea","label":"Message","box":[332,803,936,58],"overlap":[44,21]},{"tag":"button","label":"Send","box":[1220,828,40,32],"overlap":[40,20]}]
+✗ run-detail@1440 bell [1376,840,44,40] [{"tag":"div","label":"This run wrote no files.","box":[320,135,1120,765],"overlap":[44,40]}]
+✗ chat@1440 bell [1376,840,44,40] [{"tag":"textarea","label":"Message","box":[332,803,1096,58],"overlap":[44,21]},{"tag":"button","label":"Send","box":[1380,828,40,32],"overlap":[40,20]}]
+✗ run-detail@1920 bell [1856,840,44,40] [{"tag":"div","label":"This run wrote no files.","box":[320,135,1600,765],"overlap":[44,40]}]
+✗ chat@1920 bell [1856,840,44,40] [{"tag":"textarea","label":"Message","box":[332,803,1576,58],"overlap":[44,21]},{"tag":"button","label":"Send","box":[1860,828,40,32],"overlap":[40,20]}]
+84 views, 8 with a control under the bell

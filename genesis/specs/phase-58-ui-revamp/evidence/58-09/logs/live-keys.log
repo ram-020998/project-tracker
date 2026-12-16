@@ -1,0 +1,10 @@
+✓ "/" outside a text field opens search
+✓ Escape closes search
+✓ "/" in a text field types a slash and opens nothing — a/b
+✓ ⌘K opens search
+✓ search groups for 'Evaluation' — [{"label":"Features","n":2},{"label":"Documents","n":5}]
+✓ the rail's Search item opens search
+✓ ⌘\ hides the panel, a reload keeps it hidden, ⌘\ shows it — {"before":1,"hidden":0,"afterReload":0,"shown":1}
+✓ bell: Enter opens the popover, Escape closes it and focus returns to the bell — {"popover":1,"focus":"button[Notifications]","text":"Notifications Mark all read All Unread EARLIER Failed: Scheduled run Memory consolidation (nightly) failed timed out Failed · 21 days ago Clear read"}
+✓ first 14 Tab stops on Home — ["a[Genesis home]","a[Dev environment MergeAssist Dev is unreachable at the last check]","button[Search]","a[Home]","a[Boards]","a[Chat]","a[Runs]","a[Schedules]","a[Knowledge]","a[Catalog]","a[Settings]","button[Switch to dark theme]","a[Kiro · <kiro-email>]","textarea[Ask Genesis]"]
+✓ 1024 px: a rail item opens the overlay panel; Escape closes it and focus goes back to the rail item — {"ov":{"mode":"overlay","w":248},"focusAfter":"a[Runs]","still":0}

@@ -1,0 +1,150 @@
+✗ home                         /applications                                                → Good evening, Ramaswamy
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ root                         /                                                            → Good evening, Ramaswamy
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ runs                         /runs                                                        → Runs
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ runs-failed                  /runs?status=failed                                          → Runs
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ run-detail                   /runs/r-fa4ef03797bf                                         → 
+    h1 ×0 [<document headings redacted>]
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ schedules                    /schedules                                                   → Schedules
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ schedule-detail              /schedules/1                                                 → Application sync (all tracked apps)
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ schedule-new                 /schedules/new                                               → New schedule
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ catalog                      /catalog                                                     → Catalog
+    axe color-contrast(serious,4: span[title="jarvis: ready"]); link-in-text-block(serious,1: .hover\:underline.text-primary[href$="settings"])
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+    api 502 /api/catalog/available
+✗ catalog-skills               /catalog/skills                                              → Catalog
+    axe link-in-text-block(serious,1: .hover\:underline.text-primary[href$="settings"])
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+    api 502 /api/skills/available
+✗ catalog-agents               /catalog/agents                                              → Catalog
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ boards                       /workbench                                                   → AS GSS Full Application
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ board                        /workbench/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416    → AS GSS Full Application
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ chat                         /chat                                                        → 
+    h1 ×0 [<document headings redacted>]
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ chat-session                 /chat/c-0b8d74d2caec                                         → 
+    h1 ×0 [<document headings redacted>]
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ documents                    /documents                                                   → Documents
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ document                     /documents/1                                                 → <document title redacted>
+    h1 ×3 [<document headings redacted>]
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ memory                       /memory                                                      → Memory
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ settings-appearance          /settings/appearance                                         → Appearance
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ settings-kiro                /settings/kiro                                               → Kiro
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ settings-storage             /settings/storage                                            → Storage
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ settings-copilot             /settings/copilot                                            → Chat copilot
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ settings-updates             /settings/updates                                            → Updates
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ settings-mcp                 /settings/mcp                                                → MCP servers
+    axe scrollable-region-focusable(serious,1: pre)
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ settings-cli                 /settings/cli                                                → CLI tools
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ settings-gitlab              /settings/gitlab                                             → GitLab
+    axe link-in-text-block(serious,1: .hover\:underline.text-primary[href$="catalog"])
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ settings-environments        /settings/environments                                       → Environments
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ settings-collaboration       /settings/collaboration                                      → Collaboration
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ app-overview                 /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Overview
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ app-business-map             /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Business Map
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ app-object-wiki              /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Object Wiki
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ app-features                 /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Features
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ app-library                  /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Library
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ app-regression               /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Regression
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ app-executions               /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Executions
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ app-test-impact              /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Test Impact
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ app-setup                    /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Setup
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ app-syncs                    /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Syncs
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ app-releases                 /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Releases
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ app-business-artifacts       /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Business Artifacts
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ app-flow-map                 /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Flow map
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ feature                      /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Evaluation Instructions
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ scenario                     /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Test scenario
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ execution                    /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → TE-000022blockedadhoc
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ capture                      /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Create Evaluation — Create Evaluation
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ old-settings-general         /settings/general                                            → Appearance
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ old-settings-mcp-item        /settings/mcp/appian-dev                                     → MCP servers
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ old-settings-cli-item        /settings/cli/apwt                                           → CLI tools
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ old-settings                 /settings                                                    → Appearance
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ old-app-default              /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Overview
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ old-testing                  /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Library
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ old-testing-library          /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Library
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ old-testing-regression       /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Regression
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ old-testing-executions       /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Executions
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ old-testing-setup            /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Setup
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ old-wiki                     /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Object Wiki
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ notification:failed          /runs/r-95d4993f5510                                         → 
+    h1 ×0 [<document headings redacted>]
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ search:Evaluation:feature    /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Evaluation Instructions
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ search:Evaluation:feature    /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Multi Round Evaluations
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ search:Evaluation:document   /documents/1                                                 → <document title redacted>
+    h1 ×3 [<document headings redacted>]
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ search:Evaluation:document   /documents/2                                                 → <document title redacted>
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ search:AS GSS:application    /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Overview
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ search:AS GSS:document       /documents/1                                                 → <document title redacted>
+    h1 ×3 [<document headings redacted>]
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ search:AS GSS:document       /documents/2                                                 → <document title redacted>
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ search:Leave:feature         /applications/_a-0000e5bc-4a9a-8000-9bbc-011c48011c48_930416 → Leave Request Management
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ search:Leave:document        /documents/4                                                 → <document title redacted>
+    axe scrollable-region-focusable(serious,1: .max-h-\[70vh\])
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+✗ search:Leave:document        /documents/5                                                 → <document title redacted>
+    h1 ×14 [<document headings redacted>]
+    SECRET VALUE RENDERED: values.jira/JIRA_EMAIL
+67 pages, 67 with problems, 11 secret values checked

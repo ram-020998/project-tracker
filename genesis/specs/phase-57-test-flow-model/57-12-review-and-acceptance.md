@@ -579,6 +579,18 @@ online backup (L-125); the fleet is not restarted. Proofs 3 and 4 of the review 
     arrivals and catching a real negative), D57's route through the create with no via, D58, A4 with P4-m1, A5, A6.
     The release waits (L-111).
   - **Evidence scan (L-105) and clean-up:** see the review's Part 6.
+- **Part 7 (A15 of 58-09, the combined Phase 57 + 58 candidate, 2026-12-16): NOT RUN.**
+  - Candidate: genesis `54b187fc`, genesis-workflows `990d33a`, playwright-appian `554ac7b`.
+  - Store prepared: `/tmp/58-09/store`, an online backup (`sqlite3 .backup`, L-125) of `~/.genesis-57-12e`: v33,
+    integrity ok, `foreign_key_check` empty. Server: `genesis serve` on :8792 (reports :8892). Nothing of 57-20 §9 is
+    installed on it yet: not action-capture 0.10.0, not genesis-test-authoring 0.11.0, not the proof apwt, and
+    `7724495` is not reverted.
+  - Why not run: every row needs the user (recordings, the review-page judgement), QA (GAM Test) and Kiro credits.
+    The VPN was down on the morning of 2026-12-16 (the dev environment and Artifactory unreachable).
+  - Navigation for the run (Phase 58): Testing is now the Quality tree (Library · Regression · Executions · Flow map ·
+    Test Impact · Setup). The header's regression badge is now the Regression tree badge and the Overview banner.
+  - The rows never run stay as 57-13 §1.5 lists them, plus every 57-20 §9 row. Report:
+    `specs/phase-58-ui-revamp/reviews/58-09-review.md` (A15). Phase 58's findings (B1, M1, M2) do not touch testexec.
 
 ## Context manifest
 

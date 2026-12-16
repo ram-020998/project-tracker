@@ -1,0 +1,45 @@
+== install 2026-12-15T16:41:52Z
+install exit=0
+{'genesis': '0.85.0', 'genesis-core': '0.85.0', 'kiro-agent-sdk': '0.85.0', 'genesis-appian-parser': '0.85.0'}
+no node/npm/npx in the image (expected)
+== genesis app 2026-12-15T16:42:45Z
+All checks passed!
+ruff genesis exit=0
+pytest genesis exit=1
+FAILED tests/test_sail_cli.py::test_extract_sail_binary_for_host - assert (No...
+FAILED tests/test_sail_cli.py::test_install_appian_dev_bundle_installs_both
+SKIPPED [1] tests/test_capture_apply.py:97: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:137: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:179: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:214: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:267: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:302: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:314: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:330: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:368: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:417: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:491: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:503: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:539: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:568: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:597: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:618: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:655: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:726: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:744: node, npm and git are needed for the real typecheck and scan-refs
+SKIPPED [1] tests/test_capture_apply.py:795: node, npm and git are needed for the real typecheck and scan-refs
+2 failed, 2850 passed, 137 skipped in 890.31s (0:14:50)
+== genesis-core 2026-12-15T16:57:37Z
+All checks passed!
+core exit=0
+174 passed in 10.42s
+== kiro-agent-sdk 2026-12-15T16:57:48Z
+All checks passed!
+sdk exit=0
+302 passed in 6.97s
+== genesis-appian-parser 2026-12-15T16:57:56Z
+All checks passed!
+parser exit=1
+FAILED tests/test_parse.py::test_parse_returns_populated_result - AssertionEr...
+FAILED tests/test_parse.py::test_parse_returns_populated_result - AssertionEr...
+== done 2026-12-15T16:58:23Z

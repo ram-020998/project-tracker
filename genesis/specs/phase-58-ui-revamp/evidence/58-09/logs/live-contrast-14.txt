@@ -1,0 +1,50 @@
+indigo    light 12 pages, 0 failing nodes
+indigo    dark  12 pages, 5 failing nodes
+    home: 1.95:1 (need 4.5:1) #db82ed on #f4dcf9 "AG" .w-10 > .bg-tile-7.text-tile-7-fg[data-hue="7"]
+    runs: 3.81:1 (need 4.5:1) #7c869b on #292a42 "531" -primary-subtle > .tabular-nums.text-\[11px\].text-fg-subtle
+    board: 3.81:1 (need 4.5:1) #7c869b on #292a42 "13" span[data-board-total=""] > span:nth-child(2)
+    settings-mcp: 3.81:1 (need 4.5:1) #7c869b on #292a42 "Dev MCP (lcp-mcp-server) as a " ="option"] > .min-w-0.flex-1 > .block.text-\[11px\].truncate
+    settings-cli: 3.81:1 (need 4.5:1) #7c869b on #292a42 "Playwright Appian" on"] > .min-w-0.flex-1 > .block.text-\[11px\].text-fg-subtle
+appian    light 12 pages, 1 failing nodes
+    board: 4.47:1 (need 4.5:1) #962bab on #e3cef8 "AG" .bg-tile-7
+appian    dark  12 pages, 5 failing nodes
+    home: 1.95:1 (need 4.5:1) #db82ed on #f4dcf9 "AG" .w-10 > .bg-tile-7.text-tile-7-fg[data-hue="7"]
+    runs: 3.82:1 (need 4.5:1) #7c869b on #282a43 "531" -primary-subtle > .tabular-nums.text-\[11px\].text-fg-subtle
+    board: 3.82:1 (need 4.5:1) #7c869b on #282a43 "13" span[data-board-total=""] > span:nth-child(2)
+    settings-mcp: 3.82:1 (need 4.5:1) #7c869b on #282a43 "Dev MCP (lcp-mcp-server) as a " ="option"] > .min-w-0.flex-1 > .block.text-\[11px\].truncate
+    settings-cli: 3.82:1 (need 4.5:1) #7c869b on #282a43 "Playwright Appian" on"] > .min-w-0.flex-1 > .block.text-\[11px\].text-fg-subtle
+ocean     light 12 pages, 0 failing nodes
+ocean     dark  12 pages, 5 failing nodes
+    home: 1.95:1 (need 4.5:1) #db82ed on #f4dcf9 "AG" .w-10 > .bg-tile-7.text-tile-7-fg[data-hue="7"]
+    runs: 3.7:1 (need 4.5:1) #7c869b on #223038 "531" -primary-subtle > .tabular-nums.text-\[11px\].text-fg-subtle
+    board: 3.7:1 (need 4.5:1) #7c869b on #223038 "13" span[data-board-total=""] > span:nth-child(2)
+    settings-mcp: 3.7:1 (need 4.5:1) #7c869b on #223038 "Dev MCP (lcp-mcp-server) as a " ="option"] > .min-w-0.flex-1 > .block.text-\[11px\].truncate
+    settings-cli: 3.7:1 (need 4.5:1) #7c869b on #223038 "Playwright Appian" on"] > .min-w-0.flex-1 > .block.text-\[11px\].text-fg-subtle
+forest    light 12 pages, 0 failing nodes
+forest    dark  12 pages, 5 failing nodes
+    home: 1.95:1 (need 4.5:1) #db82ed on #f4dcf9 "AG" .w-10 > .bg-tile-7.text-tile-7-fg[data-hue="7"]
+    runs: 3.74:1 (need 4.5:1) #7c869b on #213032 "531" -primary-subtle > .tabular-nums.text-\[11px\].text-fg-subtle
+    board: 3.74:1 (need 4.5:1) #7c869b on #213032 "13" span[data-board-total=""] > span:nth-child(2)
+    settings-mcp: 3.74:1 (need 4.5:1) #7c869b on #213032 "Dev MCP (lcp-mcp-server) as a " ="option"] > .min-w-0.flex-1 > .block.text-\[11px\].truncate
+    settings-cli: 3.74:1 (need 4.5:1) #7c869b on #213032 "Playwright Appian" on"] > .min-w-0.flex-1 > .block.text-\[11px\].text-fg-subtle
+plum      light 12 pages, 0 failing nodes
+plum      dark  12 pages, 5 failing nodes
+    home: 1.95:1 (need 4.5:1) #db82ed on #f4dcf9 "AG" .w-10 > .bg-tile-7.text-tile-7-fg[data-hue="7"]
+    runs: 3.79:1 (need 4.5:1) #7c869b on #2e2943 "531" -primary-subtle > .tabular-nums.text-\[11px\].text-fg-subtle
+    board: 3.79:1 (need 4.5:1) #7c869b on #2e2943 "13" span[data-board-total=""] > span:nth-child(2)
+    settings-mcp: 3.79:1 (need 4.5:1) #7c869b on #2e2943 "Dev MCP (lcp-mcp-server) as a " ="option"] > .min-w-0.flex-1 > .block.text-\[11px\].truncate
+    settings-cli: 3.79:1 (need 4.5:1) #7c869b on #2e2943 "Playwright Appian" on"] > .min-w-0.flex-1 > .block.text-\[11px\].text-fg-subtle
+ember     light 12 pages, 0 failing nodes
+ember     dark  12 pages, 5 failing nodes
+    home: 1.95:1 (need 4.5:1) #db82ed on #f4dcf9 "AG" .w-10 > .bg-tile-7.text-tile-7-fg[data-hue="7"]
+    runs: 3.78:1 (need 4.5:1) #7c869b on #352a2a "531" -primary-subtle > .tabular-nums.text-\[11px\].text-fg-subtle
+    board: 3.78:1 (need 4.5:1) #7c869b on #352a2a "13" span[data-board-total=""] > span:nth-child(2)
+    settings-mcp: 3.78:1 (need 4.5:1) #7c869b on #352a2a "Dev MCP (lcp-mcp-server) as a " ="option"] > .min-w-0.flex-1 > .block.text-\[11px\].truncate
+    settings-cli: 3.78:1 (need 4.5:1) #7c869b on #352a2a "Playwright Appian" on"] > .min-w-0.flex-1 > .block.text-\[11px\].text-fg-subtle
+graphite  light 12 pages, 0 failing nodes
+graphite  dark  12 pages, 5 failing nodes
+    home: 1.95:1 (need 4.5:1) #db82ed on #f4dcf9 "AG" .w-10 > .bg-tile-7.text-tile-7-fg[data-hue="7"]
+    runs: 3.75:1 (need 4.5:1) #7c869b on #242d42 "531" -primary-subtle > .tabular-nums.text-\[11px\].text-fg-subtle
+    board: 3.75:1 (need 4.5:1) #7c869b on #242d42 "13" span[data-board-total=""] > span:nth-child(2)
+    settings-mcp: 3.75:1 (need 4.5:1) #7c869b on #242d42 "Dev MCP (lcp-mcp-server) as a " ="option"] > .min-w-0.flex-1 > .block.text-\[11px\].truncate
+    settings-cli: 3.75:1 (need 4.5:1) #7c869b on #242d42 "Playwright Appian" on"] > .min-w-0.flex-1 > .block.text-\[11px\].text-fg-subtle

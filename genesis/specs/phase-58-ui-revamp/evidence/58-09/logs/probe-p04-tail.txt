@@ -1,0 +1,6 @@
+rail label (idle) worst   6.87 · contrast ocean/light · Search
+rail active item worst    8.88 · contrast ocean/light · Runs
+bell icon at rest worst   3.56 · contrast indigo/light
+bell count at rest worst  5.3 · contrast indigo/light
+no problems
+/tmp/genesis-review/58-09/probes/p04
