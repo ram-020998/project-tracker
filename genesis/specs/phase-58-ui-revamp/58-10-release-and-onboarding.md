@@ -11,6 +11,15 @@
 
 ## 1. Release order
 
+0. **n5 first (D32; genesis-dev, before genesis-release starts):** in playwright-appian, give the two CLI tests that
+   rely on vitest's 5 s default explicit timeouts — `tests/cli/agent-observe.test.ts` "errors: validation shown, then
+   failed calls and console errors once each" and `tests/cli/record-route.test.ts` "usage errors exit 2: the three
+   route options go together…" (they timed out under load in the CI image and pass alone, 58-09 §"CI"). One commit on
+   playwright-appian `main`, local; `npm run lint && npm run typecheck && npm test`; then one suite run in the CI image
+   (`mcr.microsoft.com/playwright:v1.59.1-jammy`) as 57-13 §1.1 asks. Record it under As run.
+   **Acceptance open (D32):** A15 rows 2–7 (Phase 57's 57-12 part 7) did not run; every other 58-09 row passed or
+   was fixed in 58-12 and re-checked (round 4 SHIP). Say so at the top of the release notes, in both README rows and
+   in the state file (L-111).
 1. **playwright-appian v0.4.0** — 57-13 §1.1 as written (one suite run in the CI image before the release commit,
    L-112; publish to the project 13864 registry). Phase 58 adds nothing here.
 2. **genesis v0.86.0 = Phase 57 + Phase 58** — 57-13 §1.2 as written (vendor apwt 0.4.0 with the shasum check, L-119;
@@ -75,7 +84,12 @@ Regression tree badge and the Overview banner instead.
   on a host docker keychain prompt — stub the handshake — and the
   `test_run_liveness.py::test_live_reconnect_that_missed_nothing_gets_no_resync` timing flake under load; from 58-08:
   the unused `update` field of `GET /system/shell-status`, if 58-09 leaves it; from 58-11: the Kanban lane background
-  `bg-surface-2/60` that generates no CSS (L-123) and the Documents description wrap, if 58-09 leaves them).
+  `bg-surface-2/60` that generates no CSS (L-123) and the Documents description wrap, if 58-09 leaves them; from 58-09
+  round 1: m5 stale Phase 56 probes, m6 the unused `update` field, m7 Untrack → Cancel focus, m8 Chat and Run Detail
+  without an `h1`, the nits; from 58-09 round 4: its three optional nits; from 58-13's review: n6, the three contrast
+  cells and the "ROUND2" placeholder in 58-13's As built). **Agent system (D32):** the genesis-dev shell guard blocks
+  `sed -i` but lets a Python heredoc write repo files — fix the guard in `agent-system/` (with a bypass case, L-088).
+  Fix m9: the ADR-049 amendment draft says "genesis v0.87.0"; it is v0.86.0 (D21).
 - Shared: `context/state/current.md` (one snapshot for v0.86.0), the changelog, both README rows (SHIPPED, with any
   open acceptance said plainly), tracker §6; `genesis-ctx lint` green.
 

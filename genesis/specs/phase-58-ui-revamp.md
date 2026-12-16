@@ -1,6 +1,6 @@
 # Phase 58 — UI revamp: the rail and context panel, colour themes and consistent pages
 
-> **Status:** SPEC-DRAFTED 2026-12-03 (genesis-spec). Q&A complete: decisions D1–D31
+> **Status:** SPEC-DRAFTED 2026-12-03 (genesis-spec). Q&A complete: decisions D1–D32
 > (`phase-58-ui-revamp/58-01-findings.md` §5). **D21 (2026-12-14): one combined release with Phase 57** (genesis
 > v0.86.0); Phase 57's As built is folded into 58-02..58-07 and 58-09/58-10. **All build sub-specs BUILT
 > 2026-12-14** (58-02..58-08, 58-11; genesis `369ed680..54b187fc`, local); next: 58-09 (review + live acceptance of
@@ -68,6 +68,7 @@ every page, drawn in the mockup or not, must look like it belongs to the same ap
 | D29 | 58-12 = the fix pass after 58-09 round 1: B1, M1, M2 and m1–m4; m5–m8 and the nits to the backlog; m9 to genesis-docs at 58-10. |
 | D30 | While a workflow is selected, the Runs View rows show no count; the table's total is the figure. |
 | D31 | The Runs workflow filter is a shared `Select` on the page's table toolbar, not panel rows (amends 58-07 §1). |
+| D32 | Release with A15 rows 2–7 (Phase 57 part 7) open, said plainly everywhere (L-111); n5 (two apwt test timeouts) fixed first as 58-10 §0. |
 
 ## 4. Current state (code-grounded — detail in `58-01-findings.md` §3–§4, §6)
 
@@ -118,7 +119,7 @@ not have to and leaves page bodies to 58-05..58-08 and 58-11.
 | 58-11 | genesis (`web/src/features/{workbench,chat,library,memory}/`) | Boards, Chat, Knowledge (split from 58-07 for the pack budget) — **BUILT** 2026-12-14 (genesis `01a23a93..4bc95f83`, local; base `6e32fe82`; review SHIP at round 2; D26) |
 | 58-08 | genesis (`web/src/features/settings/`, `web/src/features/collab/`, `genesis/runtime/preflight.py`) | Settings tree — **BUILT** 2026-12-14 (genesis `2fdf356b..54b187fc`, local; base `4bc95f83`; review SHIP at round 2; D27; guard allow-list empty) |
 | 58-13 | genesis-hub-site (`site/**`, `tools/**`, `docs/**`) | The Hub site gets the Phase 58 design (D28; added 2026-12-14, missed in the first plan): rail, context panel, palette, colour themes with an Appearance popover, page parts; Hub data only; no acceptance or release sub-spec; built by genesis-appian-dev — **BUILT** 2026-12-16 (genesis-hub-site `b942ff1..ab8c036`, local; review SHIP at round 2) |
-| 58-12 | genesis (`web/`) | Fix pass after 58-09 round 1 (D29–D31): B1 bell over Chat's Send, M1 dark active-row contrast, M2 Runs status × workflow (workflow dropdown, counts hidden with a workflow), m1–m4; then a scoped re-review (58-09 round 4) |
+| 58-12 | genesis (`web/`) | Fix pass after 58-09 round 1 (D29–D31): B1 bell over Chat's Send, M1 dark active-row contrast, M2 Runs status × workflow (workflow dropdown, counts hidden with a workflow), m1–m4; then a scoped re-review (58-09 round 4) — **BUILT** 2026-12-16; re-review **SHIP** (58-09 round 4, `reviews/58-09-review.md` §9) |
 | 58-09 | genesis | Review + gates + live acceptance (incl. Phase 57's 57-12 part 7, D21) |
 | 58-10 | playwright-appian, genesis, genesis-workflows, project-tracker | The combined release (D21): playwright-appian v0.4.0 → genesis v0.86.0 → genesis-workflows v0.30.0 + both phases' docs write-back |
 
