@@ -10,7 +10,10 @@ page and Settings into section trees, and moves every page onto one set of page 
 draft). The backend gains read-only reads: `GET /needs-you`, `GET /runs/counts`, `sync_running` / `quality` on the
 applications list, feature stage progress, board `attention`, and the preflight Kiro links now open `/settings/kiro`.
 
-**Verdict: NEEDS_CHANGES.** One blocker (B1: the corner bell covers Chat's Send button), two majors (M1 dark-mode
+**Round 4 (2026-12-16, the 58-12 fixes `54b187fc..f0b3ba16`): SHIP** — B1, M1, M2 and m1–m4 fixed and re-checked
+live (A3, A5, A9 passed); see §9. A15 rows 2–7 (Phase 57 part 7) and n5 are still open.
+
+**Round 1 verdict: NEEDS_CHANGES.** One blocker (B1: the corner bell covers Chat's Send button), two majors (M1 dark-mode
 contrast of secondary text on active rows, M2 the Runs status × workflow filter is lost). The CI-image runs are complete
 (round 2, VPN up; two playwright-appian load timeouts that pass alone, n5). Many live rows need the user, and Phase 57
 part 7 (A15) has not run yet. Details below; the fixes for 58-12 are in "Fixes".
@@ -343,3 +346,136 @@ were found on a later page set, so they are not in the column.
    finding goes to a Phase 57 fix sub-spec), and n5 (two apwt CLI test timeouts) before the playwright-appian tag.
 
 ## Verdict: NEEDS_CHANGES
+
+---
+
+## 9. Round 4 — the 58-12 fix pass, scoped re-review (genesis-review, 2026-12-16)
+
+**Reviewed:** genesis `54b187fc..f0b3ba16` (master, clean; local only). `d68c94c8` = the fixes and tests (27 files,
++625 −101, nothing under `web/static`); `f0b3ba16` = `web/static` only (87 files, `git show --name-only` lists nothing
+else). Scope (58-12 §5): each fix and its test, the live rows A3, A5, A9, and the §4 checks. Rows already passed stay
+passed.
+
+What this change does: the corner bell now sits 12 px above any registered bottom-edge element that reaches its column
+(the Chat thread registers its composer, which also covers the stage workspace and story design chat). Secondary text
+on an active panel row reads `text-primary` (or `fg-muted` in the MCP/CLI list). The Runs workflow filter moves back
+to the page as the shared `Select`, the panel's Views keep `?workflow=` and show no counts while one is set. Four
+minors: orbit tiles in a light scope, five tile foregrounds adjusted, prerequisite chips on `-on-subtle` tokens, and
+the "Settings" links open the page they mean, underlined.
+
+### 9.1 Checklist (`genesis-ctx check --since 54b187fc --repo genesis`, 114 files incl. `web/static`)
+
+Evidence key: *DIFF* = `git diff --stat 54b187fc d68c94c8`: only `web/src/**` (25 files) and `scripts/probes/` (2);
+no `genesis/` Python, no `packages/`, no migration, no `package.json`/lockfile change, no route or API client change.
+
+**ADRs**
+- [N/A] ADR-001, 002, 004, 005, 009, 010, 011, 012 (not listed), 013, 019, 020, 021, 022, 025, 029, 030, 031, 032,
+  033, 034, 035, 036, 037, 038, 040, 041, 042, 043, 044, 045, 046, 047, 048, 050, 051, 053, 056, 057, 058, 059, 060,
+  062, 063, 064, 065, 066, 067, 068, 069, 071, 072, 073, 074, 075, 076, 078, 079, 080, 081, 082, 083, 084, 085, 086,
+  087, 088, 089, 090, 091, 092, 094 — engine, ACP, MCP, chat trust, KB, Hub, stages, stories, testing, schedules,
+  release layout: none touched (*DIFF*). The chat change is a wrapper `div` + `useBottomBar` around `Composer`
+  (`ChatThread.tsx:200-202,349-364`); no send/steer/tool path changed.
+- [OK] ADR-003 / 008 — still the one local app; web-only change.
+- [OK] ADR-007 — the workflow filter lists every installed workflow, no role gating (`RunsPage.tsx` `workflowOptions`).
+- [OK] ADR-026 — no new network surface (*DIFF*).
+- [OK] ADR-027 / 055 — tokens and existing primitives only: `Select`, `ThemeScope`, `Row`; the tile changes are token
+  values in `tokens.css:84-90,215-216`; no raw palette class (lint guard green).
+- [OK] ADR-028 — no URL built in a component for `/api`; the Runs page reads through `useRuns`/`useInstalled`.
+- [OK] ADR-049 — nav unchanged (`nav.ts` not in *DIFF*).
+- [OK] ADR-061 — Boards panel rows unchanged except the total's colour (`panels.tsx:74`).
+- [OK] ADR-077 — the agents ran from packs; not a code rule here.
+- [OK] ADR-093 — the Runs filter is the shared `Select` (`RunsPage.tsx` toolbar); the unit test asserts no `select`
+  element (`runs.test.tsx` "the workflow dropdown writes ?workflow= …"), live the page has 0 `main select` and the
+  control is the searchable listbox variant (20 options, `round4/runs-filters.log`). ESLint guard green.
+
+**Lessons**
+- [N/A] L-001, 002, 003, 005, 006, 007, 008, 013, 016, 017, 018, 019, 022, 023, 024, 025, 027, 028, 029, 031, 041,
+  042, 043, 044, 045, 046, 047, 049, 051, 053, 054, 057, 058, 059, 060, 061, 062, 063, 064, 066, 067, 070, 071, 072,
+  073, 075, 076, 081, 082, 083, 084, 085, 086, 087, 091, 092, 093, 095, 096, 098, 099, 100, 101, 103, 104, 105, 107,
+  113, 114, 115, 116, 118, 119, 122, 125, 128, 129, 130, 131, 132, 133 — backend, SDK, release or data paths not in
+  *DIFF*. L-101: I ran tools as `npx --no-install`.
+- [OK] L-010 — no client-path change; MSW handlers use `/api/...` (`runs.test.tsx`, `catalog.test.tsx`).
+- [OK] L-011 — no contract type or fixture changed; the panel test still reads the recorded `run-counts.json`.
+- [OK] L-012 — the MCP/CLI manager only changes the note's colour (`ResourceManager.tsx:110-111`).
+- [OK] L-014 — jest-axe used through the existing setup (new axe calls in `runs.test.tsx`, `panels.test.tsx`).
+- [OK] L-015 — no new dependency; entry chunk +1.6 KB (58-12 As built).
+- [OK] L-030 — this is web work; the static commit is a real `web/**` change.
+- [OK] L-048 — the bundle ships from `web/static`; :8792 serves `index-DosLw2tH.js`, the committed one.
+- [OK] L-055 / L-068 — untouched.
+- [OK] L-056 — every changed source file is in `d68c94c8`; the fresh build equals `web/static` (below).
+- [OK] L-069 — no `<Button asChild>` added (`grep` of the diff).
+- [OK] L-088 — not touched by the code; see Observation (the author's report of a guard gap).
+- [OK] L-089 — the author committed the bundle on its own; I ran each gate in its own message and checked the bundle
+  with a separate build + `diff -r` after the build exited.
+- [OK] L-090 — the layout claims are measured in a real browser at 1024/1280/1440/1920 (A3, A5 below); the class tests
+  only pin the fix.
+- [OK] L-094 — the fixes reach every consumer I could find: `Row` trailing has two callers (`panels.tsx:73,154`), both
+  dropped their colour; `Tree` badges have two producers (`AppPanel.tsx:151` → `treeBadge`, `SettingsPanel.tsx:24`):
+  only the Features count was plain text, now colourless; the Settings badges are tone pills with their own colour.
+  Bare `/settings` links: my `git grep` of `web/src` and `genesis/` finds only `nav.ts:36` and `breadcrumbs.ts:113`
+  (both mean Settings itself) and comments, matching the As built. The bottom-bar rule: `ChatThread` hosts all three
+  pages the live check found.
+- [OK] L-106 / L-109 — the dropdown reads the same `useInstalled` hook the panel used (one source); the View links are
+  built from the live `URLSearchParams`.
+- [OK] L-110 — I re-ran the fail-without-fix myself: the ten changed test files over a `git archive 54b187fc` copy
+  (`/tmp/58-12-rv-base`): **20 failed**, the same 20 the As built lists, each on its own fix (B1 `bellBottom` / no
+  `data-lifted`; M1 the slot and note classes; M2 the Failed href, the missing Workflow filter, the By-workflow rows;
+  m1 no light scope; m2 the active-row tile pairs; m3 `text-success`; m4 the hrefs and `hover:underline`).
+- [OK] L-111 — the live rows were re-run on the store copy (below), not inferred from tests.
+- [OK] L-112 — web-only, the same toolchain as round 2's CI-image run (`node:20`, clean); no new tool assumed.
+- [OK] L-117 — both probes carry a negative control: the shell probe's bell-at-rest case sees "Message" and "Send";
+  themes.test's "would catch the 58-03 tile values" and "keeps fg-subtle off the active row".
+- [OK] L-123 — no `/NN` opacity on a token colour added; `PrereqBadges` drops `border-success/30`/`border-warning/30`
+  for `border-border` (class test asserts no `/\d+`); `panels.test` still asserts no `bg-primary/10`.
+
+**Gates** (genesis web; the Python, playwright-appian and genesis-workflows gates listed by area mapping are N/A:
+*DIFF* touches none of them)
+- [OK] `npm run lint` — 0 errors, 20 warnings (the base count).
+- [OK] `npm run typecheck` — clean.
+- [OK] `npm test` — **135 files, 1967 passed** (base 1952).
+- [OK] stale bundle — `npx --no-install vite build --outDir /tmp/58-12-review-static`, then
+  `diff -r /tmp/58-12-review-static web/static`: **identical**. `git status --short`: clean.
+
+### 9.2 Live rows (the :8792 store copy, pid 60976, serving `f0b3ba16`'s bundle; the fleet was not touched)
+
+| # | Result | Evidence |
+|---|---|---|
+| A3 Corner bell | **Passed.** The committed shell probe, live, 62 real pages × 4 widths: 0 views with a control under the bell; lifted on chat-thread, feature-stage and story-design-chat; the negative control (bell back at rest on the chat thread) sees Message and Send. The growth claim, checked separately: with the textarea dragged to its 192 px maximum the bell moved up with the composer (gap 13 px), and after a resize to 1024 × 700 it followed (gap 13 px, no control hit) | `round4/probes.log`, `round4/bell-grow.mjs` |
+| A5 Contrast | **Passed.** axe colour-contrast on 15 rendered pages × 4 widths × 7 themes × light/dark: **840 views, 0 failing nodes**. My copy of the script adds a rendered check (the original swallows a failed `goto`, nit r4-n2): 0 views without the shell or page text, 0 not in the asked theme. Orbit tiles (aria-hidden, not measured by axe): 58-05 probe worst **5.34:1**. Token pairs: fg-muted on an active row ≥ 5.96, every tile on an active row ≥ 4.53, all 63 pairs × 14 pass | `round4/live-contrast-4w.log`, `round4/probes.log` |
+| A9 Section pages (Runs filters) | **Passed.** `/runs?status=failed` → Failed current (142, = `GET /runs/counts`). The dropdown shows "All workflows" + 19 workflows (searchable listbox, no native select); picking Sync Appian Application writes `?status=failed&workflow=sync-application`, the request carries both, the table reads 55 runs = the API total; every View link keeps `workflow`, none shows a count, Failed is current, no "By workflow" rows. Done → `?status=done&workflow=…`, 92 = API. "All workflows" → `?status=done`, counts back (Done 374 current). Back restores the combination. Only GETs were sent | `round4/runs-filters.log` |
+
+### 9.3 Findings
+
+No blocker, no major, no minor.
+
+**Nits** (optional; none blocks)
+- r4-n1 **The bottom-bar comments say the composer "grows with its text"** (`bottom-bar.ts:7`, the
+  `ChatThread.tsx:200` comment). The `Textarea` is `resize-y` with `max-h-48` (`input.tsx:33`,
+  `Composer.tsx:329`): typing eight lines left the composer's top at 754 px; it grows when the user drags the handle
+  (or with image previews). The mechanism is right; reword to "grows (the resize handle, image previews)". Also
+  `BELL_RIGHT`/`BELL_SPAN`/`BELL_GAP` are exported but used only in that file: drop `export`.
+- r4-n2 **`evidence/58-12/scripts/live-contrast.mjs` swallows a failed navigation** (`page.goto(...).catch(() => {})`),
+  so a page that never loads would count as "0 failing nodes". It did not happen here (my copy's rendered check: 0
+  blank views), but a future re-run could pass vacuously. Add the rendered check from `round4/live-contrast.mjs`.
+- r4-n3 **The Runs dropdown's unit test covers only the menu variant** (3 options); a real install has > 10 workflows,
+  so users get the searchable listbox (`searchable={workflowOptions.length > 10}`). The live check above exercised it;
+  a 12-workflow case in `runs.test.tsx` would pin it.
+
+### 9.4 Observation (not a code finding)
+- The author reports that the genesis-dev shell guard let Python heredocs write repo files and only refused a
+  `sed -i`. The final diff is the reviewed one, so no harm here, but it is a write path the guard does not see (L-088:
+  test guards with a bypass corpus). For genesis-docs / the agent system, not for 58-12.
+
+### 9.5 Not checked
+- The full mock run of `phase58-04-shell.mjs` (rail contrast, geometry): not re-run by me. The diff does not touch the
+  rail, and my live run used the same probe in `--bell-only --live` mode.
+- Look by eye, Safari and Firefox for the three changed areas (bell position on Chat, the Runs toolbar, the Catalog
+  chips): the user's check. Playwright Chromium only here.
+- A3's live check runs on the store copy's data: a page whose bottom-right control appears only with other data (e.g.
+  a long list's last row on a page the copy shows short) is covered only as far as the copy's data reaches.
+- The other open rows of §6 are unchanged by this round: A15 (Phase 57 part 7) rows 2–7 are still open.
+
+### Round 4 verdict: **SHIP**
+B1, M1, M2 (with D30 and D31) and m1–m4 are fixed, each with a regression test that fails on the base (re-run by me:
+20 failed). Every gate is green and the bundle is fresh. A3, A5 and A9 pass live. The three nits are optional. 58-09
+as a whole is still waiting on A15 rows 2–7 (Phase 57 part 7) and n5 before the playwright-appian tag.

@@ -1,0 +1,32 @@
+# 58-09 round 4 (genesis-review, 2026-12-16) — probe output on the :8792 store copy (pid 60976, serving genesis
+# web/static at f0b3ba16: index-DosLw2tH.js / index-DokgfmFd.css) and the 58-05 mock.
+
+## A3 — scripts/probes/phase58-04-shell.mjs --bell-only --live http://127.0.0.1:8792 --pages evidence/58-12/scripts/live-pages.json
+bell: 62 pages × 4 widths, 0 views with a control under the bell; lifted on chat-thread, feature-stage, story-design-chat
+no problems
+# result.json summary: 249 views (248 + the negative control), 0 errors
+# negative control (bell put back at bottom 20px on chat-thread @1280): hits ["Message","Send"]
+# chat-thread bell box [left, top, w, h]: 1024 [960,701,44,40] · 1280 [1216,701,44,40] · 1440 [1376,701,44,40] · 1920 [1856,701,44,40], lifted at every width
+# pages with no h1 (m8, backlog): chat, chat-thread, run-detail, run-detail-2, run-resolve
+
+## A3 — round4/bell-grow.mjs (types into the composer, never sends; resize handle simulated)
+at rest            {"vw":1280,"bell":{"l":1216,"t":701,"r":1260,"b":741},"composerTop":754,"gap":13,"hits":[]}
+8 lines typed      {"vw":1280,"bell":{"l":1216,"t":701,"r":1260,"b":741},"composerTop":754,"gap":13,"hits":[]}
+dragged to 192px   {"vw":1280,"bell":{"l":1216,"t":567,"r":1260,"b":607},"composerTop":620,"gap":13,"hits":[]}
+resized 1024x700   {"vw":1024,"bell":{"l":960,"t":367,"r":1004,"b":407},"composerTop":420,"gap":13,"hits":[]}
+cleared            {"vw":1024,"bell":{"l":960,"t":367,"r":1004,"b":407},"composerTop":420,"gap":13,"hits":[]}
+no problems
+# (the textarea does not auto-grow with text: it is resize-y up to max-h-48; "cleared" keeps the dragged height)
+
+## m1 — scripts/probes/phase58-05-home.mjs (mock; first attempt: chromium launch timed out, retry clean)
+hero pill     worst 5.59 · contrast ocean/light@1024 rest
+hero h1       worst 5.42 · contrast ocean/light@1024 rest
+hero line     worst 4.73 · contrast ocean/light@1920 rest
+hero chips    worst 5.18 · contrast ocean/dark@1024 drift
+hero env dot  worst 4.63 · contrast ocean/light@1024 rest
+hero orbit    worst 5.34 · contrast indigo/light@1024 hue 6
+no problems
+
+## themes.test.ts new pairs (CONTRAST_REPORT=1), per theme × mode
+active row fg-muted on primary-subtle: min 5.96 (ocean dark), max 6.95
+tile N / active row worst: light 4.53 (appian, tile 3) … 4.71; dark 4.64 (ember, tile 5) … 4.73

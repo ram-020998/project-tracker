@@ -1,0 +1,13 @@
+1 /runs?status=failed        [{"label":"Failed142","href":"/runs?status=failed","current":true},{"label":"All runs539","href":"/runs","current":false}]
+  subtitle                   142 runs
+  dropdown                   All workflows
+  options                    20: All workflows | Hello Appian | ERD Generation | Appian Code Review …
+2 picked                     Sync Appian Application (KB baseline + delta) → ?status=failed&workflow=sync-application
+  subtitle / API total       55 runs / 55
+  views (D30: no counts)     ["Needs you /runs?status=awaiting_input%3Agate&workflow=sync-application","Running /runs?status=running&workflow=sync-application","Active /runs?status=active&workflow=sync-application","Paused /runs?status=awaiting_input%3Apaused&workflow=sync-application","Failed* /runs?status=failed&workflow=sync-application","Done /runs?status=done&workflow=sync-application","Cancelled /runs?status=cancelled&workflow=sync-application","All runs /runs?workflow=sync-application"]
+3 Done clicked               ?status=done&workflow=sync-application · 92 runs / API 92
+  dropdown                   Sync Appian Application (KB baseline + delta)
+4 All workflows              ?status=done · 374 runs
+  views                      ["Needs you","Running","Active0","Paused0","Failed142","Done374*","Cancelled23","All runs539"]
+5 back                       ?status=done&workflow=sync-application
+no problems
