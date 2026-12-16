@@ -579,7 +579,7 @@ online backup (L-125); the fleet is not restarted. Proofs 3 and 4 of the review 
     arrivals and catching a real negative), D57's route through the create with no via, D58, A4 with P4-m1, A5, A6.
     The release waits (L-111).
   - **Evidence scan (L-105) and clean-up:** see the review's Part 6.
-- **Part 7 (A15 of 58-09, the combined Phase 57 + 58 candidate, 2026-12-16): NOT RUN.**
+- **Part 7 (A15 of 58-09, the combined Phase 57 + 58 candidate, 2026-12-16): IN PROGRESS.**
   - Candidate: genesis `54b187fc`, genesis-workflows `990d33a`, playwright-appian `554ac7b`.
   - Store prepared: `/tmp/58-09/store`, an online backup (`sqlite3 .backup`, L-125) of `~/.genesis-57-12e`: v33,
     integrity ok, `foreign_key_check` empty. Server: `genesis serve` on :8792 (reports :8892).
@@ -590,6 +590,12 @@ online backup (L-125); the fleet is not restarted. Proofs 3 and 4 of the review 
     copy's workspace as `420d9a0`; `7724495` reverted through the Library (`POST …/testing/actions/ACT-000019/revert`
     to `f5d7e5e`, workspace commit `0ba31b9`). *Update testing runtime* not pressed. The server still has to restart
     to load action-capture 0.10.0 (it waits for the ERD gate the review raised for 58-09 A7).
+  - Server restarted after the gate was answered (pid 60976), no run active; flow index v7: 6 screens, 15 states, 16
+    transitions, 3 issues (two `indistinguishable_states` on `evaluations-list:list-open` / `:searched`, and
+    `kb_stubs_missing`).
+  - **Row 1 (D66), Pack B: PASS.** TE-000023 (RP-000003) through the stale `create-evaluation:filled`: RF-000002
+    Unverified, RF-000003 Passed (execution `blocked`, the finalizer's rule for unverified); the state then read
+    `verified`; TE-000024 Passed, both flows. Pack A and the case-override half wait for row 2.
   - Why not run yet: every row needs the user (recordings, the review-page judgement), QA (GAM Test) and Kiro credits.
   - Navigation for the run (Phase 58): Testing is now the Quality tree (Library · Regression · Executions · Flow map ·
     Test Impact · Setup). The header's regression badge is now the Regression tree badge and the Overview banner.
