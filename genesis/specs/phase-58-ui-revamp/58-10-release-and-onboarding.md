@@ -49,7 +49,12 @@ workflows were refused ("update the action-capture workflow to 0.10.0 or later")
 (`gsm exec main -- install --from <genesis-workflows> …`, genesis-workflows `990d33a`, lock ref `local`; no run was
 active). After genesis-workflows v0.30.0 is tagged, update these three from the Catalog on main (and on any instance
 given the same local install) so the lockfile moves from `local` to the tag, and check the genesis-test-authoring
-skill is the library's 0.11.0.
+skill is the library's 0.11.0. The same day, for the recorder's Mark state toolbar, an apwt **0.4.0 proof build**
+(playwright-appian `554ac7b` in a scratch clone with only the version set to 0.4.0, tarball sha1
+`028343f501eebfe7068bd67b2e9f5d2450e36351`) goes into the GSS test workspace on main and on demo by
+`/tmp/58-apwt-proof-install.sh` (a workspace commit each). Do not press *Update testing runtime* there before the
+release (it would put the vendored 0.3.1 back); after genesis v0.86.0 vendors apwt 0.4.0, press it once per app to
+replace the proof build with the released one.
 
 57-13 §2 as written (never restart while a run is active; `gsm provision`, `gsm restart --all`; Catalog updates of the
 workflows; *Update testing runtime*; one full Sync per application, D39; the Flow map on each instance). Add: open Home,
