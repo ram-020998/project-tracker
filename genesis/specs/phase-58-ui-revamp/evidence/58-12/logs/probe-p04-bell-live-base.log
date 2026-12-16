@@ -1,0 +1,20 @@
+bell: 62 pages × 4 widths, 16 views with a control under the bell; lifted on none
+PROBLEMS:
+bell chat-thread@1024: covers [{"tag":"textarea","label":"Message","box":[84,803,928,58],"overlap":[44,21]},{"tag":"button","label":"Send","box":[964,828,40,32],"overlap":[40,20]}]
+bell app-test-impact@1024: covers [{"tag":"li","label":"Could not analyze the impact: read-only ","box":[636,815,356,54],"overlap":[32,28]}]
+bell feature-stage@1024: covers [{"tag":"textarea","label":"Message","box":[84,803,928,58],"overlap":[44,21]},{"tag":"button","label":"Send","box":[964,828,40,32],"overlap":[40,20]}]
+bell story-design-chat@1024: covers [{"tag":"textarea","label":"Message","box":[84,803,928,58],"overlap":[44,21]},{"tag":"button","label":"Send","box":[964,828,40,32],"overlap":[40,20]}]
+bell chat-thread@1280: covers [{"tag":"textarea","label":"Message","box":[332,803,936,58],"overlap":[44,21]},{"tag":"button","label":"Send","box":[1220,828,40,32],"overlap":[40,20]}]
+bell chat-thread@1280: the chat thread did not lift the bell
+bell app-test-impact@1280: covers [{"tag":"li","label":"Could not analyze the impact: read-only ","box":[892,815,356,54],"overlap":[32,28]}]
+bell feature-stage@1280: covers [{"tag":"textarea","label":"Message","box":[84,803,1184,58],"overlap":[44,21]},{"tag":"button","label":"Send","box":[1220,828,40,32],"overlap":[40,20]}]
+bell story-design-chat@1280: covers [{"tag":"textarea","label":"Message","box":[84,803,1184,58],"overlap":[44,21]},{"tag":"button","label":"Send","box":[1220,828,40,32],"overlap":[40,20]}]
+bell chat-thread@1440: covers [{"tag":"textarea","label":"Message","box":[332,803,1096,58],"overlap":[44,21]},{"tag":"button","label":"Send","box":[1380,828,40,32],"overlap":[40,20]}]
+bell app-test-impact@1440: covers [{"tag":"li","label":"Could not analyze the impact: read-only ","box":[1052,815,356,54],"overlap":[32,28]}]
+bell feature-stage@1440: covers [{"tag":"textarea","label":"Message","box":[84,803,1344,58],"overlap":[44,21]},{"tag":"button","label":"Send","box":[1380,828,40,32],"overlap":[40,20]}]
+bell story-design-chat@1440: covers [{"tag":"textarea","label":"Message","box":[84,803,1344,58],"overlap":[44,21]},{"tag":"button","label":"Send","box":[1380,828,40,32],"overlap":[40,20]}]
+bell chat-thread@1920: covers [{"tag":"textarea","label":"Message","box":[332,803,1576,58],"overlap":[44,21]},{"tag":"button","label":"Send","box":[1860,828,40,32],"overlap":[40,20]}]
+bell app-test-impact@1920: covers [{"tag":"li","label":"Could not analyze the impact: read-only ","box":[1532,815,356,54],"overlap":[32,28]}]
+bell feature-stage@1920: covers [{"tag":"textarea","label":"Message","box":[84,803,1824,58],"overlap":[44,21]},{"tag":"button","label":"Send","box":[1860,828,40,32],"overlap":[40,20]}]
+bell story-design-chat@1920: covers [{"tag":"textarea","label":"Message","box":[84,803,1824,58],"overlap":[44,21]},{"tag":"button","label":"Send","box":[1860,828,40,32],"overlap":[40,20]}]
+/tmp/genesis-probes/58-12/shell-bell-live-base

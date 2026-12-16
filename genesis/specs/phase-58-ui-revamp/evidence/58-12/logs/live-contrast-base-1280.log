@@ -1,0 +1,72 @@
+1280  indigo    light 15 pages, 4 failing nodes
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "jarvis" span[title="jarvis: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "jira" span[title="jira: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "appian-atlas" span[title="appian-atlas: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "erd-gen" span[title="erd-gen: ready"]
+1280  indigo    dark  15 pages, 4 failing nodes
+    runs: 3.81:1 (need 4.5:1) #7c869b on #292a42 "539" -primary-subtle > .tabular-nums.text-\[11px\].text-fg-subtle
+    board: 3.81:1 (need 4.5:1) #7c869b on #292a42 "13" span[data-board-total=""] > span:nth-child(2)
+    settings-mcp: 3.81:1 (need 4.5:1) #7c869b on #292a42 "Dev MCP (lcp-mcp-server) as a " ="option"] > .min-w-0.flex-1 > .block.text-\[11px\].truncate
+    settings-cli: 3.81:1 (need 4.5:1) #7c869b on #292a42 "Playwright Appian" on"] > .min-w-0.flex-1 > .block.text-\[11px\].text-fg-subtle
+1280  appian    light 15 pages, 5 failing nodes
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "jarvis" span[title="jarvis: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "jira" span[title="jira: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "appian-atlas" span[title="appian-atlas: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "erd-gen" span[title="erd-gen: ready"]
+    board: 4.47:1 (need 4.5:1) #962bab on #e3cef8 "AG" .bg-tile-7
+1280  appian    dark  15 pages, 4 failing nodes
+    runs: 3.82:1 (need 4.5:1) #7c869b on #282a43 "539" -primary-subtle > .tabular-nums.text-\[11px\].text-fg-subtle
+    board: 3.82:1 (need 4.5:1) #7c869b on #282a43 "13" span[data-board-total=""] > span:nth-child(2)
+    settings-mcp: 3.82:1 (need 4.5:1) #7c869b on #282a43 "Dev MCP (lcp-mcp-server) as a " ="option"] > .min-w-0.flex-1 > .block.text-\[11px\].truncate
+    settings-cli: 3.82:1 (need 4.5:1) #7c869b on #282a43 "Playwright Appian" on"] > .min-w-0.flex-1 > .block.text-\[11px\].text-fg-subtle
+1280  ocean     light 15 pages, 4 failing nodes
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "jarvis" span[title="jarvis: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "jira" span[title="jira: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "appian-atlas" span[title="appian-atlas: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "erd-gen" span[title="erd-gen: ready"]
+1280  ocean     dark  15 pages, 4 failing nodes
+    runs: 3.7:1 (need 4.5:1) #7c869b on #223038 "539" -primary-subtle > .tabular-nums.text-\[11px\].text-fg-subtle
+    board: 3.7:1 (need 4.5:1) #7c869b on #223038 "13" span[data-board-total=""] > span:nth-child(2)
+    settings-mcp: 3.7:1 (need 4.5:1) #7c869b on #223038 "Dev MCP (lcp-mcp-server) as a " ="option"] > .min-w-0.flex-1 > .block.text-\[11px\].truncate
+    settings-cli: 3.7:1 (need 4.5:1) #7c869b on #223038 "Playwright Appian" on"] > .min-w-0.flex-1 > .block.text-\[11px\].text-fg-subtle
+1280  forest    light 15 pages, 4 failing nodes
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "jarvis" span[title="jarvis: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "jira" span[title="jira: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "appian-atlas" span[title="appian-atlas: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "erd-gen" span[title="erd-gen: ready"]
+1280  forest    dark  15 pages, 4 failing nodes
+    runs: 3.74:1 (need 4.5:1) #7c869b on #213032 "539" -primary-subtle > .tabular-nums.text-\[11px\].text-fg-subtle
+    board: 3.74:1 (need 4.5:1) #7c869b on #213032 "13" span[data-board-total=""] > span:nth-child(2)
+    settings-mcp: 3.74:1 (need 4.5:1) #7c869b on #213032 "Dev MCP (lcp-mcp-server) as a " ="option"] > .min-w-0.flex-1 > .block.text-\[11px\].truncate
+    settings-cli: 3.74:1 (need 4.5:1) #7c869b on #213032 "Playwright Appian" on"] > .min-w-0.flex-1 > .block.text-\[11px\].text-fg-subtle
+1280  plum      light 15 pages, 4 failing nodes
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "jarvis" span[title="jarvis: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "jira" span[title="jira: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "appian-atlas" span[title="appian-atlas: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "erd-gen" span[title="erd-gen: ready"]
+1280  plum      dark  15 pages, 4 failing nodes
+    runs: 3.79:1 (need 4.5:1) #7c869b on #2e2943 "539" -primary-subtle > .tabular-nums.text-\[11px\].text-fg-subtle
+    board: 3.79:1 (need 4.5:1) #7c869b on #2e2943 "13" span[data-board-total=""] > span:nth-child(2)
+    settings-mcp: 3.79:1 (need 4.5:1) #7c869b on #2e2943 "Dev MCP (lcp-mcp-server) as a " ="option"] > .min-w-0.flex-1 > .block.text-\[11px\].truncate
+    settings-cli: 3.79:1 (need 4.5:1) #7c869b on #2e2943 "Playwright Appian" on"] > .min-w-0.flex-1 > .block.text-\[11px\].text-fg-subtle
+1280  ember     light 15 pages, 4 failing nodes
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "jarvis" span[title="jarvis: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "jira" span[title="jira: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "appian-atlas" span[title="appian-atlas: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "erd-gen" span[title="erd-gen: ready"]
+1280  ember     dark  15 pages, 4 failing nodes
+    runs: 3.78:1 (need 4.5:1) #7c869b on #352a2a "539" -primary-subtle > .tabular-nums.text-\[11px\].text-fg-subtle
+    board: 3.78:1 (need 4.5:1) #7c869b on #352a2a "13" span[data-board-total=""] > span:nth-child(2)
+    settings-mcp: 3.78:1 (need 4.5:1) #7c869b on #352a2a "Dev MCP (lcp-mcp-server) as a " ="option"] > .min-w-0.flex-1 > .block.text-\[11px\].truncate
+    settings-cli: 3.78:1 (need 4.5:1) #7c869b on #352a2a "Playwright Appian" on"] > .min-w-0.flex-1 > .block.text-\[11px\].text-fg-subtle
+1280  graphite  light 15 pages, 4 failing nodes
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "jarvis" span[title="jarvis: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "jira" span[title="jira: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "appian-atlas" span[title="appian-atlas: ready"]
+    catalog: 4.27:1 (need 4.5:1) #15803d on #e3f0e8 "erd-gen" span[title="erd-gen: ready"]
+1280  graphite  dark  15 pages, 4 failing nodes
+    runs: 3.75:1 (need 4.5:1) #7c869b on #242d42 "539" -primary-subtle > .tabular-nums.text-\[11px\].text-fg-subtle
+    board: 3.75:1 (need 4.5:1) #7c869b on #242d42 "13" span[data-board-total=""] > span:nth-child(2)
+    settings-mcp: 3.75:1 (need 4.5:1) #7c869b on #242d42 "Dev MCP (lcp-mcp-server) as a " ="option"] > .min-w-0.flex-1 > .block.text-\[11px\].truncate
+    settings-cli: 3.75:1 (need 4.5:1) #7c869b on #242d42 "Playwright Appian" on"] > .min-w-0.flex-1 > .block.text-\[11px\].text-fg-subtle
+210 page views (1 widths × 7 themes × 2 modes × 15 pages), 57 failing nodes

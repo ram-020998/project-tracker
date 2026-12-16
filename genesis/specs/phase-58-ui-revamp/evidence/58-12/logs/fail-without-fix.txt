@@ -1,0 +1,44 @@
+# 58-12: the new and changed tests run against the BASE source (genesis 54b187fc, a /tmp worktree), 2026-12-16
+      Tests  20 failed | 131 passed (151)
+   × Boards panel (58-11 §1) > a row per board from the recorded list: AppTile, name, the attention dot only when > 0, the total; the URL's board active
+   × ChatThread > registers its composer as the bottom bar, so the corner bell sits above Send (58-12 B1)
+   × contrast in every theme × mode (D20 (10), 58-01 §6.1) > meets the minimum for every pair
+   × contrast in every theme × mode (D20 (10), 58-01 §6.1) > would catch the 58-03 tile values on an active row (58-12 m2 negative control)
+   × GitLab (write-only token) > a set token shows only •••• (set) with Replace; Replace reveals the field and Save posts it; the value never renders
+   × Hero (58-05 §2) > 58-12 m1: the orbit's tiles take the light tile tokens on their white chip, also in dark mode
+   × PrereqBadges (58-12 m3) > a met chip is success-on-subtle, a missing one warning-on-subtle, both with border-border (no /NN opacity)
+   × Row and PanelLabel > 58-12 M1: a leaf's badge takes the same rule (text-primary while the leaf is current)
+   × Row and PanelLabel > 58-12 M1: the trailing slot reads text-primary on the active row and fg-subtle elsewhere; nothing for no trailing
+   × Runs list (58-07 §1) > shows the metrics strip, the total count and run statuses in one paginated table
+   × Runs list (58-07 §1) > the workflow dropdown writes ?workflow=, keeps ?status=failed, and sends both filters; All workflows clears only workflow
+   × Runs panel (58-07 §1) > 'All runs' is active on /runs with no query, and with only ?workflow= (58-12 M2)
+   × Runs panel (58-07 §1) > an active View's count reads text-primary from Row, not a hard-coded fg-subtle (58-12 M1)
+   × Runs panel (58-07 §1) > lists every View with its count and marks the URL's status active; no By-workflow rows (D31)
+   × Runs panel (58-07 §1) > with ?workflow=w1 each View keeps the workflow, Failed is current after the click, and no View shows a count
+   × Settings — the pages (58-08: one page per tree row, no tab bar) > 58-12 M1: the selected server's note reads fg-muted on its primary-subtle row (fg-subtle is 3.7:1 in dark)
+   × Settings links (58-12 m4) > Launch: “Configure in Settings” opens the page the missing item lives on (CLI tools, or MCP servers)
+   × Settings links (58-12 m4) > Skills: “Set your GitLab token in Settings” opens /settings/gitlab and is underlined
+   × Settings links (58-12 m4) > Workflows: “Set your GitLab token in Settings” opens /settings/gitlab and is underlined
+   × the corner bell (58-04 §5) > bellBottom: clears a registered control only when it reaches the bell's column (58-12 B1)
+ Test Files  10 failed (10)
+
+# failure reasons
+   1 AssertionError: expected '/**\n * Genesis design tokens (Phase …' not to be '/**\n * Genesis design tokens (Phase …' // Object.is equality
+   1 AssertionError: expected 'inline-flex items-center gap-1 rounde…' to contain 'text-success-on-subtle'
+   1 AssertionError: expected 'text-primary hover:underline' to match /(^| )underline( |$)/
+   1 AssertionError: expected [ …(17) ] to deeply equal []
+   1 AssertionError: expected <span class="flex-1"></span> to be null
+   1 Error: expect(element).toHaveAttribute("aria-current", "page") // element.getAttribute("aria-current") === "page"
+   1 Error: expect(element).toHaveAttribute("data-lifted", "true") // element.getAttribute("data-lifted") === "true"
+   1 Error: expect(element).toHaveAttribute("href", "/runs?workflow=w1&status=failed") // element.getAttribute("href") === "/runs?workflow=w1&status=failed"
+   1 Error: expect(element).toHaveAttribute("href", "/settings/cli") // element.getAttribute("href") === "/settings/cli"
+   2 Error: expect(element).toHaveAttribute("href", "/settings/gitlab") // element.getAttribute("href") === "/settings/gitlab"
+   1 Error: expect(received).toHaveTextContent()
+   2 TestingLibraryElementError: Unable to find role="button" and name "Workflow filter"
+   1 TypeError: bellBottom is not a function
+   5 TypeError: Cannot read properties of null (reading 'className')
++   "appian light tile 4 / active row: 4.43",
++   "appian light tile 5 / active row: 4.47",
++   "appian light tile 7 / active row: 4.46",
++   "indigo dark tile 0 / active row: 4.17",
++   "indigo dark tile 1 / active row: 4.16",

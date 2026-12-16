@@ -1,0 +1,8 @@
+hero pill     worst 5.59 · contrast ocean/light@1024 rest
+hero h1       worst 5.22 · contrast ocean/dark@1024 drift
+hero line     worst 4.73 · contrast ocean/light@1920 rest
+hero chips    worst 5.18 · contrast ocean/dark@1024 drift
+hero env dot  worst 4.63 · contrast ocean/light@1024 rest
+hero orbit    worst 5.34 · contrast indigo/light@1024 hue 6
+no problems
+/tmp/genesis-probes/58-12/home

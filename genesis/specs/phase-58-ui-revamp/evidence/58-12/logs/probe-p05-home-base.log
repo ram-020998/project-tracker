@@ -1,0 +1,17 @@
+The request url "/Users/ramaswamy.u/repo-gitlab/ramaswamy.u/genesis/web/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2" is outside of Vite serving allow list.
+The request url "/Users/ramaswamy.u/repo-gitlab/ramaswamy.u/genesis/web/node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2" is outside of Vite serving allow list.
+The request url "/Users/ramaswamy.u/repo-gitlab/ramaswamy.u/genesis/web/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff" is outside of Vite serving allow list.
+The request url "/Users/ramaswamy.u/repo-gitlab/ramaswamy.u/genesis/web/node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff" is outside of Vite serving allow list.
+The request url "/Users/ramaswamy.u/repo-gitlab/ramaswamy.u/genesis/web/node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2" is outside of Vite serving allow list.
+...
+contrast appian/dark@1024: orbit tile hue 2 1.38:1 on the chip
+contrast appian/dark@1920: orbit tile hue 2 1.38:1 on the chip
+contrast ember/dark@1024: orbit tile hue 2 1.38:1 on the chip
+contrast ember/dark@1920: orbit tile hue 2 1.38:1 on the chip
+contrast forest/dark@1024: orbit tile hue 2 1.38:1 on the chip
+contrast forest/dark@1920: orbit tile hue 2 1.38:1 on the chip
+contrast graphite/dark@1024: orbit tile hue 2 1.38:1 on the chip
+contrast graphite/dark@1920: orbit tile hue 2 1.38:1 on the chip
+contrast indigo/dark@1024: orbit tile hue 2 1.38:1 on the chip
+contrast indigo/dark@1920: orbit tile hue 2 1.38:1 on the chip
+(84 orbit-tile failures on the base source, all dark)
