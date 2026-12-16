@@ -1,0 +1,583 @@
+npm warn Unknown project config "block-exotic-subdeps". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> playwright-appian@0.3.1 coverage
+> vitest run --coverage --minWorkers=1 --maxWorkers=4
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /src/playwright-appian
+      Coverage enabled with v8
+
+ ✓ tests/recorder/consolidate.test.ts (34 tests) 16ms
+ ✓ tests/generator/branches.test.ts (77 tests) 23ms
+ ✓ tests/fingerprint/model.test.ts (22 tests) 41ms
+ ✓ tests/generator/agent-steps.test.ts (25 tests) 20ms
+ ✓ tests/recorder/toolbar-pick.test.ts (7 tests) 6210ms
+   ✓ Pick elements (real browser, the harness pages) > every kind on the harness page reads as the component library reads it; the page hears nothing 3901ms
+   ✓ Pick elements (real browser, the harness pages) > a dialog: its frame picks the dialog; a field in it carries the dialog as its scope (harness and a padded copy) 484ms
+   ✓ Pick elements (real browser, the harness pages) > a second click unpicks; Escape cancels the picks (no binding call); the page hears the next click again 519ms
+ ✓ tests/agent/browser/snapshot.test.ts (24 tests) 11406ms
+   ✓ snapshot of the harness, as loaded (P4-05) > every printed address resolves to exactly one element, the one it describes 448ms
+   ✓ snapshot of the harness, as loaded (P4-05) > is deterministic: the same page gives the same snapshot body 690ms
+   ✓ snapshot of the harness, filled > the outline shows them 667ms
+   ✓ snapshot with a modal dialog open > --all lists the hidden page too, marked hidden 776ms
+   ✓ refs (02 §6) > mark the listed elements; the next snapshot replaces the marks 1490ms
+   ✓ refs (02 §6) > resolve to the element; a re-rendered element or an unknown ref is REF_STALE 491ms
+   ✓ refs (02 §6) > a plain ref means the latest snapshot; a qualified one (<n>-e<k>) is checked against it (02 §6) 1314ms
+   ✓ refs (02 §6) > the snapshot changes nothing else in the page 858ms
+   ✓ secrets (02 §11) > password fields are listed redacted and their value is never read 366ms
+ ✓ tests/recorder/toolbar.test.ts (9 tests) 1457ms
+ ✓ tests/agent/browser/act.test.ts (18 tests) 13187ms
+   ✓ refs without an address (03 §6.3, 04 §4.4; lifts D-76) > fill, click and press act on the element itself; the result says what it hit 2604ms
+   ✓ refs without an address (03 §6.3, 04 §4.4; lifts D-76) > reads still work on them; other methods are USAGE; an old ref is REF_STALE 1495ms
+   ✓ refs without an address (03 §6.3, 04 §4.4; lifts D-76) > a click on an element whose name looks destructive needs --yes (06 §5.2) 595ms
+   ✓ refs without an address (03 §6.3, 04 §4.4; lifts D-76) > never types into a password input (D-79, D-84) 608ms
+   ✓ press (03 §6.4, D-78, D-80) > with a target: the component’s own press(); the call is the spec’s 565ms
+   ✓ press (03 §6.4, D-78, D-80) > without one: the focused element, named by its address when it has one 876ms
+   ✓ press (03 §6.4, D-78, D-80) > with nothing focused it presses in the page, and says so 322ms
+   ✓ press (03 §6.4, D-78, D-80) > Enter on a focused button whose name looks destructive needs --yes; Tab does not 702ms
+   ✓ wait (03 §6.5) > for text to appear and to go 785ms
+   ✓ wait (03 §6.5) > for a component to appear and to go 806ms
+   ✓ wait (03 §6.5) > for the URL, by substring or regex 564ms
+   ✓ wait (03 §6.5) > for Appian, and a fixed pause (with a warning; not logged) 440ms
+   ✓ wait (03 §6.5) > a condition that does not come true in time is TIMEOUT 1193ms
+   ✓ click-role (03 §6.6, D-78) > clicks the one element with that role and name, in the page or in a scope 407ms
+   ✓ click-role (03 §6.6, D-78) > a destructive-looking name needs --yes (D-78) 427ms
+ ✓ tests/agent/log-to-trace.test.ts (23 tests) 25ms
+ ✓ tests/recorder/recorder-v2.test.ts (7 tests) 23051ms
+   ✓ Recorder v2: landmarks, marks and the route-driven start (real browser) > typing, then the toolbar: one input entry for the field, one mark after it, a landmark on the dialog 6006ms
+   ✓ Recorder v2: landmarks, marks and the route-driven start (real browser) > 57-19 (D-123): Pick elements after a named mark puts the picks on the mark and records no action for them 3682ms
+   ✓ Recorder v2: landmarks, marks and the route-driven start (real browser) > --route: records from the reached state on the same page (dialog still open), the route itself unrecorded 2487ms
+   ✓ Recorder v2: landmarks, marks and the route-driven start (real browser) > --route, then a full navigation to a slow-loading page: the guard is on there and the shortcut marks (re-review M2) 8419ms
+   ✓ Recorder v2: landmarks, marks and the route-driven start (real browser) > --route with a wrong expectation refuses, names what differed and writes no trace 2219ms
+ ✓ tests/fingerprint/page-read.test.ts (12 tests) 23141ms
+   ✓ fingerprint reader in a real browser > R5: a visible password input is the login page, never here, even while waiting 1881ms
+   ✓ fingerprint reader in a real browser > unsettled is never here: a page that changes on every read 4761ms
+   ✓ fingerprint reader in a real browser > D-122 (Genesis 57-17 P4-m1): a settled wrong heading, then unsettled reads: the timeout names the heading 3407ms
+   ✓ fingerprint reader in a real browser > settle (R4 / D27; port of spike/57-02/settle-fixture.mjs) > 0 ms: every read sees the dialog 1708ms
+   ✓ fingerprint reader in a real browser > settle (R4 / D27; port of spike/57-02/settle-fixture.mjs) > 250 ms: the plain read misses the dialog, readStable sees it (after more than one pair) 1776ms
+   ✓ fingerprint reader in a real browser > settle (R4 / D27; port of spike/57-02/settle-fixture.mjs) > 400 ms: readStable still sees it 1422ms
+   ✓ fingerprint reader in a real browser > settle (R4 / D27; port of spike/57-02/settle-fixture.mjs) > 700 ms: readStable's limit, pinned: it settles on the page before the dialog 871ms
+   ✓ fingerprint reader in a real browser > settle (R4 / D27; port of spike/57-02/settle-fixture.mjs) > 700 ms and 2000 ms: waitForScreen with the expected dialog sees it 4852ms
+   ✓ fingerprint reader in a real browser > settle (R4 / D27; port of spike/57-02/settle-fixture.mjs) > waitForScreen past its timeout: not here, the last read and what differed 2081ms
+ ✓ tests/cli/agent-login.test.ts (25 tests) 51374ms
+   ✓ cli: login and saved sessions (P4-03) > open on a protected page shows the form, and says a login is needed 3579ms
+   ✓ cli: login and saved sessions (P4-03) > login without the variables is MISSING_CREDENTIALS, naming them only 1077ms
+   ✓ cli: login and saved sessions (P4-03) > a wrong password is LOGIN_FAILED with Appian’s message, never the inputs 1266ms
+   ✓ cli: login and saved sessions (P4-03) > login signs in and reports the page 1492ms
+   ✓ cli: login and saved sessions (P4-03) > login again is a no-op, so agents can call it defensively 1167ms
+   ✓ cli: login and saved sessions (P4-03) > --username-env / --password-env read other variables 5364ms
+   ✓ cli: login and saved sessions (P4-03) > no login option takes a secret value (06 §2.1) 2323ms
+   ✓ cli: login and saved sessions (P4-03) > open --login opens and signs in in one command; the daemon never sees the password 2968ms
+   ✓ cli: login and saved sessions (P4-03) > open --login without a URL is a usage error 1086ms
+   ✓ cli: login and saved sessions (P4-03) > state-save writes the Appian session owner-only, outside the project 1094ms
+   ✓ cli: login and saved sessions (P4-03) > state-save without a name uses the session’s 1074ms
+   ✓ cli: login and saved sessions (P4-03) > state-list shows names, times, hosts and sizes, never a cookie value 2288ms
+   ✓ cli: login and saved sessions (P4-03) > open --state starts a new session already signed in 2521ms
+   ✓ cli: login and saved sessions (P4-03) > state-load signs a running session in, and reloads its page 4281ms
+   ✓ cli: login and saved sessions (P4-03) > an expired saved session is loaded with a warning, exit 0 4340ms
+   ✓ cli: login and saved sessions (P4-03) > an unknown saved state is NOT_FOUND, before any browser starts 2238ms
+   ✓ cli: login and saved sessions (P4-03) > a bad state name is a usage error 1120ms
+   ✓ cli: login and saved sessions (P4-03) > --file inside the working directory warns that it holds a live session 2686ms
+   ✓ cli: login and saved sessions (P4-03) > state-delete removes it; deleting it again is NOT_FOUND 2217ms
+   ✓ cli: login and saved sessions (P4-03) > `login --help` shows an example 1113ms
+   ✓ cli: login and saved sessions (P4-03) > `state-save --help` shows an example 1100ms
+   ✓ cli: login and saved sessions (P4-03) > `state-load --help` shows an example 1092ms
+   ✓ cli: login and saved sessions (P4-03) > `state-list --help` shows an example 1059ms
+   ✓ cli: login and saved sessions (P4-03) > `state-delete --help` shows an example 1129ms
+ ✓ tests/agent/browser/observe.test.ts (27 tests) 8948ms
+   ✓ errors (03 §5.5) > the Appian error dialog is in the snapshot and in errors (02 §17) 527ms
+   ✓ errors (03 §5.5) > validation messages, with the field and the section banner (02 §17) 1036ms
+   ✓ errors (03 §5.5) > failed /suite/ calls (path only) and console errors, each once, then not again 716ms
+   ✓ errors (03 §5.5) > --since <snapshot n> reports what happened since that snapshot 880ms
+   ✓ read (03 §5.2, 04 §5) > a ref reads through the node’s address when it has one 752ms
+   ✓ screenshot (03 §5.3) > the viewport, the full page, or one element 1099ms
+   ✓ screenshot (03 §5.3) > a ref, and clear errors for what is not there 878ms
+ ✓ tests/core/trace-schema.test.ts (71 tests) 19ms
+ ✓ tests/cli/agent-session.test.ts (31 tests) 73255ms
+   ✓ cli: browser sessions (P4-01) > open starts a session and reports it; the control files are owner-only 2869ms
+   ✓ cli: browser sessions (P4-01) > the daemon is our hidden command, and its command line carries no token 1224ms
+   ✓ cli: browser sessions (P4-01) > open again reuses the session; with a URL it navigates there 1493ms
+   ✓ cli: browser sessions (P4-01) > open with an option a running session cannot change is SESSION_EXISTS 1910ms
+   ✓ cli: browser sessions (P4-01) > status answers with the session details; --json is one document 3422ms
+   ✓ cli: browser sessions (P4-01) > a navigation off the allowed host exits 1 and leaves the session open (P4-11, D-82) 2287ms
+   ✓ cli: browser sessions (P4-01) > serialises commands; status answers while busy; --wait-busy bounds the queue (BUSY_TIMEOUT) 4115ms
+   ✓ cli: browser sessions (P4-01) > the test-only hooks are refused outside NODE_ENV=test 1019ms
+   ✓ cli: browser sessions (P4-01) > a client of another version is refused (VERSION_MISMATCH), with the fix 1079ms
+   ✓ cli: browser sessions (P4-01) > a wrong token is AUTH; the daemon stays up 2298ms
+   ✓ cli: browser sessions (P4-01) > a malformed or oversized request on the socket gets USAGE; the daemon stays up 1331ms
+   ✓ cli: browser sessions (P4-01) > list shows every session; --json lists them as data 4421ms
+   ✓ cli: browser sessions (P4-01) > close ends the session and its daemon; closing it again is SESSION_NOT_FOUND 2047ms
+   ✓ cli: browser sessions (P4-01) > close while busy lets the running command finish first 5579ms
+   ✓ cli: browser sessions (P4-01) > a killed daemon is STALE: reported, and cleaned by the next open 7168ms
+   ✓ cli: browser sessions (P4-01) > kill-all stops every daemon, and never a process that is not ours 2534ms
+   ✓ cli: browser sessions (P4-01) > close-all closes every live session 5961ms
+   ✓ cli: browser sessions (P4-01) > the daemon runs without APPIAN_PASSWORD in its environment, and it is in no control file 3977ms
+   ✓ cli: browser sessions (P4-01) > a socket path too long for the OS goes to a short temp path, and works 3419ms
+   ✓ cli: session usage errors (P4-01) > a bad session name is exit 2 1058ms
+   ✓ cli: session usage errors (P4-01) > a bad viewport is exit 2 1148ms
+   ✓ cli: session usage errors (P4-01) > a bad browser is exit 2 1167ms
+   ✓ cli: session usage errors (P4-01) > status of a session that never existed is exit 1 with the fix 1189ms
+   ✓ cli: session usage errors (P4-01) > list with no sessions says so 1029ms
+   ✓ cli: session usage errors (P4-01) > the hidden daemon command refuses to run without its options 1246ms
+   ✓ cli: session usage errors (P4-01) > `open --help` shows an example 1264ms
+   ✓ cli: session usage errors (P4-01) > `close --help` shows an example 1184ms
+   ✓ cli: session usage errors (P4-01) > `list --help` shows an example 1246ms
+   ✓ cli: session usage errors (P4-01) > `status --help` shows an example 1186ms
+   ✓ cli: session usage errors (P4-01) > `close-all --help` shows an example 1173ms
+   ✓ cli: session usage errors (P4-01) > `kill-all --help` shows an example 1123ms
+ ✓ tests/cli/agent-observe.test.ts (25 tests) 63131ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > find with no snapshot yet takes one first, then searches it 3145ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > find --page and --regex 2303ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > find [] is a usage error (exit 2) 1036ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > find ["x","--regex","y"] is a usage error (exit 2) 1061ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > find ["--regex","("] is a usage error (exit 2) 944ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > read prints short values inline 4340ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > read puts grid data in a private file, with a preview 1195ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > read textField('Title').fill('x') → exit 1 977ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > read textFeld('Title').getValue() → exit 2 1125ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > read textField('Title' → exit 2 1189ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > read textField('Nope').getValue() → exit 1 1179ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > read points an action at do (P4-07) 1112ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > read --json prints one document 1077ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > screenshot writes a private PNG and says its size 2457ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > screenshot ["--path","x.jpg"] is refused 1143ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > screenshot ["--path","__HOME__/browsers/x.png"] is refused 1244ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > screenshot ["button('Check Reference')","--full-page"] is refused 1104ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > screenshot ["button('Nope')"] is refused 1166ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > errors: validation shown, then failed calls and console errors once each 4671ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > errors: an Appian error dialog; OK: no errors when nothing is wrong 8147ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > the session’s password never reaches an output or a file (06 §3) 14360ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > read --help: usage line and examples 1105ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > find --help: usage line and examples 1145ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > screenshot --help: usage line and examples 1084ms
+   ✓ cli: read, find, screenshot, errors (P4-06) > errors --help: usage line and examples 1158ms
+ ✓ tests/agent/browser/do.test.ts (23 tests) 6969ms
+   ✓ do: runs the component’s own method (03 §6.1) > checks a checkbox (ui and write methods both run) 377ms
+   ✓ do: refused before anything runs > an address that is not there is NOT_FOUND, with close matches from the latest snapshot 728ms
+   ✓ do: the guard (06 §5, §7; D-74, D-75) > a destructive-looking click needs --yes, and is not clicked without it 448ms
+   ✓ do: the guard (06 §5, §7; D-74, D-75) > a click that leaves the session’s host is undone: HOST_NOT_ALLOWED, and the tab is back 614ms
+   ✓ do: the guard (06 §5, §7; D-74, D-75) > a new tab outside the host is closed at once, with a warning 411ms
+   ✓ do: refs (03 §6.3, D-76) > a ref with an address runs through the address, and the result names both 1087ms
+   ✓ do: refs (03 §6.3, D-76) > the method must suit the node’s component 677ms
+   ✓ do: refs (03 §6.3, D-76) > a ref without an address acts on the element itself (P4-08); a stale one is REF_STALE 537ms
+   ✓ do --fail-on-appian-error (03 §6.1) > a new Appian error dialog fails the step when asked; otherwise it is reported 767ms
+ ✓ tests/cli/agent-safety.test.ts (10 tests) 66848ms
+   ✓ cli: safety settings and checks (P4-11) > open shows the mode and the allowed hosts; status and list too 7204ms
+   ✓ cli: safety settings and checks (P4-11) > bad safety options are usage errors (exit 2), before any browser starts 3446ms
+   ✓ cli: safety settings and checks (P4-11) > --allow-host is the whole list: open elsewhere is refused before starting (D-82) 5987ms
+   ✓ cli: safety settings and checks (P4-11) > the upload root is fixed at open; a later FIXTURES_DIR does not move it (D-83) 7427ms
+   ✓ cli: safety settings and checks (P4-11) > a project’s confirm words come from .playwright-appian/agent.json 4862ms
+   ✓ cli: safety settings and checks (P4-11) > fill --from-env: a password field takes the variable; its value is in no output or file (D-84) 13210ms
+   ✓ cli: safety settings and checks (P4-11) > the daemon’s environment holds no secret-named variable (06 §2.1 rule 3) 2575ms
+   ✓ cli: safety settings and checks (P4-11) > close --clean deletes the session’s artifacts only 3815ms
+   ✓ cli: safety settings and checks (P4-11) > a path a client names never points into the control folders (06 §7.3) 6244ms
+   ✓ cli: safety settings and checks (P4-11) > page text cannot start an output line of its own (06 §6, D-85) 10030ms
+ ✓ tests/recorder/landmarks.test.ts (12 tests) 27ms
+ ✓ tests/cli/record-route.test.ts (7 tests) 34710ms
+   ✓ cli: record start --route, --json and fingerprint > usage errors exit 2: the three route options go together, start-state is <screen>:<state> 4627ms
+   ✓ cli: record start --route, --json and fingerprint > unusable files exit 1 before a browser opens, with --json as one document 3518ms
+   ✓ cli: record start --route, --json and fingerprint > a wrong --expect refuses (exit 1): the JSON names what differed, and no trace is written 3206ms
+   ✓ cli: record start --route, --json and fingerprint > --detach --json: starts at the reached state (the dialog open), records, and stops with the v2 counts 6222ms
+   ✓ cli: record start --route, --json and fingerprint > --detach --json with a wrong --expect: started false, the session failed, nothing left recording 5454ms
+   ✓ cli: record start --route, --json and fingerprint > generate --json: one document 1101ms
+   ✓ cli: record start --route, --json and fingerprint > fingerprint: the session page’s screen, as KEY lines and as --json 9349ms
+ ✓ tests/cli/agent-snapshot.test.ts (10 tests) 44866ms
+   ✓ cli: snapshot (P4-05) > open takes the first snapshot and says where it is 3304ms
+   ✓ cli: snapshot (P4-05) > snapshot prints only the SNAPSHOT line; the file is private 1789ms
+   ✓ cli: snapshot (P4-05) > snapshot --json prints one model document and writes it beside the text 1724ms
+   ✓ cli: snapshot (P4-05) > navigation takes a snapshot and prints what changed 9681ms
+   ✓ cli: snapshot (P4-05) > --no-snapshot skips it; the next snapshot compares with the last one taken 2580ms
+   ✓ cli: snapshot (P4-05) > options: --scope, --max-items, --rows, --text, --all 12397ms
+   ✓ cli: snapshot (P4-05) > the session’s secrets never reach a snapshot file (02 §11) 7094ms
+   ✓ cli: snapshot (P4-05) > keeps at most 200 snapshots, dropping the oldest 1662ms
+   ✓ cli: snapshot (P4-05) > status reports the latest snapshot 1157ms
+   ✓ cli: snapshot (P4-05) > help: usage line, options and examples 2259ms
+ ✓ tests/agent/snapshot/render.test.ts (17 tests) 15ms
+ ✓ tests/cli/agent-capture.test.ts (8 tests) 59863ms
+   ✓ cli: capture (P4-09) > logs each step, and writes them as a spec that generate reproduces from the trace 16925ms
+   ✓ cli: capture (P4-09) > log --drop leaves a step out of the spec and keeps it in the file 4489ms
+   ✓ cli: capture (P4-09) > record-start / record-stop write a trace and a spec of just the recording 9081ms
+   ✓ cli: capture (P4-09) > close stops a running recording and writes it; log and spec still work afterwards 6005ms
+   ✓ cli: capture (P4-09) > a recording cut short by a crash is recovered with spec --recording 7980ms
+   ✓ cli: capture (P4-09) > a value from the environment is in no log, trace or spec; the spec reads the variable 6283ms
+   ✓ cli: capture (P4-09) > usage errors exit 2; an empty range is an error (exit 1) 3391ms
+   ✓ cli: capture (P4-09) > help: Usage and Examples on every capture command 4548ms
+ ✓ tests/agent/methods.test.ts (39 tests) 27ms
+ ✓ tests/invariants/taxonomy-only.test.ts (112 tests) 58ms
+ ✓ tests/agent/browser/library.test.ts (8 tests) 4774ms
+   ✓ library: playwright-appian/agent (P4-13) > actions return the CLI --json object: result, page, changes, snapshot 994ms
+   ✓ library: playwright-appian/agent (P4-13) > checks pass, or throw EXPECT_FAILED; other errors carry their CLI codes (D-100) 578ms
+   ✓ library: playwright-appian/agent (P4-13) > tabs a click opens are reported, and can be selected and closed 763ms
+   ✓ library: playwright-appian/agent (P4-13) > secrets from the caller are in no result and no file (D-101) 757ms
+   ✓ library: playwright-appian/agent (P4-13) > close writes a running recording, and later calls are SESSION_GONE 689ms
+   ✓ library: attachAgentSession on the caller’s own page (D-102) > drives the page, mixes with the caller’s own Playwright code, and only lets go on close 335ms
+ ✓ tests/agent/snapshot/diff.test.ts (12 tests) 4ms
+ ✓ tests/agent/browser/safety.test.ts (10 tests) 5072ms
+   ✓ the host allow-list (06 §4, D-82) > a host without a port allows every port of it 423ms
+   ✓ the host allow-list (06 §4, D-82) > back and forward onto a host off the list are undone 877ms
+   ✓ write modes (06 §5, D-81) > confirm (the default) refuses a destructive-looking click without --yes 305ms
+   ✓ write modes (06 §5, D-81) > full runs it, with a note; the result says it was destructive-looking 695ms
+   ✓ a project’s confirm words (06 §5.2) > add to the built-in list for clicks, click-role and keys 767ms
+   ✓ password fields (06 §2.3, D-84) > an address or a ref: no plain fill, no typed key 307ms
+   ✓ password fields (06 §2.3, D-84) > --from-env fills it; the call names the variable, never the value 602ms
+ ✓ tests/cli/init.test.ts (12 tests) 16280ms
+   ✓ cli: init (P3-11) > creates playwright.config.ts and .gitignore entries, and says what to install 1220ms
+   ✓ cli: init (P3-11) > says why the package is needed in the project even when the command is installed globally 2278ms
+   ✓ cli: init (P3-11) > reports a project copy older than this CLI as outdated, with the install that updates it 1134ms
+   ✓ cli: init (P3-11) > --yes creates a package.json first, where there is none 2252ms
+   ✓ cli: init (P3-11) > creates tests/resources/ for the files generated uploads read 2242ms
+   ✓ cli: init (P3-11) > is idempotent: a second run changes nothing 2276ms
+   ✓ cli: init (P3-11) > keeps an existing config and .gitignore lines, and overwrites the config only with --force 2426ms
+   ✓ cli: init (P3-11) > --json prints the same report as JSON 1206ms
+   ✓ cli: init (P3-11) > outside a Node project it is a failure with the fix, and writes nothing 1241ms
+ ✓ tests/cli/conventions.test.ts (27 tests) 34033ms
+   ✓ cli conventions (P3-10) > an unknown option is a usage error: exit 2, message on stderr, nothing on stdout 1075ms
+   ✓ cli conventions (P3-10) > an unknown command is a usage error: exit 2, message on stderr, nothing on stdout 1112ms
+   ✓ cli conventions (P3-10) > a missing argument is a usage error: exit 2, message on stderr, nothing on stdout 1115ms
+   ✓ cli conventions (P3-10) > record stop without --session or --all is a usage error: exit 2, message on stderr, nothing on stdout 1064ms
+   ✓ cli conventions (P3-10) > a runtime failure exits 1 with ERROR on stderr 1107ms
+   ✓ cli conventions (P3-10) > -v prints the version 1194ms
+   ✓ cli conventions (P3-10) > -V prints the version 1115ms
+   ✓ cli conventions (P3-10) > --version prints the version 1095ms
+   ✓ cli conventions (P3-10) > generate on a missing trace names its _debug.json when that survived 1147ms
+   ✓ cli conventions (P3-10) > generate on a _debug.json writes the consolidated trace beside it, then the spec (recovery) 1171ms
+   ✓ cli conventions (P3-10) > generate and analyze list each file the spec uploads, with where it must go (0.1.3) 3374ms
+   ✓ cli conventions (P3-10) > the CLI and the project copy (0.1.3) > warns on stderr when the project has another version, and still does the work 1020ms
+   ✓ cli conventions (P3-10) > the CLI and the project copy (0.1.3) > says nothing when the versions match, or there is no project copy 2202ms
+   ✓ cli conventions (P3-10) > the CLI and the project copy (0.1.3) > --version and --help stay clean 2333ms
+   ✓ cli conventions (P3-10) > --help and --version go to stdout and exit 0 2306ms
+   ✓ cli conventions (P3-10) > top-level help names the command apwt (D-69) 1115ms
+   ✓ cli conventions (P3-10) > `init --help` shows an example 1122ms
+   ✓ cli conventions (P3-10) > `record start --help` shows an example 1117ms
+   ✓ cli conventions (P3-10) > `record stop --help` shows an example 1073ms
+   ✓ cli conventions (P3-10) > `record list --help` shows an example 1114ms
+   ✓ cli conventions (P3-10) > `analyze --help` shows an example 1165ms
+   ✓ cli conventions (P3-10) > `generate --help` shows an example 1235ms
+   ✓ cli conventions (P3-10) > record list --json prints the sessions as JSON 1199ms
+   ✓ cli conventions (P3-10) > record stop --json prints the stopped session as JSON 1235ms
+   ✓ cli conventions (P3-10) > record stop --all --json prints every stopped session (none here) 1227ms
+ ✓ tests/agent/state.test.ts (42 tests) 12ms
+ ✓ tests/agent/arg-checks.test.ts (11 tests) 7ms
+ ✓ tests/recorder/recorder-state.test.ts (10 tests) 2545ms
+   ✓ Recorder --state: starts signed in from a saved login (real browser) > loads the saved login into the recording context and marks the trace start_signed_in 1655ms
+   ✓ Recorder --state: starts signed in from a saved login (real browser) > without --state the same site shows its login form and the trace has no start_signed_in 772ms
+ ✓ tests/cli/agent-do.test.ts (19 tests) 53021ms
+   ✓ cli: do and the shortcuts (P4-07) > do runs the action and prints OK:, what changed and the snapshot 3762ms
+   ✓ cli: do and the shortcuts (P4-07) > the shortcuts write the same calls, with values that need no inner quoting 3287ms
+   ✓ cli: do and the shortcuts (P4-07) > a ref stands for its address, and says so 3053ms
+   ✓ cli: do and the shortcuts (P4-07) > usage errors exit 2: a bad call, a bad shortcut target, a missing value 3373ms
+   ✓ cli: do and the shortcuts (P4-07) > a read method is UNSUPPORTED (exit 1), pointing at read 1097ms
+   ✓ cli: do and the shortcuts (P4-07) > a destructive-looking click needs --yes (D-74) 2486ms
+   ✓ cli: do and the shortcuts (P4-07) > uploads name fixtures under tests/resources (D-75) 1154ms
+   ✓ cli: do and the shortcuts (P4-07) > a failure shows the page as it was: SCREENSHOT: and SNAPSHOT:, then the error 3486ms
+   ✓ cli: do and the shortcuts (P4-07) > a new Appian error is a WARN even with no snapshot to compare (02 §10) 6915ms
+   ✓ cli: do and the shortcuts (P4-07) > --json prints one document 2500ms
+   ✓ cli: do and the shortcuts (P4-07) > the session’s password never reaches an output or a file, even when an agent types it (06 §3) 8722ms
+   ✓ cli: do and the shortcuts (P4-07) > do --help: usage line, the guard, and examples 1194ms
+   ✓ cli: do and the shortcuts (P4-07) > click --help: usage line, the guard, and examples 1144ms
+   ✓ cli: do and the shortcuts (P4-07) > fill --help: usage line, the guard, and examples 1237ms
+   ✓ cli: do and the shortcuts (P4-07) > select --help: usage line, the guard, and examples 1234ms
+   ✓ cli: do and the shortcuts (P4-07) > check --help: usage line, the guard, and examples 1265ms
+   ✓ cli: do and the shortcuts (P4-07) > uncheck --help: usage line, the guard, and examples 1118ms
+   ✓ cli: do and the shortcuts (P4-07) > search --help: usage line, the guard, and examples 1115ms
+   ✓ cli: do and the shortcuts (P4-07) > upload --help: usage line, the guard, and examples 1006ms
+ ✓ tests/components/file-upload.test.ts (7 tests) 6225ms
+   ✓ FileUpload (real browser) > upload(path) uploads into the field with that exact label and returns once the file shows 1045ms
+   ✓ FileUpload (real browser) > uploadMultiple(paths) waits for every file 978ms
+   ✓ FileUpload (real browser) > a second upload waits for its own item, not the one already shown 1947ms
+   ✓ FileUpload (real browser) > an upload field with no label (D-125) > is addressed by its instructions text 1020ms
+   ✓ FileUpload (real browser) > an upload field with no label (D-125) > or as the only upload field in its section 1014ms
+ ✓ tests/cli/record-detach.test.ts (7 tests) 12001ms
+   ✓ cli: detached recording sessions (real browser, no TTY) > record start --detach returns once recording and prints the session keys 2346ms
+   ✓ cli: detached recording sessions (real browser, no TTY) > records what a user does in the browser while the CLI is not running 1104ms
+   ✓ cli: detached recording sessions (real browser, no TTY) > record list shows the session as RECORDING 1064ms
+   ✓ cli: detached recording sessions (real browser, no TTY) > record stop --session stops it, writes the traces and leaves no process behind 1992ms
+   ✓ cli: detached recording sessions (real browser, no TTY) > stopping again reports ALREADY_STOPPED 996ms
+   ✓ cli: detached recording sessions (real browser, no TTY) > a recording session whose process is gone is STALE, and stop reports what is on disk 2130ms
+   ✓ cli: detached recording sessions (real browser, no TTY) > record stop without --session or --all is a usage error (2); an unknown session is a failure (1) 2275ms
+ ✓ tests/agent/snapshot/address.test.ts (13 tests) 4ms
+ ✓ tests/agent/grammar.test.ts (29 tests) 78ms
+ ✓ tests/agent/expect.test.ts (30 tests) 13ms
+ ✓ tests/components/grid-selection.test.ts (8 tests) 2061ms
+   ✓ Grid selection, add-row, sorting and paging (real browser) > EditableGrid.selectRow selects through the label; isRowSelected reads it back 427ms
+   ✓ Grid selection, add-row, sorting and paging (real browser) > EditableGrid.deleteRow selects the row, then clicks the named button 375ms
+   ✓ Grid selection, add-row, sorting and paging (real browser) > GridRow.select / deselect / isSelected 367ms
+ ✓ tests/invariants/architecture.test.ts (28 tests) 2560ms
+   ✓ lean runtime (BIBLE §2.1) > the check itself works: the agent session core loads the driver (P4-01) 902ms
+   ✓ lean runtime (BIBLE §2.1) > the check itself works: ./recorder does load the driver 1227ms
+ ✓ tests/cli/agent-act.test.ts (6 tests) 42506ms
+   ✓ cli: press, wait, click-role, refs without an address (P4-08) > a ref without an address acts on the element and says what it hit (D-72) 6955ms
+   ✓ cli: press, wait, click-role, refs without an address (P4-08) > press: with a target, and without one (NOTE names the focused element, D-80) 6134ms
+   ✓ cli: press, wait, click-role, refs without an address (P4-08) > wait: OK: waited …; a timeout exits 1; no or two conditions exit 2 10021ms
+   ✓ cli: press, wait, click-role, refs without an address (P4-08) > click-role: OK: clicked …; the guard; NOT_FOUND shows the page 8005ms
+   ✓ cli: press, wait, click-role, refs without an address (P4-08) > --json prints one document 4262ms
+   ✓ cli: press, wait, click-role, refs without an address (P4-08) > help: Usage and Examples for each command 3383ms
+ ✓ tests/recorder/listener-file-upload.test.ts (4 tests) 828ms
+ ✓ tests/recorder/recorder-pages.test.ts (5 tests) 9762ms
+   ✓ Recorder: pages, popups and closing (real browser) > records actions in a popup with pageIndex 1, interleaved by time with the first page 2438ms
+   ✓ Recorder: pages, popups and closing (real browser) > records a tab opened blank and then navigated, which keeps its window object (bug #26) 3068ms
+   ✓ Recorder: pages, popups and closing (real browser) > a reload does not record the actions before it twice (bug #27) 2406ms
+   ✓ Recorder: pages, popups and closing (real browser) > ends by itself when its last page closes, writing both traces 940ms
+   ✓ Recorder: pages, popups and closing (real browser) > stop() is idempotent: a second call returns the same result, not an error 791ms
+ ✓ tests/components/p4-07-library.test.ts (8 tests) 891ms
+ ✓ tests/cli/agent-expect.test.ts (7 tests) 33739ms
+   ✓ cli: expect (P4-10) > a passing read check prints PASS 2555ms
+   ✓ cli: expect (P4-10) > a failing check prints FAIL with what it got, and exits 1 (D-96) 3012ms
+   ✓ cli: expect (P4-10) > state checks: visible, hidden when not there, disabled (D-94) 5196ms
+   ✓ cli: expect (P4-10) > retries until the page text arrives (03 §7) 3695ms
+   ✓ cli: expect (P4-10) > refuses a password field and a missing element (D-95) 4243ms
+   ✓ cli: expect (P4-10) > usage errors exit 2 6197ms
+   ✓ cli: expect (P4-10) > passing checks go into the spec as expect.poll lines; --no-log ones do not (D-63) 3640ms
+ ✓ tests/cli/agent-nav.test.ts (20 tests) 59197ms
+   ✓ cli: navigation and tabs (P4-04) > goto takes a path (resolved against the current page) or an absolute URL 5872ms
+   ✓ cli: navigation and tabs (P4-04) > goto to a page that answers an HTTP error is NAVIGATION_FAILED; the tab stays usable 3386ms
+   ✓ cli: navigation and tabs (P4-04) > back, forward and reload move through the tab’s history 12763ms
+   ✓ cli: navigation and tabs (P4-04) > a tab the page opens is reported, and the session stays on the current tab 3288ms
+   ✓ cli: navigation and tabs (P4-04) > tab-list lists the tabs, the current one marked; --json too 2629ms
+   ✓ cli: navigation and tabs (P4-04) > tab-select switches; an unknown tab is NOT_FOUND with the open ones 3641ms
+   ✓ cli: navigation and tabs (P4-04) > numbers stay with their tabs when another closes; closing the current tab moves to another 5494ms
+   ✓ cli: navigation and tabs (P4-04) > the last tab is never closed: that is close’s job 2558ms
+   ✓ cli: navigation and tabs (P4-04) > a path with no page open yet is a usage error 3797ms
+   ✓ cli: navigation and tabs (P4-04) > goto without a URL is exit 2 1167ms
+   ✓ cli: navigation and tabs (P4-04) > tab-select without a number is exit 2 1238ms
+   ✓ cli: navigation and tabs (P4-04) > tab-select with a non-number is exit 2 1325ms
+   ✓ cli: navigation and tabs (P4-04) > tab-close with a non-number is exit 2 1591ms
+   ✓ cli: navigation and tabs (P4-04) > `goto --help` shows an example 1439ms
+   ✓ cli: navigation and tabs (P4-04) > `back --help` shows an example 1335ms
+   ✓ cli: navigation and tabs (P4-04) > `forward --help` shows an example 1151ms
+   ✓ cli: navigation and tabs (P4-04) > `reload --help` shows an example 1159ms
+   ✓ cli: navigation and tabs (P4-04) > `tab-list --help` shows an example 1255ms
+   ✓ cli: navigation and tabs (P4-04) > `tab-select --help` shows an example 1698ms
+   ✓ cli: navigation and tabs (P4-04) > `tab-close --help` shows an example 1179ms
+ ✓ tests/recorder/listener-grid.test.ts (6 tests) 539ms
+ ✓ tests/cli/agent-attach.test.ts (11 tests) 22332ms
+   ✓ cli: attach / detach (P4-02) > attach takes over the running browser and its open page 2847ms
+   ✓ cli: attach / detach (P4-02) > status says it is attached, with no idle timeout by default 1156ms
+   ✓ cli: attach / detach (P4-02) > commands drive the user’s own page 1538ms
+   ✓ cli: attach / detach (P4-02) > attach to a name that is already open is SESSION_EXISTS 1475ms
+   ✓ cli: attach / detach (P4-02) > detach disconnects and leaves the browser and its page running 1471ms
+   ✓ cli: attach / detach (P4-02) > close of an attached session detaches too 3627ms
+   ✓ cli: attach / detach (P4-02) > the user closing their browser ends the session: SESSION_GONE, then open works again 3576ms
+   ✓ cli: attach / detach (P4-02) > an endpoint nobody listens on fails with how to start Chrome for attaching 2043ms
+   ✓ cli: attach / detach (P4-02) > attach without --cdp is a usage error 1045ms
+   ✓ cli: attach / detach (P4-02) > `attach --help` shows an example 1048ms
+   ✓ cli: attach / detach (P4-02) > `detach --help` shows an example 1108ms
+ ✓ tests/invariants/dual-build.test.ts (15 tests) 1459ms
+   ✓ the ESM build > exports the same names as the CommonJS build, for every subpath 1170ms
+ ✓ tests/skills/skill.test.ts (33 tests) 17754ms
+   ✓ the skill file (07 §1, D-106) > apwt -v: a real command with declared options 1089ms
+   ✓ the skill file (07 §1, D-106) > apwt -s task open https://<env>.appianpreview.com/suite/sites/<site> --login: a real command with declared options 1103ms
+   ✓ the skill file (07 §1, D-106) > apwt -s task record-start --name create-item: a real command with declared options 1072ms
+   ✓ the skill file (07 §1, D-106) > apwt -s task fill "textField('Title')" "Hello": a real command with declared options 959ms
+   ✓ the skill file (07 §1, D-106) > apwt -s task select "dropdown('Status')" Active: a real command with declared options 1038ms
+   ✓ the skill file (07 §1, D-106) > apwt -s task click "button('New Item')": a real command with declared options 987ms
+   ✓ the skill file (07 §1, D-106) > apwt -s task wait --for "dialog('New Item')": a real command with declared options 1112ms
+   ✓ the skill file (07 §1, D-106) > apwt -s task do "dialog('New Item').button('Save').click()": a real command with declared options 1000ms
+   ✓ the skill file (07 §1, D-106) > apwt -s task expect --text "Item created": a real command with declared options 1092ms
+   ✓ the skill file (07 §1, D-106) > apwt -s task record-stop: a real command with declared options 1001ms
+   ✓ the skill file (07 §1, D-106) > apwt -s task close: a real command with declared options 1090ms
+   ✓ the skill file (07 §1, D-106) > apwt -s task check "checkbox('Is active')": a real command with declared options 1045ms
+   ✓ the skill file (07 §1, D-106) > apwt -s task search "picker('Reviewer')" "Test User": a real command with declared options 1092ms
+   ✓ the skill file (07 §1, D-106) > apwt -s task upload "fileUpload('Attachments')" report.pdf: a real command with declared options 1127ms
+   ✓ the skill file (07 §1, D-106) > apwt -s task press Enter "textField('Search Items')": a real command with declared options 1023ms
+   ✓ the skill file (07 §1, D-106) > apwt -s task read "grid('Products').getRowCount()": a real command with declared options 961ms
+   ✓ the skill file (07 §1, D-106) > apwt -s task click-role --role menuitem --name "Export": a real command with declared options 951ms
+ ✓ tests/agent/guard.test.ts (26 tests) 8ms
+ ✓ tests/recorder/listener-grid-controls.test.ts (6 tests) 475ms
+ ✓ tests/invariants/ci-config.test.ts (9 tests) 11ms
+ ✓ tests/core/taxonomy.test.ts (14 tests) 11ms
+ ✓ tests/agent/guard-p411.test.ts (12 tests) 10ms
+ ✓ tests/agent/snapshot/schema.test.ts (66 tests) 22ms
+ ✓ tests/recorder/live-harness.test.ts (15 tests) 6ms
+ ✓ tests/agent/shortcuts.test.ts (10 tests) 8ms
+ ✓ tests/components/time-field.test.ts (10 tests) 3227ms
+   ✓ timeField (real browser, headless rendering) > commits an off-list time exactly (Tab, not Enter, which would pick 2:00 PM) 310ms
+   ✓ timeField (real browser, headless rendering) > replaces an existing value 462ms
+   ✓ timeField (real browser, headed rendering) > replaces an existing value 456ms
+npm warn Unknown env config "block-exotic-subdeps". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "block-exotic-subdeps". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+ ✓ tests/package/pack.test.ts (5 tests) 4592ms
+   ✓ the packed tarball > require() loads every subpath and the schema 866ms
+   ✓ the packed tarball > import() loads every subpath, from the ESM build 860ms
+   ✓ the packed tarball > TypeScript resolves the types for an ESM and a CommonJS consumer 600ms
+   ✓ the packed tarball > the bin runs (CommonJS) 858ms
+ ✓ tests/cli/agent-idle.test.ts (7 tests) 60483ms
+   ✓ cli: idle timeout, headed, lost browser (P4-02) > a headless session closes after 60 min idle by default; status shows it 12111ms
+   ✓ cli: idle timeout, headed, lost browser (P4-02) > --idle-timeout closes the session when no request arrives; the next command says why 10132ms
+   ✓ cli: idle timeout, headed, lost browser (P4-02) > requests keep it open, and a running command is never cut off by the idle timeout 22391ms
+   ✓ cli: idle timeout, headed, lost browser (P4-02) > a browser that dies under the session: SESSION_GONE, and open starts a new one 7157ms
+   ✓ cli: idle timeout, headed, lost browser (P4-02) > a headed session: visible browser, no idle timeout, navigates, closes 4873ms
+   ✓ cli: idle timeout, headed, lost browser (P4-02) > a negative --idle-timeout is a usage error 977ms
+   ✓ cli: idle timeout, headed, lost browser (P4-02) > --browser msedge without Edge says so and names the alternatives 1899ms
+ ✓ tests/components/grid-rows-page-text.test.ts (9 tests) 359ms
+ ✓ tests/agent/protocol.test.ts (19 tests) 6ms
+ERROR: session 20261216-145040-4944 did not start: the start did not finish within 6000 ms
+ ✓ tests/recorder/session.test.ts (11 tests) 5ms
+ ✓ tests/recorder/listener-reinject.test.ts (4 tests) 743ms
+ ✓ tests/cli/help-standards.test.ts (55 tests) 69107ms
+   ✓ help text standards (07 §2, D-112) > init --help 1212ms
+   ✓ help text standards (07 §2, D-112) > analyze --help 1266ms
+   ✓ help text standards (07 §2, D-112) > generate --help 1325ms
+   ✓ help text standards (07 §2, D-112) > open --help 1270ms
+   ✓ help text standards (07 §2, D-112) > attach --help 1173ms
+   ✓ help text standards (07 §2, D-112) > close --help 1189ms
+   ✓ help text standards (07 §2, D-112) > list --help 1172ms
+   ✓ help text standards (07 §2, D-112) > status --help 1228ms
+   ✓ help text standards (07 §2, D-112) > close-all --help 1233ms
+   ✓ help text standards (07 §2, D-112) > kill-all --help 1385ms
+   ✓ help text standards (07 §2, D-112) > login --help 1681ms
+   ✓ help text standards (07 §2, D-112) > state-save --help 1298ms
+   ✓ help text standards (07 §2, D-112) > state-load --help 1189ms
+   ✓ help text standards (07 §2, D-112) > state-list --help 1150ms
+   ✓ help text standards (07 §2, D-112) > state-delete --help 1197ms
+   ✓ help text standards (07 §2, D-112) > goto --help 1762ms
+   ✓ help text standards (07 §2, D-112) > back --help 1227ms
+   ✓ help text standards (07 §2, D-112) > forward --help 999ms
+   ✓ help text standards (07 §2, D-112) > reload --help 1185ms
+   ✓ help text standards (07 §2, D-112) > tab-list --help 1390ms
+   ✓ help text standards (07 §2, D-112) > tab-select --help 1103ms
+   ✓ help text standards (07 §2, D-112) > tab-close --help 1095ms
+   ✓ help text standards (07 §2, D-112) > snapshot --help 1063ms
+   ✓ help text standards (07 §2, D-112) > find --help 965ms
+   ✓ help text standards (07 §2, D-112) > read --help 1058ms
+   ✓ help text standards (07 §2, D-112) > screenshot --help 1008ms
+   ✓ help text standards (07 §2, D-112) > errors --help 1124ms
+   ✓ help text standards (07 §2, D-112) > fingerprint --help 1041ms
+   ✓ help text standards (07 §2, D-112) > do --help 1097ms
+   ✓ help text standards (07 §2, D-112) > click --help 1013ms
+   ✓ help text standards (07 §2, D-112) > fill --help 1064ms
+   ✓ help text standards (07 §2, D-112) > select --help 1051ms
+   ✓ help text standards (07 §2, D-112) > check --help 1076ms
+   ✓ help text standards (07 §2, D-112) > uncheck --help 1115ms
+   ✓ help text standards (07 §2, D-112) > search --help 1042ms
+   ✓ help text standards (07 §2, D-112) > upload --help 969ms
+   ✓ help text standards (07 §2, D-112) > press --help 966ms
+   ✓ help text standards (07 §2, D-112) > wait --help 980ms
+   ✓ help text standards (07 §2, D-112) > click-role --help 956ms
+   ✓ help text standards (07 §2, D-112) > expect --help 1246ms
+   ✓ help text standards (07 §2, D-112) > record-start --help 1215ms
+   ✓ help text standards (07 §2, D-112) > record-stop --help 1113ms
+   ✓ help text standards (07 §2, D-112) > spec --help 1104ms
+   ✓ help text standards (07 §2, D-112) > log --help 1046ms
+   ✓ help text standards (07 §2, D-112) > install --help 1072ms
+   ✓ help text standards (07 §2, D-112) > help --help 1024ms
+   ✓ help text standards (07 §2, D-112) > record start --help 1063ms
+   ✓ help text standards (07 §2, D-112) > record stop --help 1154ms
+   ✓ help text standards (07 §2, D-112) > record list --help 940ms
+   ✓ help text standards (07 §2, D-112) > the top-level help groups every command and ends with the quick start, then Examples (D-110) 1025ms
+   ✓ help text standards (07 §2, D-112) > help agent prints the skill body; help <command> the command’s help; an unknown topic is exit 2 (D-111) 5923ms
+   ✓ install --skills (03 §9.1, D-108) > writes, keeps, and replaces with --force; a bare install is exit 2 5863ms
+ ✓ tests/cli/record-route-timeout.test.ts (2 tests) 9543ms
+   ✓ detached --route start past its timeout (57-04 review M1) > a slow route: the child gives up first, the session is FAILED, no trace, the child gone 7720ms
+   ✓ detached --route start past its timeout (57-04 review M1) > the backstop: a start that finishes after the parent gave up records nothing and ends FAILED 1749ms
+ ✓ tests/components/inline-label-and-card-name.test.ts (3 tests) 672ms
+   ✓ D-124: inline-labelled dropdowns and a card with an icon (real browser) > the recorder logs the dropdown value it reads after a click, not the label 461ms
+ ✓ tests/recorder/listener-date-picker.test.ts (3 tests) 685ms
+ ✓ tests/cli/agent-parity.test.ts (1 test) 33806ms
+   ✓ cli ↔ library parity (P4-13, 08 §3) > the same script gives the same results and the same spec 32694ms
+ ✓ tests/generator/generate.test.ts (11 tests) 5ms
+ ✓ tests/components/tab-navigation.test.ts (4 tests) 805ms
+   ✓ tabs (real browser) > clickTab selects an a!tabLayout tab (role=tab) 306ms
+ ✓ tests/recorder/listener-dialog.test.ts (6 tests) 289ms
+ ✓ tests/components/form-validation.test.ts (3 tests) 169ms
+ ✓ tests/recorder/merge-drains.test.ts (9 tests) 3ms
+ ✓ tests/recorder/listener-styled-text.test.ts (3 tests) 690ms
+ ✓ tests/wait.test.ts (5 tests) 6222ms
+   ✓ waitForAppian waits for Appian server calls (real browser) > returns quickly when nothing is in flight 382ms
+   ✓ waitForAppian waits for Appian server calls (real browser) > waits for a slow server call to finish, however long it takes 2952ms
+   ✓ waitForAppian waits for Appian server calls (real browser) > waits for a chain of calls issued back to back 1404ms
+   ✓ waitForAppian waits for Appian server calls (real browser) > does not wait for requests outside /suite/ 346ms
+   ✓ waitForAppian waits for Appian server calls (real browser) > fails with the open request named when Appian never answers 1050ms
+ ✓ tests/recorder/pick.test.ts (5 tests) 4ms
+ ✓ tests/components/rich-text-editor.test.ts (5 tests) 1314ms
+ ✓ tests/recorder/listener-redaction.test.ts (4 tests) 588ms
+ ✓ tests/cli/record-close.test.ts (2 tests) 5406ms
+   ✓ cli: the browser closes instead of Ctrl+C (real browser, no TTY) > foreground: the CLI prints its summary and exits 0 2019ms
+   ✓ cli: the browser closes instead of Ctrl+C (real browser, no TTY) > detached: the session ends STOPPED and its process exits 3240ms
+ ✓ tests/generator/generate-file.test.ts (13 tests) 18ms
+ ✓ tests/hygiene/no-secrets.test.ts (39 tests) 90ms
+ ✓ tests/invariants/package-meta.test.ts (7 tests) 1241ms
+   ✓ package metadata (P3-09) > the CLI prints that version for --version 1238ms
+ ✓ tests/components/picker-placeholder.test.ts (2 tests) 991ms
+   ✓ picker named only by its placeholder (bug #38) > dialog(…).picker(<placeholder>) finds the unlabelled picker and selects 441ms
+   ✓ picker named only by its placeholder (bug #38) > a labelled picker is still found by its label 366ms
+ ✓ tests/components/button-name.test.ts (3 tests) 939ms
+   ✓ button names (bug #37) > button('Save') is the button named exactly Save, not 'Save and Close …' or 'Autosave' 393ms
+   ✓ button names (bug #37) > a label followed by screen-reader text still finds its button 334ms
+ ✓ tests/agent/snapshot/coverage.test.ts (17 tests) 4ms
+ ✓ tests/recorder/listener.test.ts (7 tests) 3ms
+ ✓ tests/components/dialog.test.ts (3 tests) 1020ms
+   ✓ Dialog (real browser) > dialog(name) scopes fields to that dialog, not a same-named field outside it 426ms
+ ✓ tests/cli/analyze.test.ts (3 tests) 3564ms
+   ✓ cli: analyze > --json prints the plan, equal to the stored snapshot 1144ms
+   ✓ cli: analyze > without --json prints one row per step and the totals 1213ms
+   ✓ cli: analyze > writes no file and fails with a non-zero exit on a schema error 1203ms
+ ✓ tests/components/grid-unlabelled.test.ts (2 tests) 477ms
+ ✓ tests/recorder/listener-text.test.ts (2 tests) 354ms
+ ✓ tests/cli/agent-errors.test.ts (4 tests) 2ms
+ ✓ tests/recorder/output-path.test.ts (4 tests) 7ms
+ ✓ tests/components/text-field.test.ts (2 tests) 516ms
+ ✓ tests/components/text-field-press.test.ts (1 test) 493ms
+   ✓ TextField.press (bug #36) > fill alone does not search; press("Enter") after fill does 403ms
+ ✓ tests/cli/record-sigint.test.ts (1 test) 3907ms
+   ✓ cli: Ctrl+C on a foreground recording (bug #32) > writes both traces, prints the summary and exits 0 3907ms
+ ✓ tests/agent/agent-golden.test.ts (3 tests) 10ms
+ ✓ tests/agent/redact.test.ts (6 tests) 3ms
+ ✓ tests/components/dropdown-selected.test.ts (2 tests) 336ms
+ ✓ tests/agent/snapshot/locate.test.ts (3 tests) 4ms
+ ✓ tests/fixture.test.ts (2 tests) 2ms
+ ✓ tests/cli/record-options.test.ts (3 tests) 2641ms
+   ✓ record start --browser / --state (D-114) > a missing saved login fails with exit 1 and names the fix, before launching a browser 883ms
+   ✓ record start --browser / --state (D-114) > an unknown browser is a usage error (exit 2) 886ms
+   ✓ record start --browser / --state (D-114) > the help lists both options 872ms
+ ✓ tests/agent/page-scripts.test.ts (1 test) 2ms
+
+ Test Files  105 passed (105)
+      Tests  1537 passed (1537)
+   Start at  14:46:23
+   Duration  286.69s (transform 2.33s, setup 0ms, collect 55.54s, tests 1032.28s, environment 18ms, prepare 24.39s)
+
+ % Coverage report from v8
+------------------|---------|----------|---------|---------|--------------------
+File              | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s  
+------------------|---------|----------|---------|---------|--------------------
+All files         |    98.7 |    90.55 |   97.78 |    98.7 |                    
+ agent            |   97.74 |     89.4 |   97.03 |   97.74 |                    
+  arg-checks.ts   |     100 |    96.84 |     100 |     100 | 104,132,143        
+  expect.ts       |   96.48 |    83.91 |     100 |   96.48 | ...169,251,253,255 
+  grammar.ts      |    98.2 |    94.88 |     100 |    98.2 | 126-127,190-191    
+  guard.ts        |   97.18 |    93.33 |     100 |   97.18 | 119-120,159-160    
+  log-to-trace.ts |   95.11 |    81.15 |     100 |   95.11 | ...136-138,165,168 
+  methods.ts      |   99.37 |       84 |   93.33 |   99.37 | 357-358            
+  protocol.ts     |   99.25 |      100 |   77.77 |   99.25 | 57                 
+  redact.ts       |     100 |      100 |     100 |     100 |                    
+  shortcuts.ts    |   93.44 |    89.74 |     100 |   93.44 | 26-27,45-46        
+  state.ts        |   98.77 |     92.1 |   95.45 |   98.77 | 163-164            
+  suggest.ts      |   94.82 |    86.36 |     100 |   94.82 | 20-22              
+ agent/snapshot   |   97.48 |    86.69 |     100 |   97.48 |                    
+  address.ts      |     100 |    88.46 |     100 |     100 | 45,48,73,85,89     
+  diff.ts         |    96.8 |    83.47 |     100 |    96.8 | 22-23,89-90        
+  render.ts       |    97.1 |    89.18 |     100 |    97.1 | 43,47,49,89        
+ core             |   99.77 |    96.42 |      80 |   99.77 |                    
+  index.ts        |       0 |        0 |       0 |       0 | 1                  
+  taxonomy.ts     |   99.48 |      100 |   85.71 |   99.48 | 623-624            
+  text.ts         |     100 |      100 |     100 |     100 |                    
+  trace-keys.ts   |     100 |      100 |     100 |     100 |                    
+  trace-schema.ts |     100 |      100 |     100 |     100 |                    
+  types.ts        |     100 |      100 |     100 |     100 |                    
+  version.ts      |     100 |      100 |     100 |     100 |                    
+ fingerprint      |     100 |      100 |     100 |     100 |                    
+  model.ts        |     100 |      100 |     100 |     100 |                    
+ generator        |   98.72 |    89.76 |     100 |   98.72 |                    
+  agent-emit.ts   |   97.35 |    83.55 |     100 |   97.35 | ...178-179,185,224 
+  analyze.ts      |     100 |    91.84 |     100 |     100 | ...340,359,381,473 
+  detect.ts       |   98.64 |    93.18 |     100 |   98.64 | 58                 
+  emit.ts         |     100 |     92.4 |     100 |     100 | 49,62,65,75,77,86  
+  html.ts         |   86.36 |       80 |     100 |   86.36 | 25-27              
+  index.ts        |     100 |    95.45 |     100 |     100 | 49                 
+  validate.ts     |      92 |    78.57 |     100 |      92 | 32-33              
+ recorder         |   99.58 |    95.62 |     100 |   99.58 |                    
+  consolidate.ts  |   99.49 |    94.75 |     100 |   99.49 | 195,259            
+  landmarks.ts    |     100 |      100 |     100 |     100 |                    
+------------------|---------|----------|---------|---------|--------------------

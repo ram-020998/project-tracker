@@ -1,0 +1,37 @@
+npm warn Unknown project config "block-exotic-subdeps". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+== node v24.14.1 npm 11.11.0 registry https://artifacts.eng.appianci.net/artifactory/api/npm/npmjs/ 2026-12-16T14:45:49Z
+npm ci exit=0
+
+
+added 214 packages in 17s
+== lint 2026-12-16T14:46:06Z
+lint exit=0
+
+Checking formatting...
+All matched files use Prettier code style!
+typecheck exit=0
+== unit 2026-12-16T14:46:22Z
+unit exit=0
+   ✓ cli: login and saved sessions (P4-03) > a wrong password is LOGIN_FAILED with Appian’s message, never the inputs 1266ms
+   ✓ library: playwright-appian/agent (P4-13) > checks pass, or throw EXPECT_FAILED; other errors carry their CLI codes (D-100) 578ms
+   ✓ cli: expect (P4-10) > a failing check prints FAIL with what it got, and exits 1 (D-96) 3012ms
+   ✓ cli: navigation and tabs (P4-04) > goto to a page that answers an HTTP error is NAVIGATION_FAILED; the tab stays usable 3386ms
+   ✓ detached --route start past its timeout (57-04 review M1) > a slow route: the child gives up first, the session is FAILED, no trace, the child gone 7720ms
+   ✓ detached --route start past its timeout (57-04 review M1) > the backstop: a start that finishes after the parent gave up records nothing and ends FAILED 1749ms
+ Test Files  105 passed (105)
+      Tests  1537 passed (1537)
+== build 2026-12-16T14:51:10Z
+build exit=0
+build tests exit=0
+ Test Files  3 passed (3)
+      Tests  48 passed (48)
+pack dry-run exit=0
+npm notice total files: 1033
+npm notice
+playwright-appian-0.3.1.tgz
+== install-smoke 2026-12-16T14:51:30Z
+smoke exit=0
+PASS  playwright-appian/agent drives a session (ESM): {"value":"From library","pass":true,"steps":2,"error":"AgentError"} 
+PASS  playwright-appian/agent drives a session (CommonJS): {"value":"From library","pass":true,"steps":2,"error":"AgentError"} 
+RESULT: PASS
+== done 2026-12-16T14:52:22Z

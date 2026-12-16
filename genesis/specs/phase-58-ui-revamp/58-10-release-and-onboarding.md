@@ -97,6 +97,24 @@ Regression tree badge and the Overview banner instead.
 
 _(filled by genesis-release: tags, pipeline ids, deploy notes; genesis-docs: write-back commits)_
 
+### §0 (n5) — genesis-dev, 2026-12-16
+
+- **Commit:** playwright-appian `9ad9c03` on `main` (parent `554ac7b`), local: not pushed, not tagged; version still
+  0.3.1 (the bump is step 1). The two tests now end `}, 30_000); // four CLI runs: 5 s is too tight when the machine
+  is busy`. The repo has no timeout constant; slow CLI tests pass a per-test literal, and this matches the sibling
+  "errors: an Appian error dialog" test. No other change.
+- **Local gates (macOS, at `9ad9c03`'s tree):** `npm run lint` (ESLint + Prettier) clean; `npm run typecheck` clean;
+  `npm test` **105 files, 1537 passed**.
+- **CI image (L-112, 57-13 §1.1):** `mcr.microsoft.com/playwright:v1.59.1-jammy` (node 24.14.1, the Artifactory
+  registry) under colima (3 CPUs, 8 GB) on this Mac, `docker run --init`, on a staged copy of `9ad9c03`
+  (58-09's `stage.py`), with `evidence/58-10/scripts/run-apwt.sh` (58-09's script: lint, unit, build, install-smoke).
+  **Run 14:45–14:52Z:** `npm ci` ok; lint + typecheck clean; unit under xvfb with `--minWorkers=1 --maxWorkers=4`
+  **105 files, 1537 passed, 0 timeouts**; the two n5 tests passed in 4671 ms and 4627 ms (just under the old 5 s
+  default); build ok, build tests 48 passed; `npm pack --dry-run` ok (1033 files); install-smoke PASS (ESM and
+  CommonJS). A first attempt at 14:41Z failed at `npm ci` with ENOTFOUND for the Artifactory host (VPN down; the host
+  also got NXDOMAIN); rerun with the VPN up. Logs: `evidence/58-10/logs/ci-image-playwright-appian{,-unit}.txt`.
+- **Review:** none: test-only timeouts, no behaviour change. The CI-image run above is the check n5 asked for.
+
 ## Context manifest
 
 ```toml
