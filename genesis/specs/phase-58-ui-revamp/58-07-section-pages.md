@@ -8,6 +8,10 @@
 
 ## 1. Runs (`features/runs/**`, `features/run-detail/**`)
 
+> **Amended 2026-12-16 (D30, D31; built in 58-12):** the workflow filter is a shared `Select` on the Runs page's
+> table toolbar, not "By workflow" panel rows; View links keep `?workflow=`; the View counts hide while a workflow is
+> selected.
+
 - **Panel.** "Views", each row with its count from `runsApi.runCounts()` (key `qk.runCounts`; each value is the `total`
   of `GET /runs?status=<key>`, so a row sets exactly that filter — 58-02 As built): Needs you
   (`awaiting_input:gate`), Running (`running`, live dot), Active (`active` — today's "Active" filter: pending,
