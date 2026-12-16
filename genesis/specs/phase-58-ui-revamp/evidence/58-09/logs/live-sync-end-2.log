@@ -1,0 +1,4 @@
+home card while syncing: ["AG","AS GSS Full Application","Regression pack blocked"]
+while running: {"overview":{"banner":true,"switcher":"AGAS GSS Full ApplicationRegression pack blocked","panelSyncing":true},"syncs":{"banner":false,"switcher":"AGAS GSS Full ApplicationRegression pack blocked","panelSyncing":true}}
+run ended: {"status":"failed","at":1797403730497}
+cleared after (s): {"syncs":"1.0","overview":"8.0"}

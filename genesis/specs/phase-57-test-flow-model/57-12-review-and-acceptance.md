@@ -582,11 +582,15 @@ online backup (L-125); the fleet is not restarted. Proofs 3 and 4 of the review 
 - **Part 7 (A15 of 58-09, the combined Phase 57 + 58 candidate, 2026-12-16): NOT RUN.**
   - Candidate: genesis `54b187fc`, genesis-workflows `990d33a`, playwright-appian `554ac7b`.
   - Store prepared: `/tmp/58-09/store`, an online backup (`sqlite3 .backup`, L-125) of `~/.genesis-57-12e`: v33,
-    integrity ok, `foreign_key_check` empty. Server: `genesis serve` on :8792 (reports :8892). Nothing of 57-20 §9 is
-    installed on it yet: not action-capture 0.10.0, not genesis-test-authoring 0.11.0, not the proof apwt, and
-    `7724495` is not reverted.
-  - Why not run: every row needs the user (recordings, the review-page judgement), QA (GAM Test) and Kiro credits.
-    The VPN was down on the morning of 2026-12-16 (the dev environment and Artifactory unreachable).
+    integrity ok, `foreign_key_check` empty. Server: `genesis serve` on :8792 (reports :8892).
+  - 57-20 §9 set-up done on the copy (2026-12-16, `evidence/58-09/scripts/{install-on-copy,build-apwt,apwt-into-workspace}.sh`
+    in Phase 58's folder): action-capture **0.10.0** and genesis-test-authoring **0.11.0** from genesis-workflows
+    `990d33a` (LocalSource; main's lockfile unchanged, action-capture 0.3.1); the proof-only apwt 0.4.0 built from
+    playwright-appian `554ac7b` in a scratch clone (shasum `028343f5…`, `apwt --version` 0.4.0), committed in the
+    copy's workspace as `420d9a0`; `7724495` reverted through the Library (`POST …/testing/actions/ACT-000019/revert`
+    to `f5d7e5e`, workspace commit `0ba31b9`). *Update testing runtime* not pressed. The server still has to restart
+    to load action-capture 0.10.0 (it waits for the ERD gate the review raised for 58-09 A7).
+  - Why not run yet: every row needs the user (recordings, the review-page judgement), QA (GAM Test) and Kiro credits.
   - Navigation for the run (Phase 58): Testing is now the Quality tree (Library · Regression · Executions · Flow map ·
     Test Impact · Setup). The header's regression badge is now the Regression tree badge and the Overview banner.
   - The rows never run stay as 57-13 §1.5 lists them, plus every 57-20 §9 row. Report:

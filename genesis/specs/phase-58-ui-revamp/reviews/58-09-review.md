@@ -11,9 +11,9 @@ draft). The backend gains read-only reads: `GET /needs-you`, `GET /runs/counts`,
 applications list, feature stage progress, board `attention`, and the preflight Kiro links now open `/settings/kiro`.
 
 **Verdict: NEEDS_CHANGES.** One blocker (B1: the corner bell covers Chat's Send button), two majors (M1 dark-mode
-contrast of secondary text on active rows, M2 the Runs status × workflow filter is lost), the CI-image runs of the two
-node jobs could not run (Artifactory unreachable), and most live rows need the user. Phase 57 part 7 (A15) has not
-run. Details below; the fixes for 58-12 are in "Fixes".
+contrast of secondary text on active rows, M2 the Runs status × workflow filter is lost). The CI-image runs are complete
+(round 2, VPN up; two playwright-appian load timeouts that pass alone, n5). Many live rows need the user, and Phase 57
+part 7 (A15) has not run yet. Details below; the fixes for 58-12 are in "Fixes".
 
 ---
 
@@ -127,11 +127,11 @@ No branch was pushed. The trees were staged under `/tmp/colima/gr-58-09/` (56-10
 | genesis-core / kiro-agent-sdk | `python:3.13` | **174** / **302** passed |
 | parser | `python:3.13` | the known image-only `test_parse_returns_populated_result` failure (baseline) |
 | genesis-workflows (gate 9, validate_library, validate_skills, pytest) | `python:3.13`, against the staged genesis candidate, library `--no-deps` | gate 9 passed; **19**; **5**; **761 passed, 1 skipped**: the skip is `test_p3_f1_the_replay_spec_is_valid_typescript` ("no node/node_modules here: test_p3_f1_the_replay_spec_brackets_balance is the check that ran"). The parse test **passed on macOS** (node 20) |
-| genesis frontend (`npm ci`, lint, typecheck, vitest, build, stale guard) | `node:20` | **NOT RUN.** `npm ci` failed twice with `ENOTFOUND artifacts.eng.appianci.net` (228 lockfile entries resolve to the internal Artifactory; the host could not reach it either on 2026-12-16 morning, so the VPN was down). Rerun when the VPN is up |
-| playwright-appian (lint, unit under xvfb, build tests, pack, install-smoke) | `mcr.microsoft.com/playwright:v1.59.1-jammy` | **NOT RUN**, same cause (its `.npmrc` uses the Artifactory proxy) |
+| genesis frontend (`npm ci`, lint, typecheck, vitest, build, stale guard) | `node:20` | Round 1 (2026-12-16 morning): `npm ci` failed with `ENOTFOUND artifacts.eng.appianci.net` (228 lockfile entries resolve to the internal Artifactory; VPN down). **Rerun with the VPN up (06:26–06:38Z): clean `npm ci`; lint 0 errors / 20 warnings; typecheck clean; vitest 135 files, 1952 passed; build ok; the fresh build is identical to the committed bundle** (and the staged bundle is identical to the repo's `web/static`) |
+| playwright-appian (lint, unit under xvfb with `--minWorkers=1 --maxWorkers=4`, build tests, pack, install-smoke) | `mcr.microsoft.com/playwright:v1.59.1-jammy` (node 24.14.1, the Artifactory registry) | **Run 06:41–06:48Z:** `npm ci` ok; lint + Prettier + typecheck clean; unit **1535 passed, 2 failed** — both "Test timed out in 5000ms": `tests/cli/agent-observe.test.ts` "errors: validation shown, then failed calls and console errors once each" and `tests/cli/record-route.test.ts` "usage errors exit 2: the three route options go together…"; build tests 48 passed; `npm pack --dry-run` ok (1033 files); install-smoke PASS (ESM and CommonJS). The two files alone in the same image: **32/32 passed three times out of three**. They are load timeouts on colima's 3 CPUs (57-13 §1.1 already saw 5 s CLI tests time out under load), see n5 |
 
-So the one CI-image run the release needs is **incomplete**: the two node jobs still have to run before the release
-commit.
+The CI-image run is now complete for every job. The only failures are the known image-only baseline (genesis ×2,
+parser ×1) and the two playwright-appian load timeouts that pass alone (n5).
 
 ---
 
@@ -225,6 +225,9 @@ commit.
   spreadsheet preview's `max-h-[70vh]` box: add `tabIndex={0}`.
 - n4 A document page renders the document's own headings as `h1`s (up to 14 on `/documents/5`). Pre-existing; demote
   rendered document headings or put them in an `article` with its own outline.
+- n5 (Phase 57, playwright-appian) two CLI tests rely on vitest's default 5 s timeout and timed out under load in the
+  Playwright image (they pass alone, 3/3). GitLab's `unit` job runs with the same `--maxWorkers=4`; give the two tests
+  an explicit timeout (as the 57-04 detached-route tests have) before the v0.4.0 tag, or expect a flaky pipeline.
 
 ### Backlog candidates (spec §1.4 and this review)
 - `BoardColumn.tsx:20` `bg-surface-2/60` generates no CSS (L-123; a visible change to fix).
@@ -280,8 +283,8 @@ Screenshots stay in `/tmp/genesis-review/58-09/` (not committed: they show docum
 | A4 Themes | **Needs user** (System with the OS setting changed live; no flash on reload by eye). Automated: the pre-paint script and the store agree for every stored value (`theme.test.ts`); 58-08 probe re-themes the whole app for all 14 picks | `probe-p08-tail.txt` |
 | A5 Contrast | **Failed** in dark (M1), minor misses m1–m3. The 14 rows below |  `live-contrast-14.txt`, `probe-p03/p04/p05-tail.txt` |
 | A6 Home | **Needs user** (composer → Chat send, a real gate and failed run in the drawer, the first-run store, a sync's "Syncing…"). Automated: the 58-05 probe at 4 widths × 2 modes × 2 themes, 2 cards per row below 1280 and 3 from 1280, hero text ≥ 4.5 in all 14 (worst 4.73 Ocean light); live Home renders with one app: "Needs attention 1" (regression pack blocked), four chips with the app named | `probe-p05-tail.txt`, `live-pages-1280.log` |
-| A7 Needs you rules | **Not run.** The copy has no gate and no failed run younger than 7 days (`GET /needs-you` = 0 items; newest failure 2026-11-23). Proving the rules needs runs launched on the copy (a gate, a failure, a rerun): I ask before launching any | — |
-| A8 App workspace | **Needs user** for the real-sync and real-map items. Automated: every section and drill-down page opens with one h1 and the right tree node current (`live-pages-*.log`), the Flow map opens with the panel hidden (canvas handle), 58-06 probe clean | `probe-p06-tail.txt` |
+| A7 Needs you rules | **Partly passed; one sub-row waits on your gate answer, one not run.** On the copy (2026-12-16, runs launched with your yes): (1) a failed run is listed: `sync-application` for a non-existent app (`r-3a2967cab2fa`, failed fast with "No connected environment URL", no Appian call) → `failed_run`; (2) **a newer run of the same workflow + app clears it**: `r-fcc427f14a49` (same inputs; Relaunch is refused for this workflow, "Use Run now on the Schedules page") → only the new one listed; (3) **a run older than 7 days is not listed**: the copy's 138 failed runs (newest 2026-11-23) give 0 items; (4) a real gate is listed: `erd-generation` dry run `r-af1ba3b46ef7` at its Approval gate → `gate` item "ERD Generation · Approval", the rail's Runs badge "Runs, 2 need you", Home's strip "1 gate waiting · 1 failure" and the drawer with both; (5) "answering a gate removes it": **Needs user** (the gate is yours to answer); (6) "a failed sync and its run are listed once": **Not run** — the two failed syncs of the tracked app (`r-af4dcd196e8a`, `r-f76d0e9f7ca5`) failed before writing a `kb_syncs` row, so they show as `failed_run` only and the dedupe had nothing to fold (unit-tested in 58-02) | `live-needs-you-before.log`; API reads in this section |
+| A8 App workspace | **Partly passed.** A real sync on the copy (`r-f76d0e9f7ca5`): while it ran, Overview's banner read "… A sync is running now. View sync run" and the tree's Syncs row had its live "Syncing" dot; after the run ended the Syncs page cleared in **1.0 s** and Overview in **8.0 s** (≤ 15 s). The switcher label kept "Regression pack blocked", which outranks "Syncing…" in D22's order, so Home's card read the same; by design. Business Map capability box, the Regression "Failing" box on a real pack run, ⌘\ by eye, both themes on every section: **Needs user**. Every section and drill-down page opens with one h1 and the right tree node current (`live-pages-*.log`); the Flow map opens with the panel hidden; the 58-06 probe is clean | `live-sync-end-2.log`, `probe-p06-tail.txt` |
 | A9 Section pages | **Failed on M2** (Runs filters). Panel counts equal `GET /runs/counts` and the table totals on the copy (Failed 138, Done 370, All 531); 58-07/58-11 probes clean. The running-run and the "Next up" UTC vs local items: **Needs user** | `live-pages-1280.log`, `probe-p07-tail.txt`, `probe-p11-tail.txt` |
 | A10 Settings | **Needs user** (update on a test install, Dev MCP mismatch, Kiro sign-in/out, Hub on/off, Reclaim space, Safari focus, the 14 Appearance screenshots by eye). Automated: every tree page and old form opens its page live | `live-pages-1280.log` |
 | A11 Width probe | **Passed** for layout (mock probes 58-04..58-11 at 1024/1280/1440/1920 × light/dark × Indigo/Ember; live pages at 1280 Indigo light, 1024 Ember dark, 1920 Ocean light: no page scrolls sideways, overlay below 1100 px with focus back on the rail item). Its contrast part fails (A5) | `live-pages-*.log`, `live-keys.log` |
@@ -319,9 +322,9 @@ were found on a later page set, so they are not in the column.
 ---
 
 ## 7. Not checked / not run
-- The CI-image runs of the genesis frontend job (`node:20`) and playwright-appian (Playwright image): Artifactory
-  unreachable (§3). They must run before the release commit.
-- A7, A14, A15 (Phase 57 part 7): not run. A1, A4, A6, A8, A10, A12, A13 (VoiceOver), A16, A17 and A3's mutation
+- The CI-image runs: complete (§3, round 2 on 2026-12-16 with the VPN up).
+- A7's "answering a gate removes it" (your gate) and its failed-sync dedupe (no `kb_syncs` failure on the copy).
+- A14, A15 (Phase 57 part 7): not run yet. A1, A4, A6, A8 (rest), A10, A12, A13 (VoiceOver), A16, A17 and A3's mutation
   items: need the user (step list in the hand-off).
 - `GET /needs-you` links on real items (the copy has none).
 - Safari and Firefox (A16); Playwright's WebKit and Firefox are installed but are not Safari or Firefox, so I did not use
@@ -334,7 +337,7 @@ were found on a later page set, so they are not in the column.
 2. M1 — secondary text on active rows ≥ 4.5:1 in dark (Row trailing rule, ResourceManager note), with token-pair tests.
 3. M2 — the Runs panel keeps `status` and `workflow` together (and a decision on the counts while a workflow is set).
 4. m1–m8 as listed (m9 goes to genesis-docs at 58-10); n1–n4 optional.
-5. Then: the node CI-image runs (VPN up), and the live rows that need the user, including A15 (part 7; any Phase 57
-   finding goes to a Phase 57 fix sub-spec).
+5. Then: the live rows that need the user, including A15 (part 7; any Phase 57
+   finding goes to a Phase 57 fix sub-spec), and n5 (two apwt CLI test timeouts) before the playwright-appian tag.
 
 ## Verdict: NEEDS_CHANGES

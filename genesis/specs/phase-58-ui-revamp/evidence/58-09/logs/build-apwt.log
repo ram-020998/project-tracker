@@ -1,0 +1,12 @@
+554ac7b feat(Genesis 57-20 P6-F1, D-125): an upload field with no label is addressed by its instructions or as the only one in its scope
+v0.4.0
+6:export const VERSION = '0.3.1';
+12:export const PLAYWRIGHT_VERSION = '1.59.1';
+21:export const tarballUrl = (version: string = VERSION): string =>
+6:export const VERSION = '0.3.1';
+12:export const PLAYWRIGHT_VERSION = '1.59.1';
+21:export const tarballUrl = (version: string = VERSION): string =>
+-rw-r--r--@ 1 ramaswamy.u  wheel  853217 16 Dec 12:06 /tmp/58-09/playwright-appian-0.4.0.tgz
+ebb7b21005f06142040cc73ad8678359972b100b  /tmp/58-09/playwright-appian-0.4.0.tgz
+915
+2026-12-16T06:36:12Z

@@ -1,0 +1,12 @@
+2026-12-16T06:35:24Z
+990d33a
+       0
+installed 1 workflow(s) @ ref 'local' into /tmp/58-09/store/library:
+  - action-capture (0.10.0)
+Refresh the workbench Catalog to see them.
+skill 0.11.0 local
+workflow action-capture 0.10.0
+{'action-capture': '0.10.0', 'test-execution': '0.2.1', 'story-verification': '0.3.0', 'test-design-analysis': '0.3.0'}
+{'gam': '1.0.0', 'genesis-test-authoring': '0.11.0', 'appian': '1.0.0'}
+main lock unchanged? action-capture 0.3.1
+2026-12-16T06:35:26Z

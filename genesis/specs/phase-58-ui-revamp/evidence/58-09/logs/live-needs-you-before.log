@@ -1,0 +1,11 @@
+{
+ "tag": "before",
+ "rail_runs_label": "Runs, 2 need you",
+ "strip": [
+  "0 runs in progress and 0 of 1 application healthy. Ask anything below, or pick up where things need you.",
+  "2 things need you",
+  "1 gate waiting · 1 failure · oldest waiting 4 minutes",
+  "Needs attention 1"
+ ],
+ "drawer": "Needs you 2 GATE WAITING 2 minutes ERD Generation · Approval Review the domain assignments and field selection. Review gate RUN FAILED 4 minutes Sync Appian Application (KB baseline + delta) failed No connected environment URL. Launch the sync with environment=<label> for the dev-tagged environment (its URL supplies the Deployment REST… Open run A gate opens in its run, with the full prompt, befor"
+}
