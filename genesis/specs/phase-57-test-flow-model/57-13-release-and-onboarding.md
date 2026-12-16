@@ -88,7 +88,11 @@ part 7 (it holds a copy of the secrets).
 
 ## 4. As run
 
-*(genesis-release fills: tags, pipeline ids, deploy notes. genesis-docs fills: write-back commits.)*
+*Run as part of the combined release:* see `specs/phase-58-ui-revamp/58-10-release-and-onboarding.md` → As run
+(2026-12-16): playwright-appian **v0.4.1** (0.4.0 tagged, never published), genesis **v0.86.0**, genesis-workflows
+**v0.30.0**, every tag, pipeline id and deploy note. §1.6: the TypeScript parse test ran and passed locally and
+skipped in the `python:3.13` image (its bracket twin ran). §2's full Sync per application did not run (Appian
+environments down). *(genesis-docs fills: write-back commits.)*
 
 ## Context manifest
 

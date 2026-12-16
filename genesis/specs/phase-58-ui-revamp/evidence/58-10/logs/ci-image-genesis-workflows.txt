@@ -1,0 +1,21 @@
+== gate 9 2026-12-16T17:36:10Z
+OK: internal-pin check correctly rejects 9 known-bad tables and accepts a good one
+INTERNAL-PIN CHECK PASSED
+== install genesis rc 2026-12-16T17:36:10Z
+install exit=0
+lib install exit=0
+{'genesis': '0.86.0', 'genesis-core': '0.86.0', 'kiro-agent-sdk': '0.86.0', 'genesis-appian-parser': '0.86.0', 'genesis-workflows': '0.30.0'}
+== validate_library 2026-12-16T18:31:15Z
+OK: skills check passes skills-declared and fails skills-mismatch and 7 wrong declarations
+LIBRARY VALIDATION PASSED (19 workflow(s) validated)
+== validate_skills 2026-12-16T18:31:17Z
+SKILLS VALIDATION PASSED (5 skill(s) validated)
+== workflow-tests 2026-12-16T18:31:17Z
+pytest exit=0
+........................................................................ [ 85%]
+........................................................................ [ 94%]
+..........................................                               [100%]
+=========================== short test summary info ============================
+SKIPPED [1] workflows/action-capture/tests/test_action_capture_workflow.py:1454: no node/node_modules here: test_p3_f1_the_replay_spec_brackets_balance is the check that ran
+761 passed, 1 skipped in 32.21s
+== done 2026-12-16T18:31:50Z
