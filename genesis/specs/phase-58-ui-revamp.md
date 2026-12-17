@@ -1,6 +1,6 @@
 # Phase 58 — UI revamp: the rail and context panel, colour themes and consistent pages
 
-> **Status:** SPEC-DRAFTED 2026-12-03 (genesis-spec). Q&A complete: decisions D1–D35
+> **Status:** SPEC-DRAFTED 2026-12-03 (genesis-spec). Q&A complete: decisions D1–D36
 > (`phase-58-ui-revamp/58-01-findings.md` §5). **D21 (2026-12-14): one combined release with Phase 57** (genesis
 > v0.86.0); Phase 57's As built is folded into 58-02..58-07 and 58-09/58-10. **All build sub-specs BUILT
 > 2026-12-14** (58-02..58-08, 58-11; genesis `369ed680..54b187fc`, local); next: 58-09 (review + live acceptance of
@@ -72,6 +72,7 @@ every page, drawn in the mockup or not, must look like it belongs to the same ap
 | D33 | After the release: a temporary, recorded ADR-082 deviation lets the QA environment share the Dev host (58-14, genesis v0.86.1); "one record both Dev and QA" stays refused. |
 | D34 | The override is a per-instance `allow_qa_on_dev_host` flag in `environments.json`, CLI only (`genesis env qa-on-dev-host on|off|status`), default off, Dev host only; `gsm add` copies it with main's environments. |
 | D35 | An instance banner like Appian's (58-15, with 58-14 in v0.86.1): a 24 px neutral grey strip above everything with the instance name in capitals; `gsm` passes `GENESIS_INSTANCE_NAME`; the tab title starts with the name; Genesis only. |
+| D36 | 58-14's flags come from a separate `GET /config/environments/qa-on-dev-host`; `GET /config/environments` is unchanged. |
 
 ## 4. Current state (code-grounded — detail in `58-01-findings.md` §3–§4, §6)
 

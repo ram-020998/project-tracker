@@ -42,9 +42,12 @@ The user tests on one Appian environment that is also the dev-tagged one. Today 
 
 ## 4. Showing it (ADR-082 deviation, L-111)
 
-- The environments read the web uses (`GET /config/environments`, `genesis/api/config_routes.py:79`) gains
-  `allow_qa_on_dev_host: bool` and `qa_shares_dev_host: bool` (true when the flag is on and the QA host equals the Dev
-  host), from the one reader; mirror the type in `web/src/types` with a fixture (L-011).
+- **D36 (the read shape):** a separate read `GET /config/environments/qa-on-dev-host` (`genesis/api/config_routes.py`,
+  registered before any `/config/environments/{label}` route, L-096) returns `{allow_qa_on_dev_host: bool,
+  qa_shares_dev_host: bool}` (`qa_shares_dev_host` = the flag is on and the QA host equals the Dev host) from the one
+  reader; `GET /config/environments` is **unchanged**. Web: one hook on the query key
+  `["config","environments","qa-on-dev-host"]` (under the environments key, so saving an environment refreshes it);
+  mirror the type in `web/src/types` with a fixture (L-011).
 - Testing → Setup (`GET …/testing/setup`) gains the same `qa_shares_dev_host`.
 - While `qa_shares_dev_host` is true: a warning row at the top of Settings → Environments and of every application's
   Quality → Setup: "QA shares the Dev environment's host. Test runs write application data to Dev (a temporary
