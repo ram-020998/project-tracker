@@ -164,7 +164,7 @@ release notes, the genesis-docs hand-off) is in `58-14-qa-on-dev-host-override.m
   `40aea77c` and `52873042`.
 - **CI:** the L-112 candidate run is **#7882475** (`release/v0.86.1-candidate` at `52873042`), green on all six jobs
   including `frontend`. That closes the reviewer's open line on the candidate. Master #7883710 green; tag #7884660
-  being watched by the user.
+  treated as green on the user's word (the agent did not see it finish).
 - **Deploy:** main and userb run 0.86.1 (`/openapi.json`) and serve the new bundle.
 - **Release notes:** the Run Detail tab fixes, including the Inspector document links' change (decision 1), are in
   58-14 §As run.

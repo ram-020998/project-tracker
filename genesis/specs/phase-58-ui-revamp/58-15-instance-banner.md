@@ -225,8 +225,8 @@ _(genesis-release, 2026-12-17. Released with 58-14 and 58-16 as genesis **v0.86.
 release notes, the genesis-docs hand-off) is in `58-14-qa-on-dev-host-override.md` §As run.)_
 
 - **genesis:** tag `v0.86.1` on `6ab0b51c` (asked and confirmed). It carries this sub-spec's `3c7180e0`, `d0e32204`,
-  `77d22cd1` and `2d1c12da`. Candidate CI #7882475 green, master #7883710 green, tag #7884660 being watched by the
-  user.
+  `77d22cd1` and `2d1c12da`. Candidate CI #7882475 green, master #7883710 green, tag #7884660 treated as green on the
+  user's word (the agent did not see it finish).
 - **genesis-fleet:** `cca1cea` pushed to `origin/master` (`ad6d8bc..cca1cea`, asked and confirmed), no tag, no CI.
   The remote's default branch is `main` (`9e9f10a`), which doesn't contain `cca1cea`. `bin/gsm` runs the local
   checkout, so the fleet uses the new `_env`.

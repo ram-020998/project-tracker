@@ -261,7 +261,7 @@ which ships 58-14, 58-15 and 58-16 together. The As run of 58-15 and of 58-16 po
 |---|---|---|---|
 | genesis | #7882475 | `release/v0.86.1-candidate` at `52873042` | green, all six jobs (the L-112 candidate run, before the release commit) |
 | genesis | #7883710 | master at `6ab0b51c` | green, all six jobs |
-| genesis | #7884660 | tag v0.86.1 | five jobs green, `genesis` running at 16:39 UTC; **the user is watching it** (the user's call: release work went on without waiting) |
+| genesis | #7884660 | tag v0.86.1 | **treated as green on the user's word (2026-12-17)**. The agent did not see it finish: at the last read, `clean-install`, `genesis-core`, `kiro-agent-sdk` and `genesis-appian-parser` had passed and `frontend` and `genesis` were still running. The user is watching it. |
 | genesis-fleet | none | — | the repo has no CI |
 
 No CI variables were read (L-100). The branch `release/v0.86.1-candidate` is still on genesis origin, next to
@@ -349,7 +349,8 @@ a real browser.
 ### Deferred / follow-ups
 
 - **For the user:**
-  - the tag pipeline #7884660 (still running at hand-off);
+  - the tag pipeline #7884660: treated as green on your word, but the agent did not see it finish (re-run it if it
+    turns out red);
   - the browser checks above;
   - the full Syncs once the dev environment is back;
   - the genesis-fleet `master` → `main` merge, if wanted;
