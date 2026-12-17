@@ -32,8 +32,9 @@ ZIP and pushes it by hand. Never tag it.
 - **Download it with npm, not curl (L-119):** anonymous reads of that URL answer 404. Run
   `npm pack playwright-appian@X.Y.Z --registry https://gitlab.appian-stratus.com/api/v4/projects/13864/packages/npm/`
   (the user's `~/.npmrc` token; check that it exists by count only, never print it, never read CI variables, L-100),
-  then compare the file's SHA-1 with `npm view playwright-appian@X.Y.Z dist.shasum --registry …` and its SHA-512 with
-  `dist.integrity`, each in its own message. Copy it byte for byte to `genesis/testexec/vendor/playwright-appian-X.Y.Z.tgz`
+  then compare the file's SHA-1 with `npm view playwright-appian@X.Y.Z dist.shasum --registry …`, each in its own
+  message. The project 13864 registry may return **no `dist.integrity`** (SHA-1 only, 58-10): compare SHA-512 with
+  `dist.integrity` only when it is present, and say in the As run when it was absent. Copy it byte for byte to `genesis/testexec/vendor/playwright-appian-X.Y.Z.tgz`
   (remove the old one), set `VENDORED_APWT_VERSION`, `VENDORED_APWT_SHA256` and `VENDORED_APWT_SOURCE_COMMIT` and the
   docstring in `genesis/testexec/vendor.py`, and check that no test compares the vendored version with a literal.
   `npm run smoke:install -- --tarball <URL>` checks the published file.
@@ -65,10 +66,12 @@ Ask the operator before EACH `git tag` and EACH `git push`. Never force-push or 
 `changes` rules match (a new tag runs all six). `glab ci get` can show a pipeline as running for minutes after its
 jobs ended (51-13, #7335323): read the job traces (`glab ci trace <job> -b <ref>`) before calling a pipeline stuck. Work
 that never ran in CI before the release commit meets Linux CI for the first time at the release (L-112): expect it, and
-check the release commit's first pipeline before tagging. **Time-of-day window (Phase 53 D27):** until backlog
-`phase-53-follow-ups.md` §6 m1 is fixed, `test_regression_job_handler_starts_due_apps_and_skips_busy_ones` fails
-whenever the real time is 00:00–02:00 IST: tag, push and re-run genesis CI only outside **18:30–20:30 UTC**, and a red
-run inside that window on that test alone is re-run outside it, not treated as a regression.
+check the release commit's first pipeline before tagging. **A tag pipeline is green only when you have seen every job
+finish** — never record it green on the operator's word, and never while `glab ci get` still shows a job running;
+re-read the job traces (`glab ci trace <job> -b <ref>`) until they end (v0.86.1's tag #7884660 was first recorded
+"green on the user's word" before the agent saw it finish, 58-14 As run). The Phase 53 D27 18:30–20:30 UTC window is
+**obsolete**: 54-04 replaced `test_regression_job_handler_starts_due_apps_and_skips_busy_ones` with a one-fake-clock
+test, so there is no time-of-day window (58-10).
 
 ## GitLab API limits
 glab's token has read scope only: archiving a project, settings and variables are the operator's, in the GitLab UI
@@ -77,9 +80,14 @@ in clear (L-100).
 
 ## Fleet refresh
 Only on the operator's explicit go-ahead; back up data first (genesis-live-acceptance), unless the operator waives it.
-- `gsm` is NOT on the agent shell's PATH: call `{{REPOS}}/genesis-fleet/bin/gsm`.
-- First `GET /api/runs?status=running` on each instance (:8760 main, :8761 userb) → `total: 0`; never restart with a run active.
+- `gsm` is NOT on the agent shell's PATH: call `{{REPOS}}/genesis-fleet/bin/gsm` (the local `master` checkout; the
+  genesis-fleet remote's default branch is `main`, which may lag `master` — merging `master`→`main` is the operator's call).
+- The fleet is **two instances: main (:8760) and userb (:8761)** — demo was retired. First `GET /api/runs?status=running`
+  on each → `total: 0`; never restart with a run active.
 - Then, one call each: `gsm provision --all --no-mcp --no-env --force` → `gsm restart --all` → `gsm status`.
+- **`gsm provision --force` resets every workflow's lock ref to `local`** (it installs from the checkout) and does NOT
+  refresh Chat's managed skills: after it, check the lock refs and restore any tag ref you need (`gsm exec <name> --
+  install --ref vA.B.C <workflows>`), and a managed skill that differs from the library needs *Restore library version* (58-10).
 - **`gsm provision` installs only the workflow library** (`genesis install --from <genesis-workflows checkout>`); it does
   NOT run `scripts/install-packages.sh`. The fleet runs from the editable dev venv, so code is live at commit but new
   dependencies and state-dir assets are not (L-099). When the release adds a Python dependency or a state-dir asset

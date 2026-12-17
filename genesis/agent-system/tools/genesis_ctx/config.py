@@ -20,7 +20,7 @@ REPO_NAMES = ("genesis", "genesis-workflows", "playwright-appian", "genesis-hub-
 # digests — so the L0/state caps below are rescaled from their chars/4 values to keep the same headroom.
 PACK_WARN = 60_000
 PACK_FAIL = 120_000
-L0_BUDGET = 24_000
+L0_BUDGET = 30_000
 STATE_BUDGET = 6_400
 RULE_MAX_CHARS = 220
 

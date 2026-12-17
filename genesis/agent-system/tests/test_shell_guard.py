@@ -394,3 +394,75 @@ def test_docs_architecture_root_blocks_the_rest_of_genesis(cmd):
 def test_docs_architecture_root_allows_the_folder(cmd):
     rc, err = guard(cmd, *DOCS_WR)
     assert rc == 0, err
+
+
+# ── 58-12 / D32: an interpreter writing a repo file from INLINE code (python -c / heredoc, node -e) (L-088) ────
+# A Python heredoc wrote repo files past the guard because only shell writes (sed -i, cp, > …) were inspected.
+@pytest.mark.parametrize("cmd", [
+    # python -c writing outside the write roots
+    "python3 -c \"open('/etc/evil','w').write('x')\"",
+    "python3 -c \"open('/home/user/.bashrc', 'a').write('x')\"",
+    "python3 -c \"open('/home/user/.bashrc', mode='w')\"",
+    "python3 -c \"from pathlib import Path; Path('/etc/evil').write_text('x')\"",
+    "python3 -c \"import pathlib; pathlib.Path('/etc/evil').write_bytes(b'x')\"",
+    "python3 -c \"import os; os.remove('/etc/hosts')\"",
+    "python3 -c \"import shutil; shutil.rmtree('/work/../etc')\"",       # normalises outside the roots
+    "python3 -c \"import os; os.rename('/tmp/a', '/etc/passwd')\"",       # the destination is outside
+    # heredoc / here-string scripts (the D32 hole)
+    "python3 - <<'PY'\nopen('/home/user/.ssh/authorized_keys','w').write(k)\nPY",
+    "python3 <<'PY'\nopen('/etc/evil','w')\nPY",
+    "python3 <<< \"open('/etc/evil','w').write('x')\"",
+    # dynamic write target → fail closed
+    "python3 -c \"import sys; open(sys.argv[1],'w').write('x')\"",
+    "python3 -c \"p=Path('/x'); p.write_text('y')\"",
+    # node -e / node heredoc
+    "node -e \"require('fs').writeFileSync('/etc/evil','x')\"",
+    "node <<'JS'\nrequire('fs').writeFileSync('/etc/evil','x')\nJS",
+    # wrappers it already strips
+    "timeout 60 python3 -c \"open('/etc/evil','w').write('x')\"",
+    "sudo python3 -c \"open('/etc/evil','w')\"",
+])
+def test_interpreter_inline_write_blocked(cmd):
+    rc, err = guard(cmd, *WR)
+    assert rc == 2, err
+
+
+@pytest.mark.parametrize("cmd", [
+    # read-only one-liners are never blocked
+    "python3 -c \"print(open('/etc/hosts').read())\"",
+    "python3 -c \"import json; print(json.load(open('/tmp/x.json')))\"",
+    "python3 -m json.tool /etc/hosts",
+    "node -e \"console.log(1 + 1)\"",
+    "node dist/cli/index.js generate /tmp/trace.json --out /tmp/spec.ts",   # a script file, not inline code
+    # writes to a literal path under a write root are allowed
+    "python3 -c \"open('/tmp/x.txt','w').write('ok')\"",
+    "python3 - <<'PY'\nopen('/work/out.txt','w').write('x')\nPY",
+    "node -e \"require('fs').writeFileSync('/tmp/out.json','{}')\"",
+    # a piped stdin the guard cannot see stays allowed (a documented open hole, not this rule)
+    "cat <<'EOF' | python3 -\nprint(1)\nEOF",
+])
+def test_interpreter_inline_write_allowed(cmd):
+    rc, err = guard(cmd, *WR)
+    assert rc == 0, err
+
+
+def test_interpreter_inline_write_blocked_for_release_too():
+    rc, err = guard("python3 -c \"open('/etc/evil','w').write('x')\"", "--allow-push-tag", *WR)
+    assert rc == 2, err
+    assert guard("python3 -c \"open('/tmp/ok.txt','w').write('x')\"", "--allow-push-tag", *WR)[0] == 0
+
+
+# genesis-docs corpus: a Python heredoc writing the genesis code tree is refused; writing docs/architecture is not.
+@pytest.mark.parametrize("cmd", [
+    "python3 - <<'PY'\nopen('/repos/genesis/genesis/api/app.py','w').write('x')\nPY",
+    "python3 -c \"open('/repos/genesis-workflows/registry.json','w').write('x')\"",
+])
+def test_docs_interpreter_write_into_genesis_blocked(cmd):
+    rc, err = guard(cmd, *DOCS_WR)
+    assert rc == 2, err
+
+
+def test_docs_interpreter_write_into_architecture_allowed():
+    cmd = "python3 - <<'PY'\nopen('/repos/genesis/docs/architecture/modules/api.md','w').write('x')\nPY"
+    rc, err = guard(cmd, *DOCS_WR)
+    assert rc == 0, err

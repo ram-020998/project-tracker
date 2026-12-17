@@ -10,7 +10,9 @@
 #       (it passes --allow-push-tag; its push/tag are gated to "ask" in the profile).
 #   (b) a shell WRITE — output redirection (`>`/`>>`/`>|`/`N>`/`&>`/`>&file`), `tee`, `cp`, `mv`, `rm`,
 #       `sed -i`, `dd of=` — whose target resolves OUTSIDE the agent's write roots (passed per agent at
-#       install as --write-root <dir>…), or cannot be resolved statically (an unknown `$VAR`, `$(…)`).
+#       install as --write-root <dir>…), or cannot be resolved statically (an unknown `$VAR`, `$(…)`). Also
+#       (58-12/D32) an interpreter writing a file from INLINE code (`python -c`/heredoc, `node -e`) whose literal
+#       target is outside the roots, or whose write target cannot be resolved statically.
 #   (c) (51-02) data fed through STDIN into a network client (`curl`, `wget`, `nc`, `ssh`, `scp`, `rsync`, `socat`, …,
 #       `openssl s_client`, `busybox nc|wget|…`), for every agent: a pipe into it — conservatively, any command after a
 #       `|` in the same pipeline, including every command of a subshell, `{ … }` or if/while/until/for/case body the
@@ -29,8 +31,9 @@
 #
 # Best effort, known open (backlog specs/backlog/phase-51-follow-ups.md): a `<&N` from an fd opened on a file
 # (`exec 3< f; curl -d @- x <&3`); wrappers it does not know (`caffeinate -i curl`, `nice -n 5 …` is known);
-# interpreters that run code from stdin or an argument (`… | python3 -`, `node -e`); a shell or interpreter running a
-# script FILE (`bash x.sh`, `python3 x.py`), which is not inspected.
+# an interpreter reading its script from a PIPE (`… | python3 -`), not inspected — only inline `-c`/`-e` code and
+# attached heredocs/here-strings are (58-12); a shell or interpreter running a script FILE (`bash x.sh`,
+# `python3 x.py`), which is not inspected.
 #
 # The command is lexed like a shell (M5): quotes, escapes and comments are honoured, so a `>` inside a quoted
 # string (`grep '2>/dev/null'`, a Python f-string `{v:>7}`, a commit message) is NOT a redirect; fd
@@ -504,6 +507,101 @@ OPENERS_WITH_ARGS = {"for", "case", "select"}       # the words after these are 
 CLOSERS = {"fi", "done", "esac", "}"}
 APWT_BINS = {"apwt", "playwright-appian"}
 
+# (b, extended; 58-12 / D32) an interpreter running INLINE code that writes a file is a write like `sed -i`.
+# Only inline code we can see is inspected: a `python`/`node` `-c`/`-e`, or a heredoc/here-string that IS the
+# script (a piped stdin — `… | python3 -` — is a known open hole, as the header says). Read-only one-liners are
+# NOT blocked; a write to a literal path is checked against the write roots; a write whose path cannot be resolved
+# statically is refused (fail closed), exactly as a shell redirect to an unknown target is.
+PY_INTERP_RE = re.compile(r"(?:python[0-9.]*|pypy[0-9.]*)$")
+NODE_INTERPS = {"node", "nodejs", "bun", "deno"}
+PY_CODE_OPTS = {"-c", "--command"}
+NODE_CODE_OPTS = {"-e", "--eval", "-p", "--print"}
+WRITE_MODE = re.compile(r"[wax+]")
+_PATH = r"['\"](?P<p>[^'\"]*)['\"]"
+_MODE = r"['\"](?P<m>[^'\"]*)['\"]"
+_NPATH = r"['\"`](?P<p>[^'\"`]*)['\"`]"
+PY_OPEN_LIT = re.compile(r"open\(\s*(?:file\s*=\s*)?" + _PATH + r"\s*,\s*(?:mode\s*=\s*)?" + _MODE)
+PY_OPEN_ANY = re.compile(r"open\([^,)]*,\s*(?:mode\s*=\s*)?" + _MODE)
+PY_PATH_WRITE_LIT = re.compile(r"(?:Path|PurePath|PosixPath)\(\s*" + _PATH + r"\s*\)\s*\.\s*write_(?:text|bytes)\(")
+PY_PATH_WRITE_ANY = re.compile(r"\.\s*write_(?:text|bytes)\(")
+_PY_FSOP = r"(?:os\.(?:remove|unlink|rename|replace|rmdir|makedirs|mkdir)|shutil\.(?:move|copy|copyfile|copy2|rmtree))"
+PY_FSOP_LIT = re.compile(_PY_FSOP + r"\(\s*" + _PATH + r"(?:\s*,\s*['\"](?P<p2>[^'\"]*)['\"])?")
+PY_FSOP_ANY = re.compile(_PY_FSOP + r"\(")
+_NODE_W = (r"(?:fs\.)?(?:promises\.)?(?:writeFile|writeFileSync|appendFile|appendFileSync|rm|rmSync|unlink|"
+           r"unlinkSync|rename|renameSync|cp|cpSync|copyFile|copyFileSync|createWriteStream|mkdir|mkdirSync)")
+NODE_WRITE_LIT = re.compile(_NODE_W + r"\(\s*" + _NPATH)
+NODE_WRITE_ANY = re.compile(_NODE_W + r"\(")
+
+
+def _interp_inline_code(prog, rest, cmd, env):
+    """Inline code a python/node interpreter runs from -c/-e or an attached heredoc/here-string (NOT a piped
+    stdin, which the guard cannot see). Returns (lang, [code, ...]) or (None, [])."""
+    is_py = bool(PY_INTERP_RE.fullmatch(prog))
+    is_node = prog in NODE_INTERPS
+    if not (is_py or is_node):
+        return None, []
+    opts = PY_CODE_OPTS if is_py else NODE_CODE_OPTS
+    codes, script_file = [], False
+    k = 0
+    while k < len(rest):
+        v = value(rest[k], env)
+        if v is None:
+            k += 1
+            continue
+        if v in opts and k + 1 < len(rest):
+            codes.append(value(rest[k + 1], env) or rest[k + 1].text())
+            k += 2
+            continue
+        if (is_py and v.startswith("-c") and len(v) > 2) or (is_node and v.startswith("-e") and len(v) > 2):
+            codes.append(v[2:])
+            k += 1
+            continue
+        if v == "-":
+            k += 1
+            continue
+        if v.startswith("-"):
+            if v in ("-m", "--module"):
+                script_file = True                 # a module reads stdin as data, not as a script
+            k += 1
+            continue
+        script_file = True                         # a positional script file; its stdin/heredoc is data
+        k += 1
+    if not script_file:
+        codes += list(cmd.heredocs)
+        codes += [value(hs, env) or hs.text() for hs in cmd.herestrings]
+    return ("py" if is_py else "node"), codes
+
+
+def check_interpreter_write(cmd, prog, rest, env, cwd):
+    lang, codes = _interp_inline_code(prog, rest, cmd, env)
+    if not codes:
+        return
+    for code in codes:
+        lits, dynamic = [], False
+        if lang == "py":
+            open_lit = [m.group("p") for m in PY_OPEN_LIT.finditer(code) if WRITE_MODE.search(m.group("m"))]
+            open_any = [m for m in PY_OPEN_ANY.finditer(code) if WRITE_MODE.search(m.group("m"))]
+            path_lit = [m.group("p") for m in PY_PATH_WRITE_LIT.finditer(code)]
+            fsop = list(PY_FSOP_LIT.finditer(code))
+            for m in fsop:
+                lits.append(m.group("p"))
+                if m.group("p2"):
+                    lits.append(m.group("p2"))
+            lits += open_lit + path_lit
+            dynamic = (len(open_any) > len(open_lit)
+                       or len(PY_PATH_WRITE_ANY.findall(code)) > len(path_lit)
+                       or len(PY_FSOP_ANY.findall(code)) > len(fsop))
+        else:
+            lits = [m.group("p") for m in NODE_WRITE_LIT.finditer(code)]
+            dynamic = len(NODE_WRITE_ANY.findall(code)) > len(lits)
+        for p in lits:
+            check_target([p], False, p, cwd, False, cmd)
+        if dynamic:
+            block(f"refusing `{cmd.text()[:160]}` — inline "
+                  f"{'Python' if lang == 'py' else 'JavaScript'} code writes a file whose path cannot be resolved "
+                  "statically. Use the write tool or a literal path under a write root "
+                  "(blocked even under --trust-all-tools).")
+
 
 def net_client(prog, rest, env):
     """The client name when `prog rest…` is a network client; '?' when it cannot be resolved statically."""
@@ -723,6 +821,8 @@ def analyze(text, cwd, env, depth=0, fed_in=False):
             check_piped_shell(cmd, prog, rest, env)
         # (d) a bare `npx apwt` installs from the registry (51-02 m3)
         check_npx(cmd, prog, rest, env)
+        # (b, extended) an interpreter writing a repo file from inline code (python -c / heredoc, node -e) (58-12)
+        check_interpreter_write(cmd, prog, rest, env, cwd)
 
         if prog in ("export", "declare", "local", "readonly", "typeset"):
             for wd in rest:

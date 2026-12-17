@@ -73,7 +73,7 @@ one per tool call: they write the same files and each assigns the next id; a ver
   `{{GENESIS_HOME}}/bin/genesis-ctx adr|lesson <id>` **unpiped** (the bulk-read guard blocks whole-file reads of the big docs).
 
 ## Budgets (enforced by lint)
-L0 ≤ 24K tokens · `state/current.md` ≤ 6.4K · each ADR `rule` and lesson rule ≤ 220 chars · a tracker §6 entry ≤ 5 lines
+L0 ≤ 30K tokens (raised from 24K on 2026-12-17 as ADRs/lessons accumulated) · `state/current.md` ≤ 6.4K · each ADR `rule` and lesson rule ≤ 220 chars · a tracker §6 entry ≤ 5 lines
 (the token estimate is ≈ chars ÷ 2.5, calibrated to the real tokenizer — 47-09 fix M3a).
 When L0 nears its budget, **propose** (never silently apply) a compression: merge a superseded ADR's line into its
 successor's, or group lessons by area in the digest.
