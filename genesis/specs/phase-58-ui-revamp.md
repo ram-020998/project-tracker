@@ -1,6 +1,6 @@
 # Phase 58 — UI revamp: the rail and context panel, colour themes and consistent pages
 
-> **Status:** SPEC-DRAFTED 2026-12-03 (genesis-spec). Q&A complete: decisions D1–D36
+> **Status:** SPEC-DRAFTED 2026-12-03 (genesis-spec). Q&A complete: decisions D1–D37
 > (`phase-58-ui-revamp/58-01-findings.md` §5). **D21 (2026-12-14): one combined release with Phase 57** (genesis
 > v0.86.0); Phase 57's As built is folded into 58-02..58-07 and 58-09/58-10. **All build sub-specs BUILT
 > 2026-12-14** (58-02..58-08, 58-11; genesis `369ed680..54b187fc`, local); next: 58-09 (review + live acceptance of
@@ -73,6 +73,7 @@ every page, drawn in the mockup or not, must look like it belongs to the same ap
 | D34 | The override is a per-instance `allow_qa_on_dev_host` flag in `environments.json`, CLI only (`genesis env qa-on-dev-host on|off|status`), default off, Dev host only; `gsm add` copies it with main's environments. |
 | D35 | An instance banner like Appian's (58-15, with 58-14 in v0.86.1): a 24 px neutral grey strip above everything with the instance name in capitals; `gsm` passes `GENESIS_INSTANCE_NAME`; the tab title starts with the name; Genesis only. |
 | D36 | 58-14's flags come from a separate `GET /config/environments/qa-on-dev-host`; `GET /config/environments` is unchanged. |
+| D37 | The post-release review's M1 test and m1/m2 Run Detail tab fixes ship as 58-16 in v0.86.1; leaving Resolve by the breadcrumb opens Flow (the tab follows the URL). |
 
 ## 4. Current state (code-grounded — detail in `58-01-findings.md` §3–§4, §6)
 
@@ -126,6 +127,7 @@ not have to and leaves page bodies to 58-05..58-08 and 58-11.
 | 58-12 | genesis (`web/`) | Fix pass after 58-09 round 1 (D29–D31): B1 bell over Chat's Send, M1 dark active-row contrast, M2 Runs status × workflow (workflow dropdown, counts hidden with a workflow), m1–m4; then a scoped re-review (58-09 round 4) — **BUILT** 2026-12-16; re-review **SHIP** (58-09 round 4, `reviews/58-09-review.md` §9) |
 | 58-14 | genesis (`genesis/config/`, `genesis/testexec/`, `genesis/cli/`, `genesis/api/`, `web/`) | After the release (D33, D34): a temporary per-instance override letting QA share the Dev host (a recorded ADR-082 deviation); its own review, live check and release as genesis v0.86.1 |
 | 58-15 | genesis (`genesis/api/system.py`, `web/src/shared/layout/`, `web/src/styles/`), genesis-fleet (`genesis_fleet/manager.py`) | The instance banner (D35): `gsm` passes `GENESIS_INSTANCE_NAME`, shell-status returns it, a 24 px neutral strip and the tab-title prefix; built after 58-14, reviewed and released with it as genesis v0.86.1 |
+| 58-16 | genesis (`web/src/features/run-detail/`) | Post-release review fixes (D37): the missing regression test for `e540dd2e`, Run Detail m1 (Flow frame before Documents) and m2 (breadcrumb out of Resolve opens Flow), the 0.4.0 comment; with 58-14 and 58-15 in v0.86.1 |
 | 58-09 | genesis | Review + gates + live acceptance (incl. Phase 57's 57-12 part 7, D21) |
 | 58-10 | playwright-appian, genesis, genesis-workflows, project-tracker | The combined release (D21): playwright-appian v0.4.0 → genesis v0.86.0 → genesis-workflows v0.30.0 + both phases' docs write-back |
 
