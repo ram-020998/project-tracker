@@ -60,3 +60,24 @@ returns without a guard).
 
 **Consequences:** a new theme means one list entry plus a contrast row in the acceptance; the guard needs an allow-list
 for `/dev` and for any page part's own implementation.
+
+---
+
+## ADR-082 amendment (temporary) — QA may share the Dev host behind a per-instance override
+
+**Added 2026-12-16 (58-01 D33, D34; built in 58-14, genesis v0.86.1).**
+
+**Rule (one-liner addition):** a per-instance `allow_qa_on_dev_host` flag in `environments.json` (CLI only, default
+off) lets the QA host equal the Dev host — never another environment's — with a warning shown wherever it applies.
+
+**Amendment:** ADR-082 (2) says Genesis refuses to run tests when the QA host equals the Dev host or any other
+environment's host. As a temporary, recorded deviation, an instance whose `environments.json` carries
+`"allow_qa_on_dev_host": true` (set only by `genesis env qa-on-dev-host on`) accepts a QA environment on **the Dev
+environment's host**; a QA host shared with any other environment is still refused, and one record is still never
+both Dev and QA. While the flag is on, Settings → Environments and every application's Testing → Setup show that test
+application data is written to the Dev environment. The flag is off by default and absent from every new store;
+`gsm add` copies it with main's environments. **Removal:** delete the flag and its code paths once a separate QA
+environment exists for the applications under test (a backlog item opened with 58-14).
+
+**Consequence:** test runs on such an instance write application data into the environment the KB syncs from and
+Implementation writes to; the KB itself is unaffected (metadata only, ADR-037).
