@@ -178,3 +178,9 @@ areas = ["runs-worker", "web-runs", "memory", "chat", "core-engine", "workflows-
 
 ["Phase 56 — UI modernisation: design-system controls, Home, grouped Application page, Memory page, delete protection, skill declarations (genesis v0.85.0 · genesis-workflows v0.29.0; no migration)"]
 areas = ["web-shell", "api", "config-secrets", "distribution", "workflows-library", "core-engine", "memory", "kb-sync", "features-stages", "browser-testing", "security"]
+
+["Phase 57 — The test flow model: screens, states, routes and regression packs (playwright-appian v0.4.1 · genesis v0.86.0 · genesis-workflows v0.30.0; m0031–m0033, DB v33; ADR-095/096)"]
+areas = ["browser-testing", "db", "api", "web-runs", "features-stages", "stories-workbench", "workflows-library", "kb-sync", "parser"]
+
+["Phase 58 — UI revamp: the rail and context panel, colour themes, consistent pages (genesis v0.86.0; +v0.86.1 = 58-14/15/16; ADR-097/098/099)"]
+areas = ["web-shell", "api", "web-runs", "config-secrets", "runs-worker", "kb-sync", "features-stages", "stories-workbench", "browser-testing", "hub-site"]

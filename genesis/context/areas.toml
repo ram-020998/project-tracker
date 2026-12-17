@@ -110,7 +110,13 @@ paths    = ["playwright-appian/src/**", "playwright-appian/skills/**", "playwrig
             "genesis/web/src/features/settings/components/cli/CliDetail.tsx", "genesis/scripts/probes/**",
             "genesis-workflows/workflows/test-execution/**", "genesis-workflows/workflows/action-capture/**",
             "genesis-workflows/workflows/story-verification/**", "genesis-workflows/workflows/setup-composer/**",
-            "genesis-workflows/skills/genesis-test-authoring/**"]
+            "genesis-workflows/skills/genesis-test-authoring/**",
+            # Phase 57 (ADR-095/096): the flow-model store/views in kb/ (testexec/** and features/testing/** match
+            # above; api/testflow.py is also in the api area)
+            "genesis/genesis/kb/flow_model.py", "genesis/genesis/kb/flow_store.py",
+            "genesis/genesis/kb/flow_lifecycle.py", "genesis/genesis/kb/flow_views.py",
+            "genesis/genesis/kb/screen_objects.py", "genesis/genesis/kb/result_outcomes.py",
+            "genesis/genesis/kb/regression_packs.py", "genesis/genesis/api/testflow.py"]
 keywords = ["playwright", "apwt", "browser test", "test execution", "recorder", "trace", "taxonomy", "e2e",
             "regression", "action library", "data setup", "case script", "verification", "reports origin"]
 skills   = ["genesis-playwright-appian-dev", "genesis-backend-dev", "genesis-web-dev", "genesis-workflow-authoring"]
@@ -162,7 +168,9 @@ gates    = ["cd genesis && .venv/bin/python -m pytest -q -p no:warnings",
 
 [area.api]
 title    = "FastAPI /api surface"
-paths    = ["genesis/genesis/api/**"]
+paths    = ["genesis/genesis/api/**",
+            # Phase 58 (ADR-098): the needs-you source read by GET /needs-you
+            "genesis/genesis/services/needs_you.py"]
 keywords = ["api", "fastapi", "route", "endpoint", "router"]
 skills   = ["genesis-backend-dev"]
 gates    = ["cd genesis && .venv/bin/python -m pytest -q -p no:warnings",
@@ -364,11 +372,12 @@ gates    = ["cd genesis && .venv/bin/python -m pytest -q -p no:warnings",
 title    = "Web app shell, design system, tokens, theming, system pages"
 paths    = ["genesis/web/src/app/**", "genesis/web/src/shared/**",
             "genesis/web/src/styles/**", "genesis/web/src/features/system/**",
-            "genesis/web/src/features/overview/**",
             # Phase 54 (ADR-087): the Schedules page and the notification bell
             "genesis/web/src/features/schedules/**", "genesis/web/src/features/notifications/**",
             # Phase 56 (56-02): the design-system mockup playground at /dev/phase-56 (AppianMark, the redesign mockups)
-            "genesis/web/src/dev/**"]
+            "genesis/web/src/dev/**",
+            # Phase 58 (ADR-098): the needs-you strip/drawer feeding Home and the rail badge
+            "genesis/web/src/features/needs-you/**"]
 keywords = ["app shell", "layout", "design system", "token", "theme", "ui", "router", "overview"]
 skills   = ["genesis-web-dev"]
 gates    = ["cd genesis/web && npm run lint && npm run typecheck && npm test",

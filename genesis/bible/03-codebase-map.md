@@ -1364,3 +1364,96 @@ genesis-workflows/    META.skills + workflow.yaml skills on all 19 workflows + _
                       _fixtures/skills-declared pass, skills-mismatch fail); schema + steering 07; all four internal
                       pins + registry.json genesis_core_version on genesis.git@v0.85.0 (ADR-094, D33, L-057).
 ```
+
+**Phase 57 — The test flow model: screens, states, routes and regression packs (playwright-appian v0.4.1 · genesis v0.86.0 · genesis-workflows v0.30.0; m0031–m0033, DB v33; ADR-095/096):**
+```
+playwright-appian/src/
+  fingerprint/         the ONE screen-fingerprint reader (place R1 + overlay + structure landmarks; identify = two
+                       agreeing reads, expected-screen check with --expect-timeout; record-type view-tab match), used by
+                       the recorder and the generated specs; trace schema v2 ($id v2: landmarks, marks, start_state, picks).
+  recorder/            the Mark-state toolbar (CSSOM-styled, shadow DOM, window-phase guarded), record-from-a-driven-page;
+                       pick.ts (PICK_HELPERS, PICK_KINDS, MAX_PICKS), page-model.ts; components/file-upload.ts
+                       (FileUploadAddress, dialog/section fileUpload). Vendored into genesis testexec/vendor/ at 0.4.1.
+genesis/genesis/kb/
+  flow_model.py        contracts → model, GraphView, validate, ISSUE_KINDS, START; transition_key/parse_transition_key
+                       (action:…@screen:state, D53), assertions_hash, add_action_from, StateDecl.start_of/landing,
+                       indistinguishable_pairs, parse_link/link_*, ScreenFile writers, SCREEN_LIB_HELPERS, set_input_locks.
+  flow_lifecycle.py    decide, verified_by, route_floor (D21, D66).  flow_store.py FlowIndexStore, landings, locked.
+  screen_objects.py    record_type_view_stubs (the D30 set), screen_objects, kb_record_types.
+  result_outcomes.py   the per-route-step outcome model.  flow_views.py graph/screen/state/fixtures views, start_of.
+  regression_packs.py  packs, flows, rewrite_step_keys (D43).
+genesis/genesis/testexec/
+  flow_index.py        FlowIndexService, FLOW_INDEX_VERSION 7 (the one reader; rows deleted with their source file).
+  workspace.py         FLOW_DIRS, screens/ + fixtures/, tree_texts.
+  planner.py           plan_scenario, data_key, route_values, (state, role, produced) search, step_needs/gives, landings,
+                       session_starts, locked/locked_overrides, stale_on_route, Walk (superseded by packs, D43).
+  route_service.py     read_plan_graph, walk_plan, build_landing_module, landing_problems, plan warnings.
+  routed.py            the routed generator (instance_spec_ts, route_module_js, expected_fingerprint, ROUTED_MIN_APWT,
+                       Link, the landing check, ride-along); checkpoints, step_results, Blocked propagation.
+  graph_adapter.py     record_evidence(source=), data_key_of, overrides, the stale floor.
+  recording.py         CAPTURE_WORKFLOW_VERSION 0.10.0, rerun_segment, STATE_CHECKS, _landing, LOGIN_REFUSED_MESSAGE.
+  proposals.py / capture_checks.py / capture_apply.py / capture_finalizer.py  screen/state proposals, the program flags
+                       (CAPTURE_FLAG_KINDS), the reuse-state map (D54), multi-start (D53), input links (D56), picks/locks,
+                       landing/upload/stale flags; the ONE orchestrator with a legacy and a graph adapter, one result model (D24).
+  picked_checks.py     RULES, checks_for, with_picked_checks (D63).  verification_flow.py / verification*.py the binding
+                       gate, check-only scripts, MIN_WORKFLOW_VERSION, Blocked/Unverified mapping (ADR-084 amendment).
+  templates/lib/index.ts  defineScreen, defineFixture, appianOf, routeValue, LockedField; templates/route-build.mjs,
+                       templates/lib/scan-refs.mjs (ship as package data, L-048).  settings_service.py _roles_changed.
+genesis/genesis/db/migrations/  m0031 (the flow index), m0032_action_starts (multi-start pair keys), m0033_landing_states → DB v33.
+genesis/genesis/api/  testflow.py register_flow_routes (graph, screens, states, proposals, fixtures, plan, walk, packs,
+                      runs, steps); testing.py captures/rerun-segment + CaptureApplyBody; testdesign.py target_screen +
+                      regression-mark; one FlowIndexService on app.state.test_flow.
+genesis/web/src/features/testing/  flow/ the product Flow map (React Flow + elkjs; hierarchy, inspector, execution overlay),
+                      CaptureReviewPage.tsx + flow/CaptureGraph.tsx (route …/testing/captures/:captureId), CapturesPanel,
+                      transition-key.ts, badges.tsx; features/test-design (target screen), features/workbench/Verification*.
+genesis/genesis/domain/transitions.py  restore, GRAPH_PLANNABLE with stale.
+genesis-workflows/   action-capture 0.10.0, test-design-analysis 0.3.0 (screen-first, target screen), story-verification
+                     0.3.0 (bind gate, check-only), skills/genesis-test-authoring 0.11.0; pins + registry.json
+                     genesis_core_version on genesis.git@v0.86.0 (L-057).
+```
+
+**Phase 58 — UI revamp: the rail and context panel, colour themes, consistent pages (genesis v0.86.0; +v0.86.1 = 58-14/15/16; ADR-097/098/099):**
+```
+genesis/genesis/
+  services/needs_you.py  needs_you, SYNC/REGRESSION_WORKFLOWS, FAILED_RUN_WINDOW, GATE_LABELS (the one needs-you source).
+  api/needs_you.py       register_needs_you_routes (GET /needs-you).  api/run_routes.py run_counts (GET /runs/counts).
+  runs/store.py          filter_counts, latest_failed_since, latest_by_app (newest-per-key in one SQL window, L-139).
+  runs/manager.py        pending_gate_occurrence.  services/application_sync.py latest_sync_runs, sync_running.
+  kb/app_signals.py      application_quality, failing_count, active_executions.  kb/features.py progress.
+  kb/boards.py           card_attention.  kb/store.py application_quality.
+  config/environments.py allow_qa_on_dev_host (reader/writer, qa_shares_dev_host, dev_and_qa_hosts, _write_lock = path_lock
+                         + an fcntl.flock on a sidecar .environments.json.lock, L-140) (ADR-099).
+  cli/main.py            the `env` group: genesis env qa-on-dev-host on|off|status (QA_ON_DEV_HOST_WARNING).
+  api/config_routes.py   GET /config/environments/qa-on-dev-host ({allow_qa_on_dev_host, qa_shares_dev_host}; D36).
+  testexec/settings_service.py  qa_shares_dev_host on GET …/testing/setup.
+  runtime/settings.py    parse_instance_name, Settings.instance_name (GENESIS_INSTANCE_NAME).  api/system.py _instance,
+                         shell-status `instance` (58-15).  runtime/preflight.py KIRO_SETTINGS_PATH (Kiro links → /settings/kiro).
+genesis/web/src/
+  styles/themes.ts       THEMES (Indigo default · Appian · Ocean · Forest · Plum · Ember · Graphite), PaletteId, THEME_COLOR;
+                         tokens.css [data-palette] + rail/hero/float/tile tokens, --primary-dark-mix, --instance-banner-*.
+  stores/theme.ts        mode/theme/palette, setMode/setPalette/toggle, resolveAppearance/applyAppearance (localStorage,
+                         pre-paint).  stores/pins.ts genesis.pinned-apps.
+  shared/layout/         AppShell (Rail · ContextPanel · main; palette, bell, preflight, onboarding, auto-pull, UpdateCheck,
+                         InstanceBanner mounted once), Rail, ContextPanel, panel-parts (PanelLabel/Row/Tree), panel-registry,
+                         panels, panel-state (RouteHandle/CANVAS), escape-stack, shell-hotkeys, bottom-bar, account, nav
+                         (sections, sectionOf), breadcrumbs (usePageCrumbs), PageHeader (the only h1), CommandPalette,
+                         InstanceBanner.tsx + instance.ts (documentTitle, instanceTooltip; 58-15).
+  shared/ui/             section-box, stat-tile, health-icon, kbd, app-tile(+hue), DataTable(+Head/Header/Cell/Row),
+                         SegmentedControl, EmptyState (framed), Badge, Page (layout page|home|bleed), ThemeScope.
+  test/page-guard/       scan + allow-list + page-guard.test.ts (the ADR-097 consistency guard; allow-list = CopilotSection,
+                         StorageSection after 58-08/58-11).
+  features/applications/ ApplicationsPage (Home), HomeHero (Constellation), HomeComposer, FirstRun, AppCard/AppGrid/AppList,
+                         app-signals (appHealth, sortApps), app-tree.ts (the one ?tab= resolver), AppPanel, add-app-store.
+  features/needs-you/, features/notifications/NotificationBell (+ group.ts); features/chat/first-message (+ images) +
+                         SessionList + session-groups; features/runs/ (the AtAGlance metrics strip moved here, metrics-range,
+                         useRunCounts, RUN_COUNTS_POLL_MS; features/overview removed); features/run-detail/RunDetailPage (the
+                         shown tab derived during render, 58-16/D37; resolve.test.tsx watchTabs MutationObserver, L-138).
+  features/settings/     tree.ts (resolveSettingsPage), SettingsPanel, SettingsHeader, components/manager/ResourceManager,
+                         components/SecretField, components/QaSharesDevHostWarning (58-14), hooks.ts useDevMcpMismatch;
+                         features/system/UpdateCheck + hooks (UPDATE_POLL_MS); the tabs/CatalogSection tab bar removed.
+  features/workbench (Boards, BOARDS_POLL_MS), features/library/source.ts, features/memory (MemoryList/Workspace on Page bleed).
+genesis-fleet/genesis_fleet/manager.py  _env passes GENESIS_INSTANCE_NAME to each instance (58-15; the remote default branch is main).
+genesis-hub-site/     58-13 ports the Phase 58 design (rail, context panel, palette, colour themes) onto Hub data: site/
+                      assets/js/{theme,core,shell,pages-home,pages-app,pages-board,main}.js, tools/smoke.cjs (BUILT, not
+                      released). Its own docs are the home: genesis-hub-site/docs/ (porting-genesis-ui.md, component-map.md).
+```
