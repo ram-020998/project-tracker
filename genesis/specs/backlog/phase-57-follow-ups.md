@@ -156,3 +156,13 @@ visits, and re-run it at 1280/1440/1920 in both themes.
 the tint over surface-1 and surface-2 in every colour theme × mode (worst: warning 4.76, success 4.89; measured by
 `web/src/styles/themes.test.ts` and in Chromium by `scripts/probes/phase58-03-themes.mjs`). The every-page probe at
 1280/1440/1920 moves to 58-09.
+
+## 19. Impact-driven test selection and conditional coverage measurement (D26, deferred)
+
+Phase 57 modelled conditional coverage but does not measure it, and does not select tests by impact. Two deferred
+items from D26 (57-01 §5): (a) **impact-driven test selection** — the KB links screens to design objects through
+their URL stubs (ADR-095), so a changed object could pick the flows/cases whose screens depend on it; needs a findings
+decision on the selection UI and how it joins `kb_dependencies` (ADR-079). (b) **Conditional coverage measurement** —
+report which modelled conditions a route set actually exercised, beyond the state+transition coverage meters. Both
+need a genesis-spec decision first. (The `test_server_readiness_probe` hang from 57-13 §7 is tracked with the two
+run-liveness flakes in `specs/backlog/phase-58-follow-ups.md`.)
