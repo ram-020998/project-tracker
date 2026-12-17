@@ -244,6 +244,12 @@ Detailed, evidence-backed records of what was actually built each phase live in
 
 From Phase 47 on: ≤ 5 lines per phase; detail lives in `progress/`.
 
+- **2026-12-16 — Phase 57 (test flow model) + Phase 58 (UI revamp): 🚢 SHIPPED, live acceptance partly open — playwright-appian v0.4.1 → genesis v0.86.0 → v0.86.1 (2026-12-17) → genesis-workflows v0.30.0 (m0031–m0033, DB v33; ADR-095/096/097/098/099).**
+  Per-app flow model + route-planned execution + regression packs + a Flow map; the rail + context panel, Light/Dark/System
+  + seven colour themes, consistent page parts, a needs-you strip, run metrics on Runs; v0.86.1 adds the instance banner,
+  the render-derived Run Detail tab and the temporary QA-on-Dev-host override (ADR-099). CI green (tags #7866870, #7884660);
+  app pytest 3020, vitest 1974, workflows 762, apwt 1537. A15 rows 2–7, the full Sync and a browser pass NOT run (L-111). L-134–L-140.
+
 - **2026-12-01 — Phase 56 (UI modernisation): 🚢 SHIPPED, live acceptance partly open — genesis v0.85.0 → genesis-workflows v0.29.0 (no migration, DB v30; ADR-091/093/094).**
   One family of Genesis `shared/ui` controls + ESLint guards (ADR-093), apps-first Home + a grouped Application page,
   a redesigned Memory page; delete protection — system items refuse delete/replace (ADR-091, Restore library version);
