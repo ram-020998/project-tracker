@@ -226,3 +226,157 @@ code     = ["genesis/genesis/config/environments.py", "genesis/genesis/testexec/
 docs     = ["tracker:specs/phase-58-ui-revamp/58-01-findings.md", "tracker:specs/phase-58-ui-revamp/adr-drafts.md"]
 upstream = ["58-08", "58-10"]
 ```
+
+## As run
+
+_(genesis-release, 2026-12-17. This section holds the full record and the release notes for genesis **v0.86.1**,
+which ships 58-14, 58-15 and 58-16 together. The As run of 58-15 and of 58-16 points here.)_
+
+> **Acceptance is still open (L-111).** The user confirmed that the 58-14 and 58-15 live checks passed on main
+> (2026-12-17). Nobody has watched 58-16's Run Detail tabs in a real browser. A15 rows 2–7 (Phase 57 part 7) and the
+> full Sync per application (58-10, D39) are still open from v0.86.0.
+
+### Versions
+
+- **genesis v0.86.1**: the app and genesis-core, kiro-agent-sdk and genesis-appian-parser are all 0.86.1 (ADR-080).
+  `CORE_MAJOR` stays 1 and `KB_FORMAT_VERSION` stays 1. There is no migration, so the DB stays at v33 (m0033 is the
+  last migration). apwt stays vendored at 0.4.1. No Python or npm dependency changed since v0.86.0.
+- **genesis-workflows v0.30.0** and **playwright-appian v0.4.1** are not released. L-057 check: genesis-workflows
+  pins `genesis.git@v0.86.0` four times, and its `registry.json` has `genesis_core_version` "0.86.0". genesis only
+  records that version in the lockfile (`dist/install.py:72`), and the loader gates on the major only. Nothing needs
+  the exact patch, so no pin moves. playwright-appian has no genesis pin.
+- **genesis-fleet**: `cca1cea` (58-15) is pushed to `origin/master`. It has no tag.
+- genesis-hub-site is not released.
+
+### Tags (each asked and confirmed) and commits
+
+| Repo | Tag | Commit | Commits in the release (`v0.86.0..v0.86.1`) |
+|---|---|---|---|
+| genesis | `v0.86.1` (annotated) | `6ab0b51c` | 58-14: `4e56e2d3`, `8d554b4c`, `98966ac4`. 58-15: `3c7180e0`, `d0e32204`, `77d22cd1`, `2d1c12da`. 58-16: `9d29d823`, `75645595`, `40aea77c`, `52873042`. Release: `c47e95b4` (the version bump, 7 files, touches `web/src/version.ts`, so `web/**` changed, L-030), `6ab0b51c` (`web/static` only, 86 files) |
+| genesis-fleet | none | `cca1cea` | `cca1cea` 58-15, pushed `ad6d8bc..cca1cea` to `master` |
+
+### CI pipelines
+
+| Repo | Pipeline | Ref | Result |
+|---|---|---|---|
+| genesis | #7882475 | `release/v0.86.1-candidate` at `52873042` | green, all six jobs (the L-112 candidate run, before the release commit) |
+| genesis | #7883710 | master at `6ab0b51c` | green, all six jobs |
+| genesis | #7884660 | tag v0.86.1 | five jobs green, `genesis` running at 16:39 UTC; **the user is watching it** (the user's call: release work went on without waiting) |
+| genesis-fleet | none | — | the repo has no CI |
+
+No CI variables were read (L-100). The branch `release/v0.86.1-candidate` is still on genesis origin, next to
+`release/v0.86.0-candidate`. Delete them in the GitLab UI if they aren't wanted; this agent does not delete remote
+branches.
+
+### What happened, in order
+
+1. **Status:** genesis was clean on `master` at `52873042`, with 11 commits on top of `v0.86.0` (= `origin/master`,
+   `2020b2b0`). genesis-fleet was clean on `master` and ahead 1 with `cca1cea`. All three reviews were SHIP (58-14
+   round 2, 58-15 round 2, the 58-10 post-release review round 3). The user confirmed that the live check passed.
+2. **Override read-out before the release:** `gsm exec <name> -- env qa-on-dev-host status` showed the override off
+   on main and on userb. main's QA environment "GAM Test" (`eng-test-gam-automation-site.appianpreview.com`) is on a
+   different host from Dev "MergeAssist Dev" (`merge-assist-dev.appianpreview.com`). userb has no QA environment. The
+   user said no instance should have it on.
+3. **Candidate CI (L-112):** `52873042` was pushed as `release/v0.86.1-candidate` (after one retry, because ssh to
+   GitLab timed out the first time), and #7882475 went green. Its `genesis` job ran about 50 minutes.
+4. **Bump (ADR-080):** the root and the three `packages/*/pyproject.toml`, the parser `__version__`, `create_app`
+   (`genesis/api/app.py`) and `web/src/version.ts` went to 0.86.1, and `tests/test_version_sync.py` passed 6 tests.
+   The other `0.86.0` strings were left alone on purpose: test and probe fixtures for "a newer release is available"
+   (`bell.test.tsx`, `settings-tree.test.tsx`, `shell.test.tsx`, `instance-banner.test.tsx`, `scripts/probes/*`) and
+   a doc comment in `system/hooks.ts`. Then `npm run build`, then the commits: `c47e95b4` (source), then `6ab0b51c`
+   (`web/static`). A fresh build after both left `git status --short --untracked-files=all` empty (L-089, L-056).
+5. **Pushed** genesis `master` (`2020b2b0..6ab0b51c`, 13 commits), and #7883710 went green. **Tagged** `v0.86.1` on
+   `6ab0b51c`, and checked in its own message that the tag commit = `origin/master`. **Pushed the tag**, which
+   started #7884660.
+6. **Pushed** genesis-fleet `master` (`ad6d8bc..cca1cea`). The fleet remote's default branch is **`main`**
+   (`9e9f10a`, a merge commit), not `master`, so GitLab offered a merge request. `main` doesn't contain `cca1cea`.
+   `bin/gsm` runs the local `master` checkout, so the fleet is not affected. Merging `master` into `main` is the
+   user's call.
+
+### Deploy (each step on the user's yes)
+
+- **Backups (L-125):** `~/Genesis/backups/phase58-14-pre-v0.86.1-20261217/{main,userb}/` holds `genesis.db` and
+  `memory.db`, taken with SQLite online backup. Each passed `integrity_check`, is at v33, and holds the same number of
+  runs as the live `/api/runs` total (main 519, userb 160).
+- **demo is gone:** `gsm status` lists only main (:8760) and userb (:8761), so the deploy covered two instances.
+  Before the restart, userb ran pre-58-15 code: its `shell-status` had no `instance` key.
+- 0 running runs on :8760 and :8761, checked before provision and again before restart. The library checkout is at
+  `v0.30.0` and clean.
+- `gsm provision --all --no-mcp --no-env --force`: 19 workflows on each instance, all lock refs `local`. The same
+  versions were installed, but the three refs that 58-10 had set to `v0.30.0` are now `local` again. Then
+  `gsm restart --all` (main pid 99764, userb pid 99815), then `gsm status` (both healthy).
+- **Checks:** `/openapi.json` `info.version` is **0.86.1** on both. `GET /api/system/shell-status` returns
+  `instance` `{name: "main", port: 8760}` and `{name: "userb", port: 8761}`. Both serve `index-Dg1IkTc1.js`, which
+  holds "Genesis instance" and "0.86.1". `db status`: schema v33 with nothing pending, memory.db v1 with nothing
+  pending, on both. No `install-packages.sh` step was needed: no dependency or state-dir asset changed.
+- **Override after the deploy:** off on **main** and off on **userb**. No instance has it on.
+- **Not checked by eye** (the user's checks): the banner and the "MAIN · " / "USERB · " tab title in a browser, and
+  58-16's tabs on a finished run, a document link and the crumb out of `/resolve`.
+
+### Release notes (genesis v0.86.1)
+
+**Acceptance is open (L-111).** Still open from v0.86.0: A15 rows 2–7 (Phase 57 part 7) did not run, and the full
+Sync per application (D39) did not run, because the Appian dev environment was down. Run the Syncs once it is back
+(GSS and Atlas Data Generator on main, GSS on userb; demo is gone). Nobody has checked 58-16's Run Detail tab fixes in
+a real browser.
+
+- **Versions:** genesis **v0.86.1** (app and the three packages; DB v33, no migration; `CORE_MAJOR` 1). The library
+  stays at genesis-workflows **v0.30.0** and the vendored playwright-appian at **v0.4.1**, so nothing needs updating
+  in the Catalog.
+- **The instance banner (58-15, D35):** each fleet instance now shows its `gsm` name in a thin grey strip above the
+  rail and the page (`MAIN`, `USERB`). The tooltip reads "<name> · :<port> · Dev: <dev env>". The browser tab title
+  starts with "<NAME> · ", for example "MAIN · Genesis". The banner is the same grey in every theme and mode, and it
+  can't be dismissed. `gsm` passes `GENESIS_INSTANCE_NAME` to every instance (genesis-fleet `cca1cea`). A hand-run
+  `genesis serve` has no name, so it shows no banner and the layout is as before.
+- **Temporary ADR-082 deviation: QA on the Dev host (58-14, D33/D34/D36):** a new per-instance CLI switch,
+  `genesis env qa-on-dev-host on|off|status` (fleet: `gsm exec <name> -- env qa-on-dev-host on`). It is **off by
+  default**, and the UI can't turn it on. While it is on, the QA environment may share the **Dev** environment's host
+  and nobody else's. One record still can't be both Dev and QA, and a QA host shared with UAT, Production or Other is
+  still refused. **While it is on, test runs write application data to Dev.** Settings → Environments and each
+  application's Quality → Setup then show a warning row. **Instances with it on: none** (main and userb are off). Every
+  `environments.json` writer now takes a cross-process file lock, through a sidecar `.environments.json.lock` in the
+  state folder.
+- **Run Detail tab fixes (58-16, D37):** the shown tab follows the URL from the first frame:
+  - `/resolve` shows Resolve.
+  - `/docs/<name>` shows Documents.
+  - A finished run opens on Documents with no Flow flash.
+  - Leaving Resolve by the run's breadcrumb (or Back) opens Flow, as a reload of that URL does.
+
+  **Behaviour change:** the Flow Inspector's document links (the HITL bar, inspector panels) now open the Documents
+  tab on that document. Before, they changed the URL and stayed on Flow. Back returns to Flow.
+- **Still open from v0.86.0:** A15 rows 2–7 (Phase 57 part 7) and the full Syncs (L-111).
+
+### Deferred / follow-ups
+
+- **For the user:**
+  - the tag pipeline #7884660 (still running at hand-off);
+  - the browser checks above;
+  - the full Syncs once the dev environment is back;
+  - the genesis-fleet `master` → `main` merge, if wanted;
+  - delete `release/v0.86.1-candidate` (and `release/v0.86.0-candidate`) on genesis origin, if not wanted;
+  - the backups stay in `~/Genesis/backups/phase58-14-pre-v0.86.1-20261217/`.
+- **For genesis-docs (write-back):**
+  - **ADR-082 amendment (temporary):** file it from `adr-drafts.md` "ADR-082 amendment (temporary)": Dev host only,
+    CLI only, default off, visible on both pages, one record never both Dev and QA.
+  - **Code map:**
+    - 58-14's override: `genesis/config/environments.py` (`allow_qa_on_dev_host`, `set_allow_qa_on_dev_host`,
+      `qa_shares_dev_host`, `dev_and_qa_hosts`, `_write_lock` with the sidecar flock); `genesis/cli/main.py` (the `env`
+      group); `genesis/api/config_routes.py` (`GET /config/environments/qa-on-dev-host`); `QaSharesDevHostWarning.tsx`.
+    - 58-15: `GENESIS_INSTANCE_NAME` (`runtime/settings.py` `parse_instance_name`, `Settings.instance_name`;
+      `api/system.py` `_instance`; genesis-fleet `_env`); `shared/layout/InstanceBanner.tsx` and `instance.ts`;
+      `--instance-banner-h`.
+    - 58-16: `RunDetailPage.tsx`'s render-derived tab.
+  - **State file:** genesis v0.86.1 (DB v33), genesis-workflows v0.30.0, playwright-appian v0.4.1. Fleet = main and
+    userb only (demo is gone). Name the override and say **no instance has it on** (main off, userb off).
+  - **Backlog:**
+    1. Remove the QA-on-Dev-host override once a separate QA environment exists: `_flag_on` and its callers, the CLI
+       `env` group, the route, the warning row (58-14 As built).
+    2. The two backend timing flakes in `tests/test_run_liveness.py`:
+       `test_live_reconnect_that_missed_a_hint_gets_one_resync_and_no_replay` (D37, the 58-10 post-release review)
+       and `test_live_reconnect_that_missed_nothing_gets_no_resync` (58-02 review, 58-10).
+    3. 58-15 review n3: the seven `h-[92vh]` dialogs need `-var(--instance-banner-h)`.
+    4. 58-15 review n4: `gsm add` should warn on a name Genesis refuses.
+  - **README row and changelog** for v0.86.1, from the release notes above.
+  - **The genesis-release skill:** the fleet now has only two instances, and genesis-fleet's remote default branch
+    is `main`, not `master`.
+  - **Lesson candidates:** see the As built of 58-14, 58-15 and 58-16.

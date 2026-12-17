@@ -154,3 +154,19 @@ code     = ["genesis/web/src/features/run-detail/RunDetailPage.tsx", "genesis/we
 docs     = ["tracker:specs/phase-58-ui-revamp/reviews/58-10-post-release-review.md", "tracker:specs/phase-58-ui-revamp/58-01-findings.md"]
 upstream = ["58-10"]
 ```
+
+## As run
+
+_(genesis-release, 2026-12-17. Released with 58-14 and 58-15 as genesis **v0.86.1**. The full record (CI, deploy,
+release notes, the genesis-docs hand-off) is in `58-14-qa-on-dev-host-override.md` §As run.)_
+
+- **genesis:** tag `v0.86.1` on `6ab0b51c` (asked and confirmed). It carries this sub-spec's `9d29d823`, `75645595`,
+  `40aea77c` and `52873042`.
+- **CI:** the L-112 candidate run is **#7882475** (`release/v0.86.1-candidate` at `52873042`), green on all six jobs
+  including `frontend`. That closes the reviewer's open line on the candidate. Master #7883710 green; tag #7884660
+  being watched by the user.
+- **Deploy:** main and userb run 0.86.1 (`/openapi.json`) and serve the new bundle.
+- **Release notes:** the Run Detail tab fixes, including the Inspector document links' change (decision 1), are in
+  58-14 §As run.
+- **Still open (L-111):** nobody has watched the tabs in a real browser on main or userb. The backend flake
+  `test_live_reconnect_that_missed_a_hint_gets_one_resync_and_no_replay` is handed to genesis-docs for the backlog.

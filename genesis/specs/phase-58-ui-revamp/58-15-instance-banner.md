@@ -218,3 +218,23 @@ code     = ["genesis/genesis/api/system.py", "genesis/web/src/types/system.ts", 
 docs     = ["tracker:specs/phase-58-ui-revamp/58-01-findings.md", "tracker:specs/phase-58-ui-revamp/58-04-app-shell.md"]
 upstream = ["58-04", "58-14"]
 ```
+
+## As run
+
+_(genesis-release, 2026-12-17. Released with 58-14 and 58-16 as genesis **v0.86.1**. The full record (CI, deploy,
+release notes, the genesis-docs hand-off) is in `58-14-qa-on-dev-host-override.md` §As run.)_
+
+- **genesis:** tag `v0.86.1` on `6ab0b51c` (asked and confirmed). It carries this sub-spec's `3c7180e0`, `d0e32204`,
+  `77d22cd1` and `2d1c12da`. Candidate CI #7882475 green, master #7883710 green, tag #7884660 being watched by the
+  user.
+- **genesis-fleet:** `cca1cea` pushed to `origin/master` (`ad6d8bc..cca1cea`, asked and confirmed), no tag, no CI.
+  The remote's default branch is `main` (`9e9f10a`), which doesn't contain `cca1cea`. `bin/gsm` runs the local
+  checkout, so the fleet uses the new `_env`.
+- **Live check:** the user confirmed it passed (2026-12-17).
+- **Deploy:** the fleet is now main (:8760) and userb (:8761) only; demo is gone. After `gsm provision --all --no-mcp
+  --no-env --force` and `gsm restart --all`, `GET /api/system/shell-status` returns `instance` `{name: "main", port:
+  8760}` and `{name: "userb", port: 8761}`, and both serve the bundle with the banner. Before the restart, userb ran
+  pre-58-15 code (no `instance` key). Not checked by eye: the strip and the "MAIN · " / "USERB · " tab title in a
+  browser.
+- **Follow-ups:** review n3 (the 92vh dialogs) and n4 (`gsm add` name warning) are handed to genesis-docs for the
+  backlog.
