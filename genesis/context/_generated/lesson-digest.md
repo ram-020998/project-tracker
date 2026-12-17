@@ -136,3 +136,10 @@ Full text: `genesis-ctx lesson <ID>`. Areas: `genesis-ctx area <name>`.
 - L-131 — Make a safety claim true by its mechanism, not its name: a read-only server opens its store read-only, and a guard over a declared list reads a string as one item, never its characters (Phase 55).
 - L-132 — A guard on one write path must cover every write that reaches the protected state: an overwrite that changes an item's source (replace) is a removal path too (Phase 56).
 - L-133 — A non-blocking cached status route must not fetch under its lock, and needs one shared in-flight fetch (shield the future); a bare timeout repeats the wait and stacks a stuck thread (Phase 56).
+- L-134 — The shell guard must inspect an interpreter that writes from inline code: a `python -c` or heredoc writing a repo file is a write like `sed -i`; guard it with a bypass and a positive corpus (Phase 58).
+- L-135 — A test that opens a browser and waits on purpose needs an explicit timeout, not vitest's 5 s default: it passes locally yet times out under CI load (it cost playwright-appian 0.4.0 its publish) (Phase 57).
+- L-136 — A fix made at release time to get CI green still needs a review: e540dd2e and 19f22eb7 shipped unreviewed in v0.86.0, and the post-release review then found three bugs, fixed in v0.86.1 (Phase 58).
+- L-137 — When a live or derived status moves to a new page, its refresh must move too: a value read from a list nothing refreshes goes stale; give each live count its own poll and test the end transition (Phase 58).
+- L-138 — If the URL or data decides a value a page shows, derive it during render, not in an effect: an effect syncs it one render late, so the wrong frame is drawn once — catch it with a MutationObserver (Phase 58).
+- L-139 — A 'newest per key' reader built on a paged list inherits the page size: read it in one SQL window, test it with more than a page of newer rows, and check the test against the old code so it fails on the bug (Phase 58).
+- L-140 — A CLI that writes a store the server also writes makes in-process locks insufficient: put a cross-process file lock on every writer of the file (extends L-019) (Phase 58).

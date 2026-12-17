@@ -562,7 +562,7 @@ paths = []
 amends = []
 amended_by = ["ADR-056"]
 superseded_by = "ADR-056"
-rule = "A Feature is a workspace of artifact stages, each with its own status (no feature status derived from one artifact); the sequential unlock is superseded by ADR-056."
+rule = "Superseded by ADR-056 (a Feature is a workspace of parallel plug-in stages)."
 reviewed_fp = "e19ec5346174f7ad"
 b04 = "skip"
 
@@ -620,9 +620,9 @@ status = "accepted"
 areas = ["web-shell", "config-secrets", "features-stages"]
 paths = []
 amends = []
-amended_by = ["ADR-061", "ADR-087"]
+amended_by = ["ADR-061", "ADR-087", "ADR-098"]
 superseded_by = ""
-rule = "Applications-first IA; primary nav as built (ADR-087): Home (the applications landing) · Workbench · Chat · Runs · Schedules · Catalog · Documents · Memory, Settings pinned."
+rule = "Applications-first IA; primary nav is a rail (ADR-098): Home · Boards · Chat · Runs · Schedules · Knowledge · Catalog, Settings/theme/account pinned, with a context panel; every existing URL kept."
 reviewed_fp = "9d5a4e82de1586d3"
 b04 = "include"
 
@@ -692,9 +692,9 @@ status = "accepted"
 areas = ["web-shell", "web-runs", "chat", "features-stages", "stories-workbench", "documents"]
 paths = ["genesis/web/src/**"]
 amends = []
-amended_by = []
+amended_by = ["ADR-097"]
 superseded_by = ""
-rule = "Light-first, MUI-inspired design language by evolving the existing tokens + Tailwind + shadcn-style primitives — NOT adopting `@mui/material`."
+rule = "Light-first, MUI-inspired design language evolving the existing tokens + Tailwind + shadcn-style primitives, NOT `@mui/material`; the one brand knob becomes a fixed list of colour themes (ADR-097)."
 reviewed_fp = "cacca2fb2f273564"
 b04 = "include"
 
@@ -778,7 +778,7 @@ paths = []
 amends = ["ADR-061"]
 amended_by = ["ADR-068"]
 superseded_by = "ADR-068"
-rule = "Dragging a ticket into Design opens a confirm dialog that launches the design workflow; ADR-068 supersedes its proposal-only clause for the Implementation lane."
+rule = "Superseded by ADR-068 (the write-capable Implementation lane)."
 reviewed_fp = "ef7908bf3b3703c2"
 b04 = "include"
 
@@ -967,9 +967,9 @@ status = "accepted"
 areas = ["features-stages", "stories-workbench", "workflows-library"]
 paths = []
 amends = ["ADR-056"]
-amended_by = ["ADR-081"]
+amended_by = ["ADR-081", "ADR-095"]
 superseded_by = ""
-rule = "A fifth feature stage, Test Design, starts after stories are finalized; Finalize once into ordered TS- scenarios that reference reusable TC- cases; Draft → Ready → Retired, retire not delete."
+rule = "A fifth feature stage, Test Design, starts after stories are finalized; Finalize once into TS- scenarios of TC- cases; a scenario is screen-first and a case carries a target screen (ADR-095); retire not delete."
 reviewed_fp = "209898e516fbd672"
 
 [ADR-079]
@@ -1000,9 +1000,9 @@ status = "accepted"
 areas = ["browser-testing", "stories-workbench", "features-stages", "db"]
 paths = []
 amends = ["ADR-078", "ADR-047"]
-amended_by = []
+amended_by = ["ADR-095", "ADR-096"]
 superseded_by = ""
-rule = "Test code lives as files in a per-app git workspace and genesis.db holds only the catalog; scripts reference actions and cases, never copy them; executions are program-only and run committed code."
+rule = "Test code is files in a per-app git workspace (now also screens and fixtures, ADR-095); genesis.db holds only the catalog; executions are program-only, routed specs never committed (ADR-096)."
 reviewed_fp = "012b35823f2d7128"
 
 [ADR-082]
@@ -1011,9 +1011,9 @@ status = "accepted"
 areas = ["config-secrets", "browser-testing", "appian-integration", "security"]
 paths = []
 amends = ["ADR-068", "ADR-021"]
-amended_by = []
+amended_by = ["ADR-099"]
 superseded_by = ""
-rule = "All test execution and agent browser sessions run only on the single QA environment, as the app's test users, changing application data through the UI only — never design objects, deployments or MCP writes."
+rule = "All test execution and agent browser sessions run only on the QA environment, as the app's test users, changing app data through the UI only; a temporary per-instance flag may put QA on the Dev host (ADR-099)."
 reviewed_fp = "9c1b83564ae9784c"
 
 [ADR-083]
@@ -1033,9 +1033,9 @@ status = "accepted"
 areas = ["stories-workbench", "features-stages", "browser-testing", "workflows-library"]
 paths = []
 amends = ["ADR-061"]
-amended_by = []
+amended_by = ["ADR-096"]
 superseded_by = ""
-rule = "Deployment precedes Verification; dragging a story into Verification (after confirming QA has its changes) launches story-verification; pass → Done, product defect → Implementation, blocked → a gate."
+rule = "Deployment precedes Verification; dragging a story in launches story-verification; only all-Passed → Done, a product-defect Failure → Implementation, Blocked/Unverified/Stale/binding-gate → a gate (ADR-096)."
 reviewed_fp = "b537eeeac83202f1"
 
 [ADR-085]
@@ -1066,9 +1066,9 @@ status = "accepted"
 areas = ["runs-worker", "config-secrets", "web-shell", "workflows-library", "chat", "security"]
 paths = []
 amends = ["ADR-047", "ADR-049", "ADR-029"]
-amended_by = []
+amended_by = ["ADR-096"]
 superseded_by = ""
-rule = "Every schedule lives in `scheduled_jobs` and is managed on the Schedules page: system jobs editable not deletable; user schedules run a `schedulable` workflow, an agent prompt or a regression suite."
+rule = "Every schedule lives in `scheduled_jobs`, managed on the Schedules page: system jobs editable not deletable; user schedules run a `schedulable` workflow, an agent prompt, a regression suite or pack (ADR-096)."
 reviewed_fp = "ffc792cad0f0fc57"
 
 [ADR-088]
@@ -1132,9 +1132,9 @@ status = "accepted"
 areas = ["web-shell"]
 paths = []
 amends = ["ADR-027"]
-amended_by = []
+amended_by = ["ADR-097"]
 superseded_by = ""
-rule = "Use only Genesis shared/ui controls — never a native <select>, date/time <input> or window.confirm/alert/prompt; an ESLint guard enforces it outside shared/ui and /dev."
+rule = "Use only Genesis shared/ui controls — never a native <select>, date/time <input> or window.confirm/alert/prompt; an ESLint guard enforces it outside shared/ui and /dev; page parts too (ADR-097)."
 reviewed_fp = "a40946aa18bfedf1"
 
 [ADR-094]
@@ -1147,3 +1147,58 @@ amended_by = []
 superseded_by = ""
 rule = "A workflow declares its agent nodes' skills in META.skills + workflow.yaml (sorted, [] if none); CI checks it against the compiled kiro_node(skills=…); the app reads only the declaration, not graph.py."
 reviewed_fp = "71696a0ce8bbf4f7"
+
+[ADR-095]
+title = "The test flow model (Phase 57)"
+status = "accepted"
+areas = ["browser-testing", "workflows-library", "db", "web-runs"]
+paths = []
+amends = ["ADR-078", "ADR-081"]
+amended_by = []
+superseded_by = ""
+rule = "A test flow model — screens, states and transitions — is recorded by people, proposed by agents, validated by program code, declared in per-app workspace files and indexed in genesis.db; never hand-drawn."
+reviewed_fp = "1e6fa71135d382ea"
+
+[ADR-096]
+title = "Route-planned execution and regression packs (Phase 57)"
+status = "accepted"
+areas = ["browser-testing", "runs-worker", "stories-workbench"]
+paths = []
+amends = ["ADR-081", "ADR-084", "ADR-087"]
+amended_by = []
+superseded_by = ""
+rule = "A bound case runs after a program-planned route; a broken prerequisite makes downstream Blocked, never Failed; regression runs person-picked flows grouped into packs, with marked cases riding along free."
+reviewed_fp = "3a32b07f502d6a21"
+
+[ADR-097]
+title = "Colour themes and consistent pages (Phase 58)"
+status = "accepted"
+areas = ["web-shell"]
+paths = []
+amends = ["ADR-055", "ADR-093"]
+amended_by = []
+superseded_by = ""
+rule = "A colour theme is a brand+rail token pair from one fixed list, with Light/Dark/System; components use tokens only; every page builds from the shared page parts, enforced by a test as ADR-093's guard enforces controls."
+reviewed_fp = "313711d0df664ef1"
+
+[ADR-098]
+title = "The rail and context panel navigation (Phase 58)"
+status = "accepted"
+areas = ["web-shell"]
+paths = []
+amends = ["ADR-049"]
+amended_by = []
+superseded_by = ""
+rule = "Primary nav is a rail (Home · Boards · Chat · Runs · Schedules · Knowledge · Catalog; Settings, theme, account pinned) with a context panel and section trees; run metrics live on Runs; every existing URL is kept."
+reviewed_fp = "f46b2327696b64ac"
+
+[ADR-099]
+title = "QA may share the Dev host behind a per-instance override (temporary) (Phase 58)"
+status = "accepted"
+areas = ["config-secrets", "browser-testing", "security"]
+paths = []
+amends = ["ADR-082"]
+amended_by = []
+superseded_by = ""
+rule = "A per-instance allow_qa_on_dev_host flag (CLI only, default off) lets the QA host equal the Dev host — never another environment's — with a warning wherever it applies; removed once a separate QA environment exists."
+reviewed_fp = "555f43d683617aa5"

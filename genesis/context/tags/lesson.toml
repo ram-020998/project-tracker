@@ -818,3 +818,45 @@ areas = ["api", "config-secrets"]
 phase = "56"
 rule = ""
 reviewed_fp = "95adfd1e3a433732"
+
+[L-134]
+areas = ["security"]
+phase = "58"
+rule = ""
+reviewed_fp = "e67db0cc0298a620"
+
+[L-135]
+areas = ["browser-testing", "release-ci"]
+phase = "57"
+rule = ""
+reviewed_fp = "0855ff6dd579f84a"
+
+[L-136]
+areas = ["release-ci"]
+phase = "58"
+rule = ""
+reviewed_fp = "510e9e38d44bc933"
+
+[L-137]
+areas = ["web-shell", "web-runs"]
+phase = "58"
+rule = ""
+reviewed_fp = "77e11f1388786b7e"
+
+[L-138]
+areas = ["web-runs"]
+phase = "58"
+rule = ""
+reviewed_fp = "d68d5c4db7fa1842"
+
+[L-139]
+areas = ["db", "runs-worker"]
+phase = "58"
+rule = ""
+reviewed_fp = "cdd27220e5b61ff5"
+
+[L-140]
+areas = ["config-secrets"]
+phase = "58"
+rule = ""
+reviewed_fp = "0ad8d502d0996011"
