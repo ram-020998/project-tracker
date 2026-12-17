@@ -230,3 +230,334 @@ None.
 M1 (a deterministic regression test for e540dd2e) is required. m1 and m2 are the same one-render-late tab class and
 should go into the same small v0.86.1 fix sub-spec, with probe C's and probe E's assertions as their tests. n1 is
 optional. No change to the shipped behaviour of 19f22eb7 is needed.
+
+---
+
+## Round 2 — 58-16 (`9d29d823`, `75645595`), with the combined v0.86.1 candidate 58-14 + 58-15 + 58-16 (genesis `v0.86.0`..`75645595`, genesis-fleet `ad6d8bc..cca1cea`) (genesis-review, 2026-12-17)
+
+What this round covers: 58-16 fixes this review's M1, m1, m2 and n1 (spec `58-16-run-detail-tab-fixes.md`, D37). Run
+Detail loses its three tab-switching effects and the `seeded` ref. The stored tab is seeded once during render
+(`RunDetailPage.tsx:86-90`), and the shown tab is derived from the URL (`:91`: `onResolveRoute ? "resolve" :
+selectedDoc ? "documents" : tab === "resolve" ? "flow" : tab`). The round also covers the whole candidate: gates over
+all of it, and a check that 58-14 (SHIP at round 2, head `98966ac4`) and 58-15 (SHIP at round 2, head `2d1c12da`) did
+not regress.
+
+Commits (all exist; `git log --oneline v0.86.0..75645595` lists the nine named in the brief). The genesis tree is clean
+at `75645595` (master, ahead 9, nothing pushed or tagged). `9d29d823` changes 3 files: `RunDetailPage.tsx` (+14 −25),
+`resolve.test.tsx` (+118 −1) and `tests/test_flow_api.py` (+2 −1, comment only). `75645595` holds only `web/static/`
+(`git diff --name-only 9d29d823 75645595`, nothing outside it; 87 files). No 58-16 file is touched by 58-14 or 58-15,
+so the combined diff has no overlapping hunks. genesis-fleet: one commit `cca1cea` (ahead 1, unpushed), 3 files.
+
+### Gates (run by me, one per step, at `75645595`)
+
+- `npm run lint`: 0 errors, 20 warnings (the base count). `npx eslint src/features/run-detail src/shared/layout
+  src/features/settings`: 4 warnings, all in files the candidate does not touch (`CliTab.tsx`, `SpecForm.tsx`,
+  `McpTab.tsx`); `features/run-detail` is clean.
+- `npm run typecheck`: clean.
+- `npm test`: **137 files, 1992 passed**.
+- Stale bundle: `npx vite build --outDir /tmp/58-16-review-static --emptyOutDir`, then `diff -r … web/static`:
+  IDENTICAL. `git status --short`: 0 lines.
+- `ruff check genesis` plus the five touched test files (ruff 0.15.20): all checks passed.
+- Targeted pytest (`test_flow_api`, `test_qa_on_dev_host`, `test_instance_banner`, `test_environment_types`,
+  `test_phase56_api`): **164 passed**.
+- Full backend `pytest tests`, with only the out-of-scope flake deselected
+  (`test_live_reconnect_that_missed_a_hint_gets_one_resync_and_no_replay`): **3045 passed, 5 skipped, 1 deselected**
+  in 33 min 34 s, exit 0. This is 58-14 round 2's 3020 plus 58-15's new tests.
+- genesis-fleet `pytest tests`: **18 passed**.
+
+### Fail-first and mutations (my own runs in `/tmp/58-16-scratch`, left uncommitted)
+
+Each line is a page swapped into the clone under the shipped 58-16 test file, then `vitest run resolve.test.tsx -t
+"review m1|58-16"`.
+
+| Page | M1 ("review m1") | m1 finished run | m1 doc link | m2 crumb | Runs |
+|---|---|---|---|---|---|
+| v0.86.0 (`git show 2d1c12da:…RunDetailPage.tsx`) | passed | **failed** | **failed** | **failed** | 3 / 3 |
+| pre-e540dd2e (`git show 19f22eb7:…`) | **failed** | — | — | — | 3 / 3 |
+| 58-16 with `tab === "resolve" ? "flow" :` dropped | passed | passed | passed | **failed** | 1 |
+| 58-16 with `selectedDoc ? "documents" :` dropped | passed | passed | **failed** | passed | 1 |
+| 58-16 with the seed moved back into a `useEffect` | passed | **failed** | passed | passed | 1 |
+| 58-16 as shipped (dev checkout, full suite) | passed | passed | passed | passed | — |
+
+These match the developer's claims. Every branch of `:89-91` has a test that fails without it. After each run the
+clone's page and test file were restored by `cp -f` from the dev checkout, and `diff -q` confirmed them identical.
+
+### Round 1 findings
+
+- **M1 — CLOSED.** `resolve.test.tsx:518` ("review m1: …") now attaches `watchTabs` (`:447`) before
+  `mem.navigate(`/runs/${RUN}`)`. It asserts that frames were recorded, that no frame has zero selected tabs or ≠ 1
+  active panel, and, through `onlyTab` (`:473`), that every frame on `/runs/<id>` shows Flow alone with the Graph/List
+  switch. The recorder is filtered to the tablist holding "Flow", as this review asked. It failed 3 / 3 with
+  `e540dd2e`'s page reverted and passes on the 58-16 page.
+- **m1 — CLOSED.** The seed runs during render (`:87-90`), so React re-renders before the first commit. The first
+  `/docs/:name` frame comes from the URL (`:91`). Tests `:566` (finished run, watcher attached before `mount()`) and
+  `:578` (doc link on a running run) fail on the v0.86.0 page and pass now. The seed-in-effect mutation fails `:566`.
+- **m2 — CLOSED for the reported path, with a remainder (R2-m1 below).** With the stored tab "resolve" (entered by
+  the tab or by Open Resolve, `:95`, `:103`), the run crumb now lands on Flow with Resolve still offered (`:597`). That
+  test fails on the v0.86.0 page and when the `"flow"` branch is dropped. Entering `/resolve` by a link (the bell's
+  escalation notice) still breaks D37; see R2-m1.
+- **n1 — CLOSED.** `tests/test_flow_api.py:650-651` now reads "the vendored apwt (0.4.1 since 58-10), which is
+  route-capable (routes need 0.4.0)". This matches `routed.py:49` (`ROUTED_MIN_APWT = (0, 4, 0)`). Ruff is clean, and
+  the test file passed in the targeted run.
+
+### The developer's decision: `/runs/:id/docs/:name` shows Documents from the URL
+
+Right under D37, and in scope. D37 says "the tab always follows the URL", and m1 names the doc link
+(`/runs/:runId/docs/:docName`) as an affected path. Keeping Flow on that URL when the link comes from inside the page
+would need a second rule for the same URL, and the address bar would again disagree with the page. The visible change
+is in `openDoc` (`:72`), reached from the Inspector's HitlBar and GatePanel (`Inspector.tsx:65`, `HitlBar.tsx:196`). It
+used to change the URL and keep Flow, a visible no-op: a grep shows `docName` is read only at `RunDetailPage.tsx:34`,
+so nothing in the Flow tab reacted to it. Now it opens Documents with that document. I probed the way back in the
+clone: on a running run, Flow, then `navigate(/docs/draft.json)` (Documents), then Back gives `["Graph","Flow"]`. The
+stored tab stayed "flow", so Back returns to Flow. The seed no longer needs a `selectedDoc` branch, because `:91`
+covers it on every render. Documenting this behaviour change is the As built's job (n2 below).
+
+### ADR-090 and ADR-089
+
+- **ADR-090: OK.** `9d29d823` touches no line that feeds the graph, the list or the inspector. `states =
+  snapshotNodeStates(topology, snap.data)` and `snapshot={snap.data}` are unchanged. `hooks.ts` (`useRunSnapshot`,
+  `useRunLive`) is not in the diff. `shownTab` only picks the visible tab and whether the Graph/List switch shows
+  (`:212`, `:222`).
+- **ADR-089: OK.** `showResolve = atEscalation || resolveOpened || onResolveRoute` (`:69`) is unchanged, so the
+  Resolve trigger and panel still render whenever `atEscalation`, and so does the Flow strip (`liveEsc`). Test `:597`
+  asserts the Resolve tab is still offered after leaving `/resolve`. Resolve's confirms are untouched.
+
+### Checklist
+
+From `genesis-ctx check --files web/src/features/run-detail/RunDetailPage.tsx
+web/src/features/run-detail/resolve.test.tsx tests/test_flow_api.py --repo genesis` (areas release-ci, security,
+web-runs). For 58-14 and 58-15, their own round-2 checklists stand. Their files are untouched since, and the gates
+above re-ran over them.
+
+- [N/A] ADR-011, 019, 021, 025, 029, 031, 033, 034, 035, 045, 046, 047, 049, 061, 062, 063, 065, 068, 069, 074, 076,
+  081, 084, 085, 086, 087, 091, 094: engine, agents, chat, workflows, the Hub, boards, schedules, system items. 58-16
+  changes one page component, its test and a comment.
+- [OK] ADR-008 / 026: the change stays in the local SPA. No network surface is added.
+- [OK] ADR-009 / 089: see above.
+- [OK] ADR-027 / 055 / 093: only the shared `Tabs` and `SegmentedControl`; no class, token or control is added.
+- [OK] ADR-028 / L-010: no `fetch` or `/api` in the page diff. The tests' MSW handlers use `/api/...`.
+- [OK] ADR-032 / L-016: the header credits are untouched.
+- [OK] ADR-066: the `Inspector` props are unchanged.
+- [OK] ADR-077: this review used `genesis-ctx` and ranged reads, and ran with no trust-all flag.
+- [OK] ADR-080: one repo, one version. The version bump is the release agent's job and is not in this candidate.
+- [OK] ADR-082 / 083: 58-16 runs nothing in a browser. 58-14's ADR-082 amendment was judged in its own review.
+- [OK] ADR-090 / L-060 / L-066: see above.
+- [OK] L-003: `useRunLive(runId, active)` is unchanged.
+- [OK] L-005 / L-006 / L-034 / L-067: events, topology and layout are unchanged.
+- [N/A] L-007, 008, 013, 017, 018, 022, 044, 045, 051, 087, 088, 090, 092, 098, 099, 104, 105, 113, 116, 117, 122, 125,
+  128, 129, 130, 131: none of their subjects is touched.
+- [OK] L-011: no contract shape or fixture changes in 58-16. The tests' MSW bodies follow the existing snapshot and
+  documents shapes in the file.
+- [OK] L-015: no new import. `useEffect` and `useRef` were removed.
+- [OK] L-025 / L-027: ruff 0.15.20, clean.
+- [OK] L-030: 58-16 touches `web/**`, so the `frontend` job will run at the tag.
+- [OK] L-056: `9d29d823` holds the page, its tests and the comment together; `75645595` holds the bundle.
+- [OK] L-057: no pin moves in this candidate. genesis-workflows still pins `v0.86.0` until the release bumps it.
+- [OK] L-059: no graph change.
+- [OK] L-069 / L-123: no `asChild`, no opacity modifier.
+- [OK] L-089: the bundle commit holds only `web/static`, and a fresh out-of-tree build is identical.
+- [VIOLATION] L-094 (minor): five writers set the stored tab: the seed (`:89`), `onTabChange` (`:95`),
+  `startResolve` (`:103`), `openInStep` (`:119`) and the ResolveTab's `onOpenDoc` (`:253`). Two entries reach
+  `/resolve` without setting it: the bell's link and Back. The fix covers the writers that set "resolve" but not an entry by
+  link (R2-m1).
+- [OK] L-100: no CI variables were read. CI was not queried; this candidate has no pipeline yet.
+- [N/A] L-101: `npx vite`, `npx vitest` and `npx eslint` resolve from `web/node_modules`.
+- [OK] L-110: each new test ran and failed on the page without its branch and passed with it (table above). The full
+  vitest and pytest suites ran at `75645595`.
+- [OK] L-111: live acceptance is not claimed; see Not checked.
+- [VIOLATION→open] L-112: the candidate has not run in CI. It is local only, nine commits ahead. Give it one CI run (a
+  candidate branch, as v0.86.0 did) before the tag. This is a release-agent step, not a code finding.
+- [OK] L-119: unchanged. The comment now matches `ROUTED_MIN_APWT`.
+- [OK] Gate `npm run lint && npm run typecheck && npm test`: 0 errors, clean, 1992 passed.
+- [OK] Gate `npm run build`, web/static committed: the fresh build is identical.
+
+### Findings
+
+#### Blockers
+
+None.
+
+#### Majors
+
+None.
+
+#### Minors
+
+- R2-m1 **Out of `/resolve` by the run crumb opens Documents, not Flow, when `/resolve` was reached by a link**
+  (`RunDetailPage.tsx:91`, comment `:79-80`). What: `:91` shows Resolve on `/resolve` from the URL, but nothing writes
+  "resolve" into the stored tab on that path. Only `onTabChange` and `startResolve` do. Problem: an escalated run
+  shows the Documents tab (or a finished run is seeded to Documents). The user opens the bell's escalation notice,
+  whose link is `/runs/<id>/resolve` (`genesis/runtime/notifications.py:174`, D12 item 8), and then clicks the run
+  crumb `esc · <id>`. The page lands on `/runs/<id>` with **Documents** (probe R1 in the clone: selected
+  `["Documents"]`, the Flow assertion fails). D37 says the crumb opens Flow, "as a reload of that URL does", and the
+  code comment at `:79-80` says the same. The ResolveTab's doc link (`:253`) gives a second route into this state: it
+  stores "documents", then Back returns to `/resolve`, then the crumb opens Documents. Test `:597` enters only by the
+  tab, so nothing catches this. Before 58-16 the same path kept Resolve (the old m2). So this is a remainder of m2,
+  not a new regression. Fix (tried in the clone): one line after the seed,
+  `if (onResolveRoute && tab !== "resolve") setTab("resolve");`, the same render-time pattern as the seed. Add probe
+  R1 as a test: an escalated run, click Documents, `mem.navigate(`/runs/${RUN}/resolve`)`, click the run crumb, expect
+  Flow. With that line, `vitest run src/features/run-detail` gives 10 files / 158 passed (the shipped 156 plus probes
+  R1 and R2), and `eslint RunDetailPage.tsx` is clean. If skipped: the main entry to Resolve (the notice) leaves the
+  crumb landing on whatever tab was last stored, which contradicts D37 and the code's own comment. A browser user sees
+  Documents where the decision promised Flow. Not data-affecting.
+
+#### Nits
+
+- R2-n1 **The ResolveTab's `setTab("documents")` (`:253`) no longer decides what the doc link shows.** `:91` shows
+  Documents on `/docs/:name` anyway. Today the call only changes what a later off-doc URL shows: Back to `/resolve`,
+  then the crumb (R2-m1). With R2-m1's fix it is harmless. Removing it would make `openDoc` the one way to open a
+  document. Optional.
+- R2-n2 **The As built is still empty** (`58-16-run-detail-tab-fixes.md`, "_(filled by genesis-dev)_"). 58-14 and 58-15
+  wrote theirs with the SHIP, so this is expected. When it is written, it should record the behaviour change in the
+  Inspector's document links (Flow → Documents, a former no-op), and the v0.86.1 release notes should mention it.
+
+### Combined candidate: regressions
+
+None found. 58-16 shares no file with 58-14 or 58-15. Since their round-2 heads (`98966ac4`, `2d1c12da`), their files
+are unchanged, and the bundle in `75645595` is a fresh build of the whole tree (identical to my out-of-tree build).
+Over the whole candidate: the full vitest suite (1992), the full backend suite (3045 passed, 5 skipped) and the fleet
+tests (18) pass. Lint shows the base 20 warnings and typecheck is clean.
+
+### Not checked
+
+- The live look: every frame claim is jsdom with a MutationObserver. Nobody watched a real browser paint on main or
+  userb. The user's browser checks stay open (58-10 Deferred), now also for 58-14's warning and 58-15's banner.
+- CI for the candidate (L-112): not run yet; see the checklist.
+- The deselected backend flake `test_live_reconnect_that_missed_a_hint_gets_one_resync_and_no_replay`: out of scope,
+  in the backlog.
+- Run Detail kept mounted across a change of run id (`/runs/A` → `/runs/B` in one page instance) keeps `seeded` and
+  `tab` from run A. The old ref behaved the same way, so this is not a 58-16 regression. I did not look for an in-app
+  path that does this.
+- Scratch clones: `/tmp/58-16-scratch` is left as it was (page and test file identical to the dev checkout,
+  uncommitted, plus the `node_modules` symlink). My probes R1/R2 and the R2-m1 fix were removed after the runs.
+  `/tmp/58-16-review-static` and `/tmp/58-16-review-pytest.log` are mine and can be deleted.
+
+### Verdict: SHIP
+
+M1, m1 and n1 are closed. m2 is closed for the path it reported, and the tests discriminate (every branch fails its
+test when removed). There are no blockers or majors, and every gate is green over the whole v0.86.1 candidate. 58-14
+and 58-15 hold. I recommend folding R2-m1 (one line plus one test) into v0.86.1 before the tag, because it is the
+bell's path into Resolve and D37 names its outcome. Per the severity rule it does not block. Before the tag, give the
+candidate one CI run (L-112).
+
+## Round 3 — R2-m1 fix (`40aea77c`, `52873042`), combined v0.86.1 candidate (genesis `v0.86.0`..`52873042`, genesis-fleet `ad6d8bc..cca1cea`, unchanged) (genesis-review, 2026-12-17)
+
+What this round covers: the diff `75645595..52873042`. Outside `web/static/` it is 2 files, +31 lines:
+`RunDetailPage.tsx` (+3: a two-line comment and `:93` `if (onResolveRoute && tab !== "resolve") setTab("resolve");`,
+right after the seed at `:86-90` and before `shownTab` at `:94`) and `resolve.test.tsx` (+28: the test at `:626`).
+`52873042` holds only `web/static/` (86 files; `git diff --name-only 40aea77c 52873042` lists nothing outside it). The
+genesis tree is clean at `52873042` (master, ahead 11, nothing pushed or tagged). genesis-fleet is still `cca1cea`. No
+Python changed since round 2, so the backend suite was not re-run.
+
+### The fix
+
+`:93` sets the stored tab during render, the same pattern as the seed. It is a `useState` setter called in the
+component's own render, which React allows: React discards the render and re-runs it before committing, so no frame
+shows the old tab. It converges in one extra render because of the `tab !== "resolve"` guard. It sits before every
+early return (`run.isLoading`, `run.isError`), so hook order is unchanged. On `/resolve` the shown tab was already
+"resolve" (`:94`), so the line only aligns the stored tab with what is shown. It cannot override something the user
+sees. Every writer of the stored tab (L-094) now agrees with D37 on the way out of `/resolve`:
+
+- entering by the tab (`onTabChange`, `:98`) or Open Resolve (`startResolve`, `:106`) already stored "resolve";
+- entering by a link (the bell, `notifications.py:174`) or by Back now stores it at `:93`;
+- leaving by a tab click (`:100`) stores the clicked tab, so Documents and Flow still open what was clicked;
+- leaving by the crumb or Back reads "resolve" off its route, which shows Flow (`:94`).
+
+The second route from round 2 (ResolveTab doc chip, then Back to `/resolve`, then the crumb) goes through `:93` on the
+Back render, so it now opens Flow too.
+
+### Gates (run by me, one per step, at `52873042`)
+
+- `npm run lint`: 0 errors, 20 warnings (the base count).
+- `npm run typecheck`: clean.
+- `npm test`: **137 files, 1993 passed** (round 2's 1992 plus the new test).
+- Stale bundle: `npx --no-install vite build --outDir /tmp/58-16-r3-static --emptyOutDir`, then `diff -rq` against
+  `web/static`: IDENTICAL. `git status --short`: 0 lines.
+
+### Fail-first (my own clone `/tmp/58-16-r3`, from `git archive 52873042 web`, `node_modules` symlinked)
+
+I did not touch `/tmp/58-16-scratch` (left uncommitted as asked).
+
+| Page under the `52873042` test file | `vitest run resolve.test.tsx -t "review m1\|58-16"` |
+|---|---|
+| `git show 9d29d823:…RunDetailPage.tsx` (no `:93`) | **1 failed**, 4 passed: the new `:626` test fails at the Flow `waitFor` (`aria-selected="false"`), the right reason |
+| `git show 52873042:…RunDetailPage.tsx` (`git diff --no-index --quiet` against the dev checkout: identical) | 5 passed |
+
+This matches the developer's claim. The test is a real regression test for R2-m1 (L-110): it records frames with
+`watchTabs` after entering `/resolve` by `mem.navigate` from Documents, and asserts every `/runs/<id>` frame shows Flow
+alone (`onlyTab(onRun, /^Flow$/)` is empty, with `onRun.length > 0`).
+
+### ADR-090 and ADR-089
+
+- **ADR-090: OK.** The diff touches no data path. `states = snapshotNodeStates(topology, snap.data)`, `hooks.ts` and
+  the `/live` hint path are unchanged; `:93` only writes the local tab state.
+- **ADR-089: OK.** `showResolve` (`:69`) and the escalation strip are unchanged. The new test's escalated run still
+  offers Resolve, and Resolve's confirms are not in the diff.
+
+### Round 2 findings
+
+- **R2-m1 — CLOSED.** `:93` plus test `:626`, which fails without the line and passes with it.
+- **R2-n1 — not taken; I agree.** With `:93`, the ResolveTab's `setTab("documents")` (`:256`) no longer affects the
+  way out of `/resolve`. It still decides one thing: the crumb from a document opened by a Resolve chip lands on
+  Documents (stored "documents"). Without it the crumb would land on Flow (stored "resolve" off its route). Keeping
+  that behaviour unchanged is the smaller and safer diff for a patch release. One note: a document opened from the
+  Inspector (`:166`, `:184`, plain `openDoc`) keeps the stored "flow", so its crumb lands on Flow. The two entry points
+  therefore return differently, and no test pins either one. See R3-n1.
+- **R2-n2 — open, as planned.** The As built is to be written after this round. It should record the Inspector
+  document links' change (Flow → Documents), `:93`, and these fail-first results. The v0.86.1 release notes should
+  mention the Inspector change. This does not block the verdict; the docs and release steps need the As built.
+
+### Checklist (round 3 delta)
+
+`genesis-ctx check` areas are the same as round 2 (release-ci, security, web-runs). Every round-2 line stands except:
+
+- [OK] L-094 (was VIOLATION, minor): every writer and entry into `/resolve` is listed above, and the link and Back
+  entries now store "resolve".
+- [OK] L-110: the new test ran and failed on the page without `:93`, and passed with it, in my own clone.
+- [OK] L-089: the bundle commit holds only `web/static`, and a fresh out-of-tree build is identical.
+- [OK] L-056: `40aea77c` holds the page line and its test together.
+- [VIOLATION→open] L-112: still local only (ahead 11). Give the candidate one CI run before the tag. This is a
+  release-agent step, not a code finding.
+- [OK] Gates `npm run lint && npm run typecheck && npm test`: 0 errors, clean, 1993 passed.
+
+### Findings
+
+#### Blockers
+
+None.
+
+#### Majors
+
+None.
+
+#### Minors
+
+None.
+
+#### Nits
+
+- R3-n1 **Two crumb-back paths from a document are untested** (`RunDetailPage.tsx:256` and `:166`/`:184`). A document
+  opened by a Resolve chip returns to Documents by the crumb, and one opened from the Inspector returns to Flow. Both
+  follow from what each entry stores, and neither has a test. A later removal of `:256` (R2-n1) would change the first
+  without anything failing. Smallest fix, optional: one frame test for the Resolve chip path, or a line in the As
+  built that names the behaviour as intended.
+- `:93` also covers entry by Back, but only entry by link has a test (`:626`). The mechanism is the same line, so the
+  link test proves it. No action is needed.
+
+### Not checked
+
+- The live look: still jsdom plus a MutationObserver. The user's browser checks on main and userb stay open (58-10
+  Deferred).
+- CI for the candidate (L-112).
+- The backend and fleet suites at `52873042`: not re-run, because no Python or fleet file changed since round 2 (3045
+  passed, 5 skipped; fleet 18).
+- The R3-n1 paths: reasoned from the code, not probed.
+- Scratch: `/tmp/58-16-r3` and `/tmp/58-16-r3-static` are mine and can be deleted. `/tmp/58-16-scratch` is not touched
+  this round.
+
+### Verdict: SHIP
+
+R2-m1 is closed by one render-time line, with a test that fails without it. R2-n1 is reasonably declined. R2-n2 is the
+As built still to be written. The gates are green over the whole v0.86.1 candidate (lint 0 errors / 20 warnings,
+typecheck clean, vitest 1993, bundle identical), and ADR-090 and ADR-089 hold. Before the tag: write the As built
+(R2-n2) and give the candidate one CI run (L-112).
