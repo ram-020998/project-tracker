@@ -114,3 +114,18 @@ lifecycle the run itself moves must read what the run proved, not the ladder's l
 - The **full Sync per application (D39) did not run** (dev environment down) — needed for the KB URL stubs.
 - Backlog: `specs/backlog/phase-57-follow-ups.md` (57-13 §3 items: deferred D26 impact selection, the "creates"
   marker D36, the readiness-probe hang).
+
+## 8. Architecture docs
+
+Updated in `genesis/docs/architecture/` (the only copy; committed locally in the genesis repo, `89116cd9`, not
+pushed): **testing.md** gained the whole test flow model, route-planned execution and regression packs (ADR-095/096);
+**data-and-migrations.md** the m0031–m0033 tables and the DB v33 catalogue (and that the flow index is a derived copy
+with its own `FLOW_INDEX_VERSION`); **api.md** the `testflow.py` routes and the capture/case additions;
+**appian-parser.md** the URL stubs in object metadata; **features-and-stages.md** the screen-first Test Design + target
+screen; **stories-and-workbench.md** the Verification-lane binding gate and the outcome→card rule (ADR-084 amendment);
+**scheduler-and-jobs.md** the `regression_pack` schedule target; **workflow-library.md** the three workflows +
+genesis-test-authoring at v0.30.0; **06** (module map + binding decisions), **07** (the test-execution scenario) and
+**10** (ADR-095/096 in plain words + the amended-by notes). **Describes/Last reviewed** moved to v0.86.1 / 2026-12-17
+on every document (a header sweep over the unchanged ones). Done by one `genesis-dev` sub-agent per document, each
+grounded in the code at the current checkout; several corrected the briefs against the code (e.g. `GRAPH_PLANNABLE`
+includes `stale`; `RP-`/`RF-` counters are lazily seeded, not migration-seeded).

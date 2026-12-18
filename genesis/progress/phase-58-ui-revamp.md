@@ -120,3 +120,16 @@ could not reclaim it. The superseded ADR-044/ADR-062 one-liners were still colla
   timing flakes + the readiness-probe hang, removing the override once a separate QA env exists, the 58-15 n3/n4 nits,
   the `gsm provision --force` lock-ref reset, the genesis-fleet master→main question, deleting the candidate branches,
   uploading the Hub ZIP).
+
+## 8. Architecture docs
+
+Updated in `genesis/docs/architecture/` (the only copy; committed locally in the genesis repo, `89116cd9`, not
+pushed): **web-app.md** rewritten for the rail + context panel, the section trees, colour themes + the page-part guard
+(ADR-097/098), the render-derived Run Detail tab and the instance banner; **configuration-and-secrets.md** the
+QA-on-Dev-host override (ADR-099), the `GENESIS_INSTANCE_NAME` setting and the Dev MCP + SAIL CLI at 26.9.35;
+**api.md** `GET /needs-you`, `GET /runs/counts`, the `qa-on-dev-host` read and the `instance` field on shell-status;
+**runs-and-workers.md** the count and newest-per-key reads (L-139); **chat-and-skills.md** the Home-composer
+first-message entry; **06** (module map + binding decisions), **09** (the fleet is main + userb, demo gone; Dev MCP
+26.9.35; the override + banner) and **10** (ADR-097/098/099 in plain words + amended-by on ADR-049/055/082/093, and the
+"where code and record differ" notes). **Describes/Last reviewed** moved to v0.86.1 / 2026-12-17 on every document. Done
+by one `genesis-dev` sub-agent per document (plus a header sweep over the unchanged docs), each grounded in the code.
