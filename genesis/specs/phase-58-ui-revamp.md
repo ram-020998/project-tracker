@@ -1,6 +1,6 @@
 # Phase 58 — UI revamp: the rail and context panel, colour themes and consistent pages
 
-> **Status:** SPEC-DRAFTED 2026-12-03 (genesis-spec). Q&A complete: decisions D1–D39
+> **Status:** SPEC-DRAFTED 2026-12-03 (genesis-spec). Q&A complete: decisions D1–D40
 > (`phase-58-ui-revamp/58-01-findings.md` §5). **D21 (2026-12-14): one combined release with Phase 57** (genesis
 > v0.86.0); Phase 57's As built is folded into 58-02..58-07 and 58-09/58-10. **All build sub-specs BUILT
 > 2026-12-14** (58-02..58-08, 58-11; genesis `369ed680..54b187fc`, local); next: 58-09 (review + live acceptance of
@@ -76,6 +76,7 @@ every page, drawn in the mockup or not, must look like it belongs to the same ap
 | D37 | The post-release review's M1 test and m1/m2 Run Detail tab fixes ship as 58-16 in v0.86.1; leaving Resolve by the breadcrumb opens Flow (the tab follows the URL). |
 | D38 | A one-off hand fix let run `r-20b1380e524f` on demo-v1 accept its Technical Design (state pointer + one edited gate event, after a backup); not a pattern. |
 | D39 | 58-17 (genesis v0.86.2): a finished run's Flow tab can be reached again (the v0.86.1 Documents auto-open bounce); plus three backlog items. |
+| D40 | A second one-off hand fix on demo-v1: run `r-8183e6cb44b8` (started from Chat, so unbound) was bound to stage 4 and accepted; a backlog item for Chat-started stage workflows. |
 
 ## 4. Current state (code-grounded — detail in `58-01-findings.md` §3–§4, §6)
 
