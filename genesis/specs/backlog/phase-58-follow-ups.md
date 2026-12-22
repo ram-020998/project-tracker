@@ -74,3 +74,43 @@ row (`genesis/config/environments.py`, `cli/main.py`, `api/config_routes.py`, th
   origin; delete them in the GitLab UI if not wanted (the release agent does not delete remote branches).
 - **Run the full Sync per application** once the dev environment is back (GSS + Atlas Data Generator on main, GSS on
   userb) for the KB URL stubs (D39).
+
+## 9. Capture review bugs (found on demo-v1, capture #3, 2026-12-22; D42)
+
+Both are Phase 57 code (the capture review, 57-07/57-19/57-20) and both block an Accept the page offers. Found on
+demo-v1 capture #3 ("Fill Factor Details", run `r-21329383fbbc`, GSS app `_a-0000e5bc-…_930416`); reproduced on an
+online-backup copy of the DB with `/tmp/repro_cap3.py` (the service's own steps, nothing written).
+
+- **B1 (blocker) — a flag raised only by a resolution can never be answered.** `ProposalService.apply`
+  (`genesis/testexec/proposals.py`) checks the resolutions against the flags of the *pre-resolution* re-check
+  (`resolution_problems(checked, …)`), then `_resolve` applies them and checks again; a flag that the resolutions
+  themselves raise is left open by `close_resolved` and refused by `open_flags`, and `_store_rechecked` stores only the
+  pre-resolution flags, so the page never shows it. Case: `picked_check_failed` → `remove_check` empties form-filled's
+  checks; the post-resolution re-check raises `indistinguishable_states` (factor-added vs form-filled, both without
+  checks) → "1 program flag(s) must be resolved before accepting". Choosing Distinct for it cannot help: it is not
+  stored, and sending it is refused with 400 "proposal S2 has no flag 'indistinguishable_states'". Removing the checks
+  with the per-check editor (57-19 `checks`, applied before the re-check) is also a dead end from the page: the
+  `picked_check_failed` flag stays on the stored proposal, the page keeps Accept off until it has a resolution, and
+  sending `remove_check` is then refused (the flag is gone after the edit). Only an API call with the `checks` edit
+  plus a resolution for the new flag gets through. Fix direction: after `_resolve`, store the re-checked proposals
+  when new blocking flags appear (as `_store_rechecked` does for the pre-resolution ones) so the page shows them with
+  the resolutions kept, or validate a resolution against the flags present at the step it is applied; and let a
+  per-check removal settle `picked_check_failed` on the page. Test: the capture #3 shapes (two states, one with only
+  failing picked checks), Accept through the page.
+- **B2 (blocker) — a new state with a bound check on a stored screen is written without the `routeValue` import.**
+  `ScreenFile.add_state` and `ScreenFile.add_checks` (`genesis/kb/flow_model.py`) call
+  `_helpers_used(str(v) for v in …)` with a **generator**; `_helpers_used` iterates its sources once per helper, so
+  `appianOf` uses it up and `routeValue` is never found. `screen_file_text` (a new screen) passes a list and is right.
+  Result: the apply writes `import { appianOf, defineScreen } from '../lib'` with a `routeValue(data, …)` check and
+  the workspace typecheck refuses it (422 "Cannot find name 'routeValue'", `screens/evaluation-summary.ts`). Any
+  bound check (57-19 D56/D63) added to a stored screen hits it. Fix: materialise the sources in `_helpers_used`
+  (`sources = list(sources)`); test `add_state` and `add_checks` with a check using both helpers (L-109: the new-screen
+  and stored-screen writers must agree).
+- **B3 — action-capture scopes repeated per-item fields to the whole dialog.** In a dialog with one Evaluation Team
+  and one Evaluators dropdown per evaluation factor, both the proposed action code (P3, first segment) and the picked
+  state checks (form-filled) used `dialog("Continue Setup").dropdown("Evaluation Team")`, which reads the first
+  factor's (LPTA-1) field; the region `F2 | F2` holds only its heading and the factor's fields follow it (described
+  "Factor {factorId} {factorTitle}"). The healer's patch had the same scope. A guided Retry (D41) fixed the action; the
+  checks failed and were removed. Fix direction (genesis-workflows action-capture + the picked-check writer): when a
+  label matches more than one field, scope to the item the recording acted on (its description or position), or flag
+  the ambiguity at review instead of writing a check that reads another item.
