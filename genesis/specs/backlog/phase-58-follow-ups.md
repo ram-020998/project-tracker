@@ -114,3 +114,15 @@ online-backup copy of the DB with `/tmp/repro_cap3.py` (the service's own steps,
   checks failed and were removed. Fix direction (genesis-workflows action-capture + the picked-check writer): when a
   label matches more than one field, scope to the item the recording acted on (its description or position), or flag
   the ambiguity at review instead of writing a check that reads another item.
+- **B4 (blocker) — a lock from a multiple-dropdown pick is written as a list into a string input.**
+  `lock_choices` (`genesis/testexec/picked_checks.py`, R5/D61) matches a picked choice to the action input whose
+  recorded value equals it (`_same_value`: a multiple dropdown's list equals a string holding its one value) and then
+  writes `_lock_literal(value)` — the **pick's** value, a list — instead of the input's recorded value. Case: capture #3
+  P3 → ACT-000014 `{ name: 'evaluatorName', type: 'string', locked: ["Eric Evaluation Chair"] }`; the code calls
+  `selectMultiple([input.evaluatorName])`, so apwt calls `getByRole('option', { name: [...] })`, and Playwright builds
+  the unquoted selector `option[name=Eric Evaluation Chair]` (checked with the workspace's playwright-core) →
+  "InvalidSelectorError … unexpected symbol "E"" on every route through form-filled (a recording started from it did
+  not start). The replay passed because it ran the code before the lock was written (L-110: the replay did not prove
+  the code that was saved). Fixed by hand on demo-v1 (`a033269`, D43). Fix: lock with the input's recorded value
+  (`q["input"][names[0]]`), keep the declared type, and have the apply refuse a lock whose type differs from its
+  input's; test with a one-value multiple dropdown into a string input.
