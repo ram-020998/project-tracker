@@ -126,3 +126,16 @@ online-backup copy of the DB with `/tmp/repro_cap3.py` (the service's own steps,
   the code that was saved). Fixed by hand on demo-v1 (`a033269`, D43). Fix: lock with the input's recorded value
   (`q["input"][names[0]]`), keep the declared type, and have the apply refuse a lock whose type differs from its
   input's; test with a one-value multiple dropdown into a string input.
+- **B5 — an edited action can never return to Ready when only regression flows use it.** An action is Ready only
+  after something that uses it passes at its current code (D28). `TestExecutionFinalizer._promote_actions`
+  (`genesis/testexec/finalizer.py`) takes its roots only from passed legacy scenarios (their `TC-` case steps),
+  their data setups and passed setup projects. A regression pack's routed flows (57-14) are never roots, even when
+  an action's own step ran and passed at its current code. Run dependents (`library_service.run_dependents`) starts
+  only the scenarios that use the item, so it is refused with 400 when none does. Case: demo-v1, ACT-000002/006/007
+  hand-fixed (D-rows after D40); TE-000001 (pack RP-000001, commit `d353681`) passed all 7 route steps including
+  theirs. Approve was still refused with 409 "its code changed since it last passed in use — use Run dependents",
+  and Run dependents with 400 (2026-12-22). They stay Draft, and routes still run them. Fix: promote from a routed
+  flow's passed transition steps (the action's own `test.step` ran and passed, at a commit where its file has its
+  current hash, L-110), and let Run dependents run the packs or flows that route through the action. Related display
+  gap: a pack run whose steps all passed over a screen that was stale when planned reads "unverified" and the
+  execution reads "blocked", and the page gives no cause (D66 floor). Say that the run was the re-check.
