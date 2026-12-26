@@ -1,0 +1,103 @@
+# 60-11 — Web: composer, message actions, sessions, the turn-limit setting and notifications
+
+> **Status:** SPEC-DRAFTED 2026-12-26. Repo: genesis (`web/src/features/chat/`, `web/src/features/settings/`,
+> `web/src/features/notifications/`, the stage chat and Resolve hosts). Parent:
+> `specs/phase-60-chat-reliability-and-experience.md`. Built by **genesis-dev** after 60-10 (S9). Visual reference: the
+> approved 60-03 mockup. Implements D4 items 9–13, 15, 16 and D10 (1)–(6), (9).
+
+## 1. Quote (D4 item 9, 60-04 §4.5)
+
+- A **Quote** action on every message (whole message) and a small selection toolbar (Quote, Copy) when text inside
+  a reply or user message is selected. Quote adds one staged quote chip above the composer (one per session; a new
+  quote replaces it; ✕ removes it), sent as `quote` with the next send, queue item or edit.
+- The sent user bubble shows a **quote card** (who, when, the excerpt); clicking it scrolls to the source and
+  highlights it briefly (reduced motion: no animation). A source that is hidden by a rewind shows "no longer in this
+  chat".
+
+## 2. Copy (D4 item 10)
+
+A copy menu in the reply footer: Copy as Markdown (the stored text), Copy as rich text (HTML + plain text on the
+clipboard), Copy link to this message (`?m=<seq>` opens and highlights it). Code blocks and tables keep their own copy
+(60-10). A refused clipboard write shows an inline error, not a silent no-op.
+
+## 3. While a turn runs (D4 item 12, D10 (5))
+
+- The composer stays usable during a turn. Its send button is a split button: **Steer** (today's steer, default) or
+  **Queue for next turn**; the choice is remembered per session (localStorage).
+- **Queue cards** above the composer: text preview, edit in place, drag to reorder (`@dnd-kit`, already a
+  dependency), remove; they reflect `queue.changed`. After a limit, error or interrupted card they show "Waiting —
+  press Continue or send to resume" (60-05 §6).
+- **Stop → Force stop:** Stop calls `cancel`; while `stop_state` is `soft_pending` for 10 s the button becomes
+  **Force stop** (with a short ConfirmDialog: "Force stop ends this chat's Kiro process. The reply so far is kept.",
+  ADR-093); `killing` shows a disabled spinner.
+
+## 4. Composer additions (D4 item 13, D10 (4), (9))
+
+- **Attachments:** drag-and-drop and paste of images on the composer (today's image rules and limits,
+  `features/chat/images.ts`), with a drop overlay; non-image files are refused with a message (chat accepts images
+  only today).
+- **`@` mentions:** typing `@` opens a list from `GET …/files` filtered as you type; picking inserts `@<path>`.
+- **↑ recall:** ↑ in an empty composer recalls the last prompt sent in this session (then earlier ones); ↓ goes back.
+
+## 5. Turn limit (D2, D10 (1))
+
+- **Settings → General → Kiro:** "Chat turn limit" (`Select`: 30 min, 1 h, 2 h, 4 h (default), 8 h, 12 h, 24 h) and
+  "Copilot permission wait" (read-only text of the derived value), via `GET/PUT /config/chat`.
+- **The chat's ⋯ menu** (Chat page header and stage chat toolbar; not Resolve, which follows the global limit):
+  "Turn time limit ▸" with "Follow Settings (4 h)" and the same presets, via `…/turn-limit`.
+- The limit card's **Change turn time limit** opens the same choices in a popover, with a link to Settings.
+
+## 6. Reruns and sessions (D4 items 11, 15; D8, D9, D10 (2), (3))
+
+Shown only when `session.actions` allows them (never derived in the web, 60-04 §2.2):
+
+- **Edit** on a user message (Chat page): inline editor, Save and resend / Cancel; a ConfirmDialog says later messages
+  will be hidden.
+- **Regenerate** on the last reply; **version arrows** ("2 / 3") on a reply with versions.
+- **Rewind to here** on a user message (ConfirmDialog with the count hidden).
+- **Fork from here** on any message → opens the new session.
+- **Session list** (Chat page): search box (debounced `GET /chat/search`, hits open the session at the message),
+  pin/unpin, rename inline (today's PATCH), auto-titles shown like any title.
+
+## 7. Notifications (D4 item 16, D10 (6))
+
+The bell lists `source: "chat"` entries with their link (60-08 §9); when one arrives while the user is on another page
+or the tab is hidden and becomes visible, a toast (`sonner`, already a dependency) says "Chat finished: <title>" or
+"Chat stopped: <reason>" with Open. No OS notifications, no sounds.
+
+## 8. Per surface (D8–D10)
+
+- **Chat page:** everything above.
+- **Stage chats:** quote, copy, steer, queue, Stop/Force stop, Continue, attachments, `@`, ↑, the turn-limit menu;
+  no edit, regenerate, rewind, fork, pins or search; the stage page's own actions (Preview, Save milestone, Export,
+  CR banner) unchanged.
+- **Resolve:** as stage chats, without the turn-limit menu; proposal cards and Confirm/Dismiss unchanged.
+
+## 9. Tests and gates
+
+- Quote from a selection and from a whole message; the quote card jump; a hidden source.
+- Queue: add, edit, reorder, remove; the waiting state after a limit card; Steer vs Queue memory per session.
+- Stop → Force stop after 10 s (fake timers) with the ConfirmDialog.
+- Drag-drop and paste of an image; a non-image refused; `@` list filtering; ↑/↓ recall.
+- The turn-limit setting and the per-session menu round-trip; the card's popover.
+- Every rerun control absent in a stage chat and in Resolve (driven by `session.actions` fixtures).
+- Notifications: a toast only when the user is elsewhere; the bell link per mode.
+- jest-axe on every new control; the ADR-093 ESLint guard and the ADR-097 page guard stay green.
+- **Real-browser probes** (L-090): the composer with chips, queue cards and the split button at 1024 / 1280 / 1440 px,
+  light and dark; drag-drop in Chrome, Firefox and Safari.
+- Gates: web lint, typecheck, test, build; commit `web/static/` (L-089, L-030).
+
+## As built
+
+_(genesis-dev: base commit, test counts, probe results, review verdict, deviations from the mockup with reasons.)_
+
+## Context manifest
+
+```toml
+areas    = ["chat", "web-shell", "config-secrets"]
+adrs     = ["ADR-027", "ADR-031", "ADR-033", "ADR-045", "ADR-093", "ADR-097"]
+lessons  = ["L-030", "L-069", "L-089", "L-090", "L-094", "L-109", "L-137"]
+code     = ["genesis/web/src/features/chat/**", "genesis/web/src/features/settings/**", "genesis/web/src/features/notifications/**", "genesis/web/src/features/run-detail/components/resolve/**", "genesis/web/src/features/features/StageArtifactWorkspace.tsx"]
+docs     = ["tracker:specs/phase-60-chat-reliability-and-experience/60-03-chat-mockup.md", "tracker:specs/phase-60-chat-reliability-and-experience/60-04-api-and-websocket-contract.md"]
+upstream = ["60-03", "60-04", "60-05", "60-08", "60-09", "60-10"]
+```

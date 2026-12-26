@@ -1,0 +1,69 @@
+# 60-12 — Review, hardening and live acceptance
+
+> **Status:** SPEC-DRAFTED 2026-12-26. Repo: genesis. Parent: `specs/phase-60-chat-reliability-and-experience.md`.
+> Run by **genesis-review** (read-only on code; writes `specs/phase-60-chat-reliability-and-experience/reviews/60-12-review.md`)
+> after 60-04..60-11 are BUILT (60-07 BUILT or DEFERRED). Findings go to a fix sub-spec (60-14) if needed, then a
+> scoped re-review.
+
+## 1. Code review
+
+1. `genesis-ctx check --since <60-02's recorded base> --repo genesis`; answer every line OK / VIOLATION / N/A with
+   file and line. Per-sub-spec bases from each As built.
+2. Gates on a clean tree: backend `pytest` + `ruff` (genesis and kiro-agent-sdk); web `npm run lint && npm run
+   typecheck && npm test`; `npm run build`, then `git show --stat <sha> -- web/static` after the build settled (L-089).
+3. **One CI run of the candidate before the release commit** (L-112), including the clean-install job (the new
+   `websockets` dependency, L-098).
+4. Hardening checks:
+   - **WebSocket security (ADR-100 draft, D3 (6)):** the negative corpus (foreign, `null`, missing `Origin`; non-loopback
+     `Host`; wrong port) refused before accept, through a real uvicorn; the positive corpus accepted; the dev origin
+     only with `GENESIS_DEV_WEB_ORIGIN` (L-088).
+   - **No viewer cancels a turn:** search for any remaining path from a socket or HTTP disconnect to `session/cancel`.
+   - **Store before announce** for `turn.ended` and the interrupted rows (L-093); restart recovery skips a live peer's
+     turns (L-097).
+   - **Limits:** the chat passes 720 s tool stall and keeps 600 s silence (D13); workflow nodes keep the SDK defaults
+     (D2 "chat only"); `GENESIS_CHAT_TURN_TIMEOUT` only warns; the permission wait no longer reads the turn limit.
+   - **One home (L-109):** tool titles only in `tool_titles.py`; `session.actions` only from `mode_profile.py`;
+     `CHAT_FRAME_TYPES` equals the web union both ways (L-122).
+   - **Sub-agents (if built):** the negative controls refused; credits counted once; ADR-101 draft matches the code.
+   - **Paths (L-128):** every id joined to a path (tools, changes, sub-agents, files) is checked.
+   - **Every consumer kept (L-094):** each behaviour in 60-09's §0 list is reachable.
+   - **Tokens, controls, page parts:** ADR-093 ESLint guard and ADR-097 page guard green with no new allow-list entry.
+   - **Secrets and memories:** fixtures and screenshots synthetic or redacted (L-129); no `/tmp` forensic copies in
+     any commit.
+
+## 2. Live acceptance (on the fleet after a store copy check; the user confirms the visual items)
+
+Run on main (:8760) after m0034 on a store copy (L-125), and on demo-v1 (:8762) where the 60-01 §2 cut turns happened.
+
+| # | Check | Pass when |
+|---|---|---|
+| A1 | The reported bug | A Technical Design or Feature Breakdown stage chat turn that runs **past 5 minutes** (a whole-document revision with many tool calls) finishes without being cut; its reply is complete |
+| A2 | Reload mid-turn | During A1, reload the page, switch to another page and back, and close/reopen the tab: the partial reply reappears and keeps streaming each time; the turn is not cancelled |
+| A3 | App restart mid-turn | Restart the instance during a turn (only on a test session, never with another run active, L-061): the reply shows the interrupted card with the text so far; Resume continues |
+| A4 | Limits | Set a session limit of 5 min and run a long turn: the limit card with Continue and Change turn time limit; Continue resumes; the log line exists; the setting in Settings → General → Kiro round-trips |
+| A5 | Abnormal ends | Stop; Force stop after a stuck cancel (or a simulated one); an error end (e.g. an unavailable model); each card and its action |
+| A6 | Tool lines | Titles name the file or Appian object on real stage and Chat page turns; groups fold; Input/Output loads; a KB-confirmed UUID shows its name |
+| A7 | Thinking, plan, files | The live tail; a plan checklist on a planning turn; file chips and an HTML diff without markup on a stage chat |
+| A8 | Sub-agents (if built) | A stage chat delegates research to a sub-agent; card and side panel show input, thinking, output, tools, credits; a refused target shows its reason |
+| A9 | Quote, copy, queue | Quote a selection and a whole reply; copy as Markdown and rich text; queue two messages during a turn, reorder one, both send after the turn |
+| A10 | Reruns per surface | On the Chat page: edit-and-resend, regenerate with versions, rewind, fork; in a stage chat and in Resolve none of them is offered |
+| A11 | Sessions and notifications | Search, pin, auto-title on the Chat page; a turn finishing in another chat gives a bell entry and a toast with a working link (Chat page, stage, Resolve) |
+| A12 | Resolve | A real escalation: the Genesis-authored first turn streams over the socket; proposals and Confirm/Dismiss unchanged |
+| A13 | Width probe (L-090) | 1024, 1280, 1440 px, light and dark, Indigo + two themes: thread, side panel overlay below 1100 px, composer with chips and queue cards, minimap; no clipped controls |
+| A14 | Reduced motion and screen reader | With reduced motion on, no animation and immediate streaming; VoiceOver hears a finished reply once and each end card, nothing per chunk |
+| A15 | Browsers | Chrome, Firefox, Safari: socket reconnect after sleeping the laptop; drag-drop; the side panel focus return |
+| A16 | Look | Side by side with the approved mockup revision; the user confirms it reads as Genesis, not KiroCrew |
+| A17 | Both instances | main and userb each keep their own sockets and sessions; a tab of one never receives the other's frames |
+
+Screenshots are redacted of real conversations and memories before commit (L-129). A row not run is reported as "Not
+run", never as passed (L-110, L-111).
+
+## Context manifest
+
+```toml
+areas    = ["chat", "web-shell"]
+adrs     = ["ADR-026", "ADR-028", "ADR-031", "ADR-032", "ADR-086", "ADR-093", "ADR-097"]
+lessons  = ["L-061", "L-088", "L-089", "L-090", "L-093", "L-094", "L-097", "L-098", "L-109", "L-110", "L-111", "L-112", "L-122", "L-125", "L-128", "L-129"]
+docs     = ["tracker:specs/phase-60-chat-reliability-and-experience.md", "tracker:specs/phase-60-chat-reliability-and-experience/60-01-findings.md", "tracker:specs/phase-60-chat-reliability-and-experience/adr-drafts.md", "tracker:specs/phase-60-chat-reliability-and-experience/60-03-chat-mockup.md"]
+upstream = ["60-04", "60-05", "60-06", "60-07", "60-08", "60-09", "60-10", "60-11"]
+```

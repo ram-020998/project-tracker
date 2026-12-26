@@ -1,0 +1,64 @@
+# 60-13 — Release and onboarding
+
+> **Status:** SPEC-DRAFTED 2026-12-26. Repos: genesis, project-tracker. Parent:
+> `specs/phase-60-chat-reliability-and-experience.md`. Run by **genesis-release** (asks before every tag and push), then
+> **genesis-docs** for the write-back. Starts after 60-12 = SHIP with its live acceptance done, or an explicit user
+> decision to release first (then said plainly in the release notes, README row and state, L-111). One release (D12).
+
+## 1. Release
+
+1. **Version:** the next genesis minor after v0.86.1 (v0.87.0 unless Phase 59 released first; check the latest tag).
+   App + `packages/` genesis-core, kiro-agent-sdk, parser at one shared version (ADR-080); `CORE_MAJOR` stays 1.
+2. **Migration m0034** (DB v34): run on online-backup copies of main's, userb's and demo-v1's stores first (L-125);
+   record before/after `current_version` and row counts of `chat_sessions` / `chat_messages`.
+3. **Dependencies:** `websockets` declared in `pyproject.toml` (D3 (7)); `@tanstack/react-virtual`, `highlight.js`,
+   `diff` pinned exactly in `web/package.json` (D7); the lockfile committed.
+4. `npm run build`, commit `web/static/` separately; `git show --stat <sha> -- web/static` after the build settled
+   (L-089); the release commit holds every changed file (L-056) and touches `web/**` (L-030).
+5. **One CI run of the candidate before the release commit** (L-112); then tag, push on the user's go-ahead; CI green
+   (packages, genesis, frontend, clean-install).
+6. genesis-workflows, playwright-appian and genesis-hub-site are not released (D12); no pin moves (L-057 checked:
+   nothing pins the genesis app for chat).
+7. Never read CI variables through the API (L-100).
+8. **Release notes** (plain words): chat turns are no longer cut at 5 minutes; a turn keeps running when you reload,
+   switch pages or close the tab, and you see it where you left it; a 4-hour backstop you can change in Settings →
+   General → Kiro or per chat, with a card and Continue when it is reached; Genesis restarts leave a Resume card; tool
+   calls show what they touched; thinking, plans, file changes and diffs; sub-agents (if 60-07 shipped); quote, copy,
+   queue, Force stop; edit, regenerate, rewind and fork on the Chat page (not in stage chats or Resolve, by design);
+   search, pins and auto-titles; chat notifications; `GENESIS_CHAT_TURN_TIMEOUT` is no longer read. Name every 60-12
+   row not run (L-111).
+
+## 2. Deploy
+
+Never restart an instance while a run or a chat turn is active (L-061). `gsm provision`, `gsm restart --all` (main,
+userb, demo-v1 if still in the fleet); open one chat per surface on each instance and watch one turn end; check the
+socket connects from each instance's own origin only.
+
+## 3. Docs write-back (genesis-docs)
+
+- File **ADR-100** (amends ADR-028) and, only if 60-07 was built, **ADR-101** (amends ADR-031, ADR-086) from
+  `adr-drafts.md` with `genesis-ctx add adr`; amendment links on the amended ADRs. If 60-07 was deferred, record that
+  ADR-101 was dropped.
+- Lessons from the As builts. Code map: `chat/turns.py`, `chat/hub.py`, `api/chat_ws.py`, `chat/wire.py`,
+  `chat/tool_titles.py`, `chat/files.py`, `chat/reruns.py`, `chat/subagents.py` (if built), m0034, the web
+  `features/chat/live/` and `render/` folders.
+- `progress/phase-60-chat-reliability-and-experience.md`; `specs/backlog/phase-60-follow-ups.md` (deferred items,
+  D4 item 6 if the probe failed, any rerun action 60-02 could not support).
+- **State correction from the Q&A:** `context/state/current.md` says "demo is gone", but `demo-v1` (:8762,
+  `~/.genesis-fleet/instances/demo-v1/state`) was running on 2026-12-26 (60-01 §2); fix the fleet line.
+- `context/state/current.md`, changelog, README row (SHIPPED, with any open acceptance said plainly), tracker §6;
+  `genesis-ctx lint` green.
+
+## As run
+
+_(genesis-release, then genesis-docs.)_
+
+## Context manifest
+
+```toml
+areas    = ["release-ci", "distribution", "db", "chat"]
+adrs     = ["ADR-028", "ADR-031", "ADR-046", "ADR-080", "ADR-086"]
+lessons  = ["L-030", "L-056", "L-057", "L-061", "L-089", "L-098", "L-100", "L-111", "L-112", "L-125"]
+docs     = ["tracker:specs/phase-60-chat-reliability-and-experience.md", "tracker:specs/phase-60-chat-reliability-and-experience/adr-drafts.md", "tracker:specs/phase-60-chat-reliability-and-experience/60-12-review-and-acceptance.md"]
+upstream = ["60-12"]
+```
