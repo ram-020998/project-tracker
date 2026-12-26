@@ -55,21 +55,8 @@ Cause (code at genesis `v0.86.1`):
 
 ## 5. For genesis-docs (backlog, D39)
 
-1. **The healing workflows never record their deliverable's state pointer**, so their escalation gate refuses Accept
-   at a verify escalation although the file exists: `technical-design-analysis` (`_render_document`,
-   `graph.py:403`, confirmed live), likely `feature-breakdown-analysis` (`breakdown.html`) and `ux-design-analysis`
-   (`analysis.html`). Fix: record the pointer (`record_artifact`) in the assemble step; tests drive the real assemble
-   instead of injecting `state["artifacts"]` (L-083). genesis-workflows v0.30.1.
-2. **Chat read a gate's `options` (`["reject"]`) as its available actions** and told the user only Reject was offered,
-   while `allowed` offered retry, stop, rerun and restart: Chat should read `allowed` for a standard escalation gate.
-3. **D38's hand-edited gate event** on demo-v1 (`run_events` seq 61114, run `r-20b1380e524f`): the one event that
-   differs from what the gate raised; the backup is `/tmp/demo-v1-genesis-before-r20b-accept.db` (move it somewhere
-   kept, or let it go). **D40 added a second one** (seq 72399, run `r-8183e6cb44b8`, plus `kb_feature_stages` id 4
-   rebound by hand; backup `/tmp/demo-v1-genesis-before-r8183-accept.db`). Item 1 is now confirmed for
-   `feature-breakdown-analysis` too.
-4. **A stage's workflow started from Chat is not bound to its stage** (D40): the copilot's `start_run` copied stage
-   4's inputs, so the stage never received the result and Rerun / Restart were refused. Route a stage-bound
-   workflow's start through the stage (bind it), or have the copilot refuse it and point at the stage.
+Moved to the backlog, their one home: `specs/backlog/phase-58-follow-ups.md` §10 (S1 the missing deliverable
+pointer, S2 Chat reading `options`, S3 Chat-started stage runs, S4 the hand edits on demo-v1).
 
 ## As built
 

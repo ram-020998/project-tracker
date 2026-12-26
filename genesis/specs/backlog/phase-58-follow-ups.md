@@ -77,9 +77,10 @@ row (`genesis/config/environments.py`, `cli/main.py`, `api/config_routes.py`, th
 
 ## 9. Capture review bugs (found on demo-v1, capture #3, 2026-12-22; D42)
 
-Both are Phase 57 code (the capture review, 57-07/57-19/57-20) and both block an Accept the page offers. Found on
-demo-v1 capture #3 ("Fill Factor Details", run `r-21329383fbbc`, GSS app `_a-0000e5bc-…_930416`); reproduced on an
-online-backup copy of the DB with `/tmp/repro_cap3.py` (the service's own steps, nothing written).
+All five are Phase 57 code (the capture review and test execution, 57-07/57-14/57-19/57-20, plus action-capture for
+B3); B1, B2 and B4 block what the page offers. Found on demo-v1 (GSS app `_a-0000e5bc-…_930416`), capture #3 ("Fill
+Factor Details", run `r-21329383fbbc`) and execution TE-000001; B1 and B2 reproduced on an online-backup copy of the DB
+with `/tmp/repro_cap3.py` (the service's own steps, nothing written).
 
 - **B1 (blocker) — a flag raised only by a resolution can never be answered.** `ProposalService.apply`
   (`genesis/testexec/proposals.py`) checks the resolutions against the flags of the *pre-resolution* re-check
@@ -139,3 +140,40 @@ online-backup copy of the DB with `/tmp/repro_cap3.py` (the service's own steps,
   current hash, L-110), and let Run dependents run the packs or flows that route through the action. Related display
   gap: a pack run whose steps all passed over a screen that was stale when planned reads "unverified" and the
   execution reads "blocked", and the page gives no cause (D66 floor). Say that the run was the re-check.
+
+## 10. Feature-stage runs and gates (found on demo-v1, 2026-12-18..20; D38, D40)
+
+Moved here from 58-17 §5 (this is their one home).
+
+- **S1 (blocker) — the healing workflows never record their deliverable's state pointer.** Their escalation gate
+  refuses Accept at a verify escalation ("… was not produced") although the file exists: genesis-core
+  `nodes/escalation.py` `_output_reason` reads `state.artifacts[output]`, and the workflows write the file without
+  `record_artifact`. Confirmed live in `technical-design-analysis` (`_render_document`, `graph.py:403`, run
+  `r-20b1380e524f`) and `feature-breakdown-analysis` (`breakdown.html`, run `r-8183e6cb44b8`); likely
+  `ux-design-analysis` (`analysis.html`). Fix: record the pointer in the assemble step; tests drive the real assemble
+  instead of injecting `state["artifacts"]` (L-083). genesis-workflows v0.30.1.
+- **S2 — Chat reads a gate's `options` as its available actions.** On a standard escalation gate Chat saw `options`
+  (`["reject"]`) and told the user only Reject was offered, while `allowed` offered retry, stop, rerun and
+  restart_from. Fix: Chat reads `allowed` for a standard escalation gate; test with a real gate payload.
+- **S3 — a stage's workflow started from Chat is not bound to its stage.** The copilot's `@genesis-control/start_run`
+  (session `c-d0e3f07ddc0f`) copied stage 4's inputs into a plain run, so the Feature Breakdown stage stayed bound to
+  the cancelled `r-facc69985b18`, never received the result, and Rerun / Restart were refused. Fix: route a
+  stage-bound workflow's start through the stage (bind it), or have the copilot refuse it and point at the stage.
+- **S4 — the hand edits on demo-v1 (decide: keep or undo).** Each was taken after an online backup in `/tmp`, which
+  macOS clears on reboot: move the backups somewhere kept, or let them go.
+  - D38: `run_events` seq 61114 (run `r-20b1380e524f`, gate `allowed` widened); backup
+    `/tmp/demo-v1-genesis-before-r20b-accept.db`.
+  - D40: seq 72399 (run `r-8183e6cb44b8`) and `kb_feature_stages` id 4 rebound (row_version 3 → 4); backup
+    `/tmp/demo-v1-genesis-before-r8183-accept.db`.
+  - D44: `last_replay_json` of ACT-000002/006/007 set to "passed in use in TE-000001" (B5 workaround); backup
+    `/tmp/demo-v1-genesis-before-act-approve.db`.
+
+## 11. Test-suite speed (raised during Phase 58; the user has not chosen whether to spec it)
+
+The genesis CI job takes about 43 minutes and a full local run 45–50: pipeline 7883710's genesis job ran
+`2896 passed, 155 skipped … in 2449.65s`, as one serial pytest (no pytest-xdist; the local machine has 11 CPUs), with
+the time spread over many files rather than a few slow ones (per-file estimate from that job's log). Options to
+compare in a spec (a proposed Phase 59): split the job into parallel CI jobs by test group, run pytest-xdist
+(`-n auto`) after finding tests that share state (the SQLite files, ports, the `test_config` docker probe in §5),
+and run only the affected tests locally while CI keeps the full set. L-112 applies: whatever runs locally must also
+run in the CI image.
