@@ -181,15 +181,15 @@
         }, l))));
   }
 
-  /** The colour themes (tokens.css `html[data-palette]`): a brand colour plus a deep rail of the same hue. */
+  /** The colour themes: a copy of genesis/web/src/styles/themes.ts THEMES (v0.86.1; tokens.css `[data-palette]`). */
   const PALETTES = [
     { id: "indigo", name: "Indigo", brand: "#4f46e5", rail: "#181b34", note: "Today's brand, with a deep indigo rail." },
-    { id: "appian", name: "Appian", brand: "#2322f0", rail: "#0e1638", note: "Appian blue on an Appian navy rail." },
+    { id: "appian", name: "Appian", brand: "#2322f0", rail: "#0e1638", note: "Appian blue on an Appian navy rail.", darkPrimaryMix: 52 },
     { id: "ocean", name: "Ocean", brand: "#0e7490", rail: "#0c2530", note: "Calm cyan on a deep teal rail." },
     { id: "forest", name: "Forest", brand: "#047857", rail: "#0d241d", note: "Emerald on a pine rail." },
     { id: "plum", name: "Plum", brand: "#7c3aed", rail: "#1e1433", note: "Violet on an aubergine rail." },
-    { id: "ember", name: "Ember", brand: "#c2410c", rail: "#24150f", note: "Burnt orange on an espresso rail." },
-    { id: "graphite", name: "Graphite", brand: "#2563eb", rail: "#17191e", note: "A neutral charcoal rail with a blue accent." },
+    { id: "ember", name: "Ember", brand: "#ba3e0c", rail: "#24150f", note: "Burnt orange on an espresso rail." },
+    { id: "graphite", name: "Graphite", brand: "#245fe2", rail: "#17191e", note: "A neutral charcoal rail with a blue accent." },
   ];
 
   /** The floating "Mockup controls" panel (not part of any design). */
@@ -252,15 +252,15 @@
     }, "G");
   }
 
-  /** An app's initials tile, its hue taken from the name so every app keeps one colour. */
+  /** An app's initials tile, its hue taken from the name so every app keeps one colour: the shipped token list
+   *  --tile-0..7-{bg,fg} and the same hash as web/src/shared/ui/app-tile-hue.ts (58-03). */
   function AppTile({ name, size = 28 }) {
-    const hues = [232, 262, 190, 160, 24, 340, 205, 290];
     let n = 0; for (const c of name) n = (n * 31 + c.charCodeAt(0)) % 997;
-    const hue = hues[n % hues.length];
+    const hue = n % 8;
     const initials = name.split(/\s+/).filter((w) => /[A-Za-z]/.test(w[0])).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
     return h("span", {
       className: "grid shrink-0 place-items-center rounded-lg font-semibold",
-      style: { width: size, height: size, fontSize: size * 0.38, background: `hsl(${hue} 70% 50% / .14)`, color: `hsl(${hue} 60% 42%)` }, "aria-hidden": true,
+      style: { width: size, height: size, fontSize: Math.round(size * 0.38), background: `var(--tile-${hue}-bg)`, color: `var(--tile-${hue}-fg)` }, "aria-hidden": true,
     }, initials);
   }
 

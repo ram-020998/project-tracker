@@ -1,0 +1,1813 @@
+<!doctype html>
+<!--
+  Genesis mockup D · Chat (Phase 60, sub-spec 60-03).
+  Revision 1 · 2026-12-27 · first build for review: the three surfaces (Chat page, stage chat, Resolve), the states
+  (running, finished, sub-agents, abnormal ends, composer), notifications, Light/Dark × the seven colour themes, and
+  reduced motion. Revision notes for later rounds go above this line and in the 60-03 As built.
+  Not product code. Dummy content only (no real conversations, memories or documents; L-129).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Genesis mockup D · Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="shared/tw-config.js"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+  <script>window.GX_PALETTES = true;</script>
+  <script src="shared/kit.js"></script>
+  <style>
+    /* The rail, as in mockup B (tokens.css --rail-*). */
+    .rail { background: var(--rail-bg); }
+    .rail-ico { color: var(--rail-fg); transition: background-color .15s, color .15s; }
+    .rail-item:hover .rail-ico, .rail-item:focus-visible .rail-ico { background: var(--rail-hover); color: var(--rail-on); }
+    .rail-item[aria-current="page"] .rail-ico { background: var(--rail-active); color: var(--rail-on); box-shadow: var(--shadow-e1); }
+    .rail-label { color: var(--rail-label); }
+    .rail-item:hover .rail-label, .rail-item[aria-current="page"] .rail-label { color: var(--rail-on); }
+    .rail-line { border-color: var(--rail-line); }
+    .rail-avatar { background: var(--rail-hover); color: var(--rail-on); }
+    .rail :focus-visible { outline-color: var(--rail-on); }
+    .float-light { background: var(--float-bg); border: 1px solid var(--float-border); backdrop-filter: blur(12px) saturate(1.4); color: var(--fg-subtle); opacity: .78; transition: opacity .2s, box-shadow .2s; }
+    .float-light:hover, .float-light:focus-visible { opacity: 1; box-shadow: var(--shadow-e2); }
+  </style>
+  <style>
+    /*
+     * Chat motion (D4 item 17, D7 (1)): CSS only. The springs are sampled damped springs written as linear() stops
+     * (mass 1; stiffness/damping in the name), so 60-10 can copy them into tailwind.config.ts as easing tokens:
+     *   disclose 260/26: settles in 528 ms, 1.4 % overshoot (thinking, tool groups, tool details, menus)
+     *   panel    400/40: critically damped, settles in 461 ms, no overshoot (side panel, toast)
+     *   pop      170/20: settles in 626 ms, 2.3 % overshoot (tool lines arriving, the jump pill, queue cards)
+     * Genesis's character: calm and nearly critically damped, never bouncy. All of it is off under reduced motion.
+     */
+    :root {
+      --spring-disclose: linear(0, 0.031, 0.106, 0.206, 0.317, 0.428, 0.533, 0.628, 0.712, 0.782, 0.841, 0.888, 0.925, 0.954, 0.975, 0.99, 1.001, 1.007, 1.011, 1.013, 1.014, 1.013, 1.012, 1.011, 1.009, 1.008, 1.006, 1.005, 1.004, 1.003, 1.002, 1.002, 1);
+      --dur-disclose: 528ms;
+      --spring-panel: linear(0, 0.057, 0.18, 0.32, 0.454, 0.572, 0.67, 0.749, 0.812, 0.86, 0.896, 0.924, 0.944, 0.959, 0.971, 0.979, 0.985, 0.989, 0.992, 0.994, 0.996, 0.997, 0.998, 0.999, 1);
+      --dur-panel: 461ms;
+      --spring-pop: linear(0, 0.029, 0.1, 0.196, 0.304, 0.415, 0.521, 0.618, 0.705, 0.779, 0.841, 0.891, 0.931, 0.962, 0.985, 1.001, 1.012, 1.019, 1.022, 1.023, 1.023, 1.021, 1.019, 1.017, 1.014, 1.012, 1.009, 1.007, 1.005, 1.004, 1.003, 1.002, 1);
+      --dur-pop: 626ms;
+    }
+    /* Disclosure: a grid row that springs from 0fr to 1fr (no measured heights). */
+    .disclose { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-disclose) var(--spring-disclose); }
+    .disclose[data-open="true"] { grid-template-rows: 1fr; }
+    .disclose > * { min-height: 0; overflow: hidden; }
+    .chev { transition: transform var(--dur-disclose) var(--spring-disclose); }
+    [aria-expanded="true"] > .chev, [aria-expanded="true"] .chev { transform: rotate(90deg); }
+    /* The side panel (sub-agent, document diff): slides in from the right edge of the chat. */
+    .side-panel { transform: translateX(calc(100% + 16px)); visibility: hidden; transition: transform var(--dur-panel) var(--spring-panel), visibility 0s linear var(--dur-panel); }
+    .side-panel[data-open="true"] { transform: none; visibility: visible; transition: transform var(--dur-panel) var(--spring-panel); }
+    /* A tool line, a card or a queued message arriving. */
+    @keyframes line-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    .line-in { animation: line-in var(--dur-pop) var(--spring-pop) both; }
+    @keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+    .pop-in { animation: pop-in var(--dur-pop) var(--spring-pop) both; }
+    @keyframes toast-in { from { opacity: 0; transform: translateX(calc(100% + 24px)); } to { opacity: 1; transform: none; } }
+    .toast-in { animation: toast-in var(--dur-panel) var(--spring-panel) both; }
+    /* The live tail: each new word fades and un-blurs in; the caret blinks at the end. */
+    @keyframes ft-in { from { opacity: 0; filter: blur(2px); } to { opacity: 1; filter: none; } }
+    .ft { animation: ft-in 360ms cubic-bezier(.2, 0, 0, 1) both; }
+    @keyframes caret-blink { 50% { opacity: 0; } }
+    .caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.18em; border-radius: 1px; background: var(--primary); animation: caret-blink 1.05s steps(1) infinite; }
+    /* The thinking block's one-line live tail fades in from the left (the text scrolls under it). */
+    .tail-mask { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 2.75rem); mask-image: linear-gradient(to right, transparent 0, #000 2.75rem); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin { animation: spin .9s linear infinite; }
+    @keyframes breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+    .breathe { animation: breathe 1.8s ease-in-out infinite; }
+    /* A quote card's click-to-jump: the source flashes once. */
+    @keyframes flash { 0%, 35% { background-color: var(--primary-subtle); box-shadow: 0 0 0 6px var(--primary-subtle); } 100% { background-color: transparent; box-shadow: 0 0 0 6px transparent; } }
+    .flash { animation: flash 1.8s ease-out; border-radius: 10px; }
+    /* The working strip's progress sheen while a turn runs. */
+    @keyframes sheen { from { background-position: -200px 0; } to { background-position: calc(100% + 200px) 0; } }
+    .sheen { background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--primary) 35%, transparent), transparent); background-size: 200px 100%; background-repeat: no-repeat; animation: sheen 2.2s ease-in-out infinite; }
+    .scroll-quiet { scrollbar-width: thin; overscroll-behavior: contain; }
+    /* Reduced motion: the Mockup control or the OS setting. Nothing moves; the caret and the spinner stay still. */
+    html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+    /* Code: token colours only (60-10 maps highlight.js classes onto these). */
+    .tk-fn { color: var(--primary); }
+    .tk-var { color: var(--info-on-subtle); }
+    .tk-str { color: var(--success-on-subtle); }
+    .tk-num { color: var(--warning-on-subtle); }
+    .tk-kw { color: var(--fg); font-weight: 600; }
+    .tk-com { color: var(--fg-subtle); font-style: italic; }
+    .tk-key { color: var(--primary-on-subtle); }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+<div id="live-region" class="sr-only" aria-live="polite"></div>
+<script type="text/babel" data-presets="react">
+/*
+ * Mockup D · Chat, revision 1 (2026-12-27). The visual reference for 60-09, 60-10 and 60-11 once approved.
+ * Functions follow KiroCrew's chat (60-01 §4, D4); the look is Genesis's own (D1, D6): the Phase 58 shell, tokens
+ * only (ADR-097), lucide icons, Genesis's status shapes (HealthIcon), today's user bubble and Resolve proposal cards.
+ * Everything here is dummy: an invented GSS feature ("Vendor evaluation scoring") and invented object names.
+ */
+const { cn, Icon, ICONS, useMock, Kbd, GenesisMark, AppTile, USER, PALETTES, TONE_TEXT, TONE_SUBTLE } = GX;
+/** The shipped Badge (58-03): a tone's -on-subtle text on its -subtle tint (≥ 4.5:1 in every theme × mode). */
+const ON_SUBTLE = { success: "text-success-on-subtle", warning: "text-warning-on-subtle", danger: "text-danger-on-subtle", info: "text-info-on-subtle", primary: "text-primary-on-subtle" };
+function Badge({ tone = "info", children, className = "" }) {
+  return <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium", TONE_SUBTLE[tone], ON_SUBTLE[tone], className)} data-cx={"badge-" + tone}>{children}</span>;
+}
+
+// ── Icons: lucide-react 0.451.0 (genesis/web's pinned version), copied path for path ────────────────────────────
+Object.assign(ICONS, {
+  loader: '<path d="M21 12a9 9 0 1 1-6.219-8.56"/>',
+  failed: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+  denied: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m14.5 9.5-5 5"/><path d="m9.5 9.5 5 5"/>',
+  await: '<circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/>',
+  brain: '<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  filepen: '<path d="m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"/><path d="M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><path d="M8 18h1"/>',
+  filediff: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M9 10h6"/><path d="M12 13V7"/><path d="M9 17h6"/>',
+  quote: '<path d="M17 6H3"/><path d="M21 12H8"/><path d="M21 18H8"/><path d="M3 12v6"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  fork: '<circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"/><path d="M12 12v3"/>',
+  rewind: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+  pencil: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
+  stop: '<rect width="18" height="18" x="3" y="3" rx="2"/>',
+  octagon: '<path d="m15 9-6 6"/><path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z"/><path d="m9 9 6 6"/>',
+  down2: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+  listchecks: '<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
+  bot: '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
+  timer: '<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
+  hourglass: '<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>',
+  at: '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
+  image: '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
+  grip: '<circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/>',
+  archive: '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+  unplug: '<path d="m19 5 3-3"/><path d="m2 22 3-3"/><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z"/>',
+  steer: '<polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/>',
+  queue: '<path d="M11 12H3"/><path d="M16 6H3"/><path d="M16 18H3"/><path d="M18 9v6"/><path d="M21 12h-6"/>',
+  table: '<path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/>',
+  code: '<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>',
+  send: '<path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"/><path d="M6 12h16"/>',
+  database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/>',
+  chevup: '<path d="m18 15-6-6-6 6"/>',
+  chevdown: '<path d="m6 9 6 6 6-6"/>',
+  external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  searchfile: '<path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/>',
+  eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+  circle: '<circle cx="12" cy="12" r="10"/>',
+  circledashed: '<path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/>',
+  play2: '<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',
+  gap: '<path d="M5.42 9.42 8 12"/><circle cx="4" cy="8" r="2"/><path d="m14 6-8.58 8.58"/><circle cx="4" cy="16" r="2"/><path d="M10.8 14.8 14 18"/><path d="M16 12h-2"/><path d="M22 12h-2"/>',
+  wind: '<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>',
+  trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+  edit3: '<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>',
+  pinoff: '<path d="M12 17v5"/><path d="M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89"/><path d="m2 2 20 20"/><path d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11"/>',
+  save: '<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+  share: '<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>',
+  branch: '<line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>',
+  gauge: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+  chevright: '<path d="m9 18 6-6-6-6"/>',
+  regen: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  filetext: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  check2: '<path d="M20 6 9 17l-5-5"/>',
+});
+
+// ── Mockup state (surface, state, sub-picks, motion), persisted apart from the kit's theme/palette ─────────────────
+const DKEY = "gx-mock-d-chat-v1";
+const D_DEFAULT = { surface: "chat", state: "running", ends: "all", composer: "busy", motion: null, panel: true };
+let dstate = Object.assign({}, D_DEFAULT, JSON.parse(localStorage.getItem(DKEY) || "{}"));
+if (dstate.motion == null) dstate.motion = matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "on";
+const dsubs = new Set();
+function applyMotion() { document.documentElement.dataset.motion = dstate.motion; }
+applyMotion();
+function setD(patch) { dstate = Object.assign({}, dstate, patch); localStorage.setItem(DKEY, JSON.stringify(dstate)); applyMotion(); dsubs.forEach((f) => f()); }
+function useD() { return [React.useSyncExternalStore((f) => { dsubs.add(f); return () => dsubs.delete(f); }, () => dstate), setD]; }
+const reduced = () => dstate.motion === "reduced";
+
+function useEscape(active, fn) {
+  React.useEffect(() => {
+    if (!active) return undefined;
+    const k = (e) => { if (e.key === "Escape") fn(e); };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [active, fn]);
+}
+function useClickAway(ref, active, fn) {
+  React.useEffect(() => {
+    if (!active) return undefined;
+    const c = (e) => { if (ref.current && !ref.current.contains(e.target)) fn(); };
+    const t = setTimeout(() => window.addEventListener("mousedown", c));
+    return () => { clearTimeout(t); window.removeEventListener("mousedown", c); };
+  }, [ref, active, fn]);
+}
+/** Announce a settled reply or an error once in the one polite live region (D4 item 18), never per chunk. */
+function announce(text) { const r = document.getElementById("live-region"); if (r) { r.textContent = ""; setTimeout(() => { r.textContent = text; }, 50); } }
+
+// ── Dummy content: an invented GSS feature, "Vendor evaluation scoring", in AS GSS Full Application ─────────────────
+// Tool lines: the title comes from the call's arguments (D10 (7)): a verb, the object or file, and its type.
+const T = (id, status, verb, obj, extra) => Object.assign({ id, status, verb, obj }, extra);
+const TOOLS_A = [
+  T("a1", "done", "Read file", "technical-design.html", { type: "working folder", server: "fs_read", dur: "0.2 s", input: { path: "technical-design.html" }, output: "48.2 KB · 7 sections · last edited 2026-12-26 16:40" }),
+  T("a2", "done", "Get object", "GSS_calculateWeightedScore", { type: "expression rule", server: "appian-dev", dur: "1.8 s", input: { name: "GSS_calculateWeightedScore", type: "rule" }, output: "Expression rule · 3 rule inputs (factors, responses, evaluationId) · last modified 2026-11-02" }),
+  T("a3", "done", "Get object", "GSS_EvaluationFactor", { type: "record type", server: "appian-dev", dur: "1.1 s", input: { name: "GSS_EvaluationFactor", type: "recordType" }, output: "Record type · 9 fields · source GSS_EVALUATION_FACTOR" }),
+  T("a4", "failed", "Get object", "GSS_VendorResponseScore", { type: "not found", server: "appian-dev", dur: "0.9 s", input: { name: "GSS_VendorResponseScore", type: "recordType" }, output: "No design object named GSS_VendorResponseScore in AS GSS Full Application." }),
+  T("a5", "done", "Search the knowledge base for", "VendorResponse", { type: "3 matches", server: "genesis-kb", dur: "0.4 s", input: { query: "VendorResponse", app: "AS GSS Full Application" }, output: "GSS_VendorResponse (record type), GSS_VendorResponseForm (interface), GSS_saveVendorResponse (expression rule)" }),
+  T("a6", "done", "Find what uses", "GSS_calculateWeightedScore", { type: "4 objects", server: "genesis-kb", dur: "0.3 s", input: { object: "GSS_calculateWeightedScore", direction: "inbound", hops: 1 }, output: "GSS_EvaluationSummary (interface), GSS_SubmitEvaluation (process model), GSS_rpt_VendorRanking (report), GSS_rpt_FactorBreakdown (report)" }),
+];
+const TOOLS_B = [
+  T("b1", "denied", "Query records of", "GSS_VendorResponse", { type: "refused", server: "appian-dev", dur: "", input: { recordType: "GSS_VendorResponse", fields: ["score", "factorId"], pagingInfo: { batchSize: 50 } }, output: "Denied: appian-dev/query_record_type is not in this chat's allowed tools (read-only design tools only)." }),
+  T("b2", "done", "Edit", "technical-design.html", { type: "§3.4 Weighted scoring (new)", server: "fs_write", dur: "0.3 s", input: { path: "technical-design.html", section: "3.4" }, output: "Inserted 1 section (412 words) after §3.3", file: true }),
+  T("b3", "done", "Edit", "technical-design.html", { type: "§5 Objects that change", server: "fs_write", dur: "0.2 s", input: { path: "technical-design.html", section: "5" }, output: "Updated 1 table (2 rows added, 1 changed)", file: true }),
+  T("b4", "done", "Write file", "scoring-test-cases.json", { type: "new", server: "fs_write", dur: "0.1 s", input: { path: "scoring-test-cases.json" }, output: "Wrote 1.1 KB", file: true }),
+];
+const THINK_A = "The user wants a new section in the technical design about the weighted scoring rule. I'll read the current document first, then look at GSS_calculateWeightedScore and the record types it reads. The important case is a factor marked not applicable: if it stays in the weight total, every vendor with an N/A factor is pulled down, so the fix belongs in the rule, not in the interface. I also need to know who calls the rule, because the summary interface and the two ranking reports all show this score.";
+const PLAN = ["Read the current technical design", "Inspect the scoring rule and its inputs", "Check what calls the rule", "Draft §3.4 Weighted scoring", "Update the object list in §5"];
+const TEXT_1 = [
+  { p: "The scoring rule is `GSS_calculateWeightedScore`. It sums `score × weight` over every factor and divides by the weight of **all** factors, so a factor marked *Not applicable* still counts in the total and lowers the vendor's score." },
+  { p: "Four objects use it: the `GSS_EvaluationSummary` interface, the `GSS_SubmitEvaluation` process model and two ranking reports." },
+];
+const TEXT_2 = [
+  { p: "I added **§3.4 Weighted scoring** to the technical design and updated the object list in §5. The change in short:" },
+];
+const TABLE = {
+  head: ["Object", "Type", "Change"],
+  rows: [
+    ["GSS_calculateWeightedScore", "Expression rule", "Leave N/A factors out of the weight total"],
+    ["GSS_EvaluationFactor", "Record type", "New field isNotApplicable (Boolean)"],
+    ["GSS_EvaluationSummary", "Interface", "Show “N/A” instead of 0 for an excluded factor"],
+    ["GSS_SubmitEvaluation", "Process model", "No change (reads the new score)"],
+  ],
+};
+const SAIL = `a!localVariables(
+  /* Leave factors marked not applicable out of both sums */
+  local!applicable: a!forEach(
+    items: ri!factors,
+    expression: if(fv!item.isNotApplicable, null, fv!item)
+  ),
+  local!kept: reject(fn!isnull, local!applicable),
+  local!totalWeight: sum(local!kept.weight),
+  if(
+    local!totalWeight = 0,
+    null,
+    sum(local!kept.score * local!kept.weight) / local!totalWeight
+  )
+)`;
+const JSON_CASE = `{
+  "case": "One factor not applicable",
+  "factors": [
+    { "name": "Technical approach", "weight": 40, "score": 4, "isNotApplicable": false },
+    { "name": "Past performance", "weight": 35, "score": 3, "isNotApplicable": false },
+    { "name": "Small business plan", "weight": 25, "score": null, "isNotApplicable": true }
+  ],
+  "expected": 3.53
+}`;
+const TEXT_3 = [
+  { p: "The rule change, and a test case you can run against it (saved as `scoring-test-cases.json`):" },
+];
+const TEXT_4 = [
+  { p: "One query was refused: this chat may read design objects but not record data, so I could not count how many past evaluations have an N/A factor. If you need that number, run the query in Appian or ask in a Chat-page session with the data tools." },
+];
+const FILES = [
+  { name: "technical-design.html", change: "edited", add: 18, del: 3, sections: "§3.4, §5" },
+  { name: "scoring-test-cases.json", change: "new", add: 9, del: 0 },
+];
+// The document diff compares the visible text of the document before and after the turn (D7 (4)), not its HTML.
+const DIFF = [
+  { k: "ctx", t: "3.3 Evaluation workflow" },
+  { k: "ctx", t: "An evaluator scores each factor from 1 to 5. The chair reviews the scores before the evaluation is submitted." },
+  { k: "add", t: "3.4 Weighted scoring" },
+  { k: "add", t: "A vendor's score is the sum of score × weight over the factors that apply, divided by the weight of those factors." },
+  { k: "add", t: "A factor marked Not applicable is left out of both sums, so it neither raises nor lowers the score." },
+  { k: "add", t: "If every factor is not applicable, the score is empty and the summary shows “N/A”." },
+  { k: "ctx", t: "5 Objects that change" },
+  { k: "del", t: "GSS_calculateWeightedScore · Expression rule · Divide by the total weight" },
+  { k: "add", t: "GSS_calculateWeightedScore · Expression rule · Leave N/A factors out of the weight total" },
+  { k: "add", t: "GSS_EvaluationFactor · Record type · New field isNotApplicable (Boolean)" },
+  { k: "del", t: "GSS_EvaluationSummary · Interface · No change" },
+  { k: "add", t: "GSS_EvaluationSummary · Interface · Show “N/A” instead of 0 for an excluded factor" },
+  { k: "ctx", t: "GSS_SubmitEvaluation · Process model · No change" },
+];
+
+const PROMPT_MAIN = "Add a section to the technical design on the weighted scoring rule: which objects change, and how the score is computed when a factor is not applicable.";
+const EARLIER = [
+  { kind: "user", id: "u0", time: "14:02", text: "Summarise the open questions in the UX analysis for the evaluation summary screen." },
+  { kind: "assistant", id: "a0", time: "14:03", parts: [
+    { t: "thinking", text: "Read the UX analysis, list the open questions per screen.", secs: 6 },
+    { t: "tools", items: [T("e1", "done", "Read file", "ux-analysis.html", { type: "working folder", server: "fs_read", dur: "0.2 s", input: { path: "ux-analysis.html" }, output: "31.6 KB" })] },
+    { t: "text", blocks: [{ p: "Three questions are open for the evaluation summary screen:" }, { ul: ["Should a factor marked N/A show a dash or the words “Not applicable”?", "Can the chair override a weighted score, and is the override shown?", "Does the ranking report sort ties by technical score?"] }] },
+  ], footer: { dur: "38 s", model: "claude-sonnet-4.5", credits: "0.6" } },
+];
+const SCENES = {
+  finished: [
+    ...EARLIER,
+    { kind: "user", id: "u1", time: "14:20", text: PROMPT_MAIN },
+    { kind: "assistant", id: "a1", time: "14:20", versions: 2, parts: [
+      { t: "thinking", text: THINK_A, secs: 42 },
+      { t: "plan", items: PLAN.map((x) => ({ text: x, state: "done" })) },
+      { t: "tools", items: TOOLS_A },
+      { t: "text", blocks: TEXT_1 },
+      { t: "tools", items: TOOLS_B },
+      { t: "text", blocks: TEXT_2 },
+      { t: "table", table: TABLE },
+      { t: "text", blocks: TEXT_3 },
+      { t: "code", lang: "SAIL", code: SAIL },
+      { t: "code", lang: "JSON", code: JSON_CASE },
+      { t: "text", blocks: TEXT_4 },
+    ], files: FILES, footer: { dur: "3 min 12 s", model: "claude-sonnet-4.5", credits: "4.2" } },
+  ],
+};
+
+// The running turn: what the agent sends, replayed on a clock. Each step happens `at` ms after the turn starts.
+const RUN_PARTS = [
+  { t: "thinking", text: THINK_A, secs: 0 },
+  { t: "plan", items: PLAN.map((x) => ({ text: x, state: "todo" })) },
+  { t: "tools", items: TOOLS_A },
+  { t: "text", blocks: TEXT_1 },
+  { t: "tools", items: TOOLS_B },
+  { t: "text", blocks: TEXT_2 },
+  { t: "table", table: TABLE },
+];
+const RUN_STEPS = [
+  { at: 300, op: "stream", part: 0, cps: 140 },
+  { at: 3600, op: "close", part: 0 },
+  { at: 3700, op: "show", part: 1 }, { at: 3800, op: "plan", part: 1, i: 0, s: "active" },
+  { at: 4000, op: "show", part: 2 }, { at: 4000, op: "tool", part: 2, i: 0, s: "running" }, { at: 4500, op: "tool", part: 2, i: 0, s: "done" },
+  { at: 4600, op: "plan", part: 1, i: 0, s: "done" }, { at: 4700, op: "plan", part: 1, i: 1, s: "active" },
+  { at: 4700, op: "tool", part: 2, i: 1, s: "running" }, { at: 6300, op: "tool", part: 2, i: 1, s: "done" },
+  { at: 6400, op: "tool", part: 2, i: 2, s: "running" }, { at: 7400, op: "tool", part: 2, i: 2, s: "done" },
+  { at: 7500, op: "tool", part: 2, i: 3, s: "running" }, { at: 8300, op: "tool", part: 2, i: 3, s: "failed" },
+  { at: 8400, op: "tool", part: 2, i: 4, s: "running" }, { at: 8900, op: "tool", part: 2, i: 4, s: "done" },
+  { at: 9000, op: "plan", part: 1, i: 1, s: "done" }, { at: 9000, op: "plan", part: 1, i: 2, s: "active" },
+  { at: 9100, op: "tool", part: 2, i: 5, s: "running" }, { at: 9500, op: "tool", part: 2, i: 5, s: "done" },
+  { at: 9600, op: "plan", part: 1, i: 2, s: "done" },
+  { at: 9700, op: "fold", part: 2 }, { at: 9700, op: "show", part: 3 }, { at: 9700, op: "stream", part: 3, cps: 60 },
+  { at: 15200, op: "plan", part: 1, i: 3, s: "active" },
+  { at: 15200, op: "show", part: 4 }, { at: 15300, op: "tool", part: 4, i: 0, s: "running" }, { at: 15900, op: "tool", part: 4, i: 0, s: "denied" },
+  { at: 16000, op: "tool", part: 4, i: 1, s: "running" }, { at: 16800, op: "tool", part: 4, i: 1, s: "done" },
+  { at: 16900, op: "plan", part: 1, i: 3, s: "done" }, { at: 16900, op: "plan", part: 1, i: 4, s: "active" },
+  { at: 17000, op: "tool", part: 4, i: 2, s: "running" }, { at: 17600, op: "tool", part: 4, i: 2, s: "done" },
+  { at: 17700, op: "tool", part: 4, i: 3, s: "running" }, { at: 18100, op: "tool", part: 4, i: 3, s: "done" },
+  { at: 18200, op: "plan", part: 1, i: 4, s: "done" },
+  { at: 18300, op: "fold", part: 4 }, { at: 18300, op: "show", part: 5 }, { at: 18300, op: "stream", part: 5, cps: 60 },
+  { at: 20400, op: "show", part: 6 }, { at: 20400, op: "stream", part: 6, cps: 40 },
+  { at: 99999999, op: "end" },
+];
+
+// Sub-agents (D4 item 6, D5): shown only if 60-02's sub-agent probe passes.
+const SUBAGENTS = [
+  { id: "s1", name: "interface-audit", status: "done", model: "claude-sonnet-4.5", elapsed: "2 min 10 s", credits: "1.4", tools: 9,
+    input: "List every interface in AS GSS Full Application that shows a vendor's weighted score, and for each one say whether a factor marked N/A would display as 0.",
+    thinking: "Start from the dependents of GSS_calculateWeightedScore, then open each interface and look for the score field and how a null is formatted.",
+    calls: [T("s1a", "done", "Find what uses", "GSS_calculateWeightedScore", { type: "4 objects", server: "genesis-kb", dur: "0.3 s" }), T("s1b", "done", "Get object", "GSS_EvaluationSummary", { type: "interface", server: "appian-dev", dur: "2.1 s" }), T("s1c", "done", "Get object", "GSS_VendorCard", { type: "interface", server: "appian-dev", dur: "1.4 s" })],
+    output: [{ p: "Two interfaces show the score. `GSS_EvaluationSummary` formats a null as 0 (`fixed(…, 2)` without a null check). `GSS_VendorCard` already shows a dash." }] },
+  { id: "s2", name: "report-audit", status: "running", model: "claude-sonnet-4.5", elapsed: "48 s", credits: "0.6", tools: 4,
+    input: "Check the two ranking reports (GSS_rpt_VendorRanking, GSS_rpt_FactorBreakdown): how do they sort and display a vendor whose score is empty?",
+    thinking: "Open both reports, find the sort field, and check whether an empty score sorts first or last.",
+    calls: [T("s2a", "done", "Get object", "GSS_rpt_VendorRanking", { type: "report", server: "appian-dev", dur: "1.9 s" }), T("s2b", "done", "Get object", "GSS_rpt_FactorBreakdown", { type: "report", server: "appian-dev", dur: "1.6 s" }), T("s2c", "running", "Search the knowledge base for", "sortField", { type: "", server: "genesis-kb", dur: "" })],
+    output: [{ p: "`GSS_rpt_VendorRanking` sorts by score descending, so a vendor with an empty score drops to the end of the list, under vendors who scored 1. I am checking whether the factor breakdown" }] },
+];
+
+// Resolve (Run Detail → Resolve): the escalation, the Genesis-authored first turn and its proposal cards.
+const RESOLVE_PREFIX = [
+  { kind: "system", id: "r0", text: "Genesis opened Resolve for the escalation at step “Assemble the design”. The agent can read the run and propose actions; you confirm each one." },
+  { kind: "assistant", id: "r1", time: "09:14", author: "Genesis", parts: [
+    { t: "tools", items: [
+      T("r1a", "done", "Read run events of", "r-5127", { type: "assemble · attempt 3", server: "genesis-runs", dur: "0.2 s" }),
+      T("r1b", "done", "Read file", "draft/technical-design.html", { type: "run folder", server: "fs_read", dur: "0.1 s" }),
+      T("r1c", "done", "Read validator report", "assemble", { type: "2 problems", server: "genesis-runs", dur: "0.1 s" }),
+    ] },
+    { t: "text", blocks: [
+      { p: "The step failed its check three times for the same reason: section **§5 Objects that change** lists `GSS_VendorResponseScore`, which is not in the knowledge base. The other problem (a missing workstream owner) is new in attempt 3." },
+      { p: "The draft is otherwise complete. I suggest fixing the object list in the draft and accepting it, rather than retrying the step." },
+    ] },
+  ], footer: { dur: "51 s", model: "claude-sonnet-4.5", credits: "0.9" } },
+  { kind: "proposals", id: "r2", items: [
+    { key: "fix", label: "Fix the output, then accept", rationale: "Remove GSS_VendorResponseScore from §5 and name GSS_VendorResponse instead; set the owner of workstream 3 to “Data”.", param: ["File", "draft/technical-design.html"] },
+    { key: "retry", label: "Retry the failed step with guidance", rationale: "Retry “Assemble the design” and tell it to list only objects the knowledge base confirms.", param: ["Guidance", "Use only objects returned by the knowledge base search."] },
+  ] },
+];
+
+// ── Inline markdown: `code`, **bold**, *emphasis* ───────────────────────────────────────────────────────────────────
+function Inline({ text }) {
+  const out = []; const re = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g; let last = 0; let m; let k = 0;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    const s = m[0];
+    if (s[0] === "`") out.push(<code key={k++} className="rounded bg-surface-2 px-1 py-px font-mono text-[0.86em] text-fg">{s.slice(1, -1)}</code>);
+    else if (s.startsWith("**")) out.push(<strong key={k++} className="font-semibold text-fg">{s.slice(2, -2)}</strong>);
+    else out.push(<em key={k++}>{s.slice(1, -1)}</em>);
+    last = m.index + s.length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return <>{out}</>;
+}
+function Blocks({ blocks }) {
+  return blocks.map((b, i) => b.ul
+    ? <ul key={i} className="my-2 list-disc space-y-1 pl-5">{b.ul.map((x, j) => <li key={j}><Inline text={x} /></li>)}</ul>
+    : <p key={i} className="my-2 first:mt-0 last:mb-0"><Inline text={b.p} /></p>);
+}
+const blocksText = (blocks) => blocks.map((b) => (b.ul ? b.ul.map((x) => "- " + x).join("\n") : b.p)).join("\n\n");
+
+/** Streamed text (D4 item 17): the settled part renders as markdown; the newest words fade in; a caret ends it.
+ *  An unclosed inline marker (`, **, *) at the live edge is hidden until its pair arrives. */
+const tidy = (s) => { let x = s; if ((x.match(/\*\*/g) || []).length % 2) x = x.replace(/\*\*(?!.*\*\*)/, ""); if ((x.match(/`/g) || []).length % 2) x = x.replace(/`(?!.*`)/, ""); if ((x.replace(/\*\*/g, "").match(/\*/g) || []).length % 2) x = x.replace(/\*(?!.*\*)/, ""); return x; };
+function StreamText({ blocks, shown, live }) {
+  const full = blocksText(blocks);
+  if (!live) return <div className="text-[14.5px] leading-relaxed text-fg"><Blocks blocks={blocks} /></div>;
+  const text = full.slice(0, shown);
+  const paras = text.split("\n\n");
+  const lastPara = paras.pop();
+  const words = lastPara.split(/(\s+)/);
+  const fadeFrom = Math.max(0, words.length - 10);
+  const head = words.slice(0, fadeFrom).join("");
+  const tail = words.slice(fadeFrom).map((w) => w.replace(/[`*]/g, ""));
+  const settled = paras.map((p) => (p.startsWith("- ") ? { ul: p.split("\n").map((l) => l.replace(/^- /, "")) } : { p }));
+  return (
+    <div className="text-[14.5px] leading-relaxed text-fg">
+      <Blocks blocks={settled} />
+      <p className="my-2 first:mt-0">
+        <Inline text={tidy(head)} />
+        {tail.map((w, i) => <span key={fadeFrom + i} className="ft">{w}</span>)}
+        <span className="caret" aria-hidden />
+      </p>
+    </div>
+  );
+}
+
+/** The smoothed stream (D7 (1), KiroCrew's useSmoothStream model): text arrives in bursts; the display releases it at a
+ *  steady pace that speeds up when it falls behind (≈30 updates/s). Under reduced motion it shows each burst at once. */
+function useSmooth(target, live) {
+  const [shown, setShown] = React.useState(target);
+  const ref = React.useRef(target);
+  React.useEffect(() => {
+    if (!live || reduced()) { ref.current = target; setShown(target); return undefined; }
+    const id = setInterval(() => {
+      const lag = target - ref.current;
+      if (lag <= 0) return;
+      ref.current += Math.max(1, Math.ceil(lag / 8));
+      setShown(ref.current);
+    }, 33);
+    return () => clearInterval(id);
+  }, [target, live]);
+  return shown;
+}
+
+// ── Tool lines (D4 item 1) ───────────────────────────────────────────────────────────────────────────────────────
+/** Genesis's status shapes: never colour alone (WCAG 1.4.1). Done is the circle-check Genesis uses for "healthy"
+ *  everywhere (HealthIcon), not KiroCrew's dot-in-a-circle. */
+const STATUS = {
+  running: { icon: "loader", tone: "text-primary", label: "Running", spin: true },
+  done: { icon: "check", tone: "text-success", label: "Done" },
+  failed: { icon: "failed", tone: "text-danger", label: "Failed", show: true },
+  denied: { icon: "denied", tone: "text-warning", text: "text-warning-on-subtle", label: "Denied", show: true },
+  cancelled: { icon: "circledashed", tone: "text-fg-subtle", label: "Cancelled", show: true },
+  awaiting: { icon: "await", tone: "text-warning", label: "Waiting for you", show: true },
+};
+function StatusIcon({ status, className = "h-3.5 w-3.5" }) {
+  const s = STATUS[status];
+  return <span className={cn("inline-grid shrink-0 place-items-center", s.tone)} data-cx={"tool-icon-" + status}><Icon name={s.icon} className={cn(className, s.spin && "spin")} /></span>;
+}
+function Segs({ value, options, onChange, label, size = "sm" }) {
+  return (
+    <div role="group" aria-label={label} className="inline-flex rounded-md bg-surface-2 p-0.5">
+      {options.map(([v, l]) => (
+        <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}
+          className={cn("rounded px-2 font-medium", size === "sm" ? "py-0.5 text-[11px]" : "py-1 text-xs", value === v ? "bg-surface-1 text-fg shadow-e1" : "text-fg-muted hover:text-fg")}>{l}</button>
+      ))}
+    </div>
+  );
+}
+function ToolDetails({ t }) {
+  const [tab, setTab] = React.useState("input");
+  return (
+    <div className="mb-1 ml-6 mr-1 mt-1 rounded-lg border border-border bg-surface-1 p-2.5">
+      <div className="flex items-center gap-2">
+        <Segs label="Show" value={tab} onChange={setTab} options={[["input", "Input"], ["output", "Output"]]} />
+        <span className="ml-auto font-mono text-[11px] text-fg-subtle">{t.server}{t.dur && " · " + t.dur}</span>
+        <CopyButton text={tab === "input" ? JSON.stringify(t.input, null, 2) : t.output} />
+      </div>
+      {tab === "input"
+        ? <pre className="mt-2 overflow-x-auto rounded-md bg-surface-2 p-2.5 font-mono text-[12px] leading-relaxed"><Highlight lang="JSON" code={JSON.stringify(t.input || {}, null, 2)} /></pre>
+        : <p className={cn("mt-2 rounded-md bg-surface-2 p-2.5 font-mono text-[12px] leading-relaxed", t.status === "failed" ? "text-danger" : t.status === "denied" ? "text-warning-on-subtle" : "text-fg-muted")} data-cx={"tool-output-" + t.status}>{t.output || "Still running…"}</p>}
+    </div>
+  );
+}
+function ToolLine({ t, animate, openFile }) {
+  const [open, setOpen] = React.useState(false);
+  const s = STATUS[t.status];
+  return (
+    <li className={cn(animate && "line-in")}>
+      <div className="group flex items-center gap-2 rounded-md px-1.5 py-[3px] hover:bg-surface-2">
+        <StatusIcon status={t.status} />
+        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} title={`${t.verb} ${t.obj}${t.type ? " · " + t.type : ""}`}
+          className="flex min-w-0 flex-1 items-center gap-1.5 text-left text-[13px]">
+          <span className="sr-only">{s.label}: </span>
+          <span className="shrink-0 text-fg-muted">{t.verb}</span>
+          <span className="min-w-0 truncate rounded bg-surface-2 px-1.5 py-px font-mono text-[12px] text-fg group-hover:bg-surface-3">{t.obj}</span>
+          {t.type && <span className="hidden truncate text-[12px] text-fg-subtle sm:inline">{t.type}</span>}
+          {s.show && <span className={cn("shrink-0 text-[12px] font-medium", s.text || s.tone)} data-cx={"tool-label-" + t.status}>{s.label}</span>}
+          <span className="ml-auto shrink-0 font-mono text-[11px] text-fg-subtle">{t.server}{t.dur && " · " + t.dur}</span>
+          <Icon name="chevright" className="chev h-3.5 w-3.5 shrink-0 text-fg-subtle" />
+        </button>
+        {t.file && t.status === "done" && openFile && (
+          <button type="button" onClick={() => openFile(t.obj)} className="hidden shrink-0 rounded px-1.5 text-[11px] font-medium text-primary hover:underline group-hover:inline">Changes</button>
+        )}
+      </div>
+      <div className="disclose" data-open={open}><div>{open && <ToolDetails t={t} />}</div></div>
+    </li>
+  );
+}
+/** A run of calls: open while it runs, folded into "N tool calls" once text follows it (D4 item 1). */
+function ToolGroup({ items, total, folded: foldedProp, live, openFile }) {
+  const [userOpen, setUserOpen] = React.useState(null);
+  const folded = userOpen == null ? foldedProp : !userOpen;
+  if (!items.length) return null;
+  if ((total || items.length) === 1) return <ul className="my-1"><ToolLine t={items[0]} animate={live} openFile={openFile} /></ul>;
+  const count = (st) => items.filter((x) => x.status === st).length;
+  const running = count("running");
+  const names = [...new Set(items.map((x) => x.obj))];
+  return (
+    <div className="my-1.5">
+      <button type="button" aria-expanded={!folded} onClick={() => setUserOpen(folded)}
+        className="flex w-full items-center gap-2 rounded-lg bg-surface-2 px-2.5 py-1.5 text-left text-[13px] hover:bg-surface-3">
+        {running ? <Icon name="loader" className="spin h-3.5 w-3.5 text-primary" /> : <Icon name="wrench" className="h-3.5 w-3.5 text-fg-subtle" />}
+        <span className="font-medium text-fg">{running ? `Working · ${items.length - running} of ${items.length}` : `${items.length} tool calls`}</span>
+        <span className="flex items-center gap-2 text-[12px]">
+          {["done", "failed", "denied", "cancelled"].map((st) => count(st) > 0 && (
+            <span key={st} className="inline-flex items-center gap-0.5" title={`${count(st)} ${STATUS[st].label.toLowerCase()}`}>
+              <StatusIcon status={st} className="h-3 w-3" /><span className="tabular text-fg-muted">{count(st)}</span><span className="sr-only"> {STATUS[st].label.toLowerCase()}</span>
+            </span>))}
+        </span>
+        <span className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-fg-subtle">{names.slice(0, 2).join(", ")}{names.length > 2 && ` +${names.length - 2}`}</span>
+        <Icon name="chevright" className="chev h-3.5 w-3.5 text-fg-subtle" />
+      </button>
+      <div className="disclose" data-open={!folded}>
+        <div><ul className="ml-[17px] mt-1 border-l border-border-strong pl-2">{items.map((t) => <ToolLine key={t.id} t={t} animate={live} openFile={openFile} />)}</ul></div>
+      </div>
+    </div>
+  );
+}
+
+// ── Thinking (D4 item 2): collapsed, with a one-line live tail while it streams ───────────────────────────────────────
+function Thinking({ text, live, secs }) {
+  const [open, setOpen] = React.useState(false);
+  const body = React.useRef(null);
+  React.useLayoutEffect(() => { if (open && live && body.current) body.current.scrollTop = body.current.scrollHeight; });
+  const tail = text.slice(-200);
+  return (
+    <div className="my-1.5">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}
+        className="group flex w-full max-w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left text-[13px] hover:bg-surface-2">
+        <Icon name="brain" className={cn("h-4 w-4 shrink-0", live ? "breathe text-primary" : "text-fg-subtle")} />
+        <span className="shrink-0 font-medium text-fg-muted">{live ? "Thinking" : `Thought for ${secs} s`}</span>
+        {live && !open && <span className="tail-mask flex min-w-0 flex-1 justify-end overflow-hidden whitespace-nowrap text-fg-subtle" aria-hidden><span>{tail}</span></span>}
+        {!live && <span className="flex-1" />}
+        <Icon name="chevright" className="chev h-3.5 w-3.5 shrink-0 text-fg-subtle" />
+      </button>
+      <div className="disclose" data-open={open}>
+        <div>
+          <div ref={body} className="scroll-quiet ml-7 mt-1 max-h-[360px] overflow-y-auto rounded-lg bg-surface-2 px-3 py-2.5 text-[13px] leading-relaxed text-fg-muted" data-cx="thinking-body">
+            {text}{live && <span className="caret" aria-hidden />}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Plan (D4 item 4): the agent's checklist, ticking live ────────────────────────────────────────────────────────────
+function Plan({ items, live }) {
+  const done = items.filter((x) => x.state === "done").length;
+  const [open, setOpen] = React.useState(true);
+  const finished = done === items.length;
+  React.useEffect(() => { if (finished && !live) setOpen(false); }, [finished, live]);
+  return (
+    <div className="my-2 rounded-xl border border-border bg-surface-1">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px]">
+        <Icon name="listchecks" className="h-4 w-4 text-primary" />
+        <span className="font-medium text-fg">Plan</span>
+        <span className="tabular text-fg-muted">{done} of {items.length}{finished ? " done" : ""}</span>
+        <span className="ml-2 h-1 w-24 overflow-hidden rounded-full bg-surface-3" role="progressbar" aria-label="Plan progress" aria-valuemin={0} aria-valuemax={items.length} aria-valuenow={done}>
+          <span className="block h-full rounded-full bg-primary transition-[width] duration-slow ease-standard" style={{ width: `${(done / items.length) * 100}%` }} />
+        </span>
+        <Icon name="chevright" className="chev ml-auto h-3.5 w-3.5 text-fg-subtle" />
+      </button>
+      <div className="disclose" data-open={open}>
+        <div>
+          <ol className="space-y-1 px-3 pb-2.5">
+            {items.map((x, i) => (
+              <li key={i} className="flex items-center gap-2 text-[13px]">
+                {x.state === "done" ? <StatusIcon status="done" /> : x.state === "active" ? <StatusIcon status="running" /> : <span className="inline-grid text-fg-subtle"><Icon name="circle" className="h-3.5 w-3.5" /></span>}
+                <span className={x.state === "active" ? "font-medium text-fg" : x.state === "done" ? "text-fg-muted" : "text-fg-subtle"}>{x.text}</span>
+                <span className="sr-only">({x.state === "done" ? "done" : x.state === "active" ? "in progress" : "to do"})</span>
+              </li>))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Markdown pieces (D4 item 8): tables with copy as Markdown/CSV, highlighted code with copy ────────────────────────
+function useCopied() { const [c, setC] = React.useState(null); React.useEffect(() => { if (!c) return undefined; const t = setTimeout(() => setC(null), 1600); return () => clearTimeout(t); }, [c]); return [c, setC]; }
+function CopyButton({ text, label = "Copy" }) {
+  const [c, setC] = useCopied();
+  return (
+    <button type="button" onClick={() => { navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {}); setC(true); }}
+      className="inline-flex h-6 items-center gap-1 rounded px-1.5 text-[11px] font-medium text-fg-muted hover:bg-surface-3 hover:text-fg">
+      <Icon name={c ? "check2" : "copy"} className="h-3.5 w-3.5" />{c ? "Copied" : label}
+    </button>
+  );
+}
+/** A small menu (Genesis's Popover look: surface-1, border, e3 shadow), springing open. */
+function Menu({ label, icon, items, align = "left", button }) {
+  const [open, setOpen] = React.useState(false);
+  const [c, setC] = useCopied();
+  const ref = React.useRef(null);
+  useClickAway(ref, open, () => setOpen(false));
+  useEscape(open, () => setOpen(false));
+  return (
+    <span ref={ref} className="relative inline-flex">
+      {button ? button({ open, setOpen }) : (
+        <button type="button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}
+          className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[12px] font-medium text-fg-muted hover:bg-surface-2 hover:text-fg">
+          <Icon name={c ? "check2" : icon} className="h-3.5 w-3.5" />{c ? c : label}<Icon name="chevdown" className="h-3 w-3" />
+        </button>)}
+      {open && (
+        <div role="menu" className={cn("pop-in absolute top-full z-40 mt-1 min-w-[180px] rounded-lg border border-border bg-surface-1 p-1 shadow-e3", align === "right" ? "right-0" : "left-0")}>
+          {items.map((it, i) => it.sep ? <div key={i} className="my-1 border-t border-border" /> : (
+            <button key={i} role="menuitem" type="button" disabled={it.disabled} onClick={() => { setOpen(false); it.copied && setC(it.copied); it.run && it.run(); }}
+              className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] text-fg-muted hover:bg-surface-2 hover:text-fg disabled:opacity-50">
+              {it.icon && <Icon name={it.icon} className="h-3.5 w-3.5" />}<span className="flex-1">{it.label}</span>{it.hint && <span className="text-[11px] text-fg-subtle">{it.hint}</span>}
+            </button>))}
+        </div>)}
+    </span>
+  );
+}
+function MdTable({ table, live }) {
+  if (live) {
+    // An incomplete trailing table is held back while it streams (D4 item 8): a placeholder, never half a table.
+    return (
+      <div className="my-3 flex items-center gap-2 rounded-lg border border-dashed border-border-strong px-3 py-3 text-[13px] text-fg-subtle">
+        <Icon name="table" className="h-4 w-4" /> A table is arriving…<span className="caret" aria-hidden />
+      </div>);
+  }
+  return (
+    <div className="group/t my-3 overflow-hidden rounded-lg border border-border bg-surface-1">
+      <div className="flex items-center gap-2 border-b border-border bg-surface-2 px-3 py-1">
+        <Icon name="table" className="h-3.5 w-3.5 text-fg-subtle" /><span className="text-[11px] font-medium text-fg-subtle">{table.rows.length} rows</span>
+        <span className="ml-auto"><Menu label="Copy" icon="copy" align="right" items={[{ label: "Copy as Markdown", copied: "Copied Markdown" }, { label: "Copy as CSV", copied: "Copied CSV" }]} /></span>
+      </div>
+      <table className="w-full text-left text-[13px]">
+        <thead><tr>{table.head.map((h) => <th key={h} className="border-b border-border px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-fg-subtle">{h}</th>)}</tr></thead>
+        <tbody>{table.rows.map((r, i) => (
+          <tr key={i} className="border-b border-border last:border-0 hover:bg-surface-2">
+            <td className="px-3 py-2 font-mono text-[12px] text-fg">{r[0]}</td><td className="px-3 py-2 text-fg-muted">{r[1]}</td><td className="px-3 py-2 text-fg">{r[2]}</td>
+          </tr>))}</tbody>
+      </table>
+    </div>
+  );
+}
+function Highlight({ lang, code }) {
+  const re = lang === "SAIL"
+    ? /(\/\*[\s\S]*?\*\/)|("(?:[^"\\]|\\.)*")|\b((?:a|fn)!\w+)|\b((?:local|ri|fv)!\w+(?:\.\w+)?)|\b(\d+(?:\.\d+)?)\b|\b(if|and|or|null|true|false|sum|reject)\b(?=\s*\(|\b)/g
+    : /("(?:[^"\\]|\\.)*")(?=\s*:)|("(?:[^"\\]|\\.)*")|\b(-?\d+(?:\.\d+)?)\b|\b(true|false|null)\b/g;
+  const out = []; let last = 0; let m; let k = 0;
+  while ((m = re.exec(code))) {
+    if (m.index > last) out.push(code.slice(last, m.index));
+    const cls = lang === "SAIL" ? ["tk-com", "tk-str", "tk-fn", "tk-var", "tk-num", "tk-kw"][m.slice(1).findIndex((x) => x != null)]
+      : ["tk-key", "tk-str", "tk-num", "tk-kw"][m.slice(1).findIndex((x) => x != null)];
+    out.push(<span key={k++} className={cls}>{m[0]}</span>);
+    last = m.index + m[0].length;
+  }
+  out.push(code.slice(last));
+  return <code>{out}</code>;
+}
+function CodeBlock({ lang, code }) {
+  return (
+    <div className="my-3 overflow-hidden rounded-lg border border-border bg-surface-2" data-cx="code-block">
+      <div className="flex items-center gap-2 border-b border-border px-3 py-1">
+        <Icon name="code" className="h-3.5 w-3.5 text-fg-subtle" /><span className="font-mono text-[11px] font-medium text-fg-subtle">{lang}</span>
+        <span className="ml-auto"><CopyButton text={code} /></span>
+      </div>
+      <pre className="scroll-quiet overflow-x-auto p-3 font-mono text-[12.5px] leading-relaxed text-fg"><Highlight lang={lang} code={code} /></pre>
+    </div>
+  );
+}
+
+// ── What each surface allows (D8, D9, D10 (2), (3)) ──────────────────────────────────────────────────────────────────
+const CAN = {
+  chat: { rerun: true, sessions: true, limitMenu: true, label: "Chat page" },
+  stage: { rerun: false, sessions: false, limitMenu: true, label: "Stage chat" },
+  resolve: { rerun: false, sessions: false, limitMenu: false, label: "Resolve" },
+};
+const Ctx = React.createContext(null);
+const useChat = () => React.useContext(Ctx);
+
+function IconBtn({ icon, label, onClick, active, className, disabled }) {
+  return (
+    <button type="button" onClick={onClick} aria-label={label} title={label} disabled={disabled} aria-pressed={active}
+      className={cn("grid h-7 w-7 place-items-center rounded-md text-fg-subtle hover:bg-surface-2 hover:text-fg disabled:opacity-40", active && "bg-surface-2 text-fg", className)}>
+      <Icon name={icon} className="h-3.5 w-3.5" />
+    </button>);
+}
+function Btn({ primary, danger, icon, children, onClick, disabled, size = "sm", title }) {
+  return (
+    <button type="button" onClick={onClick} disabled={disabled} title={title}
+      className={cn("inline-flex items-center gap-1.5 rounded-lg font-medium disabled:cursor-not-allowed disabled:opacity-50", size === "sm" ? "h-8 px-3 text-[13px]" : "h-7 px-2.5 text-[12px]",
+        primary ? "bg-primary text-primary-fg hover:opacity-90" : danger ? "bg-danger text-primary-fg hover:opacity-90" : "border border-border bg-surface-1 text-fg hover:bg-surface-2")}>
+      {icon && <Icon name={icon} className={cn("h-3.5 w-3.5", icon === "loader" && "spin")} />}{children}
+    </button>);
+}
+
+// ── Per-reply footer (D4 item 7) and its actions ────────────────────────────────────────────────────────────────────
+function Footer({ turn, version, setVersion }) {
+  const chat = useChat();
+  const f = turn.footer;
+  const versions = turn.versions || 1;
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-x-1 gap-y-1 text-[12px] text-fg-subtle">
+      <span className="inline-flex items-center gap-1" title="Turn duration"><Icon name="clock" className="h-3.5 w-3.5" />{f.dur}</span>
+      <span aria-hidden>·</span><span title="Model">{f.model}</span>
+      <span aria-hidden>·</span>
+      <span title={f.partial ? "Credits so far: the turn ended early, so this is partial" : "Metered by Kiro for this turn"}>{f.credits} credits</span>
+      <span className="rounded bg-surface-2 px-1 text-[11px] text-fg-muted">{f.partial ? "partial" : "metered"}</span>
+      {f.sub && <span className="text-fg-muted">(incl. {f.sub} from sub-agents)</span>}
+      <span className="ml-2 inline-flex items-center gap-0.5">
+        <Menu label="Copy" icon="copy" items={[{ label: "Copy as Markdown", copied: "Copied" }, { label: "Copy as rich text", hint: "for Word, Mail", copied: "Copied" }]} />
+        <button type="button" onClick={() => chat.quote({ author: turn.author || "Genesis", time: turn.time, excerpt: "The scoring rule is GSS_calculateWeightedScore. It sums score × weight over every factor…", src: turn.id })}
+          className="inline-flex h-7 items-center gap-1 rounded-md px-2 font-medium text-fg-muted hover:bg-surface-2 hover:text-fg"><Icon name="quote" className="h-3.5 w-3.5" />Quote</button>
+        {chat.can.rerun && <>
+          <button type="button" onClick={() => setVersion(versions + 1)} className="inline-flex h-7 items-center gap-1 rounded-md px-2 font-medium text-fg-muted hover:bg-surface-2 hover:text-fg" title="Run this turn again; the current reply is kept as a version">
+            <Icon name="regen" className="h-3.5 w-3.5" />Regenerate</button>
+          {versions > 1 && (
+            <span className="inline-flex items-center rounded-md border border-border" role="group" aria-label="Reply versions">
+              <IconBtn icon="left" label="Previous version" disabled={version <= 1} onClick={() => setVersion(-(version - 1))} className="h-6 w-6" />
+              <span className="tabular px-1 text-[11px] text-fg-muted">{version} / {versions}</span>
+              <IconBtn icon="right" label="Next version" disabled={version >= versions} onClick={() => setVersion(-(version + 1))} className="h-6 w-6" />
+            </span>)}
+          <button type="button" onClick={() => chat.toast({ title: "Forked into a new chat", body: "“Vendor evaluation scoring (fork)” starts from this reply. The original is unchanged." })}
+            className="inline-flex h-7 items-center gap-1 rounded-md px-2 font-medium text-fg-muted hover:bg-surface-2 hover:text-fg" title="Start a new chat from this point"><Icon name="fork" className="h-3.5 w-3.5" />Fork</button>
+        </>}
+      </span>
+    </div>
+  );
+}
+
+// ── Files the turn wrote (D4 item 5): chips that open the visible-text diff ─────────────────────────────────────────
+function FileChips({ files }) {
+  const chat = useChat();
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-2">
+      <span className="text-[12px] font-medium text-fg-subtle">Files</span>
+      {files.map((f) => (
+        <button key={f.name} type="button" onClick={() => chat.openPanel({ kind: "diff", file: f.name })} aria-pressed={chat.panel && chat.panel.file === f.name}
+          className={cn("inline-flex items-center gap-2 rounded-lg border bg-surface-1 px-2.5 py-1 text-[12.5px] hover:border-border-strong hover:bg-surface-2",
+            chat.panel && chat.panel.file === f.name ? "border-primary" : "border-border")}>
+          <Icon name={f.change === "new" ? "filetext" : "filepen"} className="h-3.5 w-3.5 text-primary" />
+          <span className="font-mono text-fg">{f.name}</span>
+          <span className="tabular text-[11px] font-medium text-success-on-subtle" data-cx="diff-add">+{f.add}</span>
+          {f.del > 0 && <span className="tabular text-[11px] font-medium text-danger-on-subtle" data-cx="diff-del">−{f.del}</span>}
+          <span className="text-[11px] text-fg-subtle">{f.change === "new" ? "new" : f.sections}</span>
+        </button>))}
+    </div>
+  );
+}
+
+// ── Sub-agents (D4 item 6): an inline card per child; Details opens the side panel ───────────────────────────────────
+function SubagentCard({ a }) {
+  const chat = useChat();
+  const sel = chat.panel && chat.panel.kind === "sub" && chat.panel.id === a.id;
+  const last = a.calls[a.calls.length - 1];
+  return (
+    <div className={cn("line-in flex items-start gap-3 rounded-xl border bg-surface-1 p-3", sel ? "border-primary shadow-e1" : "border-border")}>
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary-subtle text-primary-on-subtle" data-cx="sub-tile"><Icon name="bot" className="h-4 w-4" /></span>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-mono text-[13px] font-medium text-fg">{a.name}</span>
+          {a.status === "running"
+            ? <span className="inline-flex items-center gap-1 rounded-full bg-primary-subtle px-2 py-0.5 text-[11px] font-medium text-primary-on-subtle" data-cx="badge-running"><Icon name="loader" className="spin h-3 w-3" />Running</span>
+            : <span className="inline-flex items-center gap-1 rounded-full bg-success-subtle px-2 py-0.5 text-[11px] font-medium text-success-on-subtle" data-cx="badge-done"><Icon name="check" className="h-3 w-3" />Done</span>}
+          <span className="text-[12px] text-fg-subtle">sub-agent</span>
+        </div>
+        <p className="mt-0.5 line-clamp-1 text-[12.5px] text-fg-muted">{a.input}</p>
+        <div className="mt-1 flex flex-wrap items-center gap-x-3 text-[12px] text-fg-subtle">
+          <span className="tabular">{a.tools} tool calls</span><span className="tabular">{a.elapsed}</span><span className="tabular">{a.credits} credits</span>
+          {a.status === "running" && <span className="inline-flex min-w-0 items-center gap-1 text-fg-muted"><StatusIcon status="running" className="h-3 w-3" /><span className="truncate">{last.verb} <span className="font-mono">{last.obj}</span></span></span>}
+        </div>
+      </div>
+      <Btn size="xs" onClick={() => chat.openPanel(sel ? null : { kind: "sub", id: a.id })}>{sel ? "Close" : "Details"}</Btn>
+    </div>
+  );
+}
+
+// ── Abnormal ends (D2 (4), D3 (5), D4 item 3): a stored card on the transcript, never silence ───────────────────────
+function EndCard({ tone, icon, title, children, actions, meta, cx }) {
+  return (
+    <div role="status" className={cn("pop-in rounded-xl border border-l-4 border-border px-4 py-3", { warning: "border-l-warning bg-warning-subtle", danger: "border-l-danger bg-danger-subtle", info: "border-l-info bg-info-subtle" }[tone])} data-cx={cx}>
+      <p className="flex items-center gap-2 text-sm font-semibold text-fg"><span className={TONE_TEXT[tone]} data-cx={cx + "-icon"}><Icon name={icon} className="h-4 w-4" /></span>{title}</p>
+      <div className="mt-1 pl-6 text-[13.5px] leading-relaxed text-fg-muted">{children}</div>
+      {meta && <p className="mt-1.5 pl-6 text-[12px] text-fg-muted">{meta}</p>}
+      {actions && <div className="mt-2.5 flex flex-wrap items-center gap-2 pl-6">{actions}</div>}
+    </div>);
+}
+function LimitPicker({ onClose, anchor = "left" }) {
+  const [v, setV] = React.useState("session-4h");
+  const ref = React.useRef(null);
+  useClickAway(ref, true, onClose);
+  useEscape(true, onClose);
+  const opts = [["global", "Use the global limit (4 h)"], ["30m", "30 minutes"], ["1h", "1 hour"], ["2h", "2 hours"], ["session-4h", "4 hours"], ["8h", "8 hours"], ["24h", "24 hours"]];
+  return (
+    <div ref={ref} role="dialog" aria-label="Turn time limit" className={cn("pop-in absolute top-full z-40 mt-1 w-72 rounded-xl border border-border bg-surface-1 p-3 shadow-e3", anchor === "right" ? "right-0" : "left-0")}>
+      <p className="text-[13px] font-semibold text-fg">Turn time limit for this chat</p>
+      <p className="mt-0.5 text-[12px] text-fg-muted">A turn that runs longer is stopped and leaves a card here. Progress checks still stop a turn that goes quiet.</p>
+      <div role="radiogroup" aria-label="Limit" className="mt-2 space-y-0.5">
+        {opts.map(([k, l]) => (
+          <button key={k} type="button" role="radio" aria-checked={v === k} onClick={() => setV(k)}
+            className={cn("flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px]", v === k ? "bg-primary-subtle font-medium text-primary-on-subtle" : "text-fg-muted hover:bg-surface-2")}>
+            <span className={cn("grid h-3.5 w-3.5 place-items-center rounded-full border", v === k ? "border-primary" : "border-border-strong")}>{v === k && <span className="h-1.5 w-1.5 rounded-full bg-primary" />}</span>{l}
+          </button>))}
+      </div>
+      <p className="mt-2 border-t border-border pt-2 text-[12px] text-fg-subtle">Global default: <a href="#" onClick={(e) => e.preventDefault()} className="font-medium text-primary hover:underline">Settings → General → Kiro</a> (5 min to 24 h)</p>
+    </div>);
+}
+function Ends({ variant }) {
+  const chat = useChat();
+  const [picker, setPicker] = React.useState(false);
+  const [idle, setIdle] = React.useState(false);
+  const [details, setDetails] = React.useState(false);
+  React.useEffect(() => { if (variant !== "unacked") return undefined; setIdle(false); const t = setTimeout(() => setIdle(true), 6000); return () => clearTimeout(t); }, [variant]);
+  const cont = <Btn primary icon="play2" onClick={() => chat.toast({ title: "Continuing", body: "Sent “Continue from where you stopped.”" })}>Continue</Btn>;
+  const change = chat.can.limitMenu && (
+    <span className="relative"><Btn icon="timer" onClick={() => setPicker(!picker)}>Change turn time limit</Btn>{picker && <LimitPicker onClose={() => setPicker(false)} />}</span>);
+  if (variant === "limit") return (
+    <EndCard tone="warning" icon="timer" cx="card-limit" title="This turn hit the 4-hour limit and was stopped." meta="Limit: 4 h, this chat's own · stopped at 18:42 · 2 tool calls were cancelled" actions={<>{cont}{change}</>}>
+      Work already written is still there; nothing was rolled back. Continue picks up where it stopped, or send a message.
+    </EndCard>);
+  if (variant === "unacked") return (
+    <EndCard tone="warning" icon="timer" cx="card-unacked" title="This turn hit the 4-hour limit and was stopped." meta="Limit: 4 h · stop sent at 18:42"
+      actions={<>
+        <Btn primary icon="play2" disabled={!idle} title={idle ? "" : "Wait until the chat is idle"}>Continue</Btn>{change}
+        <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-fg-muted">{idle ? <><StatusIcon status="done" className="h-3 w-3" />Kiro is idle now</> : <><Icon name="loader" className="spin h-3 w-3 text-primary" />Kiro is still busy…</>}</span>
+      </>}>
+      Work already written is still there; nothing was rolled back.
+      <span className="mt-1.5 flex items-start gap-1.5 font-medium text-fg"><Icon name="alert" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" />Kiro did not confirm the stop. Wait until this chat is idle before you continue, or the next message may run beside the old turn.</span>
+    </EndCard>);
+  if (variant === "error") return (
+    <EndCard tone="danger" icon="failed" cx="card-error" title="The turn failed: Kiro stopped sending output." meta="The reply up to that point is saved above."
+      actions={<>{cont}<Btn icon="copy" onClick={() => chat.toast({ title: "Details copied" })}>Copy details</Btn>
+        <button type="button" aria-expanded={details} onClick={() => setDetails(!details)} className="inline-flex h-8 items-center gap-1 px-1 text-[13px] font-medium text-fg-muted hover:text-fg">Details<Icon name="chevright" className="chev h-3.5 w-3.5" /></button></>}>
+      Nothing arrived for 10 minutes, so the silence check ended the turn.
+      <div className="disclose" data-open={details}><div><p className="mt-2 rounded-md bg-surface-1 px-2.5 py-1.5 font-mono text-[12px] text-fg-muted">stop_reason timeout_silent · 600 s without a frame · last tool fs_write (done) · chat c-3d91e0</p></div></div>
+    </EndCard>);
+  if (variant === "interrupted") return (
+    <EndCard tone="info" icon="unplug" cx="card-interrupted" title="Genesis restarted while this turn was running." meta="Interrupted at 11:05 · the restart took 40 s"
+      actions={<Btn primary icon="play2" onClick={() => chat.toast({ title: "Resuming", body: "Kiro was asked to carry on from the saved reply." })}>Resume</Btn>}>
+      The reply up to the restart is saved. Resume asks Kiro to carry on from there.
+    </EndCard>);
+  if (variant === "stopped" || variant === "forced") return (
+    <div className="flex items-center gap-3 py-1 text-[12px] text-fg-muted" role="status">
+      <span aria-hidden className="h-px flex-1 bg-border" />
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-1 px-3 py-1"><Icon name="octagon" className="h-3.5 w-3.5 text-fg-subtle" />{variant === "forced" ? "Force-stopped by you at 15:12" : "Stopped by you at 15:12"}</span>
+      <span aria-hidden className="h-px flex-1 bg-border" />
+    </div>);
+  return null;
+}
+function Compaction() {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <div className="my-2 rounded-xl border border-border bg-surface-2 px-3 py-2" role="status">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex w-full items-center gap-2 text-left text-[13px]">
+        <Icon name="archive" className="h-4 w-4 text-fg-subtle" /><span className="font-medium text-fg">Context compacted</span>
+        <span className="tabular text-fg-muted">182K → 41K tokens · the turn carried on</span><Icon name="chevright" className="chev ml-auto h-3.5 w-3.5 text-fg-subtle" />
+      </button>
+      <div className="disclose" data-open={open}><div><p className="mt-1.5 pl-6 text-[13px] leading-relaxed text-fg-muted">Kept: the task (edit §3.4 and §5 of the technical design), the scoring rule and its four callers, the open question on N/A display, and the files written so far.</p></div></div>
+    </div>);
+}
+function GapMarker() {
+  return (
+    <div className="my-2 flex items-center gap-3 text-[12px] text-fg-muted" role="note">
+      <span aria-hidden className="h-0 flex-1 border-t border-dashed border-border-strong" />
+      <span className="inline-flex items-center gap-1.5"><Icon name="gap" className="h-3.5 w-3.5" />12 chunks of live output did not arrive; this part was reloaded from the saved reply</span>
+      <span aria-hidden className="h-0 flex-1 border-t border-dashed border-border-strong" />
+    </div>);
+}
+
+// ── Messages ────────────────────────────────────────────────────────────────────────────────────────────────────────
+function QuoteCard({ q, onJump, onRemove }) {
+  return (
+    <div className="flex max-w-[80%] items-start gap-2 rounded-xl border border-border bg-surface-1 px-3 py-2 text-left">
+      <Icon name="quote" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+      <button type="button" onClick={onJump} disabled={!onJump} className="min-w-0 flex-1 text-left">
+        <span className="block text-[11px] font-medium text-fg-subtle">{q.author} · {q.time}{onJump && <span className="ml-1 text-primary">· jump to it</span>}</span>
+        <span className="line-clamp-2 text-[12.5px] text-fg-muted">{q.excerpt}</span>
+      </button>
+      {onRemove && <IconBtn icon="x" label="Remove quote" onClick={onRemove} className="h-5 w-5" />}
+    </div>);
+}
+function UserMessage({ turn }) {
+  const chat = useChat();
+  const [editing, setEditing] = React.useState(false);
+  const [text, setText] = React.useState(turn.text);
+  return (
+    <div className="group flex flex-col items-end gap-1.5" data-turn="user" data-title={turn.text}>
+      {turn.quote && <QuoteCard q={turn.quote} onJump={() => chat.jump(turn.quote.src)} />}
+      {turn.attachments && <div className="flex gap-1.5">{turn.attachments.map((a) => <AttachmentChip key={a.name} a={a} />)}</div>}
+      {editing ? (
+        <div className="w-full max-w-[80%] rounded-2xl border border-primary bg-surface-1 p-2">
+          <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} aria-label="Edit message" className="w-full resize-none bg-transparent p-1 text-sm text-fg outline-none" />
+          <div className="flex items-center gap-2">
+            <span className="flex-1 text-[12px] text-fg-subtle">Resending replaces the reply below; the old one stays as version 1.</span>
+            <Btn size="xs" onClick={() => setEditing(false)}>Cancel</Btn><Btn size="xs" primary onClick={() => { setEditing(false); chat.toast({ title: "Resent", body: "The reply below is version 2 of 2." }); }}>Resend</Btn>
+          </div>
+        </div>
+      ) : (
+        <div className="max-w-[80%] whitespace-pre-wrap break-words rounded-2xl rounded-br-sm bg-primary px-4 py-2 text-sm text-primary-fg" data-cx="user-bubble">{turn.text}</div>
+      )}
+      <div className="flex items-center gap-0.5 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">
+        <span className="px-1 text-[11px] text-fg-subtle">{turn.time}</span>
+        <IconBtn icon="copy" label="Copy" onClick={() => chat.toast({ title: "Copied" })} />
+        {chat.can.rerun && <>
+          <IconBtn icon="pencil" label="Edit and resend" onClick={() => setEditing(true)} />
+          <IconBtn icon="rewind" label="Rewind to here" onClick={() => chat.confirmRewind(turn)} />
+        </>}
+      </div>
+    </div>);
+}
+function AttachmentChip({ a, onRemove }) {
+  return (
+    <span className="pop-in inline-flex items-center gap-2 rounded-lg border border-border bg-surface-1 py-1 pl-1 pr-2 text-[12px]">
+      <span className="grid h-7 w-7 place-items-center rounded-md bg-surface-2 text-fg-subtle"><Icon name={a.kind === "image" ? "image" : "filetext"} className="h-3.5 w-3.5" /></span>
+      <span className="min-w-0"><span className="block max-w-[160px] truncate font-medium text-fg">{a.name}</span><span className="block text-[11px] text-fg-subtle">{a.size}{a.how && " · " + a.how}</span></span>
+      {onRemove && <IconBtn icon="x" label={`Remove ${a.name}`} onClick={onRemove} className="h-5 w-5" />}
+    </span>);
+}
+function AssistantHead({ turn, live }) {
+  return (
+    <div className="mb-1 flex items-center gap-2 text-[12px]">
+      <GenesisMark size={20} />
+      <span className="font-semibold text-fg">{turn.author || "Genesis"}</span>
+      <span className="text-fg-subtle">{turn.time}</span>
+      {live && <span className="inline-flex items-center gap-1 text-primary"><span className="live-dot h-1.5 w-1.5 rounded-full bg-primary" />live</span>}
+    </div>);
+}
+const VERSION_1 = [{ p: "An earlier answer (version 1): the rule divides by the total weight of every factor. I suggest excluding N/A factors in the interface, which I no longer recommend; version 2 moves the fix into the rule." }];
+function AssistantTurn({ turn, sim }) {
+  const chat = useChat();
+  const [vState, setV] = React.useState({ n: turn.versions || 1, at: turn.versions || 1 });
+  const setVersion = (x) => (x < 0 ? setV((s) => ({ ...s, at: -x })) : setV({ n: x, at: x }));
+  const parts = sim ? sim.parts : turn.parts;
+  const live = (sim && !sim.done) || turn.waiting;
+  const old = vState.at < vState.n && vState.at === 1;
+  return (
+    <div data-turn="assistant" data-id={turn.id} data-title={(turn.parts.find((p) => p.t === "text") || { blocks: [{ p: "Reply" }] }).blocks[0].p}>
+      <AssistantHead turn={turn} live={live} />
+      <div className="pl-7">
+        {old ? <div className="text-[14.5px] leading-relaxed text-fg"><Blocks blocks={VERSION_1} /></div> : parts.map((p, i) => {
+          if (sim && !p.visible) return null;
+          const k = i;
+          if (p.t === "thinking") return <Thinking key={k} text={sim ? p.text.slice(0, p.shown) : p.text} live={sim ? p.live : false} secs={sim ? 3 : p.secs} />;
+          if (p.t === "plan") return <Plan key={k} items={p.items} live={live} />;
+          if (p.t === "tools") return <ToolGroup key={k} items={sim ? p.items.filter((x) => x.status !== "hidden") : p.items} total={p.items.length} folded={sim ? p.folded : true} live={!!sim} openFile={(f) => chat.openPanel({ kind: "diff", file: f })} />;
+          if (p.t === "text") return <SimText key={k} p={p} sim={!!sim} />;
+          if (p.t === "table") return <MdTable key={k} table={p.table} live={sim ? p.live : false} />;
+          if (p.t === "code") return <CodeBlock key={k} lang={p.lang} code={p.code} />;
+          if (p.t === "subagents") return <div key={k} className="my-2 space-y-2">{SUBAGENTS.map((a) => <SubagentCard key={a.id} a={a} />)}</div>;
+          if (p.t === "compaction") return <Compaction key={k} />;
+          if (p.t === "gap") return <GapMarker key={k} />;
+          return null;
+        })}
+        {!live && turn.files && <FileChips files={turn.files} />}
+        {!live && turn.footer && <Footer turn={{ ...turn, versions: vState.n }} version={vState.at} setVersion={setVersion} />}
+      </div>
+    </div>);
+}
+function SimText({ p, sim }) {
+  const full = blocksText(p.blocks).length;
+  const shown = useSmooth(sim ? p.shown : full, sim && p.live);
+  return <StreamText blocks={p.blocks} shown={shown} live={sim && (p.live || shown < Math.min(full, p.shown))} />;
+}
+function SystemNote({ text }) {
+  return (
+    <div className="flex items-start gap-2 rounded-xl border border-border bg-surface-2 px-3 py-2 text-[13px] text-fg-muted">
+      <Icon name="bot" className="mt-0.5 h-4 w-4 shrink-0 text-fg-subtle" /><span>{text}</span>
+    </div>);
+}
+/** Resolve's proposal cards, kept as they are today (ResolveTab ProposalCard): the agent proposes, you confirm. */
+function Proposals({ items }) {
+  const chat = useChat();
+  return (
+    <div className="space-y-2 pl-7">
+      {items.map((p) => (
+        <div key={p.key} role="group" aria-label={`Suggested: ${p.label}`} className="rounded-xl border border-l-4 border-border border-l-primary bg-surface-1 p-3">
+          <p className="flex items-center gap-2 text-sm font-semibold text-fg"><Icon name={p.key === "fix" ? "pencil" : "regen"} className="h-4 w-4 text-primary" />{p.label}<Badge tone="primary" className="ml-auto">Suggested</Badge></p>
+          <p className="mt-1 text-sm text-fg-muted">{p.rationale}</p>
+          <p className="mt-2 text-[11px] font-semibold uppercase tracking-wide text-fg-subtle">{p.param[0]}</p><p className="text-sm text-fg">{p.param[1]}</p>
+          <div className="mt-3 flex gap-2"><Btn primary onClick={() => chat.toast({ title: "Confirm…", body: "Opens today's confirm dialog with the diff." })}>Confirm…</Btn><Btn onClick={() => {}}>Dismiss</Btn></div>
+        </div>))}
+    </div>);
+}
+
+// ── The running turn, replayed on a clock (a pure function of the elapsed time) ─────────────────────────────────────
+const partLen = (p) => (p.t === "thinking" ? p.text.length : p.t === "text" ? blocksText(p.blocks).length : p.t === "table" ? 160 : 0);
+const RUN_END = Math.max(...RUN_STEPS.filter((s) => s.op === "stream").map((s) => s.at + (partLen(RUN_PARTS[s.part]) / s.cps) * 1000)) + 700;
+function simAt(t) {
+  const parts = RUN_PARTS.map((p) => ({ ...p, visible: false, live: false, shown: 0, folded: false,
+    items: p.items && p.items.map((x) => (p.t === "plan" ? { ...x } : { ...x, status: "hidden" })) }));
+  for (const s of RUN_STEPS) {
+    if (s.at > t) continue;
+    const p = parts[s.part];
+    if (s.op === "stream") { p.visible = true; p.streamAt = s.at; p.cps = s.cps; }
+    else if (s.op === "close") p.closed = true;
+    else if (s.op === "show") p.visible = true;
+    else if (s.op === "plan") p.items[s.i].state = s.s;
+    else if (s.op === "tool") p.items[s.i].status = s.s;
+    else if (s.op === "fold") p.folded = true;
+  }
+  for (const p of parts) {
+    if (p.streamAt == null) continue;
+    const len = partLen(p);
+    // Text arrives in bursts every 300 ms (as Kiro sends it); useSmooth evens them out on screen.
+    const burst = Math.floor((t - p.streamAt) / 300) * 0.3 * p.cps;
+    p.shown = Math.min(len, Math.max(0, Math.floor(burst)));
+    p.live = p.t === "thinking" ? !p.closed : p.shown < len;
+  }
+  const tools = parts.filter((p) => p.t === "tools").flatMap((p) => p.items.filter((x) => x.status !== "hidden"));
+  const plan = parts[1].items;
+  return { parts, done: t >= RUN_END, t, tools: tools.length, failed: tools.filter((x) => x.status === "failed" || x.status === "denied").length,
+    plan: { done: plan.filter((x) => x.state === "done").length, of: plan.length, active: (plan.find((x) => x.state === "active") || {}).text } };
+}
+function useSim(active, epoch, stopped) {
+  const [t, setT] = React.useState(0);
+  React.useEffect(() => { setT(0); }, [epoch, active]);
+  React.useEffect(() => {
+    if (!active || stopped) return undefined;
+    const id = setInterval(() => setT((x) => (x >= RUN_END ? x : x + 100)), 100);
+    return () => clearInterval(id);
+  }, [active, epoch, stopped]);
+  const sim = React.useMemo(() => (active ? simAt(t) : null), [active, t]);
+  const announced = React.useRef(false);
+  React.useEffect(() => { if (sim && sim.done && !announced.current) { announced.current = true; announce("Genesis replied: I added §3.4 Weighted scoring to the technical design."); } if (sim && !sim.done) announced.current = false; }, [sim && sim.done]);
+  return sim;
+}
+const fmt = (ms) => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+
+// ── Scenes per state ────────────────────────────────────────────────────────────────────────────────────────────────
+const RUNNING_TURN = { kind: "assistant", id: "live", time: "14:20", parts: RUN_PARTS, files: FILES, footer: { dur: "0 min 25 s", model: "claude-sonnet-4.5", credits: "2.1" } };
+function partialTurn(id, time, opts = {}) {
+  return { kind: "assistant", id, time, parts: [
+    { t: "thinking", text: THINK_A, secs: 51 },
+    { t: "tools", items: [TOOLS_A[0], TOOLS_A[1], ...(opts.compaction ? [] : [T(id + "c1", "cancelled", "Edit", "technical-design.html", { type: "§6 Workstreams", server: "fs_write", dur: "" }), T(id + "c2", "cancelled", "Edit", "technical-design.html", { type: "§7 Risks", server: "fs_write", dur: "" })])] },
+    ...(opts.compaction ? [{ t: "compaction" }] : []),
+    { t: "text", blocks: [{ p: opts.text || "I am rewriting each workstream in §6 so its objects match §5. Done so far: workstreams 1 to 4 of 7 (Data, Rules, Interfaces, Process)." }] },
+    ...(opts.gap ? [{ t: "gap" }, { t: "text", blocks: [{ p: "Workstreams 5 to 7 (Reports, Security, Deployment) are updated too, and §7 now lists the risk that old evaluations keep their old scores until they are re-submitted." }] }] : []),
+  ], footer: { dur: opts.dur || "4 h 00 min", model: "claude-sonnet-4.5", credits: opts.credits || "38.6", partial: !opts.complete } };
+}
+const END_SCENES = {
+  compaction: [{ kind: "user", id: "eu1", time: "16:02", text: "Rewrite every workstream in §6 so its objects match §5." }, partialTurn("ec", "16:02", { compaction: true, complete: true, dur: "6 min 40 s", credits: "7.9", text: "Workstreams 1 to 7 now match §5. I also moved GSS_rpt_FactorBreakdown from Interfaces to Reports." })],
+  gap: [{ kind: "user", id: "eu2", time: "16:20", text: "Then add the risk of old evaluations to §7." }, partialTurn("eg", "16:20", { gap: true, complete: true, dur: "2 min 05 s", credits: "1.8" })],
+  limit: [{ kind: "user", id: "eu3", time: "14:42", text: "Re-check every object in §5 against the knowledge base and fix the names that do not exist." }, partialTurn("el", "14:42"), { kind: "end", id: "x1", variant: "limit" }],
+  unacked: [{ kind: "user", id: "eu4", time: "14:42", text: "Re-check every object in §5 against the knowledge base and fix the names that do not exist." }, partialTurn("eu", "14:42"), { kind: "end", id: "x2", variant: "unacked" }],
+  error: [{ kind: "user", id: "eu5", time: "10:12", text: "Draft the test approach section for the scoring change." }, partialTurn("ee", "10:12", { dur: "13 min 10 s", credits: "3.2", text: "The test approach covers three cases: all factors apply, one factor is not applicable, and every factor is not applicable. I am writing the expected scores for" }), { kind: "end", id: "x3", variant: "error" }],
+  interrupted: [{ kind: "user", id: "eu6", time: "11:01", text: "Add the data migration note for isNotApplicable to §5." }, partialTurn("ei", "11:01", { dur: "3 min 52 s", credits: "1.1", text: "Existing factor rows need isNotApplicable = false. The migration is one update on GSS_EVALUATION_FACTOR; I am adding it to §5 under" }), { kind: "end", id: "x4", variant: "interrupted" }],
+  stopped: [{ kind: "user", id: "eu7", time: "15:10", text: "List every rule that calls GSS_calculateWeightedScore, with its full code." }, partialTurn("es", "15:10", { dur: "1 min 48 s", credits: "0.7", text: "Four objects call it. The first is GSS_EvaluationSummary:" }), { kind: "end", id: "x5", variant: "stopped" }],
+};
+const END_ORDER = ["compaction", "gap", "limit", "unacked", "error", "interrupted", "stopped"];
+const QUOTED = { author: "Genesis", time: "14:03", excerpt: "Should a factor marked N/A show a dash or the words “Not applicable”?", src: "a0" };
+const SUB_TURN = { kind: "assistant", id: "sa", time: "15:31", parts: [
+  { t: "thinking", text: "Two separate checks: interfaces and reports. They don't depend on each other, so run them as two sub-agents and merge the answers.", secs: 8 },
+  { t: "text", blocks: [{ p: "I'll split this into two checks and run them side by side:" }] },
+  { t: "subagents" },
+  { t: "text", blocks: [{ p: "Waiting for `report-audit` before I write the list." }] },
+], waiting: true, footer: { dur: "2 min 22 s", model: "claude-sonnet-4.5", credits: "2.3", sub: "2.0" } };
+
+function sceneFor(d) {
+  let s;
+  if (d.state === "finished") s = SCENES.finished;
+  else if (d.state === "running") s = [...EARLIER, { kind: "user", id: "u1", time: "14:20", text: PROMPT_MAIN }, { ...RUNNING_TURN, live: true }];
+  else if (d.state === "subagents") s = [...EARLIER, { kind: "user", id: "u2", time: "15:31", text: "Check every interface and report that shows the vendor score, and list where N/A would display as 0." }, SUB_TURN];
+  else if (d.state === "ends") s = d.ends === "all" ? END_ORDER.flatMap((k) => END_SCENES[k]) : END_SCENES[d.ends];
+  else {
+    const busy = d.composer === "busy" || d.composer === "stop";
+    s = [...EARLIER, { kind: "user", id: "u3", time: "14:20", text: busy ? PROMPT_MAIN : "Use a dash for N/A, and say so in the design.", quote: busy ? null : QUOTED },
+      busy ? { ...RUNNING_TURN, live: true } : { kind: "assistant", id: "a3", time: "14:21", parts: [{ t: "tools", items: [TOOLS_B[1]] }, { t: "text", blocks: [{ p: "Done: §3.4 now says an excluded factor shows a dash (–) on the evaluation summary, and §5 lists the interface change." }] }], files: [FILES[0]], footer: { dur: "41 s", model: "claude-sonnet-4.5", credits: "0.8" } }];
+  }
+  return d.surface === "resolve" ? [...RESOLVE_PREFIX, ...s.filter((x) => !EARLIER.includes(x))] : s;
+}
+
+// ── The transcript: follow the bottom, never pull back a reader who scrolled up, jump pill, turn minimap ─────────────
+function Minimap({ scroller, content, tick, right }) {
+  const [marks, setMarks] = React.useState({ items: [], view: [0, 1] });
+  const measure = React.useCallback(() => {
+    const sc = scroller.current; const ct = content.current;
+    if (!sc || !ct) return;
+    const H = Math.max(1, sc.scrollHeight);
+    const items = [...ct.querySelectorAll("[data-turn]")].map((el) => ({ top: el.offsetTop / H, h: Math.max(0.006, el.offsetHeight / H), kind: el.dataset.turn, title: el.dataset.title || "", el }));
+    setMarks({ items, view: [sc.scrollTop / H, sc.clientHeight / H] });
+  }, [scroller, content]);
+  React.useEffect(() => { measure(); }, [measure, tick]);
+  React.useEffect(() => {
+    const sc = scroller.current; if (!sc) return undefined;
+    sc.addEventListener("scroll", measure); const ro = new ResizeObserver(measure); ro.observe(content.current);
+    return () => { sc.removeEventListener("scroll", measure); ro.disconnect(); };
+  }, [measure, scroller, content]);
+  const tone = { user: "bg-primary", assistant: "bg-border-strong", warning: "bg-warning", danger: "bg-danger", info: "bg-info", neutral: "bg-border-strong" };
+  return (
+    <nav aria-label="Turns" className="absolute bottom-3 top-3 z-10 hidden w-3 lg:block" style={{ right }}>
+      <div className="pointer-events-none absolute inset-x-0 rounded-sm border border-border-strong bg-surface-3" style={{ top: `${marks.view[0] * 100}%`, height: `${marks.view[1] * 100}%`, opacity: 0.55 }} aria-hidden />
+      {marks.items.map((m, i) => (
+        <button key={i} type="button" title={m.title.slice(0, 80)} aria-label={`${m.kind === "user" ? "Your message" : m.kind === "assistant" ? "Reply" : "Notice"}: ${m.title.slice(0, 60)}`}
+          onClick={() => m.el.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" })}
+          className={cn("absolute rounded-full hover:opacity-100", m.kind === "user" ? "left-0.5 right-0.5" : "left-1 right-1", tone[m.kind] || tone.assistant)}
+          style={{ top: `${m.top * 100}%`, height: `max(3px, ${m.h * 100}%)`, opacity: m.kind === "user" ? 0.9 : 0.7 }} />))}
+    </nav>);
+}
+function Transcript({ items, sim, footerPad, extraTop, side }) {
+  const scroller = React.useRef(null); const content = React.useRef(null);
+  const [following, setFollowing] = React.useState(true);
+  const [missed, setMissed] = React.useState(0);
+  const followRef = React.useRef(true);
+  const onScroll = () => {
+    const sc = scroller.current;
+    const atEnd = sc.scrollHeight - sc.scrollTop - sc.clientHeight < 56;
+    if (atEnd !== followRef.current) { followRef.current = atEnd; setFollowing(atEnd); if (atEnd) setMissed(0); }
+  };
+  React.useLayoutEffect(() => {
+    const sc = scroller.current; if (!sc) return;
+    if (followRef.current) sc.scrollTop = sc.scrollHeight;
+    else if (sim && !sim.done) setMissed((m) => m + 1);
+  }, [sim && sim.t, items]);
+  React.useEffect(() => { const sc = scroller.current; followRef.current = true; setFollowing(true); setMissed(0); if (sc) sc.scrollTop = sc.scrollHeight; }, [items]);
+  React.useEffect(() => {
+    const ro = new ResizeObserver(() => { const sc = scroller.current; if (sc && followRef.current) sc.scrollTop = sc.scrollHeight; });
+    ro.observe(content.current); return () => ro.disconnect();
+  }, []);
+  const jump = () => { const sc = scroller.current; sc.scrollTo({ top: sc.scrollHeight, behavior: reduced() ? "auto" : "smooth" }); followRef.current = true; setFollowing(true); setMissed(0); };
+  const toneOf = (it) => (it.kind === "end" ? ({ limit: "warning", unacked: "warning", error: "danger", interrupted: "info" }[it.variant] || "neutral") : it.kind === "user" ? "user" : it.kind === "assistant" ? "assistant" : "neutral");
+  return (
+    <div className="relative min-h-0 flex-1 transition-[padding] duration-slow ease-standard" style={{ paddingRight: side ? 464 : 0 }}>
+      <div ref={scroller} onScroll={onScroll} className="scroll-quiet h-full overflow-y-auto" data-transcript>
+        <div ref={content} className="mx-auto w-full max-w-3xl space-y-6 px-6 pt-6" style={{ paddingBottom: footerPad }}>
+          {extraTop}
+          {items.map((it) => {
+            if (it.kind === "user") return <UserMessage key={it.id} turn={it} />;
+            if (it.kind === "assistant") return <AssistantTurn key={it.id + (it.live ? "-live" : "")} turn={it} sim={it.live ? sim : null} />;
+            if (it.kind === "system") return <div key={it.id} data-turn="neutral" data-title={it.text}><SystemNote text={it.text} /></div>;
+            if (it.kind === "proposals") return <div key={it.id} data-turn="assistant" data-title="Suggested actions"><Proposals items={it.items} /></div>;
+            if (it.kind === "end") return <div key={it.id} data-turn={toneOf(it)} data-title={{ limit: "Turn limit", unacked: "Turn limit, stop not confirmed", error: "Turn failed", interrupted: "Interrupted", stopped: "Stopped" }[it.variant]}><Ends variant={it.variant} /></div>;
+            return null;
+          })}
+        </div>
+      </div>
+      <Minimap scroller={scroller} content={content} tick={`${items.length}-${sim ? sim.t : 0}-${side}`} right={side ? 480 : 16} />
+      {!following && (
+        <button type="button" onClick={jump} className="pop-in absolute z-20 flex -translate-x-1/2 items-center gap-2 rounded-full border border-border bg-surface-1 py-1.5 pl-3 pr-3.5 text-[12.5px] font-medium text-fg shadow-e2 hover:bg-surface-2"
+          style={{ bottom: footerPad - 44, left: side ? "calc((100% - 464px) / 2)" : "50%" }}>
+          {sim && !sim.done && <span className="live-dot h-1.5 w-1.5 rounded-full bg-primary" />}
+          <Icon name="down2" className="h-3.5 w-3.5" />{sim && !sim.done ? (missed > 0 ? "New output · jump to latest" : "Jump to latest") : "Jump to latest"}
+        </button>)}
+    </div>);
+}
+
+// ── The side panel (D4 items 5, 6): a sub-agent's activity, or a document's before/after ────────────────────────────
+function useTicker(active, ms) { const [n, setN] = React.useState(0); React.useEffect(() => { if (!active) return undefined; const id = setInterval(() => setN((x) => x + 1), ms); return () => clearInterval(id); }, [active, ms]); return n; }
+function SubagentBody({ a }) {
+  const n = useTicker(a.status === "running", 120);
+  const full = blocksText(a.output);
+  const target = a.status === "running" ? Math.min(full.length, 110 + n * 3) : full.length;
+  const shown = useSmooth(target, a.status === "running");
+  const Sec = ({ title, children, right }) => (
+    <section className="border-t border-border px-4 py-3"><h3 className="mb-1.5 flex items-center text-[11px] font-semibold uppercase tracking-wider text-fg-subtle"><span className="flex-1">{title}</span>{right}</h3>{children}</section>);
+  return (<>
+    <div className="flex flex-wrap gap-x-4 gap-y-1 px-4 pb-3 text-[12px] text-fg-muted">
+      <span>{a.model}</span><span className="tabular">{a.elapsed}</span><span className="tabular">{a.credits} credits <span className="rounded bg-surface-2 px-1 text-[11px]">metered</span></span><span className="tabular">{a.tools} tool calls</span>
+    </div>
+    <Sec title="Input"><p className="rounded-lg bg-surface-2 px-3 py-2 text-[13px] leading-relaxed text-fg">{a.input}</p></Sec>
+    <Sec title="Thinking"><Thinking text={a.thinking} live={false} secs={a.status === "running" ? 4 : 11} /></Sec>
+    <Sec title="Tool calls" right={<span className="tabular normal-case tracking-normal">{a.calls.length} of {a.tools} shown</span>}><ul>{a.calls.map((t) => <ToolLine key={t.id} t={t} />)}</ul></Sec>
+    <Sec title="Output"><StreamText blocks={a.output} shown={shown} live={a.status === "running"} /></Sec>
+  </>);
+}
+function DiffBody({ file }) {
+  const [view, setView] = React.useState("changes");
+  const rows = DIFF.filter((r) => view === "changes" || (view === "before" ? r.k !== "add" : r.k !== "del"));
+  return (<>
+    <div className="flex items-center gap-2 px-4 pb-3">
+      <Segs size="md" label="View" value={view} onChange={setView} options={[["changes", "Changes"], ["before", "Before"], ["after", "After"]]} />
+      <span className="ml-auto tabular text-[12px]"><span className="font-medium text-success-on-subtle">+18</span> <span className="font-medium text-danger-on-subtle">−3</span></span>
+    </div>
+    <p className="px-4 pb-2 text-[12px] text-fg-subtle">The visible text of {file} before and after this turn. Markup is not shown; nothing here restores a file.</p>
+    <div className="mx-4 mb-4 overflow-hidden rounded-lg border border-border">
+      {rows.map((r, i) => (
+        <div key={i} className={cn("flex gap-2 border-b border-border px-3 py-1.5 text-[13px] leading-relaxed last:border-0",
+          view === "changes" && r.k === "add" && "bg-success-subtle", view === "changes" && r.k === "del" && "bg-danger-subtle")} data-cx={view === "changes" && r.k !== "ctx" ? "diff-row-" + r.k : undefined}>
+          <span className={cn("w-3 shrink-0 select-none text-center font-mono font-semibold", r.k === "add" ? "text-success-on-subtle" : r.k === "del" ? "text-danger-on-subtle" : "text-fg-subtle")} aria-hidden>{view === "changes" ? (r.k === "add" ? "+" : r.k === "del" ? "−" : " ") : ""}</span>
+          <span className="sr-only">{view === "changes" ? (r.k === "add" ? "Added: " : r.k === "del" ? "Removed: " : "") : ""}</span>
+          <span className={cn("min-w-0", r.k === "del" && view === "changes" ? "text-fg-muted line-through decoration-danger" : "text-fg", /^\d/.test(r.t) && "font-semibold")}>{r.t}</span>
+        </div>))}
+    </div>
+  </>);
+}
+function SidePanel({ panel, close }) {
+  const ref = React.useRef(null);
+  const [last, setLast] = React.useState(panel);
+  React.useEffect(() => { if (panel) setLast(panel); }, [panel]);
+  React.useEffect(() => { if (panel && ref.current) ref.current.focus(); }, [panel && (panel.id || panel.file)]);
+  useEscape(!!panel, close);
+  const p = panel || last;
+  const a = p && p.kind === "sub" ? SUBAGENTS.find((x) => x.id === p.id) : null;
+  return (
+    <aside aria-label={a ? `Sub-agent ${a.name}` : p ? `Changes to ${p.file}` : "Details"} data-open={!!panel} aria-hidden={!panel}
+      className="side-panel absolute bottom-3 right-3 top-3 z-30 flex w-[440px] max-w-[calc(100%-24px)] flex-col overflow-hidden rounded-2xl border border-border bg-surface-1 shadow-e3">
+      {p && <>
+        <header className="flex items-center gap-2.5 px-4 pb-2 pt-3.5">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary-subtle text-primary-on-subtle"><Icon name={a ? "bot" : "filediff"} className="h-4 w-4" /></span>
+          <div className="min-w-0 flex-1">
+            <h2 ref={ref} tabIndex={-1} className="truncate font-mono text-[14px] font-semibold text-fg outline-none">{a ? a.name : p.file}</h2>
+            <p className="text-[12px] text-fg-subtle">{a ? (a.status === "running" ? "Sub-agent · running" : "Sub-agent · done") : "Changed in this turn"}</p>
+          </div>
+          {a && (a.status === "running" ? <Badge tone="primary"><Icon name="loader" className="spin h-3 w-3" />Running</Badge> : <Badge tone="success"><Icon name="check" className="h-3 w-3" />Done</Badge>)}
+          <IconBtn icon="x" label="Close (Esc)" onClick={close} />
+        </header>
+        <div className="scroll-quiet min-h-0 flex-1 overflow-y-auto">{a ? <SubagentBody a={a} /> : <DiffBody file={p.file} />}</div>
+        <footer className="border-t border-border px-4 py-2 text-[11px] text-fg-subtle"><Kbd>Esc</Kbd> closes</footer>
+      </>}
+    </aside>);
+}
+
+// ── Composer and actions (D4 items 9, 12, 13) ───────────────────────────────────────────────────────────────────────
+const MENTIONS = {
+  stage: [["technical-design.html", "this stage's document"], ["ux-analysis.html", "UX design stage"], ["spec.html", "Spec stage"], ["scoring-test-cases.json", "written in this chat"]],
+  chat: [["vendor-scoring-notes.md", "output of this chat"], ["evaluation-factors.xlsx", "attachment"], ["scoring-test-cases.json", "output of this chat"]],
+  resolve: [["draft/technical-design.html", "run folder"], ["validator-report.json", "run folder"], ["memory-brief.md", "run folder"]],
+};
+const LAST_PROMPT = "Add a section to the technical design on the weighted scoring rule: which objects change, and how the score is computed when a factor is not applicable.";
+
+function WorkingStrip({ sim, sub, stopStage }) {
+  const failed = sim ? sim.failed : 0;
+  return (
+    <div className="mb-2 overflow-hidden rounded-xl border border-border bg-surface-1 shadow-e1" role="status" aria-label="Turn status">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-1.5 text-[12.5px]">
+        <span className="inline-flex items-center gap-1.5 font-medium text-fg">
+          {stopStage === "idle" ? <Icon name="loader" className="spin h-3.5 w-3.5 text-primary" /> : <Icon name="octagon" className="h-3.5 w-3.5 text-warning" />}
+          {stopStage === "idle" ? "Working" : "Stopping"}
+        </span>
+        <span className="tabular text-fg-muted">{sub ? "2:22" : fmt(sim ? sim.t : 0)}</span>
+        {sub ? <span className="inline-flex items-center gap-1 text-fg-muted"><Icon name="bot" className="h-3.5 w-3.5" />2 sub-agents · 1 running</span>
+          : <>
+            <span className="tabular text-fg-muted">{sim.tools} tool calls{failed > 0 && <span className="text-fg-muted"> ({failed} not done)</span>}</span>
+            {sim.plan.done < sim.plan.of && <span className="inline-flex min-w-0 items-center gap-1 text-fg-muted"><Icon name="listchecks" className="h-3.5 w-3.5" /><span className="tabular">{sim.plan.done}/{sim.plan.of}</span>{sim.plan.active && <span className="truncate">· {sim.plan.active}</span>}</span>}
+          </>}
+        <span className="ml-auto text-[11.5px] text-fg-subtle">Limit 4 h · keeps running if you leave</span>
+      </div>
+      <div className="h-0.5 bg-surface-2"><div className="sheen h-full" /></div>
+    </div>);
+}
+function QueueCards({ queue, setQueue }) {
+  const [edit, setEdit] = React.useState(null);
+  const [drag, setDrag] = React.useState(null);
+  const move = (i, d) => setQueue((q) => { const n = [...q]; const [x] = n.splice(i, 1); n.splice(i + d, 0, x); return n; });
+  if (!queue.length) return null;
+  return (
+    <div className="mb-2 space-y-1.5" aria-label="Queued messages" role="list">
+      <p className="flex items-center gap-1.5 px-1 text-[11.5px] font-medium text-fg-subtle"><Icon name="queue" className="h-3.5 w-3.5" />Queued · sends in order after this turn ends</p>
+      {queue.map((m, i) => (
+        <div key={m.id} role="listitem" draggable onDragStart={() => setDrag(i)} onDragOver={(e) => e.preventDefault()} onDrop={() => { if (drag != null && drag !== i) move(drag, i - drag); setDrag(null); }}
+          className={cn("pop-in flex items-center gap-2 rounded-xl border border-border bg-surface-1 py-1.5 pl-1.5 pr-2 shadow-e1", drag === i && "opacity-60")}>
+          <span className="cursor-grab text-fg-subtle" aria-hidden><Icon name="grip" className="h-4 w-4" /></span>
+          <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-surface-2 text-[11px] font-semibold tabular text-fg-muted">{i + 1}</span>
+          {edit === m.id
+            ? <input autoFocus defaultValue={m.text} aria-label="Edit queued message" onBlur={(e) => { const v = e.target.value; setQueue((q) => q.map((x) => (x.id === m.id ? { ...x, text: v } : x))); setEdit(null); }}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === "Escape") e.currentTarget.blur(); }} className="min-w-0 flex-1 rounded-md border border-primary bg-surface-1 px-2 py-1 text-[13px] text-fg outline-none" />
+            : <span className="min-w-0 flex-1 truncate text-[13px] text-fg">{m.text}</span>}
+          <IconBtn icon="chevup" label="Move up" disabled={i === 0} onClick={() => move(i, -1)} />
+          <IconBtn icon="chevdown" label="Move down" disabled={i === queue.length - 1} onClick={() => move(i, 1)} />
+          <IconBtn icon="pencil" label="Edit" onClick={() => setEdit(m.id)} />
+          <IconBtn icon="x" label="Cancel this message" onClick={() => setQueue((q) => q.filter((x) => x.id !== m.id))} />
+        </div>))}
+    </div>);
+}
+function Composer({ mode, busy, sim, onStopped, sub }) {
+  const chat = useChat();
+  const surface = chat.surface;
+  const init = (m) => ({
+    text: m === "mention" ? "Compare §3.4 with @" : "",
+    quotes: m === "quote" ? [QUOTED] : [],
+    files: m === "attach" ? [{ name: "factor-weights-2026.xlsx", size: "48 KB", kind: "file", how: "dropped" }, { name: "Pasted image 1.png", size: "212 KB", kind: "image", how: "pasted" }] : [],
+    mention: m === "mention", hint: m === "recall" ? "Press ↑ to recall your last message" : null,
+  });
+  const [s, setS] = React.useState(() => init(mode));
+  const [queue, setQueue] = React.useState([]);
+  const [sendMode, setSendMode] = React.useState("queue");
+  const [stopStage, setStopStage] = React.useState("idle");
+  const [mi, setMi] = React.useState(0);
+  const ta = React.useRef(null);
+  React.useEffect(() => {
+    setS(init(mode)); setStopStage(mode === "stop" ? "stopping" : "idle");
+    setQueue(mode === "busy" || mode === "stop" ? [{ id: 1, text: "Then add the N/A rule to the test approach in §8." }, { id: 2, text: "And list the reports that sort by score." }] : []);
+  }, [mode, surface]);
+  React.useEffect(() => { chat.registerQuote((q) => setS((x) => ({ ...x, quotes: [...x.quotes.filter((y) => y.excerpt !== q.excerpt), q] }))); }, []);
+  React.useEffect(() => {
+    if (stopStage !== "stopping") return undefined;
+    const t = setTimeout(() => (mode === "stop" ? setStopStage("force") : (setStopStage("idle"), onStopped("stopped"))), mode === "stop" ? 3000 : 2200);
+    return () => clearTimeout(t);
+  }, [stopStage, mode]);
+  const mentions = MENTIONS[surface];
+  const q = s.mention ? (s.text.split("@").pop() || "").toLowerCase() : "";
+  const shownMentions = mentions.filter(([f]) => f.toLowerCase().includes(q));
+  const pickMention = (f) => { setS((x) => ({ ...x, text: x.text.replace(/@[^@]*$/, "@" + f + " "), mention: false })); ta.current && ta.current.focus(); };
+  const send = () => {
+    if (!s.text.trim() && !s.files.length) return;
+    if (busy && sendMode === "queue") setQueue((qq) => [...qq, { id: Date.now(), text: s.text.trim() || "(attachments)" }]);
+    else chat.toast({ title: busy ? "Steered into the running turn" : "Sent", body: busy ? "Kiro reads it at its next step; it shows as “sent during the turn”." : "This mockup does not answer new messages." });
+    setS({ text: "", quotes: [], files: [], mention: false, hint: null });
+  };
+  const onKey = (e) => {
+    if (s.mention && shownMentions.length) {
+      if (e.key === "ArrowDown") { e.preventDefault(); setMi((i) => Math.min(shownMentions.length - 1, i + 1)); return; }
+      if (e.key === "ArrowUp") { e.preventDefault(); setMi((i) => Math.max(0, i - 1)); return; }
+      if (e.key === "Enter" || e.key === "Tab") { e.preventDefault(); pickMention(shownMentions[mi][0]); return; }
+      if (e.key === "Escape") { e.stopPropagation(); setS((x) => ({ ...x, mention: false })); return; }
+    }
+    if (e.key === "ArrowUp" && !s.text) { e.preventDefault(); setS((x) => ({ ...x, text: LAST_PROMPT, hint: "Recalled your last message · Esc clears it" })); return; }
+    if (e.key === "Escape" && s.hint && s.hint.startsWith("Recalled")) { setS((x) => ({ ...x, text: "", hint: null })); return; }
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
+  };
+  const onChange = (e) => { const v = e.target.value; setS((x) => ({ ...x, text: v, mention: /@[^\s@]*$/.test(v), hint: null })); setMi(0); };
+  const onPaste = (e) => {
+    const files = [...(e.clipboardData && e.clipboardData.files || [])];
+    if (files.length) { e.preventDefault(); setS((x) => ({ ...x, files: [...x.files, ...files.map((f, i) => ({ name: f.name || `Pasted image ${i + 1}.png`, size: Math.max(1, Math.round(f.size / 1024)) + " KB", kind: /image/.test(f.type) ? "image" : "file", how: "pasted" }))] })); }
+  };
+  React.useEffect(() => { chat.registerDrop((files) => setS((x) => ({ ...x, files: [...x.files, ...files] }))); }, []);
+  const stopBtn = stopStage === "force"
+    ? <Btn danger icon="octagon" onClick={() => { setStopStage("idle"); onStopped("forced"); }}>Force stop</Btn>
+    : <Btn icon={stopStage === "stopping" ? "loader" : "stop"} disabled={stopStage === "stopping"} onClick={() => setStopStage("stopping")}>{stopStage === "stopping" ? "Stopping…" : "Stop"}</Btn>;
+  return (
+    <div style={{ background: "linear-gradient(to top, var(--bg) 72%, transparent)" }}>
+      <div className="mx-auto w-full max-w-3xl px-6 pb-4 pt-6">
+        {busy && <WorkingStrip sim={sim} sub={sub} stopStage={stopStage} />}
+        {busy && <QueueCards queue={queue} setQueue={setQueue} />}
+        {stopStage === "force" && (
+          <p role="alert" className="mb-2 flex items-start gap-2 rounded-xl border border-l-4 border-border border-l-warning bg-warning-subtle px-3 py-2 text-[12.5px] text-fg" data-cx="force-hint">
+            <Icon name="alert" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" />Kiro has not stopped after 3 s. Force stop ends this chat's Kiro process. Your messages, the queue and the reply so far are kept.
+          </p>)}
+        <div className="relative rounded-2xl border border-border bg-surface-1 shadow-e2 focus-within:border-border-strong">
+          {s.mention && shownMentions.length > 0 && (
+            <div role="listbox" aria-label="Files in the working folder" className="pop-in absolute bottom-full left-3 z-30 mb-2 w-[360px] rounded-xl border border-border bg-surface-1 p-1 shadow-e3">
+              <p className="px-2 pb-1 pt-1.5 text-[11px] font-semibold text-fg-subtle">{surface === "resolve" ? "Files in the run folder" : surface === "stage" ? "Files in this stage's folder" : "This chat's files"}</p>
+              {shownMentions.map(([f, d], i) => (
+                <button key={f} type="button" role="option" aria-selected={i === mi} onMouseEnter={() => setMi(i)} onMouseDown={(e) => { e.preventDefault(); pickMention(f); }}
+                  className={cn("flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px]", i === mi ? "bg-surface-2 text-fg" : "text-fg-muted")}>
+                  <Icon name="filetext" className="h-3.5 w-3.5" /><span className="flex-1 truncate font-mono text-[12.5px]">{f}</span><span className="text-[11px] text-fg-subtle">{d}</span>
+                </button>))}
+              <p className="flex gap-3 border-t border-border px-2 pb-1 pt-1.5 text-[11px] text-fg-subtle"><span><Kbd>↑</Kbd> <Kbd>↓</Kbd> move</span><span><Kbd>↵</Kbd> insert</span><span><Kbd>Esc</Kbd> close</span></p>
+            </div>)}
+          {(s.quotes.length > 0 || s.files.length > 0) && (
+            <div className="flex flex-wrap gap-2 px-3 pt-3">
+              {s.quotes.map((q, i) => <QuoteCard key={i} q={q} onRemove={() => setS((x) => ({ ...x, quotes: x.quotes.filter((_, j) => j !== i) }))} />)}
+              {s.files.map((f, i) => <AttachmentChip key={f.name + i} a={f} onRemove={() => setS((x) => ({ ...x, files: x.files.filter((_, j) => j !== i) }))} />)}
+            </div>)}
+          <textarea ref={ta} value={s.text} onChange={onChange} onKeyDown={onKey} onPaste={onPaste} rows={2} aria-label="Message"
+            placeholder={busy ? (sendMode === "queue" ? "Queue a message for after this turn…" : "Steer the running turn…") : surface === "resolve" ? "Ask about the escalation, or say what to propose…" : surface === "stage" ? "Ask for a change to the technical design…" : "Ask Genesis…"}
+            className="block max-h-48 min-h-[52px] w-full resize-none bg-transparent px-4 pt-3 text-[14px] text-fg outline-none placeholder:text-fg-subtle" />
+          {s.hint && <p className="px-4 text-[11.5px] text-fg-subtle">{s.hint}</p>}
+          <div className="flex items-center gap-1 px-2 pb-2 pt-1">
+            <IconBtn icon="paperclip" label="Attach files (or drop or paste them)" onClick={() => setS((x) => ({ ...x, files: [...x.files, { name: "evaluation-factors.xlsx", size: "31 KB", kind: "file", how: "picked" }] }))} />
+            <IconBtn icon="at" label="Mention a file (@)" onClick={() => { setS((x) => ({ ...x, text: x.text + (x.text && !x.text.endsWith(" ") ? " @" : "@"), mention: true })); ta.current && ta.current.focus(); }} />
+            <span className="mx-1 h-4 w-px bg-border" aria-hidden />
+            <button type="button" className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[12px] font-medium text-fg-muted hover:bg-surface-2 hover:text-fg">claude-sonnet-4.5<Icon name="chevdown" className="h-3 w-3" /></button>
+            <span className="inline-flex items-center gap-1 px-1 text-[12px] text-fg-subtle" title="Context used"><Icon name="gauge" className="h-3.5 w-3.5" /><span className="tabular">38%</span></span>
+            <span className="ml-auto flex items-center gap-1.5">
+              {busy && <Segs label="While the turn runs" value={sendMode} onChange={setSendMode} options={[["steer", "Steer"], ["queue", "Queue"]]} />}
+              {busy && stopBtn}
+              <button type="button" onClick={send} aria-label={busy ? (sendMode === "queue" ? "Queue" : "Steer") : "Send"} disabled={!s.text.trim() && !s.files.length}
+                className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-fg hover:opacity-90 disabled:opacity-40">
+                <Icon name={busy && sendMode === "queue" ? "queue" : busy ? "steer" : "send"} className="h-4 w-4" />
+              </button>
+            </span>
+          </div>
+        </div>
+        <p className="mt-1.5 flex flex-wrap gap-x-3 px-1 text-[11px] text-fg-subtle">
+          <span><Kbd>↵</Kbd> {busy ? (sendMode === "queue" ? "queue" : "steer") : "send"}</span><span><Kbd>⇧↵</Kbd> new line</span><span><Kbd>@</Kbd> files</span><span><Kbd>↑</Kbd> last message</span><span><Kbd>Alt</Kbd>+<Kbd>↑</Kbd><Kbd>↓</Kbd> turns</span>
+        </p>
+      </div>
+    </div>);
+}
+
+// ── The Phase 58 shell: rail + context panel (as mockup B and the shipped AppShell) ─────────────────────────────────
+const SECTIONS = [
+  { id: "home", label: "Home", icon: "home" }, { id: "work", label: "Boards", icon: "kanban" }, { id: "chat", label: "Chat", icon: "chat" },
+  { id: "runs", label: "Runs", icon: "rocket" }, { id: "schedules", label: "Schedules", icon: "calendar" }, { id: "knowledge", label: "Knowledge", icon: "layers" }, { id: "catalog", label: "Catalog", icon: "workflow" },
+];
+const RAIL_W = 72; const PANEL_W = 248;
+function RailButton({ s, active, onClick, badge }) {
+  return (
+    <button type="button" onClick={onClick} aria-current={active ? "page" : undefined} className="rail-item flex w-full flex-col items-center gap-1 py-1.5">
+      <span className="rail-ico relative grid h-8 w-11 place-items-center rounded-lg"><Icon name={s.icon} className="h-[19px] w-[19px]" />{badge}</span>
+      <span className={cn("rail-label text-[10.5px] leading-none", active ? "font-semibold" : "font-medium")}>{s.label}</span>
+    </button>);
+}
+function Rail({ section, go }) {
+  const [mock, setMock] = useMock();
+  return (
+    <nav aria-label="Sections" className="rail relative z-20 flex h-full shrink-0 flex-col items-center py-3" style={{ width: RAIL_W }}>
+      <span className="relative mb-4"><GenesisMark size={34} /><span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[var(--rail-bg)] bg-success" /></span>
+      <div className="rail-line mb-2 w-full border-b pb-2"><RailButton s={{ label: "Search", icon: "search" }} /></div>
+      <div className="w-full space-y-0.5">
+        {SECTIONS.map((s) => <RailButton key={s.id} s={s} active={section === s.id} onClick={() => go(s.id)}
+          badge={s.id === "chat" ? <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-rail-dot ring-2 ring-[var(--rail-bg)]" title="A chat finished while you were away" /> : s.id === "runs" ? <span className="absolute -right-1.5 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-warning px-1 text-[10px] font-bold tabular text-rail-on ring-2 ring-[var(--rail-bg)]">1</span> : null} />)}
+      </div>
+      <div className="mt-auto w-full space-y-1">
+        <RailButton s={{ label: "Settings", icon: "settings" }} />
+        <button type="button" onClick={() => setMock({ theme: mock.theme === "dark" ? "light" : "dark" })} aria-label="Toggle theme" className="rail-item mx-auto grid w-full place-items-center">
+          <span className="rail-ico grid h-8 w-8 place-items-center rounded-lg"><Icon name={mock.theme === "dark" ? "sun" : "moon"} className="h-4 w-4" /></span>
+        </button>
+        <span className="rail-avatar relative mx-auto grid h-8 w-8 place-items-center rounded-full text-[11px] font-semibold">{USER.initials}</span>
+      </div>
+    </nav>);
+}
+function PanelShell({ title, onHide, children, head }) {
+  return (
+    <aside aria-label={`${title} panel`} className="relative z-10 flex h-full shrink-0 flex-col border-r border-border bg-surface-1" style={{ width: PANEL_W }}>
+      <div className="flex h-14 shrink-0 items-center gap-2 px-4">
+        <h2 className="flex-1 truncate text-[15px] font-semibold tracking-tight text-fg">{title}</h2>
+        <IconBtn icon="panel" label="Hide panel (⌘\)" onClick={onHide} />
+      </div>
+      {head}
+      <div className="scroll-quiet flex-1 overflow-y-auto pb-4">{children}</div>
+    </aside>);
+}
+const PanelLabel = ({ children }) => <div className="px-4 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-fg-subtle">{children}</div>;
+function PRow({ icon, label, meta, active, trailing, onClick, tile }) {
+  return (
+    <button type="button" onClick={onClick} aria-current={active ? "page" : undefined}
+      className={cn("mx-2 flex w-[calc(100%-16px)] items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm", active ? "bg-primary-subtle font-medium text-primary-on-subtle" : "text-fg-muted hover:bg-surface-2 hover:text-fg")}>
+      {tile ? <AppTile name={tile} size={22} /> : icon && <Icon name={icon} className="h-4 w-4" />}
+      <span className="min-w-0 flex-1"><span className="block truncate">{label}</span>{meta && <span className="block truncate text-[11px] text-fg-subtle">{meta}</span>}</span>{trailing}
+    </button>);
+}
+
+// The Chat page's session list (D4 item 15, D10 (3)): search, pins, rename, live and unread marks.
+const SESSIONS0 = [
+  { id: "c1", title: "Vendor evaluation scoring: design notes", group: "Pinned", pinned: true },
+  { id: "c2", title: "GSS release checklist", group: "Pinned", pinned: true },
+  { id: "c3", title: "Why did the GSS sync skip 3 objects?", group: "Today", status: "running" },
+  { id: "c4", title: "Explain GSS_SubmitEvaluation", group: "Today", status: "unread" },
+  { id: "c5", title: "Compare factor weights across evaluations", group: "This week", status: "limit" },
+  { id: "c6", title: "Draft a spec: vendor debriefs", group: "This week" },
+  { id: "c7", title: "Which interfaces use GSS_VendorCard?", group: "This week" },
+];
+function SessionsPanel({ onHide }) {
+  const [q, setQ] = React.useState("");
+  const [list, setList] = React.useState(SESSIONS0);
+  const [ren, setRen] = React.useState(null);
+  const shown = list.filter((s) => s.title.toLowerCase().includes(q.toLowerCase()));
+  const groups = ["Pinned", "Today", "This week"].map((g) => [g, shown.filter((s) => (s.pinned ? "Pinned" : s.group === "Pinned" ? "Today" : s.group) === g)]).filter(([, l]) => l.length);
+  const mark = (s) => s.status === "running" ? <span title="A turn is running" className="text-primary"><Icon name="loader" className="spin h-3.5 w-3.5" /></span>
+    : s.status === "unread" ? <span title="New reply" className="h-2 w-2 rounded-full bg-primary" />
+    : s.status === "limit" ? <span title="The last turn hit its time limit" className="text-warning"><Icon name="timer" className="h-3.5 w-3.5" /></span> : null;
+  return (
+    <PanelShell title="Chat" onHide={onHide} head={
+      <div className="space-y-2 px-3 pb-1">
+        <button type="button" className="flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-primary text-sm font-medium text-primary-fg hover:opacity-90"><Icon name="plus" className="h-4 w-4" />New chat</button>
+        <label className="flex h-8 items-center gap-2 rounded-lg border border-border bg-surface-1 px-2.5 text-[13px] focus-within:border-primary">
+          <Icon name="search" className="h-3.5 w-3.5 text-fg-subtle" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search chats" aria-label="Search chats" className="min-w-0 flex-1 bg-transparent text-fg outline-none placeholder:text-fg-subtle" />
+          {q && <IconBtn icon="x" label="Clear search" onClick={() => setQ("")} className="h-5 w-5" />}
+        </label>
+        {q && <p className="px-1 text-[11px] text-fg-subtle">{shown.length} titles · searches messages too</p>}
+      </div>}>
+      {groups.map(([g, l]) => (
+        <div key={g}><PanelLabel>{g}</PanelLabel>
+          {l.map((s) => (
+            <div key={s.id} className={cn("group mx-2 flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm", s.id === "c1" ? "bg-primary-subtle font-medium text-primary-on-subtle" : "text-fg-muted hover:bg-surface-2 hover:text-fg")}>
+              {ren === s.id
+                ? <input autoFocus defaultValue={s.title} aria-label="Rename chat" onBlur={(e) => { const v = e.target.value; setList((x) => x.map((y) => (y.id === s.id ? { ...y, title: v || y.title } : y))); setRen(null); }}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === "Escape") e.currentTarget.blur(); }} className="min-w-0 flex-1 rounded border border-primary bg-surface-1 px-1.5 py-0.5 text-[13px] text-fg outline-none" />
+                : <span className="min-w-0 flex-1 truncate" onDoubleClick={() => setRen(s.id)}>{s.title}</span>}
+              {mark(s)}
+              <span className="hidden items-center group-hover:flex">
+                <IconBtn icon="pencil" label="Rename" onClick={() => setRen(s.id)} className="h-6 w-6" />
+                <IconBtn icon={s.pinned ? "pinoff" : "pin"} label={s.pinned ? "Unpin" : "Pin"} onClick={() => setList((x) => x.map((y) => (y.id === s.id ? { ...y, pinned: !y.pinned } : y)))} className="h-6 w-6" />
+              </span>
+            </div>))}
+        </div>))}
+      {!groups.length && <p className="px-4 pt-4 text-xs text-fg-subtle">No chat matches “{q}”.</p>}
+    </PanelShell>);
+}
+function AppTreePanel({ onHide }) {
+  const Item = ({ label, active, depth = 0, badge }) => (
+    <div className={cn("mx-2 flex items-center gap-2 rounded-lg py-1.5 pr-2 text-[13px]", depth ? "pl-8" : "pl-2", active ? "bg-primary-subtle font-medium text-primary-on-subtle" : "text-fg-muted hover:bg-surface-2")}>
+      <span className="flex-1 truncate">{label}</span>{badge}</div>);
+  return (
+    <PanelShell title="AS GSS Full Application" onHide={onHide} head={<div className="px-3 pb-2"><PRow tile="AS GSS Full Application" label="AS GSS Full Application" meta="Synced 3 d ago · 2,782 objects" /></div>}>
+      <PanelLabel>Summary</PanelLabel><Item label="Overview" /><Item label="Business Map" /><Item label="Object Wiki" />
+      <PanelLabel>Features</PanelLabel><Item label="Vendor evaluation scoring" active badge={<span className="live-dot h-1.5 w-1.5 rounded-full bg-primary" title="A stage chat is running" />} /><Item label="Vendor debriefs" /><Item label="Award notices" />
+      <PanelLabel>Quality</PanelLabel><Item label="Library" /><Item label="Regression" /><Item label="Executions" />
+      <PanelLabel>Operate</PanelLabel><Item label="Syncs" /><Item label="Releases" />
+    </PanelShell>);
+}
+function RunsPanel({ onHide }) {
+  return (
+    <PanelShell title="Runs" onHide={onHide}>
+      <PanelLabel>Views</PanelLabel>
+      <PRow icon="shield" label="Needs you" active trailing={<Badge tone="warning">1</Badge>} />
+      <PRow icon="activity" label="Running" trailing={<span className="text-[11px] tabular text-fg-subtle">2</span>} />
+      <PRow icon="xcircle" label="Failed" /><PRow icon="list" label="All runs" />
+      <PanelLabel>By workflow</PanelLabel>
+      {["Technical design analysis", "Regression pack", "KB sync", "Story design analysis"].map((w) => <PRow key={w} icon="workflow" label={w} />)}
+    </PanelShell>);
+}
+
+// ── Surface headers ─────────────────────────────────────────────────────────────────────────────────────────────────
+function ChatMenu() {
+  const chat = useChat();
+  const [limit, setLimit] = React.useState(false);
+  const items = [
+    ...(chat.can.sessions ? [{ label: "Rename", icon: "pencil" }, { label: "Unpin", icon: "pinoff" }, { sep: true }] : []),
+    ...(chat.can.limitMenu ? [{ label: "Turn time limit…", icon: "timer", hint: "4 h", run: () => setLimit(true) }] : []),
+    { label: "Compact context now", icon: "archive" }, { label: "Export chat as .md", icon: "download" },
+    ...(chat.can.sessions ? [{ sep: true }, { label: "Clear chat", icon: "trash" }] : []),
+  ];
+  return (
+    <span className="relative">
+      <Menu align="right" items={items} button={({ open, setOpen }) => <IconBtn icon="more" label="Chat menu" active={open} onClick={() => setOpen(!open)} />} />
+      {limit && <LimitPicker anchor="right" onClose={() => setLimit(false)} />}
+    </span>);
+}
+function ChatHeader() {
+  const [pinned, setPinned] = React.useState(true);
+  return (
+    <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border bg-surface-1 px-5">
+      <h1 className="min-w-0 truncate text-[15px] font-semibold text-fg">Vendor evaluation scoring: design notes</h1>
+      <IconBtn icon={pinned ? "pin" : "pinoff"} label={pinned ? "Pinned · unpin" : "Pin"} onClick={() => setPinned(!pinned)} active={pinned} />
+      <span className="ml-auto flex items-center gap-2 text-[12px] text-fg-subtle"><span className="inline-flex items-center gap-1"><Icon name="database" className="h-3.5 w-3.5" />Read-only chat</span><ChatMenu /></span>
+    </header>);
+}
+function StageHeader() {
+  const stages = [["Spec", "done"], ["UX design", "done"], ["Technical design", "active"], ["Breakdown", ""], ["Stories", ""], ["Test design", ""]];
+  return (<>
+    <header className="shrink-0 border-b border-border bg-surface-1 px-5 pt-3">
+      <p className="text-[12px] text-fg-subtle">AS GSS Full Application <span aria-hidden>/</span> Features <span aria-hidden>/</span></p>
+      <div className="flex items-center gap-3"><h1 className="text-[17px] font-semibold tracking-tight text-fg">Vendor evaluation scoring</h1><Badge tone="info">In design</Badge></div>
+      <nav aria-label="Stages" className="mt-2 flex gap-1">
+        {stages.map(([s, st]) => (
+          <span key={s} aria-current={st === "active" ? "page" : undefined}
+            className={cn("inline-flex items-center gap-1.5 border-b-2 px-2.5 pb-2 pt-1 text-[13px]", st === "active" ? "border-primary font-medium text-fg" : "border-transparent text-fg-muted")}>
+            {st === "done" && <span className="text-success"><Icon name="check" className="h-3.5 w-3.5" /></span>}{s}</span>))}
+      </nav>
+    </header>
+    {/* Today's document actions bar (StageArtifactWorkspace), kept as it is; the chat's own menu sits at its end. */}
+    <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-border bg-surface-1 px-4 py-2">
+      <Btn size="xs" icon="plus">Add context</Btn>
+      <div className="ml-auto flex flex-wrap items-center gap-1.5">
+        <Badge tone="info">In progress</Badge><Btn size="xs">Mark complete</Btn>
+        <button type="button" className="inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-fg-muted hover:text-fg"><Icon name="download" className="h-3.5 w-3.5" />Export .md</button>
+        <Btn size="xs" icon="save">Save milestone</Btn><Btn size="xs" icon="share">Publish to team</Btn><Btn size="xs" primary icon="eye">Preview</Btn>
+        <span className="mx-1 h-5 w-px bg-border" aria-hidden /><ChatMenu />
+      </div>
+    </div>
+  </>);
+}
+function ResolveHeader() {
+  return (<>
+    <header className="shrink-0 border-b border-border bg-surface-1 px-5 pt-3">
+      <p className="text-[12px] text-fg-subtle">Runs <span aria-hidden>/</span> Technical design analysis <span aria-hidden>/</span> <span className="font-mono">r-5127</span></p>
+      <div className="flex items-center gap-3"><h1 className="text-[17px] font-semibold tracking-tight text-fg">Technical design analysis</h1><Badge tone="warning">Escalated</Badge><span className="text-[12px] text-fg-subtle">AS GSS Full Application · Vendor evaluation scoring</span></div>
+      <nav aria-label="Run views" className="mt-2 flex gap-1">
+        {["Flow", "Conversation", "Resolve"].map((s) => <span key={s} aria-current={s === "Resolve" ? "page" : undefined} className={cn("border-b-2 px-2.5 pb-2 pt-1 text-[13px]", s === "Resolve" ? "border-primary font-medium text-fg" : "border-transparent text-fg-muted")}>{s}</span>)}
+      </nav>
+    </header>
+    <div role="region" aria-label="Escalation" className="flex shrink-0 flex-wrap items-center gap-3 border-b border-l-4 border-border border-l-warning bg-warning-subtle px-4 py-2.5" data-cx="resolve-strip">
+      <span className="text-warning"><Icon name="alert" className="h-4 w-4" /></span>
+      <p className="min-w-0 flex-1 text-sm text-fg"><span className="font-semibold">Escalated at Assemble the design</span><span className="text-fg-muted"> · §5 lists an object the knowledge base does not have · 12 min ago</span></p>
+      <span className="text-[12px] text-fg-muted">No rerun actions here; propose, then confirm</span>
+    </div>
+  </>);
+}
+
+// ── Notifications (D10 (6)): a `chat` source in the bell, and a toast ───────────────────────────────────────────────
+const NOTIFS = [
+  { id: 1, kind: "chat", title: "Reply finished in “Why did the GSS sync skip 3 objects?”", body: "Chat · 4 min 12 s · 2.7 credits", ago: "2 min", unread: true },
+  { id: 2, kind: "chat_limit", title: "A turn hit its 4-hour limit in “Compare factor weights across evaluations”", body: "Chat · Continue from the card", ago: "1 h", unread: true },
+  { id: 3, kind: "needs_you", title: "Escalation waiting: Technical design analysis", body: "r-5127 · AS GSS Full Application", ago: "12 min", unread: false },
+];
+const NKIND = { chat: { icon: "chat", tone: "primary", label: "Chat" }, chat_limit: { icon: "timer", tone: "warning", label: "Chat stopped" }, chat_failed: { icon: "failed", tone: "danger", label: "Chat failed" }, needs_you: { icon: "shield", tone: "warning", label: "Needs you" } };
+function Bell({ items, open, setOpen }) {
+  const ref = React.useRef(null);
+  useClickAway(ref, open, () => setOpen(false));
+  useEscape(open, () => setOpen(false));
+  const unread = items.filter((x) => x.unread).length;
+  return (
+    <div ref={ref} className="fixed bottom-5 right-5 z-20">
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={`Notifications, ${unread} unread`}
+        className={cn("flex h-10 items-center gap-2 rounded-full px-3 text-[13px] font-medium", open ? "border border-border bg-surface-1 text-fg shadow-e2" : "float-light")}>
+        <Icon name="bell" className="h-[18px] w-[18px]" />{unread > 0 && <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-count px-1 text-[10px] font-bold tabular text-count-fg">{unread}</span>}
+      </button>
+      {open && (
+        <section aria-label="Notifications" className="pop-in absolute bottom-14 right-0 w-[400px] overflow-hidden rounded-2xl border border-border bg-surface-1 shadow-e3">
+          <header className="flex items-center px-4 pb-2 pt-3.5"><h2 className="flex-1 text-[15px] font-semibold text-fg">Notifications</h2><button type="button" className="text-xs font-medium text-primary hover:underline">Mark all read</button></header>
+          <ul className="pb-2">
+            {items.map((x) => { const k = NKIND[x.kind]; return (
+              <li key={x.id}><button type="button" className="flex w-full items-start gap-3 px-4 py-2.5 text-left hover:bg-surface-2">
+                <span className={cn("mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg", TONE_SUBTLE[k.tone], TONE_TEXT[k.tone])}><Icon name={k.icon} className="h-4 w-4" /></span>
+                <span className="min-w-0 flex-1"><span className={cn("block text-[13px] leading-snug", x.unread ? "font-semibold text-fg" : "text-fg-muted")}>{x.title}</span>
+                  <span className="mt-0.5 block truncate text-xs text-fg-subtle">{x.body}</span><span className="mt-1 block text-[11px] text-fg-subtle"><span className={TONE_TEXT[k.tone]}>{k.label}</span> · {x.ago}</span></span>
+                {x.unread && <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" aria-label="Unread" />}
+              </button></li>); })}
+          </ul>
+        </section>)}
+    </div>);
+}
+function Toasts({ list, dismiss }) {
+  return (
+    <div className="fixed bottom-20 right-5 z-50 flex w-[360px] flex-col gap-2" aria-live="polite">
+      {list.map((t) => <Toast key={t.id} t={t} dismiss={() => dismiss(t.id)} />)}
+    </div>);
+}
+function Toast({ t, dismiss }) {
+  const [hover, setHover] = React.useState(false);
+  React.useEffect(() => { if (hover) return undefined; const id = setTimeout(dismiss, t.sticky ? 9000 : 4200); return () => clearTimeout(id); }, [hover]);
+  const k = t.kind ? NKIND[t.kind] : null;
+  return (
+    <div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} role="status"
+      className="toast-in flex items-start gap-3 rounded-xl border border-border-strong bg-surface-3 p-3 text-fg shadow-e3" data-cx="toast">
+      {k && <span className={TONE_TEXT[k.tone]}><Icon name={k.icon} className="mt-0.5 h-4 w-4" /></span>}
+      <div className="min-w-0 flex-1"><p className="text-[13px] font-semibold">{t.title}</p>{t.body && <p className="mt-0.5 text-[12.5px] text-fg-muted">{t.body}</p>}
+        {t.action && <button type="button" onClick={dismiss} className="mt-1.5 text-[12.5px] font-semibold text-primary-on-subtle hover:underline">{t.action}</button>}</div>
+      <IconBtn icon="x" label="Dismiss" onClick={dismiss} className="h-6 w-6" />
+    </div>);
+}
+function RewindDialog({ turn, close }) {
+  useEscape(!!turn, close);
+  if (!turn) return null;
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center bg-scrim" onClick={close}>
+      <div role="alertdialog" aria-modal="true" aria-labelledby="rw-t" onClick={(e) => e.stopPropagation()} className="pop-in w-[440px] rounded-2xl border border-border bg-surface-1 p-5 shadow-e3">
+        <h2 id="rw-t" className="text-base font-semibold text-fg">Rewind to this message?</h2>
+        <p className="mt-2 text-sm text-fg-muted">The messages after “{turn.text.slice(0, 60)}…” leave this chat and Kiro's context. Files the agent wrote stay as they are; nothing is restored.</p>
+        <div className="mt-4 flex justify-end gap-2"><Btn onClick={close}>Cancel</Btn><Btn danger icon="rewind" onClick={close}>Rewind</Btn></div>
+      </div>
+    </div>);
+}
+
+// ── Mockup controls (not part of the design) ───────────────────────────────────────────────────────────────────────
+function Ctl({ label, children }) { return <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"><span className="text-[11px] font-medium text-fg-subtle">{label}</span>{children}</div>; }
+function Controls({ left, onReplay, onNotify }) {
+  const [m, setM] = useMock(); const [d, sd] = useD();
+  const [open, setOpen] = React.useState(() => localStorage.getItem("gx-mock-d-controls") === "open");
+  React.useEffect(() => localStorage.setItem("gx-mock-d-controls", open ? "open" : "closed"), [open]);
+  const seg = (k, opts, label) => <Segs label={label} value={d[k]} onChange={(v) => sd({ [k]: v })} options={opts} />;
+  return (
+    <div className="fixed z-[60]" style={{ left: left + 16, bottom: 16 }}>
+      {open && (
+        <div className="pop-in mb-2 w-[340px] space-y-2.5 rounded-xl border border-border bg-surface-1 p-3 shadow-e3">
+          <div className="flex items-center justify-between"><span className="text-xs font-semibold text-fg">Mockup controls · D rev 1</span><a href="index.html" className="text-[11px] font-medium text-primary hover:underline">All mockups</a></div>
+          <Ctl label="Theme"><Segs label="Theme" value={m.theme} onChange={(v) => setM({ theme: v })} options={[["light", "Light"], ["dark", "Dark"]]} /></Ctl>
+          <Ctl label="Colours">
+            <div role="group" aria-label="Colour theme" className="flex gap-1">
+              {PALETTES.map((p) => <button key={p.id} type="button" title={p.name} aria-label={p.name} aria-pressed={m.palette === p.id} onClick={() => setM({ palette: p.id })}
+                className={cn("h-6 w-6 rounded-full", m.palette === p.id && "ring-2 ring-[var(--focus)] ring-offset-1 ring-offset-[var(--surface-1)]")} style={{ background: `linear-gradient(135deg, ${p.rail} 50%, ${p.brand} 50%)` }} />)}
+            </div></Ctl>
+          <Ctl label="Motion">{seg("motion", [["on", "On"], ["reduced", "Reduced"]], "Motion")}</Ctl>
+          <Ctl label="Surface">{seg("surface", [["chat", "Chat page"], ["stage", "Stage chat"], ["resolve", "Resolve"]], "Surface")}</Ctl>
+          <Ctl label="State">{seg("state", [["running", "Running"], ["finished", "Finished"], ["subagents", "Sub-agents"], ["ends", "Ends"], ["composer", "Composer"]], "State")}</Ctl>
+          {d.state === "ends" && <Ctl label="Card"><div className="flex flex-wrap justify-end gap-1">{seg("ends", [["all", "All"], ["limit", "Limit"], ["unacked", "Not confirmed"], ["error", "Error"], ["interrupted", "Interrupted"]], "Card")}{seg("ends", [["compaction", "Compaction"], ["gap", "Gap"], ["stopped", "Stopped"]], "Card, more")}</div></Ctl>}
+          {d.state === "composer" && <Ctl label="Composer"><div className="flex flex-wrap justify-end gap-1">{seg("composer", [["idle", "Idle"], ["quote", "Quote"], ["attach", "Attach"], ["mention", "@ files"]], "Composer")}{seg("composer", [["recall", "↑ recall"], ["busy", "Steer / queue"], ["stop", "Staged stop"]], "Composer, more")}</div></Ctl>}
+          <div className="flex flex-wrap gap-1.5 border-t border-border pt-2">
+            <Btn size="xs" icon="regen" onClick={onReplay}>Replay turn</Btn>
+            <Btn size="xs" icon="bell" onClick={() => onNotify("chat")}>Toast: finished elsewhere</Btn>
+            <Btn size="xs" icon="failed" onClick={() => onNotify("chat_failed")}>Toast: failed elsewhere</Btn>
+          </div>
+          <p className="text-[11px] leading-relaxed text-fg-subtle">
+            {d.surface === "chat" ? "Chat page: sessions (search, pins, rename), edit and resend, rewind, regenerate with versions, fork." : d.surface === "stage" ? "Stage chat (D8, D9): no edit, regenerate, rewind or fork. Its document bar is today's. The ⋯ menu has the turn time limit." : "Resolve (D10 (2)): no edit, regenerate, rewind or fork, and no turn-limit menu. Proposal cards as today."}
+            {" "}Select text in a reply to quote it. Esc closes the side panel; Alt+↑/↓ steps turns.
+          </p>
+        </div>)}
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex items-center gap-1.5 rounded-full border border-border bg-surface-1 px-3 py-1.5 text-xs font-medium text-fg-muted shadow-e2 hover:text-fg"><Icon name="settings" className="h-3.5 w-3.5" />Mockup</button>
+    </div>);
+}
+
+// ── Selection → Quote / Copy (D4 item 9) ────────────────────────────────────────────────────────────────────────────
+function SelectionBar({ onQuote }) {
+  const [pos, setPos] = React.useState(null);
+  React.useEffect(() => {
+    const up = () => setTimeout(() => {
+      const sel = window.getSelection(); const txt = sel && sel.toString().trim();
+      const node = sel && sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+      const turn = node && node.closest && node.closest('[data-turn="assistant"]');
+      if (!txt || !turn) return setPos(null);
+      const r = sel.getRangeAt(0).getBoundingClientRect();
+      setPos({ x: r.left + r.width / 2, y: r.top, txt, src: turn.dataset.id });
+    });
+    document.addEventListener("mouseup", up); document.addEventListener("keyup", up);
+    return () => { document.removeEventListener("mouseup", up); document.removeEventListener("keyup", up); };
+  }, []);
+  if (!pos) return null;
+  return (
+    <div className="pop-in fixed z-50 flex -translate-x-1/2 -translate-y-full items-center gap-0.5 rounded-lg border border-border bg-surface-1 p-0.5 shadow-e3" style={{ left: pos.x, top: pos.y - 8 }} onMouseDown={(e) => e.preventDefault()}>
+      <button type="button" onClick={() => { onQuote({ author: "Genesis", time: "14:20", excerpt: pos.txt.slice(0, 160), src: pos.src }); window.getSelection().removeAllRanges(); setPos(null); }}
+        className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[12px] font-medium text-fg hover:bg-surface-2"><Icon name="quote" className="h-3.5 w-3.5" />Quote</button>
+      <button type="button" onClick={() => setPos(null)} className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[12px] font-medium text-fg hover:bg-surface-2"><Icon name="copy" className="h-3.5 w-3.5" />Copy</button>
+    </div>);
+}
+
+// ── The chat column: transcript, side panel, drop zone, composer ─────────────────────────────────────────────────────
+function ChatColumn({ items, sim, busy, composerMode, sub, onStopped }) {
+  const chat = useChat();
+  const cref = React.useRef(null);
+  const [ch, setCh] = React.useState(180);
+  const [drag, setDrag] = React.useState(false);
+  const depth = React.useRef(0);
+  React.useEffect(() => { const ro = new ResizeObserver(() => cref.current && setCh(cref.current.offsetHeight)); ro.observe(cref.current); return () => ro.disconnect(); }, []);
+  React.useEffect(() => { if (composerMode !== "attach") return undefined; setDrag(true); const t = setTimeout(() => setDrag(false), 2600); return () => clearTimeout(t); }, [composerMode, chat.surface]);
+  const isFiles = (e) => [...(e.dataTransfer && e.dataTransfer.types || [])].includes("Files");
+  return (
+    <div className="relative flex min-h-0 flex-1 flex-col"
+      onDragEnter={(e) => { if (!isFiles(e)) return; depth.current += 1; setDrag(true); }} onDragOver={(e) => isFiles(e) && e.preventDefault()}
+      onDragLeave={() => { depth.current = Math.max(0, depth.current - 1); if (!depth.current) setDrag(false); }}
+      onDrop={(e) => { e.preventDefault(); depth.current = 0; setDrag(false); chat.drop([...e.dataTransfer.files].map((f) => ({ name: f.name, size: Math.max(1, Math.round(f.size / 1024)) + " KB", kind: /image/.test(f.type) ? "image" : "file", how: "dropped" }))); }}>
+      <Transcript items={items} sim={sim} footerPad={ch + 24} side={!!chat.panel} />
+      <div ref={cref} className="absolute bottom-0 left-0 z-20 transition-[right] duration-slow ease-standard" style={{ right: chat.panel ? 464 : 0 }}><Composer mode={composerMode} busy={busy} sim={sim} sub={sub} onStopped={onStopped} /></div>
+      <SidePanel panel={chat.panel} close={() => chat.openPanel(null)} />
+      {drag && (
+        <div className="pop-in pointer-events-none absolute inset-3 z-40 grid place-items-center rounded-2xl border-2 border-dashed border-primary bg-primary-subtle" data-cx="drop-zone">
+          <div className="text-center"><span className="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-surface-1 text-primary shadow-e2"><Icon name="upload" className="h-6 w-6" /></span>
+            <p className="mt-2 text-sm font-semibold text-fg">Drop files to attach them</p><p className="text-[12.5px] text-fg-muted">They go into this chat's working folder · up to 20 MB each</p></div>
+        </div>)}
+    </div>);
+}
+
+// ── App ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+function App() {
+  const [mock] = useMock(); const [d] = useD();
+  const [panelOpen, setPanelOpen] = React.useState(true);
+  const [panel, setPanel] = React.useState(null);
+  const [toasts, setToasts] = React.useState([]);
+  const [bell, setBell] = React.useState(false);
+  const [epoch, setEpoch] = React.useState(0);
+  const [stopped, setStopped] = React.useState(null);
+  const [rewind, setRewind] = React.useState(null);
+  const quoteFn = React.useRef(null); const dropFn = React.useRef(null);
+  const items0 = React.useMemo(() => sceneFor(d), [d.state, d.ends, d.composer, d.surface, epoch]);
+  const items = React.useMemo(() => (stopped ? [...items0, { kind: "end", id: "stop-" + epoch, variant: stopped }] : items0), [items0, stopped]);
+  const simActive = items0.some((x) => x.live);
+  const simRaw = useSim(simActive, `${epoch}-${d.state}-${d.composer}-${d.surface}`, !!stopped);
+  const sim = React.useMemo(() => {
+    if (!simRaw || !stopped) return simRaw;
+    return { ...simRaw, done: true, parts: simRaw.parts.map((p) => ({ ...p, live: false, items: p.items && p.items.map((x) => (x.status === "running" ? { ...x, status: "cancelled" } : x)) })) };
+  }, [simRaw, stopped]);
+  React.useEffect(() => { setStopped(null); setPanel(d.state === "subagents" ? { kind: "sub", id: "s2" } : null); }, [d.state, d.composer, d.surface, d.ends, epoch]);
+  const toast = React.useCallback((t) => setToasts((l) => [...l.slice(-2), { id: Date.now() + Math.random(), ...t }]), []);
+  const busy = (d.state === "subagents") || (simActive && sim && !sim.done);
+  const composerMode = d.state === "composer" ? d.composer : "idle";
+  const ctx = {
+    surface: d.surface, can: CAN[d.surface], panel, openPanel: setPanel, toast,
+    quote: (q) => quoteFn.current && quoteFn.current(q), registerQuote: (f) => { quoteFn.current = f; },
+    drop: (f) => dropFn.current && dropFn.current(f), registerDrop: (f) => { dropFn.current = f; },
+    confirmRewind: setRewind,
+    jump: (id) => { const el = document.querySelector(`[data-turn][data-id="${id}"]`); if (el) { el.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" }); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } },
+  };
+  const section = d.surface === "chat" ? "chat" : d.surface === "stage" ? "home" : "runs";
+  React.useEffect(() => {
+    const k = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "\\") { e.preventDefault(); setPanelOpen((o) => !o); }
+      if (e.altKey && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+        const sc = document.querySelector("[data-transcript]"); if (!sc) return;
+        e.preventDefault();
+        const turns = [...sc.querySelectorAll("[data-turn]")];
+        const top = sc.scrollTop + 12;
+        const i = turns.findIndex((el) => el.offsetTop >= top);
+        const target = e.key === "ArrowUp" ? turns[Math.max(0, (i < 0 ? turns.length : i) - 1)] : turns[Math.min(turns.length - 1, i < 0 ? turns.length - 1 : i + 1)];
+        target && target.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+      }
+    };
+    window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
+  }, []);
+  const left = RAIL_W + (panelOpen ? PANEL_W : 0);
+  const notify = (kind) => toast(kind === "chat"
+    ? { kind, title: "Genesis finished a reply", body: "In “Why did the GSS sync skip 3 objects?” · 4 min 12 s", action: "Open chat", sticky: true }
+    : { kind, title: "A chat turn failed", body: "In “Compare factor weights across evaluations”: Kiro stopped sending output.", action: "Open chat", sticky: true });
+  return (
+    <Ctx.Provider value={ctx}>
+      <div className="flex h-full">
+        <Rail section={section} go={() => {}} />
+        {panelOpen && (d.surface === "chat" ? <SessionsPanel onHide={() => setPanelOpen(false)} /> : d.surface === "stage" ? <AppTreePanel onHide={() => setPanelOpen(false)} /> : <RunsPanel onHide={() => setPanelOpen(false)} />)}
+        <main className="flex min-w-0 flex-1 flex-col bg-bg">
+          {d.surface === "chat" ? <ChatHeader /> : d.surface === "stage" ? <StageHeader /> : <ResolveHeader />}
+          <ChatColumn key={`${d.surface}-${d.state}-${d.ends}-${d.composer}-${epoch}`} items={items} sim={sim} busy={busy} composerMode={composerMode} sub={d.state === "subagents"} onStopped={setStopped} />
+        </main>
+      </div>
+      <SelectionBar onQuote={ctx.quote} />
+      <Bell items={NOTIFS} open={bell} setOpen={setBell} />
+      <Toasts list={toasts} dismiss={(id) => setToasts((l) => l.filter((t) => t.id !== id))} />
+      <RewindDialog turn={rewind} close={() => setRewind(null)} />
+      <Controls left={left} onReplay={() => setEpoch((n) => n + 1)} onNotify={notify} />
+    </Ctx.Provider>);
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

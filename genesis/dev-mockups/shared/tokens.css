@@ -1,14 +1,26 @@
 /*
- * Genesis design tokens, copied from genesis/web/src/styles/tokens.css (v0.85.0) so the mockups use the real
- * palette. Additions for the mockups only are marked "mockup".
+ * Genesis design tokens, copied from genesis/web/src/styles/tokens.css (v0.86.1, Phase 58: the colour themes of
+ * styles/themes.ts) so the mockups use the real palette. Refreshed for 60-03 (2026-12-27). Additions for the mockups
+ * only are marked "mockup"; everything else is the shipped value. Keep in step with the app's tokens.css.
  */
 :root {
-  --brand: #4f46e5; /* Indigo 600, the shipped knob */
+  /* ── THE knobs: the default colour theme (Indigo; themes.ts DEFAULT_PALETTE) ── */
+  --brand: #4f46e5;
   --brand-secondary: #475569;
+  --rail: #181b34;
+  --primary-dark-mix: 62%;
 }
-html[data-brand="appian"] {
-  --brand: #2322f0; /* the Appian blue explored in 56-02 */
-}
+/* mockup: the Appian blue explored in 56-02, used by the older mockups A and C (which set no data-palette). */
+html[data-brand="appian"]:not([data-palette]) { --brand: #2322f0; }
+
+/* ── Colour themes (themes.ts THEMES): every rule sets every knob. Any element, so a scoped preview works. ── */
+[data-palette="indigo"] { --brand: #4f46e5; --rail: #181b34; --primary-dark-mix: 62%; }
+[data-palette="appian"] { --brand: #2322f0; --rail: #0e1638; --primary-dark-mix: 52%; }
+[data-palette="ocean"] { --brand: #0e7490; --rail: #0c2530; --primary-dark-mix: 62%; }
+[data-palette="forest"] { --brand: #047857; --rail: #0d241d; --primary-dark-mix: 62%; }
+[data-palette="plum"] { --brand: #7c3aed; --rail: #1e1433; --primary-dark-mix: 62%; }
+[data-palette="ember"] { --brand: #ba3e0c; --rail: #24150f; --primary-dark-mix: 62%; }
+[data-palette="graphite"] { --brand: #245fe2; --rail: #17191e; --primary-dark-mix: 62%; }
 
 :root,
 .theme-light {
@@ -35,18 +47,73 @@ html[data-brand="appian"] {
   --danger-subtle: rgb(185 28 28 / 0.1);
   --info: var(--brand-secondary);
   --info-subtle: rgb(71 85 105 / 0.12);
+  --primary-on-subtle: color-mix(in srgb, var(--primary) 85%, #000);
+  --success-on-subtle: color-mix(in srgb, var(--success) 85%, #000);
+  --warning-on-subtle: color-mix(in srgb, var(--warning) 85%, #000);
+  --danger-on-subtle: color-mix(in srgb, var(--danger) 85%, #000);
+  --info-on-subtle: color-mix(in srgb, var(--info) 85%, #000);
+  --count-bg: color-mix(in srgb, var(--danger) 85%, #000);
+  --count-fg: #fff;
+  --tile-0-fg: #2b3cab; --tile-0-bg: rgb(38 62 217 / 0.14);
+  --tile-1-fg: #5a2bab; --tile-1-bg: rgb(104 38 217 / 0.14);
+  --tile-2-fg: #1f6b7a; --tile-2-bg: rgb(38 187 217 / 0.14);
+  --tile-3-fg: #1d7256; --tile-3-bg: rgb(38 217 157 / 0.14);
+  --tile-4-fg: #894b22; --tile-4-bg: rgb(217 110 38 / 0.14);
+  --tile-5-fg: #9f2850; --tile-5-bg: rgb(217 38 98 / 0.14);
+  --tile-6-fg: #256593; --tile-6-bg: rgb(38 142 217 / 0.14);
+  --tile-7-fg: #8c289f; --tile-7-bg: rgb(187 38 217 / 0.14);
   --focus: var(--primary);
   --grad-brand: linear-gradient(135deg, color-mix(in srgb, var(--primary) 72%, #000) 0%, var(--primary) 48%, color-mix(in srgb, var(--primary) 58%, #fff) 100%);
   --grad-brand-soft: linear-gradient(135deg, color-mix(in srgb, var(--primary) 14%, transparent), color-mix(in srgb, var(--primary) 4%, transparent));
-  --shadow-e1: 0 1px 2px 0 rgb(17 23 38 / 0.06), 0 1px 3px 0 rgb(17 23 38 / 0.05);
+  --shadow-e1: 0 4px 12px -2px rgb(17 23 38 / 0.1), 0 2px 4px -1px rgb(17 23 38 / 0.06);
   --shadow-e2: 0 14px 30px -12px rgb(17 23 38 / 0.16), 0 4px 10px -6px rgb(17 23 38 / 0.08);
   --shadow-e3: 0 30px 60px -18px rgb(17 23 38 / 0.24);
-  /* mockup: the tonal navigation surface (a step off the canvas, no border) */
+  --shadow-nav: 8px 0 24px -18px rgb(17 23 38 / 0.22);
+  /* mockup: the tonal navigation surface of mockups A and C (a step off the canvas, no border) */
   --nav: #eceff5;
   --nav-active: #ffffff;
   color-scheme: light;
 }
 
+/* The rail, the Home hero and the floating controls: the same derivation in both modes. */
+:root,
+.theme-light,
+.theme-dark {
+  --rail-bg: var(--rail);
+  --rail-fg: rgb(255 255 255 / 0.66);
+  --rail-label: rgb(255 255 255 / 0.62);
+  --rail-hover: rgb(255 255 255 / 0.08);
+  --rail-active: color-mix(in srgb, var(--brand) 55%, var(--rail));
+  --rail-line: rgb(255 255 255 / 0.09);
+  --rail-on: #fff;
+  --rail-dot: color-mix(in srgb, var(--brand) 45%, #fff);
+  --scrim: rgb(0 0 0 / 0.3);
+  --instance-banner-bg: #50535a;
+  --instance-banner-fg: #fff;
+  --doc-canvas: #ffffff;
+  --hero-bg:
+    radial-gradient(55% 90% at 88% 15%, color-mix(in srgb, var(--brand) 45%, #fff) 0%, transparent 60%),
+    radial-gradient(45% 80% at 62% 120%, color-mix(in srgb, var(--brand-secondary) 55%, var(--brand)) 0%, transparent 65%),
+    linear-gradient(120deg, color-mix(in srgb, var(--brand) 62%, #000) 0%, color-mix(in srgb, var(--brand) 88%, #000) 45%, var(--brand) 100%);
+  --hero-dots: radial-gradient(rgb(255 255 255 / 0.22) 1px, transparent 1px);
+  --hero-fg: #fff;
+  --hero-muted: rgb(255 255 255 / 0.9);
+  --hero-subtle: rgb(255 255 255 / 0.6);
+  --hero-glass: rgb(255 255 255 / 0.1);
+  --hero-glass-strong: rgb(255 255 255 / 0.15);
+  --hero-line: rgb(255 255 255 / 0.25);
+  --hero-line-faint: rgb(255 255 255 / 0.1);
+  --hero-line-strong: rgb(255 255 255 / 0.4);
+  --hero-blob: rgb(255 255 255 / 0.2);
+  --hero-blob-faint: rgb(255 255 255 / 0.1);
+  --hero-tile: #fff;
+  --hero-ok: #6ee7b7;
+  --hero-warn: #fcd34d;
+  --float-bg: color-mix(in srgb, var(--surface-1) 55%, transparent);
+  --float-border: color-mix(in srgb, var(--border-strong) 55%, transparent);
+}
+
+/* `.theme-dark` stays AFTER the blocks above: equal specificity, source order decides. */
 .theme-dark {
   --bg: #0b0d12;
   --surface-1: #12151c;
@@ -57,7 +124,7 @@ html[data-brand="appian"] {
   --fg: #eef1f7;
   --fg-muted: #a2acbe;
   --fg-subtle: #7c869b;
-  --primary: color-mix(in srgb, var(--brand) 62%, #ffffff);
+  --primary: color-mix(in srgb, var(--brand) var(--primary-dark-mix), #ffffff);
   --primary-fg: #0b0d12;
   --primary-subtle: color-mix(in srgb, var(--primary) 18%, transparent);
   --secondary: color-mix(in srgb, var(--brand-secondary) 55%, #ffffff);
@@ -71,42 +138,36 @@ html[data-brand="appian"] {
   --danger-subtle: rgb(248 81 73 / 0.16);
   --info: var(--secondary);
   --info-subtle: rgb(148 163 184 / 0.16);
+  --primary-on-subtle: color-mix(in srgb, var(--primary) 85%, #fff);
+  --success-on-subtle: color-mix(in srgb, var(--success) 85%, #fff);
+  --warning-on-subtle: color-mix(in srgb, var(--warning) 85%, #fff);
+  --danger-on-subtle: color-mix(in srgb, var(--danger) 85%, #fff);
+  --info-on-subtle: color-mix(in srgb, var(--info) 85%, #fff);
+  --count-bg: color-mix(in srgb, var(--danger) 62%, #000);
+  --count-fg: #fff;
+  --tile-0-fg: #95a1f0; --tile-0-bg: rgb(60 81 221 / 0.18);
+  --tile-1-fg: #b695f0; --tile-1-bg: rgb(119 60 221 / 0.18);
+  --tile-2-fg: #82dbed; --tile-2-bg: rgb(60 194 221 / 0.18);
+  --tile-3-fg: #82edc9; --tile-3-bg: rgb(60 221 167 / 0.18);
+  --tile-4-fg: #edad82; --tile-4-bg: rgb(221 124 60 / 0.18);
+  --tile-5-fg: #ed82a6; --tile-5-bg: rgb(221 60 113 / 0.18);
+  --tile-6-fg: #82c1ed; --tile-6-bg: rgb(60 154 221 / 0.18);
+  --tile-7-fg: #db82ed; --tile-7-bg: rgb(194 60 221 / 0.18);
+  --rail-bg: color-mix(in srgb, var(--rail) 72%, #000);
+  --rail-active: color-mix(in srgb, var(--brand) 50%, var(--rail-bg));
   --focus: var(--primary);
   --grad-brand: linear-gradient(135deg, color-mix(in srgb, var(--primary) 78%, #000) 0%, var(--primary) 50%, color-mix(in srgb, var(--primary) 62%, #fff) 100%);
   --grad-brand-soft: linear-gradient(135deg, color-mix(in srgb, var(--primary) 22%, transparent), color-mix(in srgb, var(--primary) 6%, transparent));
   --shadow-e1: 0 1px 2px 0 rgb(0 0 0 / 0.35);
   --shadow-e2: 0 4px 12px -2px rgb(0 0 0 / 0.45);
   --shadow-e3: 0 16px 40px -8px rgb(0 0 0 / 0.6);
+  --shadow-nav: 8px 0 24px -18px rgb(0 0 0 / 0.55);
   --nav: #08090d;
   --nav-active: #1c2230;
   color-scheme: dark;
 }
 
 * { border-color: var(--border); }
-
-/*
- * mockup: colour themes. Each theme sets the brand (buttons, links, focus, hero) and a deep rail colour, a dark
- * tint of the same hue rather than black, so the rail frames the page without the weight of pure black.
- * Rail text is white at 62 % (>= 6.5:1 on every rail colour, so 10.5 px labels pass WCAG AA).
- */
-:root { --rail: #181b34; }
-html[data-palette="indigo"] { --brand: #4f46e5; --rail: #181b34; }
-html[data-palette="appian"] { --brand: #2322f0; --rail: #0e1638; }
-html[data-palette="ocean"] { --brand: #0e7490; --rail: #0c2530; }
-html[data-palette="forest"] { --brand: #047857; --rail: #0d241d; }
-html[data-palette="plum"] { --brand: #7c3aed; --rail: #1e1433; }
-html[data-palette="ember"] { --brand: #c2410c; --rail: #24150f; }
-html[data-palette="graphite"] { --brand: #2563eb; --rail: #17191e; }
-:root {
-  --rail-bg: var(--rail);
-  --rail-fg: rgb(255 255 255 / 0.66);
-  --rail-label: rgb(255 255 255 / 0.62);
-  --rail-hover: rgb(255 255 255 / 0.08);
-  --rail-active: color-mix(in srgb, var(--brand) 55%, var(--rail));
-  --rail-line: rgb(255 255 255 / 0.09);
-}
-/* In the dark theme the rail goes one step deeper than its light-theme colour, so it still reads as the frame. */
-.theme-dark { --rail-bg: color-mix(in srgb, var(--rail) 72%, #000); --rail-active: color-mix(in srgb, var(--brand) 50%, var(--rail-bg)); }
 html, body, #root { height: 100%; }
 body {
   margin: 0;

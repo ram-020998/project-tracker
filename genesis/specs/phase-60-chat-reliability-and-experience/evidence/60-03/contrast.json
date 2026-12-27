@@ -1,0 +1,1180 @@
+{
+ "tool icon done · on its row": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 4.43,
+   "indigo/dark": 6.65,
+   "appian/light": 4.43,
+   "appian/dark": 6.65,
+   "ocean/light": 4.43,
+   "ocean/dark": 6.65,
+   "forest/light": 4.43,
+   "forest/dark": 6.65,
+   "plum/light": 4.43,
+   "plum/dark": 6.65,
+   "ember/light": 4.43,
+   "ember/dark": 6.65,
+   "graphite/light": 4.43,
+   "graphite/dark": 6.65
+  }
+ },
+ "tool icon done · on row hover (surface-2)": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 4.43,
+   "indigo/dark": 6.65,
+   "appian/light": 4.43,
+   "appian/dark": 6.65,
+   "ocean/light": 4.43,
+   "ocean/dark": 6.65,
+   "forest/light": 4.43,
+   "forest/dark": 6.65,
+   "plum/light": 4.43,
+   "plum/dark": 6.65,
+   "ember/light": 4.43,
+   "ember/dark": 6.65,
+   "graphite/light": 4.43,
+   "graphite/dark": 6.65
+  }
+ },
+ "tool icon failed · on its row": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.71,
+   "indigo/dark": 5.04,
+   "appian/light": 5.71,
+   "appian/dark": 5.04,
+   "ocean/light": 5.71,
+   "ocean/dark": 5.04,
+   "forest/light": 5.71,
+   "forest/dark": 5.04,
+   "plum/light": 5.71,
+   "plum/dark": 5.04,
+   "ember/light": 5.71,
+   "ember/dark": 5.04,
+   "graphite/light": 5.71,
+   "graphite/dark": 5.04
+  }
+ },
+ "tool icon failed · on row hover (surface-2)": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.71,
+   "indigo/dark": 5.04,
+   "appian/light": 5.71,
+   "appian/dark": 5.04,
+   "ocean/light": 5.71,
+   "ocean/dark": 5.04,
+   "forest/light": 5.71,
+   "forest/dark": 5.04,
+   "plum/light": 5.71,
+   "plum/dark": 5.04,
+   "ember/light": 5.71,
+   "ember/dark": 5.04,
+   "graphite/light": 5.71,
+   "graphite/dark": 5.04
+  }
+ },
+ "tool icon denied · on its row": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 4.35,
+   "indigo/dark": 6.69,
+   "appian/light": 4.35,
+   "appian/dark": 6.69,
+   "ocean/light": 4.35,
+   "ocean/dark": 6.69,
+   "forest/light": 4.35,
+   "forest/dark": 6.69,
+   "plum/light": 4.35,
+   "plum/dark": 6.69,
+   "ember/light": 4.35,
+   "ember/dark": 6.69,
+   "graphite/light": 4.35,
+   "graphite/dark": 6.69
+  }
+ },
+ "tool icon denied · on row hover (surface-2)": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 4.35,
+   "indigo/dark": 6.69,
+   "appian/light": 4.35,
+   "appian/dark": 6.69,
+   "ocean/light": 4.35,
+   "ocean/dark": 6.69,
+   "forest/light": 4.35,
+   "forest/dark": 6.69,
+   "plum/light": 4.35,
+   "plum/dark": 6.69,
+   "ember/light": 4.35,
+   "ember/dark": 6.69,
+   "graphite/light": 4.35,
+   "graphite/dark": 6.69
+  }
+ },
+ "tool label failed · on its row": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 5.98,
+   "indigo/dark": 5.8,
+   "appian/light": 5.98,
+   "appian/dark": 5.8,
+   "ocean/light": 5.98,
+   "ocean/dark": 5.8,
+   "forest/light": 5.98,
+   "forest/dark": 5.8,
+   "plum/light": 5.98,
+   "plum/dark": 5.8,
+   "ember/light": 5.98,
+   "ember/dark": 5.8,
+   "graphite/light": 5.98,
+   "graphite/dark": 5.8
+  }
+ },
+ "tool label failed · on row hover (surface-2)": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 5.71,
+   "indigo/dark": 5.04,
+   "appian/light": 5.71,
+   "appian/dark": 5.04,
+   "ocean/light": 5.71,
+   "ocean/dark": 5.04,
+   "forest/light": 5.71,
+   "forest/dark": 5.04,
+   "plum/light": 5.71,
+   "plum/dark": 5.04,
+   "ember/light": 5.71,
+   "ember/dark": 5.04,
+   "graphite/light": 5.71,
+   "graphite/dark": 5.04
+  }
+ },
+ "tool label denied · on its row": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 5.88,
+   "indigo/dark": 8.91,
+   "appian/light": 5.88,
+   "appian/dark": 8.91,
+   "ocean/light": 5.88,
+   "ocean/dark": 8.91,
+   "forest/light": 5.88,
+   "forest/dark": 8.91,
+   "plum/light": 5.88,
+   "plum/dark": 8.91,
+   "ember/light": 5.88,
+   "ember/dark": 8.91,
+   "graphite/light": 5.88,
+   "graphite/dark": 8.91
+  }
+ },
+ "tool label denied · on row hover (surface-2)": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 5.61,
+   "indigo/dark": 7.74,
+   "appian/light": 5.61,
+   "appian/dark": 7.74,
+   "ocean/light": 5.61,
+   "ocean/dark": 7.74,
+   "forest/light": 5.61,
+   "forest/dark": 7.74,
+   "plum/light": 5.61,
+   "plum/dark": 7.74,
+   "ember/light": 5.61,
+   "ember/dark": 7.74,
+   "graphite/light": 5.61,
+   "graphite/dark": 7.74
+  }
+ },
+ "code tk-fn": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 5.55,
+   "indigo/dark": 5.8,
+   "appian/light": 7.25,
+   "appian/dark": 5.81,
+   "ocean/light": 4.73,
+   "ocean/dark": 6.43,
+   "forest/light": 4.84,
+   "forest/dark": 6.27,
+   "plum/light": 5.03,
+   "plum/dark": 6,
+   "ember/light": 4.9,
+   "ember/dark": 6,
+   "graphite/light": 4.87,
+   "graphite/dark": 6.24
+  }
+ },
+ "code tk-var": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 8.2,
+   "indigo/dark": 7.72,
+   "appian/light": 8.2,
+   "appian/dark": 7.72,
+   "ocean/light": 8.2,
+   "ocean/dark": 7.72,
+   "forest/light": 8.2,
+   "forest/dark": 7.72,
+   "plum/light": 8.2,
+   "plum/dark": 7.72,
+   "ember/light": 8.2,
+   "ember/dark": 7.72,
+   "graphite/light": 8.2,
+   "graphite/dark": 7.72
+  }
+ },
+ "code tk-str": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 5.68,
+   "indigo/dark": 7.68,
+   "appian/light": 5.68,
+   "appian/dark": 7.68,
+   "ocean/light": 5.68,
+   "ocean/dark": 7.68,
+   "forest/light": 5.68,
+   "forest/dark": 7.68,
+   "plum/light": 5.68,
+   "plum/dark": 7.68,
+   "ember/light": 5.68,
+   "ember/dark": 7.68,
+   "graphite/light": 5.68,
+   "graphite/dark": 7.68
+  }
+ },
+ "code tk-num": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 5.61,
+   "indigo/dark": 7.74,
+   "appian/light": 5.61,
+   "appian/dark": 7.74,
+   "ocean/light": 5.61,
+   "ocean/dark": 7.74,
+   "forest/light": 5.61,
+   "forest/dark": 7.74,
+   "plum/light": 5.61,
+   "plum/dark": 7.74,
+   "ember/light": 5.61,
+   "ember/dark": 7.74,
+   "graphite/light": 5.61,
+   "graphite/dark": 7.74
+  }
+ },
+ "code tk-kw": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 15.79,
+   "indigo/dark": 14.92,
+   "appian/light": 15.79,
+   "appian/dark": 14.92,
+   "ocean/light": 15.79,
+   "ocean/dark": 14.92,
+   "forest/light": 15.79,
+   "forest/dark": 14.92,
+   "plum/light": 15.79,
+   "plum/dark": 14.92,
+   "ember/light": 15.79,
+   "ember/dark": 14.92,
+   "graphite/light": 15.79,
+   "graphite/dark": 14.92
+  }
+ },
+ "code tk-com": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 5.18,
+   "indigo/dark": 4.61,
+   "appian/light": 5.18,
+   "appian/dark": 4.61,
+   "ocean/light": 5.18,
+   "ocean/dark": 4.61,
+   "forest/light": 5.18,
+   "forest/dark": 4.61,
+   "plum/light": 5.18,
+   "plum/dark": 4.61,
+   "ember/light": 5.18,
+   "ember/dark": 4.61,
+   "graphite/light": 5.18,
+   "graphite/dark": 4.61
+  }
+ },
+ "code tk-key": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.99,
+   "indigo/dark": 6.99,
+   "appian/light": 8.82,
+   "appian/dark": 6.94,
+   "ocean/light": 6.02,
+   "ocean/dark": 7.57,
+   "forest/light": 6.18,
+   "forest/dark": 7.44,
+   "plum/light": 6.43,
+   "plum/dark": 7.11,
+   "ember/light": 6.25,
+   "ember/dark": 7.13,
+   "graphite/light": 6.19,
+   "graphite/dark": 7.4
+  }
+ },
+ "file chip diff-add": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.44,
+   "indigo/dark": 8.31,
+   "appian/light": 6.44,
+   "appian/dark": 8.31,
+   "ocean/light": 6.44,
+   "ocean/dark": 8.31,
+   "forest/light": 6.44,
+   "forest/dark": 8.31,
+   "plum/light": 6.44,
+   "plum/dark": 8.31,
+   "ember/light": 6.44,
+   "ember/dark": 8.31,
+   "graphite/light": 6.44,
+   "graphite/dark": 8.31
+  }
+ },
+ "file chip diff-del": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 8.15,
+   "indigo/dark": 6.36,
+   "appian/light": 8.15,
+   "appian/dark": 6.36,
+   "ocean/light": 8.15,
+   "ocean/dark": 6.36,
+   "forest/light": 8.15,
+   "forest/dark": 6.36,
+   "plum/light": 8.15,
+   "plum/dark": 6.36,
+   "ember/light": 8.15,
+   "ember/dark": 6.36,
+   "graphite/light": 8.15,
+   "graphite/dark": 6.36
+  }
+ },
+ "diff diff-row-add · marker": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 5.48,
+   "indigo/dark": 6.44,
+   "appian/light": 5.48,
+   "appian/dark": 6.44,
+   "ocean/light": 5.48,
+   "ocean/dark": 6.44,
+   "forest/light": 5.48,
+   "forest/dark": 6.44,
+   "plum/light": 5.48,
+   "plum/dark": 6.44,
+   "ember/light": 5.48,
+   "ember/dark": 6.44,
+   "graphite/light": 5.48,
+   "graphite/dark": 6.44
+  }
+ },
+ "diff diff-row-add · text": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 15.23,
+   "indigo/dark": 12.5,
+   "appian/light": 15.23,
+   "appian/dark": 12.5,
+   "ocean/light": 15.23,
+   "ocean/dark": 12.5,
+   "forest/light": 15.23,
+   "forest/dark": 12.5,
+   "plum/light": 15.23,
+   "plum/dark": 12.5,
+   "ember/light": 15.23,
+   "ember/dark": 12.5,
+   "graphite/light": 15.23,
+   "graphite/dark": 12.5
+  }
+ },
+ "diff diff-row-del · marker": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.86,
+   "indigo/dark": 5.3,
+   "appian/light": 6.86,
+   "appian/dark": 5.3,
+   "ocean/light": 6.86,
+   "ocean/dark": 5.3,
+   "forest/light": 6.86,
+   "forest/dark": 5.3,
+   "plum/light": 6.86,
+   "plum/dark": 5.3,
+   "ember/light": 6.86,
+   "ember/dark": 5.3,
+   "graphite/light": 6.86,
+   "graphite/dark": 5.3
+  }
+ },
+ "diff diff-row-del · text": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.72,
+   "indigo/dark": 6.65,
+   "appian/light": 6.72,
+   "appian/dark": 6.65,
+   "ocean/light": 6.72,
+   "ocean/dark": 6.65,
+   "forest/light": 6.72,
+   "forest/dark": 6.65,
+   "plum/light": 6.72,
+   "plum/dark": 6.65,
+   "ember/light": 6.72,
+   "ember/dark": 6.65,
+   "graphite/light": 6.72,
+   "graphite/dark": 6.65
+  }
+ },
+ "user bubble": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.29,
+   "indigo/dark": 6.68,
+   "appian/light": 8.21,
+   "appian/dark": 6.69,
+   "ocean/light": 5.36,
+   "ocean/dark": 7.4,
+   "forest/light": 5.48,
+   "forest/dark": 7.22,
+   "plum/light": 5.7,
+   "plum/dark": 6.9,
+   "ember/light": 5.55,
+   "ember/dark": 6.91,
+   "graphite/light": 5.51,
+   "graphite/dark": 7.18
+  }
+ },
+ "thinking body": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.05,
+   "indigo/dark": 7.38,
+   "appian/light": 7.05,
+   "appian/dark": 7.38,
+   "ocean/light": 7.05,
+   "ocean/dark": 7.38,
+   "forest/light": 7.05,
+   "forest/dark": 7.38,
+   "plum/light": 7.05,
+   "plum/dark": 7.38,
+   "ember/light": 7.05,
+   "ember/dark": 7.38,
+   "graphite/light": 7.05,
+   "graphite/dark": 7.38
+  }
+ },
+ "tool icon cancelled · on its row": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.18,
+   "indigo/dark": 4.61,
+   "appian/light": 5.18,
+   "appian/dark": 4.61,
+   "ocean/light": 5.18,
+   "ocean/dark": 4.61,
+   "forest/light": 5.18,
+   "forest/dark": 4.61,
+   "plum/light": 5.18,
+   "plum/dark": 4.61,
+   "ember/light": 5.18,
+   "ember/dark": 4.61,
+   "graphite/light": 5.18,
+   "graphite/dark": 4.61
+  }
+ },
+ "tool icon cancelled · on row hover (surface-2)": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.18,
+   "indigo/dark": 4.61,
+   "appian/light": 5.18,
+   "appian/dark": 4.61,
+   "ocean/light": 5.18,
+   "ocean/dark": 4.61,
+   "forest/light": 5.18,
+   "forest/dark": 4.61,
+   "plum/light": 5.18,
+   "plum/dark": 4.61,
+   "ember/light": 5.18,
+   "ember/dark": 4.61,
+   "graphite/light": 5.18,
+   "graphite/dark": 4.61
+  }
+ },
+ "tool label cancelled · on its row": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 5.42,
+   "indigo/dark": 5.31,
+   "appian/light": 5.42,
+   "appian/dark": 5.31,
+   "ocean/light": 5.42,
+   "ocean/dark": 5.31,
+   "forest/light": 5.42,
+   "forest/dark": 5.31,
+   "plum/light": 5.42,
+   "plum/dark": 5.31,
+   "ember/light": 5.42,
+   "ember/dark": 5.31,
+   "graphite/light": 5.42,
+   "graphite/dark": 5.31
+  }
+ },
+ "tool label cancelled · on row hover (surface-2)": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 5.18,
+   "indigo/dark": 4.61,
+   "appian/light": 5.18,
+   "appian/dark": 4.61,
+   "ocean/light": 5.18,
+   "ocean/dark": 4.61,
+   "forest/light": 5.18,
+   "forest/dark": 4.61,
+   "plum/light": 5.18,
+   "plum/dark": 4.61,
+   "ember/light": 5.18,
+   "ember/dark": 4.61,
+   "graphite/light": 5.18,
+   "graphite/dark": 4.61
+  }
+ },
+ "card limit · title": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 14.05,
+   "indigo/dark": 13.61,
+   "appian/light": 14.05,
+   "appian/dark": 13.61,
+   "ocean/light": 14.05,
+   "ocean/dark": 13.61,
+   "forest/light": 14.05,
+   "forest/dark": 13.61,
+   "plum/light": 14.05,
+   "plum/dark": 13.61,
+   "ember/light": 14.05,
+   "ember/dark": 13.61,
+   "graphite/light": 14.05,
+   "graphite/dark": 13.61
+  }
+ },
+ "card limit · body": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.27,
+   "indigo/dark": 6.73,
+   "appian/light": 6.27,
+   "appian/dark": 6.73,
+   "ocean/light": 6.27,
+   "ocean/dark": 6.73,
+   "forest/light": 6.27,
+   "forest/dark": 6.73,
+   "plum/light": 6.27,
+   "plum/dark": 6.73,
+   "ember/light": 6.27,
+   "ember/dark": 6.73,
+   "graphite/light": 6.27,
+   "graphite/dark": 6.73
+  }
+ },
+ "card limit · meta": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.27,
+   "indigo/dark": 6.73,
+   "appian/light": 6.27,
+   "appian/dark": 6.73,
+   "ocean/light": 6.27,
+   "ocean/dark": 6.73,
+   "forest/light": 6.27,
+   "forest/dark": 6.73,
+   "plum/light": 6.27,
+   "plum/dark": 6.73,
+   "ember/light": 6.27,
+   "ember/dark": 6.73,
+   "graphite/light": 6.27,
+   "graphite/dark": 6.73
+  }
+ },
+ "card limit · icon": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 3.87,
+   "indigo/dark": 6.1,
+   "appian/light": 3.87,
+   "appian/dark": 6.1,
+   "ocean/light": 3.87,
+   "ocean/dark": 6.1,
+   "forest/light": 3.87,
+   "forest/dark": 6.1,
+   "plum/light": 3.87,
+   "plum/dark": 6.1,
+   "ember/light": 3.87,
+   "ember/dark": 6.1,
+   "graphite/light": 3.87,
+   "graphite/dark": 6.1
+  }
+ },
+ "card limit · accent edge vs page": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 4.55,
+   "indigo/dark": 7.7,
+   "appian/light": 4.55,
+   "appian/dark": 7.7,
+   "ocean/light": 4.55,
+   "ocean/dark": 7.7,
+   "forest/light": 4.55,
+   "forest/dark": 7.7,
+   "plum/light": 4.55,
+   "plum/dark": 7.7,
+   "ember/light": 4.55,
+   "ember/dark": 7.7,
+   "graphite/light": 4.55,
+   "graphite/dark": 7.7
+  }
+ },
+ "card unacked · title": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 14.05,
+   "indigo/dark": 13.61,
+   "appian/light": 14.05,
+   "appian/dark": 13.61,
+   "ocean/light": 14.05,
+   "ocean/dark": 13.61,
+   "forest/light": 14.05,
+   "forest/dark": 13.61,
+   "plum/light": 14.05,
+   "plum/dark": 13.61,
+   "ember/light": 14.05,
+   "ember/dark": 13.61,
+   "graphite/light": 14.05,
+   "graphite/dark": 13.61
+  }
+ },
+ "card unacked · body": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.27,
+   "indigo/dark": 6.73,
+   "appian/light": 6.27,
+   "appian/dark": 6.73,
+   "ocean/light": 6.27,
+   "ocean/dark": 6.73,
+   "forest/light": 6.27,
+   "forest/dark": 6.73,
+   "plum/light": 6.27,
+   "plum/dark": 6.73,
+   "ember/light": 6.27,
+   "ember/dark": 6.73,
+   "graphite/light": 6.27,
+   "graphite/dark": 6.73
+  }
+ },
+ "card unacked · meta": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.27,
+   "indigo/dark": 6.73,
+   "appian/light": 6.27,
+   "appian/dark": 6.73,
+   "ocean/light": 6.27,
+   "ocean/dark": 6.73,
+   "forest/light": 6.27,
+   "forest/dark": 6.73,
+   "plum/light": 6.27,
+   "plum/dark": 6.73,
+   "ember/light": 6.27,
+   "ember/dark": 6.73,
+   "graphite/light": 6.27,
+   "graphite/dark": 6.73
+  }
+ },
+ "card unacked · icon": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 3.87,
+   "indigo/dark": 6.1,
+   "appian/light": 3.87,
+   "appian/dark": 6.1,
+   "ocean/light": 3.87,
+   "ocean/dark": 6.1,
+   "forest/light": 3.87,
+   "forest/dark": 6.1,
+   "plum/light": 3.87,
+   "plum/dark": 6.1,
+   "ember/light": 3.87,
+   "ember/dark": 6.1,
+   "graphite/light": 3.87,
+   "graphite/dark": 6.1
+  }
+ },
+ "card unacked · accent edge vs page": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 4.55,
+   "indigo/dark": 7.7,
+   "appian/light": 4.55,
+   "appian/dark": 7.7,
+   "ocean/light": 4.55,
+   "ocean/dark": 7.7,
+   "forest/light": 4.55,
+   "forest/dark": 7.7,
+   "plum/light": 4.55,
+   "plum/dark": 7.7,
+   "ember/light": 4.55,
+   "ember/dark": 7.7,
+   "graphite/light": 4.55,
+   "graphite/dark": 7.7
+  }
+ },
+ "card error · title": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 13.97,
+   "indigo/dark": 14.52,
+   "appian/light": 13.97,
+   "appian/dark": 14.52,
+   "ocean/light": 13.97,
+   "ocean/dark": 14.52,
+   "forest/light": 13.97,
+   "forest/dark": 14.52,
+   "plum/light": 13.97,
+   "plum/dark": 14.52,
+   "ember/light": 13.97,
+   "ember/dark": 14.52,
+   "graphite/light": 13.97,
+   "graphite/dark": 14.52
+  }
+ },
+ "card error · body": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.23,
+   "indigo/dark": 7.18,
+   "appian/light": 6.23,
+   "appian/dark": 7.18,
+   "ocean/light": 6.23,
+   "ocean/dark": 7.18,
+   "forest/light": 6.23,
+   "forest/dark": 7.18,
+   "plum/light": 6.23,
+   "plum/dark": 7.18,
+   "ember/light": 6.23,
+   "ember/dark": 7.18,
+   "graphite/light": 6.23,
+   "graphite/dark": 7.18
+  }
+ },
+ "card error · meta": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.23,
+   "indigo/dark": 7.18,
+   "appian/light": 6.23,
+   "appian/dark": 7.18,
+   "ocean/light": 6.23,
+   "ocean/dark": 7.18,
+   "forest/light": 6.23,
+   "forest/dark": 7.18,
+   "plum/light": 6.23,
+   "plum/dark": 7.18,
+   "ember/light": 6.23,
+   "ember/dark": 7.18,
+   "graphite/light": 6.23,
+   "graphite/dark": 7.18
+  }
+ },
+ "card error · icon": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.05,
+   "indigo/dark": 4.9,
+   "appian/light": 5.05,
+   "appian/dark": 4.9,
+   "ocean/light": 5.05,
+   "ocean/dark": 4.9,
+   "forest/light": 5.05,
+   "forest/dark": 4.9,
+   "plum/light": 5.05,
+   "plum/dark": 4.9,
+   "ember/light": 5.05,
+   "ember/dark": 4.9,
+   "graphite/light": 5.05,
+   "graphite/dark": 4.9
+  }
+ },
+ "card error · accent edge vs page": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.98,
+   "indigo/dark": 5.8,
+   "appian/light": 5.98,
+   "appian/dark": 5.8,
+   "ocean/light": 5.98,
+   "ocean/dark": 5.8,
+   "forest/light": 5.98,
+   "forest/dark": 5.8,
+   "plum/light": 5.98,
+   "plum/dark": 5.8,
+   "ember/light": 5.98,
+   "ember/dark": 5.8,
+   "graphite/light": 5.98,
+   "graphite/dark": 5.8
+  }
+ },
+ "card interrupted · title": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 13.8,
+   "indigo/dark": 13.57,
+   "appian/light": 13.8,
+   "appian/dark": 13.57,
+   "ocean/light": 13.8,
+   "ocean/dark": 13.57,
+   "forest/light": 13.8,
+   "forest/dark": 13.57,
+   "plum/light": 13.8,
+   "plum/dark": 13.57,
+   "ember/light": 13.8,
+   "ember/dark": 13.57,
+   "graphite/light": 13.8,
+   "graphite/dark": 13.57
+  }
+ },
+ "card interrupted · body": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.16,
+   "indigo/dark": 6.71,
+   "appian/light": 6.16,
+   "appian/dark": 6.71,
+   "ocean/light": 6.16,
+   "ocean/dark": 6.71,
+   "forest/light": 6.16,
+   "forest/dark": 6.71,
+   "plum/light": 6.16,
+   "plum/dark": 6.71,
+   "ember/light": 6.16,
+   "ember/dark": 6.71,
+   "graphite/light": 6.16,
+   "graphite/dark": 6.71
+  }
+ },
+ "card interrupted · meta": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.16,
+   "indigo/dark": 6.71,
+   "appian/light": 6.16,
+   "appian/dark": 6.71,
+   "ocean/light": 6.16,
+   "ocean/dark": 6.71,
+   "forest/light": 6.16,
+   "forest/dark": 6.71,
+   "plum/light": 6.16,
+   "plum/dark": 6.71,
+   "ember/light": 6.16,
+   "ember/dark": 6.71,
+   "graphite/light": 6.16,
+   "graphite/dark": 6.71
+  }
+ },
+ "card interrupted · icon": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.85,
+   "indigo/dark": 5.91,
+   "appian/light": 5.85,
+   "appian/dark": 5.91,
+   "ocean/light": 5.85,
+   "ocean/dark": 5.91,
+   "forest/light": 5.85,
+   "forest/dark": 5.91,
+   "plum/light": 5.85,
+   "plum/dark": 5.91,
+   "ember/light": 5.85,
+   "ember/dark": 5.91,
+   "graphite/light": 5.85,
+   "graphite/dark": 5.91
+  }
+ },
+ "card interrupted · accent edge vs page": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 7,
+   "indigo/dark": 7.47,
+   "appian/light": 7,
+   "appian/dark": 7.47,
+   "ocean/light": 7,
+   "ocean/dark": 7.47,
+   "forest/light": 7,
+   "forest/dark": 7.47,
+   "plum/light": 7,
+   "plum/dark": 7.47,
+   "ember/light": 7,
+   "ember/dark": 7.47,
+   "graphite/light": 7,
+   "graphite/dark": 7.47
+  }
+ },
+ "tool icon running · on its row": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 6.29,
+   "indigo/dark": 6.28,
+   "appian/light": 8.21,
+   "appian/dark": 6.29,
+   "ocean/light": 5.36,
+   "ocean/dark": 6.96,
+   "forest/light": 5.48,
+   "forest/dark": 6.79,
+   "plum/light": 5.7,
+   "plum/dark": 6.49,
+   "ember/light": 5.55,
+   "ember/dark": 6.49,
+   "graphite/light": 5.51,
+   "graphite/dark": 6.75
+  }
+ },
+ "tool icon running · on row hover (surface-2)": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.55,
+   "indigo/dark": 5.8,
+   "appian/light": 7.25,
+   "appian/dark": 5.81,
+   "ocean/light": 4.73,
+   "ocean/dark": 6.43,
+   "forest/light": 4.84,
+   "forest/dark": 6.27,
+   "plum/light": 5.03,
+   "plum/dark": 6,
+   "ember/light": 4.9,
+   "ember/dark": 6,
+   "graphite/light": 4.87,
+   "graphite/dark": 6.24
+  }
+ },
+ "resolve strip · text": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 14.05,
+   "indigo/dark": 13.61,
+   "appian/light": 14.05,
+   "appian/dark": 13.61,
+   "ocean/light": 14.05,
+   "ocean/dark": 13.61,
+   "forest/light": 14.05,
+   "forest/dark": 13.61,
+   "plum/light": 14.05,
+   "plum/dark": 13.61,
+   "ember/light": 14.05,
+   "ember/dark": 13.61,
+   "graphite/light": 14.05,
+   "graphite/dark": 13.61
+  }
+ },
+ "resolve strip · muted": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.27,
+   "indigo/dark": 6.73,
+   "appian/light": 6.27,
+   "appian/dark": 6.73,
+   "ocean/light": 6.27,
+   "ocean/dark": 6.73,
+   "forest/light": 6.27,
+   "forest/dark": 6.73,
+   "plum/light": 6.27,
+   "plum/dark": 6.73,
+   "ember/light": 6.27,
+   "ember/dark": 6.73,
+   "graphite/light": 6.27,
+   "graphite/dark": 6.73
+  }
+ },
+ "badge primary": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.79,
+   "indigo/dark": 5.77,
+   "appian/light": 8.28,
+   "appian/dark": 5.72,
+   "ocean/light": 5.92,
+   "ocean/dark": 6.13,
+   "forest/light": 6.04,
+   "forest/dark": 6.02,
+   "plum/light": 6.27,
+   "plum/dark": 5.83,
+   "ember/light": 6.07,
+   "ember/dark": 5.9,
+   "graphite/light": 6.08,
+   "graphite/dark": 6.01
+  }
+ },
+ "badge warning": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 4.66,
+   "indigo/dark": 4.9,
+   "appian/light": 4.52,
+   "appian/dark": 4.9,
+   "ocean/light": 4.72,
+   "ocean/dark": 4.81,
+   "forest/light": 4.69,
+   "forest/dark": 4.8,
+   "plum/light": 4.68,
+   "plum/dark": 4.86,
+   "ember/light": 4.67,
+   "ember/dark": 4.83,
+   "graphite/light": 4.71,
+   "graphite/dark": 4.84
+  }
+ },
+ "badge running": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.79,
+   "indigo/dark": 5.77,
+   "appian/light": 8.28,
+   "appian/dark": 5.72,
+   "ocean/light": 5.92,
+   "ocean/dark": 6.13,
+   "forest/light": 6.04,
+   "forest/dark": 6.02,
+   "plum/light": 6.27,
+   "plum/dark": 5.83,
+   "ember/light": 6.07,
+   "ember/dark": 5.9,
+   "graphite/light": 6.08,
+   "graphite/dark": 6.01
+  }
+ },
+ "badge done": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 5.48,
+   "indigo/dark": 6.44,
+   "appian/light": 5.48,
+   "appian/dark": 6.44,
+   "ocean/light": 5.48,
+   "ocean/dark": 6.44,
+   "forest/light": 5.48,
+   "forest/dark": 6.44,
+   "plum/light": 5.48,
+   "plum/dark": 6.44,
+   "ember/light": 5.48,
+   "ember/dark": 6.44,
+   "graphite/light": 5.48,
+   "graphite/dark": 6.44
+  }
+ },
+ "sub-agent tile icon": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 6.79,
+   "indigo/dark": 5.77,
+   "appian/light": 8.28,
+   "appian/dark": 5.72,
+   "ocean/light": 5.92,
+   "ocean/dark": 6.13,
+   "forest/light": 6.04,
+   "forest/dark": 6.02,
+   "plum/light": 6.27,
+   "plum/dark": 5.83,
+   "ember/light": 6.07,
+   "ember/dark": 5.9,
+   "graphite/light": 6.08,
+   "graphite/dark": 6.01
+  }
+ },
+ "toast · title": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 14.54,
+   "indigo/dark": 13.03,
+   "appian/light": 14.54,
+   "appian/dark": 13.03,
+   "ocean/light": 14.54,
+   "ocean/dark": 13.03,
+   "forest/light": 14.54,
+   "forest/dark": 13.03,
+   "plum/light": 14.54,
+   "plum/dark": 13.03,
+   "ember/light": 14.54,
+   "ember/dark": 13.03,
+   "graphite/light": 14.54,
+   "graphite/dark": 13.03
+  }
+ },
+ "toast · body": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.49,
+   "indigo/dark": 6.44,
+   "appian/light": 6.49,
+   "appian/dark": 6.44,
+   "ocean/light": 6.49,
+   "ocean/dark": 6.44,
+   "forest/light": 6.49,
+   "forest/dark": 6.44,
+   "plum/light": 6.49,
+   "plum/dark": 6.44,
+   "ember/light": 6.49,
+   "ember/dark": 6.44,
+   "graphite/light": 6.49,
+   "graphite/dark": 6.44
+  }
+ },
+ "toast · action": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.44,
+   "indigo/dark": 6.1,
+   "appian/light": 8.12,
+   "appian/dark": 6.06,
+   "ocean/light": 5.54,
+   "ocean/dark": 6.61,
+   "forest/light": 5.69,
+   "forest/dark": 6.49,
+   "plum/light": 5.92,
+   "plum/dark": 6.21,
+   "ember/light": 5.76,
+   "ember/dark": 6.23,
+   "graphite/light": 5.7,
+   "graphite/dark": 6.46
+  }
+ },
+ "badge info": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.71,
+   "indigo/dark": 6.42,
+   "appian/light": 7.71,
+   "appian/dark": 6.42,
+   "ocean/light": 7.71,
+   "ocean/dark": 6.42,
+   "forest/light": 7.71,
+   "forest/dark": 6.42,
+   "plum/light": 7.71,
+   "plum/dark": 6.42,
+   "ember/light": 7.71,
+   "ember/dark": 6.42,
+   "graphite/light": 7.71,
+   "graphite/dark": 6.42
+  }
+ }
+}
