@@ -62,8 +62,9 @@ in the As built). The approved revision is the reference for 60-09..60-11 and fo
 
 ## As built
 
-> **Status:** revision 1 built 2026-12-27, **waiting for the user's review** (not approved). genesis-dev, project-tracker
-> only; no genesis code changed. This sub-spec has no genesis-review: the user reviews in a browser (§4).
+> **Status:** revision 1 built 2026-12-27 and **approved by the user on 2026-12-27** (rev 1 is the reference for
+> 60-09..60-11 and 60-12's visual checks). genesis-dev, project-tracker only; no genesis code changed. This sub-spec has
+> no genesis-review: the user reviewed in a browser (§4).
 
 ### How to open it
 
@@ -117,7 +118,8 @@ Replay turn and the two notification toasts. It is also linked from `dev-mockups
 |---|---|---|
 | 1 | 2026-12-27 | First build: all of §2 on the three surfaces, every state, the kit refresh, the contrast and motion probes. |
 
-**Approved revision:** none yet (record the number and date here when the user says "approved").
+**Approved revision:** **1**, approved by the user on 2026-12-27 ("yes approved"), with the icon and colour choices and
+the "How this differs from KiroCrew" list below as they stand.
 
 ### What it shows (§2 → where)
 

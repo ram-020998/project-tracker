@@ -4,6 +4,8 @@
 > (`phase-60-chat-reliability-and-experience/60-01-findings.md` §7). Sub-specs:
 > `phase-60-chat-reliability-and-experience/60-01..60-13`. ADR drafts: `phase-60-chat-reliability-and-experience/adr-drafts.md`
 > (ADR-100, ADR-101).
+> **60-03 mockup approved:** revision 1 of `dev-mockups/d-chat.html`, approved by the user 2026-12-27 (D6 gate met;
+> 60-09..60-11 may start once their backend sub-specs are in).
 > Repo: **genesis** only (backend, kiro-agent-sdk, web) plus the mockup in project-tracker `dev-mockups/`. One release at
 > the end (D12). Base: genesis `v0.86.1` + its local commits at build start (record the base in 60-02's As built).
 
