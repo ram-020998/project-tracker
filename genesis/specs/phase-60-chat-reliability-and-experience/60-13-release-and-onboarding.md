@@ -18,7 +18,8 @@
 5. **One CI run of the candidate before the release commit** (L-112); then tag, push on the user's go-ahead; CI green
    (packages, genesis, frontend, clean-install).
 6. genesis-workflows, playwright-appian and genesis-hub-site are not released (D12); no pin moves (L-057 checked:
-   nothing pins the genesis app for chat).
+   nothing pins the genesis app for chat). The release also carries the readiness-probe test fix (genesis `4138c7f7`,
+   `0f60ded1`; test code only).
 7. Never read CI variables through the API (L-100).
 8. **Release notes** (plain words): chat turns are no longer cut at 5 minutes; a turn keeps running when you reload,
    switch pages or close the tab, and you see it where you left it; a 4-hour backstop you can change in Settings →
@@ -49,6 +50,13 @@ socket connects from each instance's own origin only.
   steering).
 - **State correction from the Q&A:** `context/state/current.md` says "demo is gone", but `demo-v1` (:8762,
   `~/.genesis-fleet/instances/demo-v1/state`) was running on 2026-12-26 (60-01 §2); fix the fleet line.
+- **Close a backlog item fixed during the phase:** `specs/backlog/phase-58-follow-ups.md` line 48 (and the 51-17
+  review line 33): `tests/test_config.py::test_server_readiness_probe` no longer hangs on the macOS keychain (genesis
+  `4138c7f7`, `0f60ded1`, local; review SHIP at round 2,
+  `specs/backlog/reviews/58fu-readiness-probe-keychain-hang-review.md`). It ships with this release. Lesson candidate
+  from its review (M1): an empty `DOCKER_CONFIG` folder does not stop Docker's keychain helper, because with no
+  `config.json` Docker detects `docker-credential-osxkeychain` on `PATH`; isolation needs a `config.json` with a
+  non-empty `auths` and no `credsStore` / `credHelpers` (extends L-131).
 - `context/state/current.md`, changelog, README row (SHIPPED, with any open acceptance said plainly), tracker §6;
   `genesis-ctx lint` green.
 
