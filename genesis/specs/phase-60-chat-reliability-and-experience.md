@@ -1,6 +1,7 @@
 # Phase 60 — Chat that never loses a turn, with KiroCrew's chat functions in Genesis's own look
 
-> **Status:** SPEC-DRAFTED 2026-12-26 (genesis-spec). Q&A complete: decisions D1–D13
+> **Status:** SPEC-DRAFTED 2026-12-26 (genesis-spec); **60-02 and 60-03 BUILT 2026-12-27**, their As builts folded into
+> the later sub-specs. Decisions D1–D15
 > (`phase-60-chat-reliability-and-experience/60-01-findings.md` §7). Sub-specs:
 > `phase-60-chat-reliability-and-experience/60-01..60-13`. ADR drafts: `phase-60-chat-reliability-and-experience/adr-drafts.md`
 > (ADR-100, ADR-101).
@@ -47,7 +48,9 @@ quotes, sub-agent panels, plans, the motion), in a look that is Genesis's own (D
 | D10 | Eleven defaults (limit setting location, Resolve like stage chats, session features Chat page only, `@` = working-folder files, server-side queue, `chat` notifications, tool titles, sub-agent credits, keyboard, m0034 + on-disk file copies, tests). |
 | D11 | Two ADRs: ADR-100 (chat turn delivery; amends ADR-028), ADR-101 (sub-agents in chat; amends ADR-031, ADR-086; probe-gated). |
 | D12 | One release at the end; no early patch. |
-| D13 | Amends D2: the silence check stays at the SDK's measured 600 s (Phase 53 W14: a healthy 287 s silence while composing a large document); a short "ended without a result" check only if 60-02 §1.3 shows kiro-cli does that. |
+| D13 | Amends D2: the silence check stays at the SDK's measured 600 s (Phase 53 W14: a healthy 287 s silence while composing a large document); a short "ended without a result" check only if 60-02 §1.3 shows kiro-cli does that (it showed it never does). |
+| D14 | Amends D10 (8): no per-sub-agent credits (the engine meters parent and child together, 60-02 §2.5; ADR-032). |
+| D15 | Amends D4 item 4: the plan checklist mirrors kiro-cli's `todo_list` tool (KiroCrew's model), behind a probe in 60-08 §2a; to the backlog if the probe fails (2.37.1 sends no ACP plan frames). |
 
 ## 4. Current state (code-grounded — detail in `60-01-findings.md` §2–§3)
 
@@ -100,13 +103,13 @@ commit each, both tested).
 
 | Sub-phase | Repo | Content |
 |---|---|---|
-| 60-01 | project-tracker | Findings, evidence, research, decisions D1–D12 |
-| 60-02 | genesis (`scripts/probes/`, `packages/kiro-agent-sdk/tests/fixtures/v3/`) | Probes on kiro-cli 2.37.1; recorded fixtures; verdicts |
-| 60-03 | project-tracker (`dev-mockups/`) | The chat mockup; user approval |
+| 60-01 | project-tracker | Findings, evidence, research, decisions D1–D14 |
+| 60-02 | genesis (`scripts/spikes/60-02/`, `packages/kiro-agent-sdk/tests/fixtures/v3/`) | Probes on kiro-cli 2.37.1; recorded fixtures; verdicts — **BUILT** 2026-12-27 (genesis `9dd7d634`..`49f34d3e`, local; base `892cccb4`; review SHIP at round 2). §2 sub-agents **PASS** (60-07 goes ahead); §3 reruns PASS (`session/fork` + `session/load`); §4.1 plans **never sent** on 2.37.1; §1.2 Appian Dev MCP rows Not run (dev env down; 60-12 A0). As built folded into 60-04, 60-05, 60-07, 60-08, 60-10..60-12 on 2026-12-27 |
+| 60-03 | project-tracker (`dev-mockups/`) | The chat mockup; user approval — **BUILT** 2026-12-27: `dev-mockups/d-chat.html` **revision 1 approved by the user 2026-12-27**; kit refreshed to v0.86.1 tokens; contrast AA in all 14 theme × mode pairs |
 | 60-04 | genesis (`genesis/api/`, `web/src/types/`, `web/src/lib/api/`, `web/src/test/fixtures/chat/`) | API + WebSocket contract, types, fixtures, contract tests |
 | 60-05 | genesis (`genesis/chat/`, `packages/kiro-agent-sdk/src/`, `genesis/runtime/settings.py`, `genesis/db/migrations/`) | Turn engine, limits, persistence, queue, m0034 |
 | 60-06 | genesis (`genesis/chat/`, `genesis/api/`, `pyproject.toml`) | WebSocket hub, snapshot, Origin/Host, Resolve first turn |
-| 60-07 | genesis (`genesis/chat/`, `genesis/agents/`, `packages/kiro-agent-sdk/src/`) | Sub-agents (probe-gated) |
+| 60-07 | genesis (`genesis/chat/`, `genesis/agents/`, `packages/kiro-agent-sdk/src/`) | Sub-agents (60-02 §2 PASSED: go ahead) |
 | 60-08 | genesis (`genesis/chat/`, `genesis/api/`) | Chat actions backend |
 | 60-09 | genesis (`web/src/features/chat/`, `web/src/lib/api/`) | Web transport + transcript engine |
 | 60-10 | genesis (`web/src/features/chat/`, `web/src/styles/`) | Web message rendering + motion |

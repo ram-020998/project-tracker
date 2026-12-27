@@ -49,7 +49,7 @@
 | `POST /chat/sessions/{id}/messages/{seq}/regenerate` | `{}` → `202 {turn_id}`; adds a version to the reply at `seq` | 60-08 |
 | `POST /chat/sessions/{id}/messages/{seq}/version` | `{index}` → `{message}` (switch the shown version) | 60-08 |
 | `POST /chat/sessions/{id}/messages/{seq}/edit` | `{text}` → `202 {turn_id, user_seq}` (edit and resend) | 60-08 |
-| `POST /chat/sessions/{id}/rewind` | `{to_seq}` → `{ok, removed: int}` | 60-08 |
+| `POST /chat/sessions/{id}/rewind` | `{to_seq}` (a user message: it and every later row are hidden; its text and quote return to the composer, 60-08 §6) → `{ok, hidden: int, text, quote?}` | 60-08 |
 | `POST /chat/sessions/{id}/fork` | `{at_seq}` → `{session_id}` | 60-08 |
 | `POST /chat/sessions/{id}/title/generate` | `{}` → `{title}` | 60-08 |
 | `GET /chat/search` | `?q=&limit=` → `[{session_id, seq, title, snippet, ts}]` (Chat-page modes only) | 60-08 |
@@ -98,10 +98,10 @@ Every frame: `{type, gen, …}`; session frames add `session_id` and `seq`.
 | `agent.thought` | `text` (a delta) | Reasoning chunk |
 | `agent.tool_call` | `tool_call_id`, `tool` (`@server/tool` or built-in id), `title` (§4.8), `target?: {kind: "file"\|"object"\|"document", label, ref?}`, `status: "pending"\|"running"`, `segment` | Tool start |
 | `agent.tool_update` | `tool_call_id`, `status: "running"\|"done"\|"failed"\|"denied"\|"cancelled"`, `preview?` (≤ 2 KiB), `has_output` | Tool progress / end |
-| `agent.plan` | `entries: [{id, text, status: "pending"\|"in_progress"\|"done"}]` (the whole plan each time) | Plan update |
+| `agent.plan` | `entries: [{id, text, status: "pending"\|"in_progress"\|"done"}]` (the whole plan each time) | From kiro-cli's `todo_list` tool calls (D15, 60-08 §2a), or an ACP plan frame if a later kiro-cli sends one |
 | `agent.segment` | `segment` (new index), `reason: "tool"\|"steer"\|"engine_turn"` | A segment cut (persisted, D3 (5)) |
 | `file.changed` | `change_id`, `path`, `op: "create"\|"update"`, `kind` | A turn wrote a file (60-08) |
-| `subagent.started` / `subagent.update` / `subagent.ended` | `child_id`, `parent_tool_call_id`, `agent`, `status`, counts, `credits?` | Sub-agent life (60-07); full record via §2.2 |
+| `subagent.started` / `subagent.update` / `subagent.ended` | `child_id`, `parent_tool_call_id`, `agent`, `status`, counts | Sub-agent life (60-07); full record via §2.2 |
 | `user.steer` | as today (53-09) | Steer delivered |
 | `queue.changed` | `queue` | Any queue change |
 | `permission.request` / `permission.resolved` | as today | Copilot asks |
@@ -156,8 +156,10 @@ you stopped; do not redo finished steps." `<reason>` comes from the stored `meta
 
 ### 4.7 `SubagentRecord`
 
-`{child_id, agent, status, input, thoughts, output, tools: ToolLine[], credits, provenance, started_at, ended_at}`
-(as much as 60-02 §2.3 shows arrives; missing parts are `null`, never invented).
+`{child_id, agent, status, input, thoughts, output, tools: ToolLine[], credits: null, provenance: "unavailable",
+started_at, ended_at}` (as much as 60-02 §2.3 shows arrives; missing parts are `null`, never invented). The engine
+meters parent and child in one `turn_completion` (60-02 §2.5), so a sub-agent never has its own credit figure (D14,
+ADR-032); the parent turn's total includes it.
 
 ### 4.8 `ToolLine`, tool titles and `FileChange`
 

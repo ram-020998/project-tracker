@@ -56,7 +56,7 @@ narrower than its parent chat's; every other target is denied, and a probe must 
 **Amends:** ADR-031 (the read-only chat may delegate, within its own trust), ADR-086 (the projected agent's tool list
 includes the sub-agent tool; its targets are projected agents only).
 
-**Status:** proposed (Phase 60); filed only if 60-02 §2 passed.
+**Status:** proposed (Phase 60); 60-02 §2 PASSED (2026-12-27), so it is filed if 60-07 is built.
 
 **Context:** the user wants KiroCrew's sub-agent cards and panel (60-01 D4 item 6, D5). Genesis chat agents have no
 sub-agent tool today (`chat/mode_profile.py:304-347`), and a Kiro sub-agent runs as an agent of its own, which could
@@ -66,8 +66,13 @@ carry tools the read-only chat must not have.
 1. Every chat mode's projected agent gets Kiro's sub-agent tool (`use_subagent`; v3 `invoke_sub_agent`).
 2. The only targets a chat may start are Genesis-projected agents whose tool list and MCP allowlist are a subset of
    the parent's; any other target is denied (fail closed), recorded and shown in the panel.
-3. A sub-agent's metered credits are its own and are added into the parent turn's total (ADR-032).
-4. A running sub-agent is a running tool for the progress checks, with the silence allowance the probe measured.
+3. A sub-agent has no credit figure of its own: the engine meters parent and child in one `turn_completion` (60-02
+   §2.5), which the parent turn's total already includes once. Genesis never estimates a per-sub-agent share (ADR-032).
+4. A running sub-agent is an ordinary running turn for the progress checks (its child's frames reach the parent live,
+   60-02 §2.4).
+5. Enforcement (60-02 §2.2): the parent projection lists `invoke_sub_agent` and two `subagent` rules (deny `*` except
+   the allowed ids; allow them); each allowed target is a projection sent in the same `customAgents` batch, with tools
+   ⊆ the parent's and the parent's rules; a child's own tool requests are judged by the parent session's policy.
 
 **Alternatives:** no sub-agents (option (b) of D5); sub-agents with any agent (rejected: breaks ADR-031).
 

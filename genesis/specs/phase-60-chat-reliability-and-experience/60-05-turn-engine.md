@@ -21,12 +21,26 @@
 
 ## 2. Limits (D2, D13, D10 (1))
 
-1. **SDK** (`timeouts.py`, `client.py`, `session.py`): keep `SILENT_TIMEOUT_S = 600` (D13); `TOOL_STALL_TIMEOUT_S`
-   300 → **720** for chat (the SDK default stays 300 for workflow nodes; chat passes 720 explicitly, D2 "chat only");
-   add the **failed-compaction check**: after a compaction `failed` status, 60 s with no stdout frame ends the turn
-   with `timeout_compaction_failed` (KiroCrew `_COMPACTION_FAILED_TURN_BUDGET`); add the short "ended without a
-   result" check only if 60-02 §1.3 found that state (D13). A running sub-agent counts as a running tool with the
-   allowance 60-02 §2.4 measured (60-07 passes it).
+1. **SDK** (`timeouts.py`, `client.py`, `session.py`): keep `SILENT_TIMEOUT_S = 600` (D13; 60-02 §1.1 measured a
+   124 s maximum over 10 heavy stage turns, always the silence before a large `fs_write`'s `tool_call`);
+   `TOOL_STALL_TIMEOUT_S` 300 → **720** for chat (the SDK default stays 300 for workflow nodes; chat passes 720
+   explicitly, D2 "chat only"). An MCP call sends `pending` → `in_progress` and nothing until `completed` (the engine
+   passes no `progressToken`, 60-02 §1.2), so the tool-stall clock covers the whole MCP call; the Appian Dev MCP value
+   is unmeasured (60-12 §2 A0). Add the **failed-compaction check**: after `session_info_update`
+   `summarization_failed`, 60 s with no stdout frame ends the turn with `timeout_compaction_failed` (KiroCrew
+   `_COMPACTION_FAILED_TURN_BUDGET`); a manual `_kiro/session/compact` answering `{success: false}` is the manual
+   failure (no status frame comes). **No "ended without a result" check** (60-02 §1.3: across 127 prompts the answer
+   always followed `turn_end` within 17 ms). A running sub-agent is an ordinary running turn for the checks: its
+   child's frames reach the parent live (60-02 §2.4); the engine's own child deadline is 1 h.
+   **Engine idle watchdog:** kiro-cli has a model-stream idle watchdog behind `KIRO_FEATURE_STREAM_IDLE_WATCHDOG_ENABLED`
+   (`KIRO_STREAM_IDLE_TIMEOUT_MS` 300 s; 60-02 "For 60-05" 1). Genesis removes `KIRO_FEATURE_STREAM_IDLE_WATCHDOG_ENABLED`
+   and `KIRO_STREAM_IDLE_*` from the chat kiro-cli's environment so the engine never ends a healthy silent stream before
+   Genesis's 600 s check; a test pins it.
+1a. **Frames the SDK drops today** (`updates.translate` → state, pinned by `test_60_02_fixture_folds_as_recorded`):
+   parse `user_message_id_assigned {userMessageId}` (stored on the user row, §8, for 60-08's fork), `turn_start` /
+   `turn_end {stopReason, stopDetails?}`, `summarization_started` / `summarization_completed {conversationSummary,
+   truncated}` / `summarization_failed {reason}` (→ `session.status` compaction frames, 60-04 §3.3), and
+   `pending_interaction` / `interaction_resolved` (kept as state). Replay the 60-02 fixtures for each.
 2. **Backstop:** `turn_timeout` = the session's limit if set, else the global `chat.turn_limit_secs` (default 14 400,
    clamped 300–86 400, never 0). The SDK's transport wait already outlives the ceiling by `TRANSPORT_MARGIN_S`
    (`timeouts.py:29`); raise the margin to 60 s so the backstop always fires before a raw transport timeout.
@@ -44,12 +58,15 @@
 - Map every end to one `outcome`: `end_turn`; `stopped` (Stop / Force stop); `limit` (`timeout_silent`,
   `timeout_tool_stall`, `timeout_compaction_failed`, `timeout_ceiling`, the D13 check) with `meta.limit {kind,
   value_s, scope}`; `error` (`process_died`, RPC error, `model_unavailable`, …) with `meta.error {code, detail}`.
-- **Stop reasons:** `ResultMessage.stop_reason` is stored as given; `max_tokens`, `refusal` and any other non-`end_turn`
-  reason (60-02 §1.6) become `outcome: "error"` with `code: "stop_<reason>"` and a plain detail, never `ok:true`
-  (`session.py:419` today). `turn_end` frames are read for their `stopReason` instead of being dropped
-  (`_STATUS_KINDS`, `session.py:53`) when no `session/prompt` result arrives.
-- **Cancel acknowledgement:** after a limit or Stop, wait up to 10 s (KiroCrew `_CANCEL_GRACE_SECS`) for the
-  `cancelled` result; `meta.cancel_ack = "confirmed"` or `"unconfirmed"` (the card's "wait until idle" variant).
+- **Stop reasons:** prompt answers on 2.37.1 carry only `end_turn` / `cancelled`; `turn_end` carries `stopReason`
+  (`end_turn` / `cancelled` / `error`) and optional `stopDetails` (60-02 §1.6). Read both. Map every value of the ACP
+  enum defensively, including the unseen `max_tokens`, `max_turn_requests` and `refusal`: any non-`end_turn` reason
+  becomes `outcome: "error"` with `code: "stop_<reason>"` and a plain detail (from `stopDetails` when given), never
+  `ok:true` (`session.py:419` today).
+- **Cancel acknowledgement:** the engine answers `cancelled` within ~20 ms and accepts the next prompt at once, but an
+  MCP call that already started **runs to its end** (60-02 §1.5: its marker was written 17 s after the cancel). Wait up
+  to 10 s for the `cancelled` answer; `meta.cancel_ack = "confirmed"` or `"unconfirmed"`. Both card variants say that a
+  tool that was running may still complete its work (60-10 §2.3).
 - **Store before announce (L-093):** the reply row (content = all segments joined with a paragraph break, so text
   before and after a tool no longer runs together; `meta` as 60-04 §4.3) is committed, then `turn.ended` is
   published with its `message_seq`.
@@ -99,6 +116,8 @@ Forward-only, additive (`genesis/db/migrations/m0034_chat_turns.py`, skill genes
 
 - `chat_sessions` + `turn_limit_secs INTEGER NULL`, `pinned INTEGER NOT NULL DEFAULT 0`, `title_source TEXT NOT NULL
   DEFAULT 'user'` (`user`|`auto`).
+- `chat_messages` + `kiro_message_id TEXT NULL` (the engine's `userMessageId` for a user row, §2 1a; 60-08 forks at
+  it). Old rows stay null; a rerun at a row without it uses 60-08's preamble fallback.
 - `chat_turns(turn_id TEXT PRIMARY KEY, session_id TEXT NOT NULL REFERENCES chat_sessions(id) ON DELETE CASCADE,
   kind TEXT NOT NULL, state TEXT NOT NULL, gen TEXT NOT NULL, pid INTEGER, started_at TEXT NOT NULL, ended_at TEXT,
   message_seq INTEGER)`, index `(session_id, started_at)`.

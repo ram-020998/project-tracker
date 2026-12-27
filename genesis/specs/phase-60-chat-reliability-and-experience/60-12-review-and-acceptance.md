@@ -37,14 +37,15 @@ Run on main (:8760) after m0034 on a store copy (L-125), and on demo-v1 (:8762) 
 
 | # | Check | Pass when |
 |---|---|---|
+| A0 | Appian Dev MCP tool stall (60-02 §1.2 Not run) | Before A1: once the dev environment resolves, re-run 60-02's `probe.py` with a Dev MCP case (`get_object_code` on a large object, a read-only package export) and record each call's duration. Every legal call ends well under 720 s; else the chat tool-stall value is raised before release (60-05 §2) |
 | A1 | The reported bug | A Technical Design or Feature Breakdown stage chat turn that runs **past 5 minutes** (a whole-document revision with many tool calls) finishes without being cut; its reply is complete |
 | A2 | Reload mid-turn | During A1, reload the page, switch to another page and back, and close/reopen the tab: the partial reply reappears and keeps streaming each time; the turn is not cancelled |
 | A3 | App restart mid-turn | Restart the instance during a turn (only on a test session, never with another run active, L-061): the reply shows the interrupted card with the text so far; Resume continues |
 | A4 | Limits | Set a session limit of 5 min and run a long turn: the limit card with Continue and Change turn time limit; Continue resumes; the log line exists; the setting in Settings → General → Kiro round-trips |
 | A5 | Abnormal ends | Stop; Force stop after a stuck cancel (or a simulated one); an error end (e.g. an unavailable model); each card and its action |
 | A6 | Tool lines | Titles name the file or Appian object on real stage and Chat page turns; groups fold; Input/Output loads; a KB-confirmed UUID shows its name |
-| A7 | Thinking, plan, files | The live tail; a plan checklist on a planning turn; file chips and an HTML diff without markup on a stage chat |
-| A8 | Sub-agents (if built) | A stage chat delegates research to a sub-agent; card and side panel show input, thinking, output, tools, credits; a refused target shows its reason |
+| A7 | Thinking, plan, files | The live tail; a plan checklist from `todo_list` on a planning turn (if 60-08 §2a passed, D15); file chips and an HTML diff without markup on a stage chat |
+| A8 | Sub-agents | A stage chat delegates research to a sub-agent; card and side panel show input, thinking, output and tools, with no per-sub-agent credit figure (D14); the child's text does not appear in the parent's reply; a refused target shows its reason |
 | A9 | Quote, copy, queue | Quote a selection and a whole reply; copy as Markdown and rich text; queue two messages during a turn, reorder one, both send after the turn |
 | A10 | Reruns per surface | On the Chat page: edit-and-resend, regenerate with versions, rewind, fork; in a stage chat and in Resolve none of them is offered |
 | A11 | Sessions and notifications | Search, pin, auto-title on the Chat page; a turn finishing in another chat gives a bell entry and a toast with a working link (Chat page, stage, Resolve) |

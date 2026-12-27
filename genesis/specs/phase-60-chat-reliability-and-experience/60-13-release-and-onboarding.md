@@ -43,7 +43,10 @@ socket connects from each instance's own origin only.
   `chat/tool_titles.py`, `chat/files.py`, `chat/reruns.py`, `chat/subagents.py` (if built), m0034, the web
   `features/chat/live/` and `render/` folders.
 - `progress/phase-60-chat-reliability-and-experience.md`; `specs/backlog/phase-60-follow-ups.md` (deferred items,
-  D4 item 6 if the probe failed, any rerun action 60-02 could not support).
+  D4 item 4 if 60-08 §2a failed, any rerun action 60-02 could not support, and **`read_file` truncation**: on kiro-cli
+  2.37.1 `read_file` cuts a document at 30,000 characters ("truncated to fit the available context"; a 347 KB file,
+  60-02 §1.2), so a stage chat may not see the whole of a large document; investigate paging with `offset`/`limit` or
+  steering).
 - **State correction from the Q&A:** `context/state/current.md` says "demo is gone", but `demo-v1` (:8762,
   `~/.genesis-fleet/instances/demo-v1/state`) was running on 2026-12-26 (60-01 §2); fix the fleet line.
 - `context/state/current.md`, changelog, README row (SHIPPED, with any open acceptance said plainly), tracker §6;

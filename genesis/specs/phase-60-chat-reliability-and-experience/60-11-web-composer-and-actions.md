@@ -3,7 +3,9 @@
 > **Status:** SPEC-DRAFTED 2026-12-26. Repo: genesis (`web/src/features/chat/`, `web/src/features/settings/`,
 > `web/src/features/notifications/`, the stage chat and Resolve hosts). Parent:
 > `specs/phase-60-chat-reliability-and-experience.md`. Built by **genesis-dev** after 60-10 (S9). Visual reference: the
-> approved 60-03 mockup. Implements D4 items 9–13, 15, 16 and D10 (1)–(6), (9).
+> approved 60-03 mockup, revision 1 (2026-12-27): the Steer | Queue SegmentedControl by the send button (send icon
+> `corner-down-right` / `list-plus`), the quote card above the bubble (`text-quote`), and its other choices in 60-03's
+> As built. Implements D4 items 9–13, 15, 16 and D10 (1)–(6), (9).
 
 ## 1. Quote (D4 item 9, 60-04 §4.5)
 
@@ -54,14 +56,17 @@ Shown only when `session.actions` allows them (never derived in the web, 60-04 �
 - **Edit** on a user message (Chat page): inline editor, Save and resend / Cancel; a ConfirmDialog says later messages
   will be hidden.
 - **Regenerate** on the last reply; **version arrows** ("2 / 3") on a reply with versions.
-- **Rewind to here** on a user message (ConfirmDialog with the count hidden).
+- **Rewind to here** on a user message (ConfirmDialog with the count hidden); the message's text and quote return to
+  the composer (60-08 §6).
 - **Fork from here** on any message → opens the new session.
 - **Session list** (Chat page): search box (debounced `GET /chat/search`, hits open the session at the message),
-  pin/unpin, rename inline (today's PATCH), auto-titles shown like any title.
+  pin/unpin, rename inline (double-click or ✎; today's PATCH), auto-titles shown like any title, and the approved
+  mockup's row marks: running, unread, stopped at its limit.
 
 ## 7. Notifications (D4 item 16, D10 (6))
 
-The bell lists `source: "chat"` entries with their link (60-08 §9); when one arrives while the user is on another page
+The bell lists `source: "chat"` entries with their link (60-08 §9), and the rail's Chat item shows a dot while one is
+unread (approved mockup); when one arrives while the user is on another page
 or the tab is hidden and becomes visible, a toast (`sonner`, already a dependency) says "Chat finished: <title>" or
 "Chat stopped: <reason>" with Open. No OS notifications, no sounds.
 

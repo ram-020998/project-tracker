@@ -3,7 +3,9 @@
 > **Status:** SPEC-DRAFTED 2026-12-26. Repo: genesis (`web/src/features/chat/render/` new, `web/src/features/chat/`,
 > `web/src/styles/`, `web/src/shared/ui/` only for a generic part another page could use). Parent:
 > `specs/phase-60-chat-reliability-and-experience.md`. Built by **genesis-dev** after 60-09 (S8). **The approved 60-03
-> mockup (`dev-mockups/d-chat.html`, the revision named in 60-03's As built) is the visual reference: match it.**
+> mockup (`dev-mockups/d-chat.html`, revision 1, approved 2026-12-27) is the visual reference: match it**, including
+> its icon and colour table, motion tokens and "how this differs from KiroCrew" list (60-03 As built). Two things it
+> shows are not built: per-sub-agent credits (D14) and anything 60-02 showed the engine does not send (see §2).
 > Implements D4 items 1–8 and 17.
 
 ## 1. Rules for every part
@@ -16,12 +18,15 @@
 
 ## 2. Parts (D4 items 1–8)
 
-1. **Tool lines** (`ToolLine.tsx`): status icon (running spinner; done, failed, denied, cancelled as the mockup's icon
-   set), the server-built `title` and `target` (never rebuilt here, 60-08 §2), a hover tip with the tool id, an
-   elapsed clock while running. A run of consecutive lines folds into **"N tool calls"** (expanded while the turn
-   runs, collapsed after); a line expands to **Input / Output** loaded lazily from `GET …/tools/{id}` with a
-   Formatted / Raw toggle for JSON and the truncation note (60-04 §2.2). Tool lines show on all three surfaces
-   (today's `showTools={false}` goes).
+1. **Tool lines** (`ToolLine.tsx`): status icons as approved in 60-03 (lucide: running `loader-circle` spinning
+   `text-primary`; done `circle-check` `text-success`; failed `circle-x` `text-danger` + "Failed"; denied `shield-x`
+   `text-warning` + "Denied" in `warning-on-subtle`; cancelled `circle-dashed` `text-fg-subtle` + "Cancelled"; waiting
+   for approval `lock-keyhole` `text-warning`), 28 px rows with the object in a mono chip, the server-built `title` and
+   `target` (never rebuilt here, 60-08 §2), a hover tip with the tool id, an elapsed clock while running. A run of
+   consecutive lines folds into **"N tool calls"** (`wrench` on a `surface-2` row with per-status counts and the first
+   object names), expanded while the turn runs, collapsed after; a line expands to **Input / Output** loaded lazily
+   from `GET …/tools/{id}` with a Formatted / Raw toggle for JSON and the truncation note (60-04 §2.2). Tool lines show
+   on all three surfaces (today's `showTools={false}` goes).
 2. **Thinking** (`ThinkingBlock.tsx`, replacing `ThinkingTimeline.tsx` in chat): collapsed by default; while thoughts
    stream, the collapsed row shows a one-line live tail (last ~200 characters, faded at the left); expanded body
    max ~360 px, follows its tail until the reader scrolls it, copy button; label "Thinking" while live, "Thought for
@@ -30,23 +35,31 @@
    - `limit`: "This turn hit the <N-minute|N-hour> limit and was stopped. Work already written is still there;
      nothing was rolled back." (per `limit.kind`: the silence, tool-stall, failed-compaction or backstop wording) with
      **Continue** and **Change turn time limit** (60-11 §5); `cancel_ack: "unconfirmed"` adds "Kiro did not confirm the
-     stop; wait until this chat is idle before continuing" and disables Continue until `status` shows idle.
+     stop; wait until this chat is idle before continuing" and disables Continue until `status` shows idle. Both
+     variants add "A tool that was already running may still complete its work." (60-02 §1.5: the engine answers
+     `cancelled` at once while a started MCP call runs to its end).
    - `error`: the error's plain detail and code, **Continue** when the session is usable, the model-unavailable and
      sign-in cases pointing to Settings → Kiro.
    - `interrupted`: "Genesis restarted while this turn was running." with **Resume** (= continue).
    - `stopped`: a quiet "Stopped" line (today's label, moved from the user bubble to the reply).
    - **Compaction** (`session.status`): a divider "Compacted the conversation (context N %)" / "Compaction failed".
    - **Gap marker** (60-09 §2) and **Continued** divider (60-05 §7).
-4. **Plan** (`PlanChecklist.tsx`): the latest `agent.plan` entries with pending / in-progress / done states, pinned
-   above the composer while the turn runs and folded into the reply after.
+4. **Plan** (`PlanChecklist.tsx`, only if 60-08 §2a passed, D15): the latest `agent.plan` entries (from kiro-cli's
+   `todo_list` tool) with pending / in-progress / done states as the approved mockup draws them (`list-checks` card,
+   thin primary bar; steps circle / loader / circle-check), pinned above the composer while the turn runs and folded
+   into the reply after. Read-only.
 5. **File chips and diffs** (`FileChips.tsx`, `FileDiff.tsx`): a chip per `FileChange` (name, create/update);
    clicking opens the diff in the side panel (§3), computed with `diff` (jsdiff, D7 (4)) from `GET …/changes/{id}`,
    line view with added/removed tokens, "too large to diff" when 60-08 skipped it. Stage chats keep their existing
    document actions; `SessionOutputs` stays below the thread.
-6. **Sub-agent card** (`SubagentCard.tsx`, only if 60-07 was built): agent name, state icon, tool count, credits;
-   click or Enter opens the side panel on it; a refused sub-agent shows its reason.
+6. **Sub-agent card** (`SubagentCard.tsx`): `bot` on a `primary-subtle` tile, agent name, a status Badge (Running with a
+   spinner, Done with `circle-check`), tool count; **no credit figure** (D14: the turn footer's total includes it);
+   click or Enter opens the side panel on it; a refused sub-agent shows the engine's reason.
 7. **Footer** (`TurnFooter.tsx`): duration, model (with today's `AnsweredBy` fallback note), credits
-   (`CreditBadge`, real with provenance, ADR-032), the copy menu (60-11 §2).
+   (`CreditBadge`, real with provenance "metered", or "partial" on a turn that ended early, ADR-032; no "incl. N from
+   sub-agents" line, D14), the copy menu (60-11 §2).
+7a. **Working strip** (from the approved mockup): one strip above the composer while a turn runs: elapsed time, tool
+   count, the current step, and the turn limit; it replaces today's "Thinking…" line.
 8. **Markdown** (`MarkdownView` extended, no new markdown dependency): tables with a toolbar (copy as Markdown, copy
    as CSV); fenced code with `highlight.js` core loaded lazily with the languages of D7 (3), a header with the
    language and copy, wrap toggle; an incomplete trailing table is held back while streaming (KiroCrew
@@ -56,16 +69,20 @@
 
 One right-hand panel per thread, opened by a sub-agent card, a file chip or "Show details" on a tool line; tabs
 inside it only for what is open (a sub-agent, a diff, a tool's Input/Output). Sub-agent view: status, model, input,
-thinking (the §2.2 block), output (markdown, live), tool lines, credits (from `subagent.*` frames and `GET
-…/subagents/{child_id}`). Esc closes it and returns focus to the opener (D10 (9)); focus moves into it on open; it
-overlays the thread below 1100 px (the Phase 58 panel rule). Its open state is per session.
+thinking (the §2.2 block), output (markdown, live), tool lines (from `subagent.*` frames and `GET
+…/subagents/{child_id}`); no credit figure (D14). Esc closes it and returns focus to the opener (D10 (9)); focus moves into it on open; as in the
+mockup it is a floating rounded sheet that pushes the thread aside, and it overlays the thread below 1100 px (the Phase
+58 panel rule). Its open state is per session.
 
 ## 4. Motion (D4 item 17, D7 (1))
 
-All in CSS (`web/src/styles/chat-motion.css` or the Tailwind config), spring curves as CSS `linear()` stops sampled
-from a spring (60-01 §6): disclosure open/close (thinking, tool groups, details) on `grid-template-rows` 0fr → 1fr;
-the side panel slide; the live-tail fade and blinking caret on the streaming block only; tool spinner; the plan tick;
-a soft entry for new tool lines. Under `prefers-reduced-motion: reduce` every animation is off (the caret static, no
+All in CSS, with the three spring curves the approved mockup defines as CSS `linear()` stops, copied into
+`web/tailwind.config.ts` / the styles under the same names: `--spring-disclose` (stiffness 260, damping 26: 528 ms;
+thinking, tool groups, details, plan), `--spring-panel` (400/40, critically damped: 461 ms; side panel, toast) and
+`--spring-pop` (170/20: 626 ms; tool lines arriving, cards, the jump pill, queue cards, menus). Disclosures animate
+`grid-template-rows` 0fr → 1fr; the word fade-in on the live tail (opacity + 2 px blur, 360 ms) and the blinking
+caret on the streaming block only; tool spinner; the thinking icon's breathing; the working strip's sheen; the plan
+tick; the quote-jump flash. Under `prefers-reduced-motion: reduce` every animation is off (the caret static, no
 fades, instant disclosures), and `useSmoothStream` is immediate (60-09 §5). The motion's character follows the
 mockup, not KiroCrew's.
 

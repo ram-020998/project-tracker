@@ -15,15 +15,38 @@ session read returns it as `session.actions`; every rerun/pin/search route check
 
 ## 2. Tool titles and targets (D4 item 1, D10 (7), 60-04 §4.8)
 
-- `tool_titles.py`: one function `title_for(tool_id, arguments) -> (title, target)` from 60-02 §4.2's table: file
-  tools name the file (`Read technical-design.html`, `Edit technical-design.html`), Appian Dev MCP reads name the
-  object (`Read code · GSS_Vendor`), memory and KB tools name what they look up, the sub-agent tool names the
-  target agent; anything else falls back to a readable form of the tool id. Arguments come from
-  `rawInput.arguments` and identity from `_meta` (L-114).
+- `tool_titles.py`: one function `title_for(tool_id, arguments) -> (title, target)` built from 60-02's As built
+  "§4.2 tool-argument table" (full 142-row table: `genesis/scripts/spikes/60-02/evidence/tool-args.{json,md}`): file
+  tools name the file (`Read technical-design.html`, `Edit technical-design.html`), Appian Dev MCP and KB tools name the
+  object from the argument the table marks (`uuid`, `object_name`, `object_uuid`, …), search tools show the query,
+  memory tools the entity, `invoke_sub_agent` the target `name`; anything else falls back to a readable form of the
+  tool id. Built-in arguments come from `rawInput` (paths from `rawInput.path` or `locations[0].path`); MCP arguments
+  from `rawInput.arguments` with `rawInput.tool_id` = `server::tool`; identity from `_meta` (L-114). **Never use the
+  frame's `title`** (the model writes it for shell and sub-agent calls), and tolerate arguments the schema does not
+  name (the model sent `name` to `get_object_detail`).
 - An Appian object UUID in the arguments is shown by its KB name only when a current `kb_objects` row confirms it
   (L-095); otherwise the title shows the value given.
 - Called in the event mapping (`chat/events.py`), so live frames, the snapshot's `partial` and stored rows carry the
   same title (L-109). The web never builds a title.
+
+## 2a. The plan checklist from kiro-cli's `todo_list` tool (D15, D4 item 4)
+
+1. **Probe first** (`scripts/spikes/60-08/`, 60-02's rules: the real projection plus the one added tool, a scratch
+   Genesis-owned `KIRO_HOME`, one case per session, synthetic prompts, fixtures recorded with the 53-02 recorder):
+   - the tool id kiro-cli 2.37.1's v3 engine uses for the todo list, and whether a projected agent can be given it;
+   - its argument and result shapes for create, update and complete, and what the frames carry (`rawInput`,
+     `rawOutput`, `_meta`);
+   - where it keeps the list: nothing may be written outside the session's working folder and the Genesis-owned
+     `KIRO_HOME` (negative control: a projection without the tool must not produce a list);
+   - credits spent.
+   Record PASS / FAIL in the As built.
+2. **On PASS:** every chat mode's projection adds the tool (`mode_profile.py`, walk every mode, L-094); its calls map
+   to `agent.plan {entries: [{id, text, status}]}` (60-04 §3.3: the whole list each time) in the event mapping; an
+   ACP `plan` / `plan_update` frame, if a later kiro-cli sends one, maps to the same frame. The list's latest state is
+   stored on the reply's `meta.plan`. Its tool lines stay visible like any tool call. The web never edits the list (no
+   tick route; KiroCrew's person-ticking is out).
+3. **On FAIL:** no projection change; D4 item 4 goes to `specs/backlog/phase-60-follow-ups.md`; 60-10 §2.4 is not
+   built. Update the umbrella ledger.
 
 ## 3. Tool payloads by reference (L-021, ADR-010)
 
@@ -36,9 +59,11 @@ frames and rows carry only `preview` (≤ 2 KiB) and `has_output`. `GET …/tool
 - Sessions with a working folder (the `cwd_sandbox` modes, the Chat page's output sandbox): at turn start record a
   manifest of the folder (relative path, size, **sha256 of content**, L-130) and copy every text file ≤ 2 MiB into
   `<session>/turns/<turn_id>/before/`, total ≤ 20 MiB (larger files are listed as "too large to diff").
-- A write tool's `done` update (path from 60-02 §4.3) publishes `file.changed` at once; at turn end the manifest is
-  compared again and every changed or new file gets a `change_id`, an `after/` copy and a `FileChange` on the reply's
-  `meta.files` (missed writes are caught here).
+- A write tool's `done` update publishes `file.changed` at once (the path and content are in the frames: `rawInput`
+  `{path, text}` / `{path, oldStr, newStr}`, and the completed update's `diff` content `{path, oldText, newText}`,
+  60-02 §4.3); at turn end the manifest is compared again and every changed or new file gets a `change_id`, an `after/`
+  copy and a `FileChange` on the reply's `meta.files` (missed writes are caught here). The per-turn copies stay the
+  source of the diff (whether the frames' `oldText`/`newText` hold a whole file past 6,000 characters is unverified).
 - `GET …/changes/{change_id}`: `kind: "html"` files are returned as visible text (stdlib HTML parser, block elements as
   line breaks, attributes ignored, so program-owned `data-cid` values never show, ADR-075); others as text.
 - No route restores a file (D8). The copies serve the diff only and are deleted with the session.
@@ -49,22 +74,40 @@ A send, queue item or edit with `quote` stores it on the user row's `meta.quote`
 Markdown blockquote with "Quoting <you|the agent>, <time>:" above the user's text. `excerpt` is capped at 500
 characters; the quoted message must belong to the session (404 otherwise).
 
-## 6. Reruns (Chat page only; D4 item 11, 60-02 §3)
+## 6. Reruns (Chat page only; D4 item 11; mechanism from 60-02 §3)
 
-Use the mechanism 60-02 §3 proved (expected: a fresh Kiro session primed with the kept conversation; the old Kiro
-session left untouched). If 60-02 found no working mechanism for one of them, that action is marked unavailable in
-§1's table and listed in the backlog.
+**Mechanism (60-02 "For 60-08" 1–2): `session/fork` + `session/load`, fail closed.**
 
-- **Rewind** `{to_seq}` (a user message): rows after it are **hidden, not deleted** (`meta.hidden_by` = the rewind
-  id): not shown, not exported, not given to memory distillation (ADR-053), kept so a mistaken rewind can be
-  investigated. The next send runs on the re-primed session.
-- **Edit and resend** `{seq, text}`: rewind to before that user message, then send the edited text (with its quote
-  and images) as a new turn `kind: "edit"`.
-- **Regenerate** (the last reply only): store the current reply as a version (`chat_message_versions`, m0034), rewind
-  to its user message, resend it as `kind: "regenerate"`; the new reply is shown with version arrows. **Switch
-  version** changes the shown version; the next send re-primes the Kiro session from the conversation as shown.
-- **Fork** `{at_seq}`: a new session in the same mode with copies of the rows ≤ `at_seq` (hidden rows excluded),
-  title "Fork of <title>", its own fresh Kiro session primed from them; the original untouched.
+1. Every user row stores the engine's `userMessageId` (`chat_messages.kiro_message_id`, 60-05 §8).
+2. To keep the conversation up to and including user message *k* and its reply, call `session/fork {sessionId, cwd,
+   mcpServers, _meta: {kiro: {messageId: <k's id>}}}` (the cut is **inclusive**). Keeping nothing = `session/new`.
+3. The fork falls back to `vibe` (which has every built-in) even though its answer's `currentModeId` names our agent.
+   So `session/load` the new session **in a new kiro-cli process** with the agent re-sent in `customAgents`, then
+   `set_mode`, and require ADR-086's activation **for that session** (its `config_option_update` with our id and no
+   `_kiro/customAgent/not_found`) before any prompt (L-113). Loading in the same process that holds the fork was not
+   tested: test it, and use a new process unless it is proven.
+4. If the fork or the load fails, fall back to `session/new` + the existing preamble of the kept rows
+   (`_build_preamble`), and record the fallback on the turn.
+5. **Never use `_kiro/checkpoint/revertMultiple`:** it is unadvertised, rewrites the session in place and restores
+   files tools wrote after the message, against D8/D9.
+
+The Genesis session keeps its id; `chat_sessions.kiro_session_id` moves to the fork (the old Kiro session is left
+untouched).
+
+- **Rewind to here** on user message *n*: fork at user message *n − 1* (or `session/new` when *n* is the first); rows
+  from *n* on are **hidden, not deleted** (`meta.hidden_by` = the rewind id): not shown, not exported, not given to
+  memory distillation (ADR-053), kept so a mistaken rewind can be investigated. *n*'s text and quote go back into the
+  composer.
+- **Edit and resend** `{seq, text}` on user message *n*: rewind to *n*, then send the edited text (with its quote and
+  images) as a new turn `kind: "edit"`.
+- **Regenerate** (the last reply only, to user message *n*): store the current reply as a version
+  (`chat_message_versions`, m0034), fork at *n − 1*, resend *n* as `kind: "regenerate"`; the new reply shows with
+  version arrows. **Switch version** changes the shown version; the next send re-primes from the conversation as shown
+  (a fork at the shown version's user message when it is the latest kept Kiro state, else the preamble fallback).
+- **Fork** `{at_seq}`: a new Genesis session in the same mode with copies of the rows ≤ `at_seq` (hidden rows
+  excluded), title "Fork of <title>", its Kiro session = a `session/fork` of the original at the last kept user
+  message + load; the original Genesis session and Kiro session untouched (60-02: the loaded original replayed all
+  prompts).
 
 ## 7. Titles, pins, search (D4 item 15, D10 (3))
 
@@ -95,8 +138,11 @@ chat notifications.
 - File changes: a turn that writes two files (one HTML) → two `FileChange`s and a visible-text diff without
   `data-cid`; a same-size rewrite with the same mtime is still caught (`os.utime`, L-130); a path outside the folder is
   refused.
-- Reruns: rewind hides rows and the negative control from 60-02 §3.4; regenerate keeps both versions; fork leaves the
-  original's rows and Kiro session unchanged; every rerun in a stage mode and in `run_resolve` → 409.
+- Reruns: rewind hides rows and the removed fact is unknown to the agent afterwards (60-02 §3 negative control);
+  regenerate keeps both versions; fork leaves the original's rows and Kiro session unchanged; a fork that the engine
+  left on `vibe` is never prompted (activation per session, L-113); the preamble fallback when the fork fails; every
+  rerun in a stage mode and in `run_resolve` → 409. Replay `session-fork-fallback`, `session-fork-load`,
+  `user-message-id`.
 - Search excludes stage and Resolve sessions and hidden rows; a `%` or `_` in the query is literal.
 - Notifications: none while a socket watches; one per end otherwise; the link per mode.
 - Gates: chat-area gates.
@@ -112,7 +158,7 @@ _(genesis-dev: base commit, the title table as built, the rerun mechanism used, 
 areas    = ["chat", "api"]
 adrs     = ["ADR-010", "ADR-031", "ADR-034", "ADR-037", "ADR-045", "ADR-053", "ADR-075", "ADR-076"]
 lessons  = ["L-021", "L-042", "L-073", "L-094", "L-095", "L-109", "L-114", "L-128", "L-130"]
-code     = ["genesis/genesis/chat/tool_titles.py", "genesis/genesis/chat/files.py", "genesis/genesis/chat/reruns.py", "genesis/genesis/chat/events.py", "genesis/genesis/chat/manager.py", "genesis/genesis/chat/store.py", "genesis/genesis/chat/mode_profile.py", "genesis/genesis/api/chat.py"]
+code     = ["genesis/genesis/chat/tool_titles.py", "genesis/genesis/chat/files.py", "genesis/genesis/chat/reruns.py", "genesis/genesis/chat/events.py", "genesis/genesis/chat/manager.py", "genesis/genesis/chat/store.py", "genesis/genesis/chat/mode_profile.py", "genesis/genesis/api/chat.py", "genesis/scripts/spikes/60-08/**"]
 docs     = ["tracker:specs/phase-60-chat-reliability-and-experience/60-04-api-and-websocket-contract.md", "tracker:specs/phase-60-chat-reliability-and-experience/60-02-probes.md"]
 upstream = ["60-02", "60-04", "60-05", "60-06"]
 ```
