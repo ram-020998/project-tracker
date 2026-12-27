@@ -93,8 +93,9 @@ Every other action is an HTTP call (§2). The socket carries no mutation.
 
 Socket `error` codes (added 2026-12-27 for 60-06, which updates `wire.py`'s value set, `contract.json` and the web
 types with them): `too_many_watched` (over `MAX_WATCHED`), `bad_frame` (text that is not JSON or fails the client
-frame model), `unknown_frame` (a `type` not in `CHAT_CLIENT_FRAME_TYPES`), `session_not_found` (a watched id with no
-session; the frame also carries `session_id`). A socket `error` never closes the socket; > 64 KiB still closes 1009.
+frame model; 60-06 build: also a binary frame), `unknown_frame` (a `type` not in `CHAT_CLIENT_FRAME_TYPES`),
+`session_not_found` (a watched id with no session; the frame also carries `session_id`). A socket `error` never
+closes the socket; > 64 KiB still closes 1009.
 
 ### 3.3 Server → client frames
 
@@ -135,7 +136,11 @@ never stored or sent as something generic (L-005, L-122).
 
 - Per socket send buffer: over **4 MiB** and not shrinking for **5 s**, or over **16 MiB** at once → close **4408**
   `slow_consumer` (KiroCrew `B/websocket_hub.py` values). The client reconnects and re-reads (§5).
+  (60-06 build: the send buffer is the hub's queue plus the frames held behind a snapshot plus the connection's
+  transport write buffer; a tab that has not read the close within 5 s is aborted, so it may see **1006**, not 4408.)
 - Server shutdown → close **1012**; a refused origin never reaches accept (403).
+- A watched session whose snapshot the server cannot build → close **1011** `internal_error` (logged at ERROR; the
+  client reconnects with its backoff, §5). Added 2026-12-27 by 60-06.
 
 ## 4. Shapes
 
@@ -157,6 +162,10 @@ FileChange[], subagents?: [child_id…], quote?, versions?: {index, count}, kind
 `limit.scope` is `"session"` or `"global"` for the backstop and `null` for the fixed progress checks (60-04 build).
 The 53-07 `meta.turn_status = "cancelled"` is read as `outcome: "stopped"` for old rows (`wire.MessageMeta`'s own
 validator, the one reader: every way into the model drops the private keys and maps it).
+An assistant row with no outcome (no `meta`, or a `meta` without one; every row before 60-05) is read as
+`outcome: "end_turn"` (60-06 §4; added 2026-12-27 by 60-06 review m3): the only key added to a stored part. A message
+row is read by one function, `genesis/chat/manager.py` `_wire_message` (the session read and `watch_ack`; 60-08's
+`{message}` answers go through it too).
 
 ### 4.4 `QueueItem`
 
@@ -188,7 +197,10 @@ title (L-109). `FileChange = {change_id, path, op, kind}`.
 ## 5. Client recovery contract (implemented by 60-09)
 
 1. On `hello`, send `watch` for the shown sessions; on each `watch_ack`, replace that session's state with the
-   snapshot and set the floor to `snapshot.seq` (and `snapshot.gen`).
+   snapshot and set the floor to `snapshot.seq` (and `snapshot.gen`). Then read the session's unconsumed run
+   notifications with `GET /chat/sessions/{id}/notifications?unconsumed=true` (they are not replayed as frames: a
+   replay would reach every other tab watching the session again; live ones arrive as `run.notification` frames, and
+   a card is keyed by its `id`). Added 2026-12-27 by 60-06 (review M1).
 2. Apply a live frame only if `gen` matches and `seq > floor`; a frame with `seq > floor + 1` inserts a visible gap
    marker and triggers a re-read (`GET /chat/sessions/{id}`); a `gen` change replaces the floor after a re-read.
 3. Re-read on: reconnect; tab visible again after ≥ 5 s hidden; no frame for 20 s while visible (status frames come
