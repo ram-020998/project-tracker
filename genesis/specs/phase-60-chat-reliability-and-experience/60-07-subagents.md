@@ -38,7 +38,8 @@
 ## 2. Progress and records
 
 - **Where:** sub-agent frames arrive through the same `TurnRunner` (`genesis/chat/turns.py` `_absorb`, 60-05 As built
-  "For 60-07"); split and map them there and publish through `ChatSession.publish`.
+  "For 60-07"); split and map them there and publish through `ChatManager.publish(session_id, FrameCls, …)` /
+  `ChatSession.publish` (60-06 As built: never set a `seq` yourself; a frame the model refuses is logged, not sent).
 
 - **Split the child's frames from the parent's** by `_meta.kiro.agentSubtaskId` (the parent's own `invoke_sub_agent`
   call also carries it, with `kind: agent-subtask`). Today the SDK folds the child's text and thinking into the reply

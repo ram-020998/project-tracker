@@ -124,7 +124,7 @@ API sub-spec: **60-04**.
 One genesis release after 60-12 = SHIP with its live acceptance done (D12): the next minor after v0.86.1 (v0.87.0
 unless Phase 59 releases first); app + the three packages at one shared version (ADR-080); `CORE_MAJOR` stays 1;
 migration **m0034** (DB v34) run first on online-backup store copies (L-125); new Python dependency `websockets`
-(declared directly, D3 (7)); new web dependencies `@tanstack/react-virtual`, `highlight.js`, `diff` pinned exactly
+(declared directly, D3 (7)) and the floor `uvicorn>=0.52.1` (60-06: write flow control); new web dependencies `@tanstack/react-virtual`, `highlight.js`, `diff` pinned exactly
 (D7); `web/static/` committed (L-030, L-089); one CI run of the candidate before the release commit (L-112).
 genesis-workflows, playwright-appian and the Hub site are untouched. 60-13 gives the steps.
 

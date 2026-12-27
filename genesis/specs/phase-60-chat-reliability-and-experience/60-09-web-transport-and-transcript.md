@@ -14,6 +14,20 @@
 > with the SSE routes; the web reads `meta.outcome`, never `turn_status` (60-05 already taught `steering.ts` to read
 > it). After a failed or interrupted `/compact` with a waiting queue, the queue cards say "Send a message to resume"
 > and no Continue is offered (60-05 decision 14).
+> **Read first: 60-06's As built "For 60-09"** (genesis `61aeb333`..`fdb91cc7`):
+> - After each `watch_ack`, read `GET …/notifications?unconsumed=true` and key each card by its `id` (a row can arrive
+>   both as a frame and in the list). **m5:** in the same commit, give that route a contract shape: read each payload
+>   through `wire.RunNotificationPayload` in `list_notifications` (an old `context_refs: []` reads `{}`), add the route
+>   and its row shape to 60-04 §2 first, and add `chatWireApi.notifications`.
+> - **n2:** a snapshot can show the stored reply with `turn: null` while `status` still says running; a later
+>   `turn.ended` (seq > floor) must still be applied (end the running state) although no partial is shown.
+> - A 4408 tab that never read the close is cut after 5 s and sees **1006: treat 1006 like 4408** (reconnect,
+>   re-read).
+> - **n1:** a session whose newest 100 rows exceed 16 MiB would be closed 4408 on its own `watch_ack` and loop. Real
+>   maximum today is 632 KB; guard it anyway: if a session's ack is refused twice in a row, re-watch it with a smaller
+>   page (`limit=20`) and page older history over HTTP (record the choice in the As built).
+> - In **one commit**: delete `POST …/messages/stream`, `legacy_events`, `TurnRunner._legacy`, the notification SSE and
+>   their web callers, and revert `getSession`'s `?limit=500` stopgap.
 
 ## 0. Before changing anything (L-094)
 

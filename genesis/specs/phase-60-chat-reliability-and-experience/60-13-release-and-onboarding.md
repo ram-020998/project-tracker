@@ -11,8 +11,13 @@
    App + `packages/` genesis-core, kiro-agent-sdk, parser at one shared version (ADR-080); `CORE_MAJOR` stays 1.
 2. **Migration m0034** (DB v34): run on online-backup copies of main's, userb's and demo-v1's stores first (L-125);
    record before/after `current_version` and row counts of `chat_sessions` / `chat_messages`.
-3. **Dependencies:** `websockets` declared in `pyproject.toml` (D3 (7)); `@tanstack/react-virtual`, `highlight.js`,
-   `diff` pinned exactly in `web/package.json` (D7); the lockfile committed.
+3. **Dependencies:** `websockets` declared in `pyproject.toml` (D3 (7)); **`uvicorn>=0.52.1`** (60-06: 0.51 has no
+   write flow control, so a tab that stops reading piled up 2.5 GB in 30 s); `@tanstack/react-virtual`, `highlight.js`,
+   `diff` pinned exactly in `web/package.json` (D7); the lockfile committed. Both go in the changelog.
+3a. **Reinstall before the fleet restarts (60-06 n6):** the dev venv and the fleet run uvicorn 0.51.0. Run
+   `scripts/install-packages.sh` and check `uvicorn.__version__ >= 0.52.1` on main and userb (and demo-v1 if kept).
+   Never restart a fleet instance from this checkout before the release without an online backup of its store first:
+   the restart runs m0034 on the real store (L-125).
 4. `npm run build`, commit `web/static/` separately; `git show --stat <sha> -- web/static` after the build settled
    (L-089); the release commit holds every changed file (L-056) and touches `web/**` (L-030).
 5. **One CI run of the candidate before the release commit** (L-112); then tag, push on the user's go-ahead; CI green

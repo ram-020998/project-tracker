@@ -16,6 +16,10 @@
 > (60-05 decision 6); fork at `chat_messages.kiro_message_id`; `chat_message_versions` exists (m0034). A failed or
 > interrupted `/clear` / `/compact` is stored as a command row `{command, ok: false}` (60-05 decision 3) and is never a
 > rerun target.
+> **Read first: 60-06's As built "For 60-07 / 60-08".** Publish frames with `ChatManager.publish(session_id, FrameCls,
+> …)` (never set a `seq`); build every `{message}` answer (version, edit) through `manager._wire_message`; gate the
+> rerun routes with `mode_profile.session_actions` (the same list the session read already sends); a pin or title
+> change publishes `session.changed`.
 
 ## 1. Per-surface actions (D8, D9, D10 (2), (3))
 
