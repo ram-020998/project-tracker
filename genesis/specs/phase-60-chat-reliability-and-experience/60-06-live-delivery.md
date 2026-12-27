@@ -4,6 +4,14 @@
 > `genesis/api/chat.py`, `genesis/chat/manager.py`, `genesis/chat/resolve.py`, `pyproject.toml`). Parent:
 > `specs/phase-60-chat-reliability-and-experience.md`. Built by **genesis-dev** after 60-05 (S4). Implements 60-04 §3
 > and the snapshot half of §2.1.
+> **Read first: 60-04's As built "For 60-06".** The snapshot is `wire.SessionSnapshot` (with `session.pinned` and
+> `session.actions`); `test_the_changed_routes_keep_their_current_behaviour` changes with it. The hub counts watched
+> sessions (`WatchFrame` parses any number; over `MAX_WATCHED` → socket `error too_many_watched`) and answers the
+> §3.2 socket error codes (`bad_frame`, `unknown_frame`, `session_not_found`, added to 60-04 §3.2 on 2026-12-27):
+> extend `wire.py`'s value set, `contract.json` (`GENESIS_WRITE_CONTRACT_FIXTURES=1`) and the web types with them in
+> this sub-spec. `run.notification` and Resolve frames are session frames with `seq`; stored notification payloads
+> replay through `RunNotificationPayload`. The existing chat routes' 404 bodies gain `code: "session_not_found"`
+> beside `detail` (additive).
 
 ## 1. Dependency (D3 (7))
 
@@ -34,8 +42,9 @@ socket (the CI clean-install job, L-098: pip cannot see a missing transitive imp
   by `gsm`; documented in the web README), and `web/vite.config.ts`'s `/api` proxy gains `ws: true` (its
   `changeOrigin` rewrites `Host` but not `Origin`). Refuse with 403 and log one line with the refused origin. No
   other auth (ADR-026).
-- Client frames: `watch`, `ping` (60-04 §3.2); anything else → `error {code: "unknown_frame"}`; > 64 KiB → close
-  1009. Watching an unknown session → `error {code: "session_not_found", session_id}`.
+- Client frames: `watch`, `ping` (60-04 §3.2); not JSON or failing the model → `error {code: "bad_frame"}`; an unknown
+  `type` → `error {code: "unknown_frame"}`; > 64 KiB → close 1009. Watching an unknown session → `error {code:
+  "session_not_found", session_id}`; the other watched sessions are still served.
 - Cleanup on disconnect is shielded and never touches a turn (L-118; D3 (1)).
 
 ## 4. The snapshot (`GET /chat/sessions/{id}`, 60-04 §2.1, §4.2)
@@ -79,7 +88,7 @@ review verdict, notes for 60-09.)_
 areas    = ["chat", "api", "security"]
 adrs     = ["ADR-026", "ADR-028", "ADR-031", "ADR-090"]
 lessons  = ["L-018", "L-088", "L-097", "L-098", "L-109", "L-118"]
-code     = ["genesis/genesis/chat/hub.py", "genesis/genesis/api/chat_ws.py", "genesis/genesis/api/chat.py", "genesis/genesis/chat/manager.py", "genesis/genesis/chat/resolve.py", "genesis/pyproject.toml", "genesis/web/vite.config.ts"]
+code     = ["genesis/genesis/chat/hub.py", "genesis/genesis/api/chat_ws.py", "genesis/genesis/api/chat.py", "genesis/genesis/chat/manager.py", "genesis/genesis/chat/resolve.py", "genesis/genesis/chat/wire.py", "genesis/pyproject.toml", "genesis/web/vite.config.ts", "genesis/web/src/types/chat.ts"]
 docs     = ["tracker:specs/phase-60-chat-reliability-and-experience/60-04-api-and-websocket-contract.md", "tracker:specs/phase-60-chat-reliability-and-experience/60-01-findings.md"]
 upstream = ["60-04", "60-05"]
 ```

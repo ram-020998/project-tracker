@@ -5,6 +5,11 @@
 > `genesis/chat/mode_profile.py`, `genesis/api/chat.py`, the notifications store). Parent:
 > `specs/phase-60-chat-reliability-and-experience.md`. Built by **genesis-dev** after 60-06/60-07 (S6). Implements
 > 60-04 §2.2 rows marked 60-08 and `session.actions`. Fold 60-02 §3 and §4 in before building.
+> **Read first: 60-04's As built "For 60-08".** Replace the stubs for tools, changes, files, regenerate, version,
+> edit, rewind, fork, title and search (keep path, `response_model`, body models); this sub-spec adds the
+> `not_in_mode` gate the stubs lack, from the one list in `mode_profile.py`, which also fills `wire.SessionActions`;
+> `preview` ≤ `wire.TOOL_PREVIEW_MAX` characters including the "…"; `VersionResult.message` is a `wire.ChatMessage`;
+> `GET /notifications` gains `source: "chat"` here, with its web type in `web/src/types` (60-04 did not touch it).
 
 ## 1. Per-surface actions (D8, D9, D10 (2), (3))
 
@@ -116,8 +121,9 @@ untouched).
   `title_source = "auto"`. A user rename sets `title_source = "user"` and auto-title never overwrites it.
   `POST …/title/generate` re-applies the same rule.
 - **Pins:** `chat_sessions.pinned` (m0034); the session list sorts pinned first.
-- **Search:** case-insensitive match over Chat-page sessions' visible message content and titles, newest first, ≤ 50
-  hits, a ± 80-character snippet; hidden rows excluded. SQL `LIKE` with escaping (no FTS table in this phase).
+- **Search:** case-insensitive match over Chat-page sessions' visible message content and titles, newest first,
+  `limit` default 20, max 100 (60-04 §2.2 as built), a ± 80-character snippet; hidden rows excluded. SQL `LIKE` with
+  escaping (no FTS table in this phase).
 
 ## 8. `@` files (D10 (4))
 

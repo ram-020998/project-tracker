@@ -5,6 +5,12 @@
 > `genesis/db/migrations/m0034_chat_turns.py` new, `genesis/api/chat.py`). Parent:
 > `specs/phase-60-chat-reliability-and-experience.md`. Built by **genesis-dev** after 60-04 (S3). Implements 60-04
 > §2.2 (continue, queue, turn limit, `/config/chat`), §4.1–§4.4, §4.6. Fold 60-02's As built in before building.
+> **Read first: 60-04's As built "For 60-05"** (genesis `e0a98d60`..`6dc29729`): build every frame and row through
+> `genesis/chat/wire.py` and send only through `wire.dump`; mint `t-`/`q-<12 hex>` ids and `check_id` path ids;
+> answer errors with `wire.error_body` + `CHAT_ERROR_STATUS`; replace the stubs for continue, queue (4), turn-limit (2)
+> and `/config/chat` (2) keeping their path, `response_model` and body models; move each built route out of
+> `tests/test_chat_wire.py`'s 501 / 404 / 400 stub tests into its own handler tests while the §2.2 route list in
+> `contract.json` stays unchanged; rows written here use the `MessageMeta` keys and no `turn_status`.
 
 ## 1. A turn is a server task (D3 (1))
 

@@ -4,6 +4,12 @@
 > `web/src/lib/api/chat.ts`, the Resolve tab, the stage chat hosts). Parent:
 > `specs/phase-60-chat-reliability-and-experience.md`. Built by **genesis-dev** after 60-08 and **after the user
 > approved the 60-03 mockup** (S7, D6). Implements 60-04 §5 and D4 items 14 and 18; removes the SSE paths (60-06 §5).
+> **Read first: 60-04's As built "For 60-09".** Use `chatWireApi` and `chatWireApi.socketUrl()`; parse every frame
+> with `parseChatFrame` (a `null` result = drop it and re-read the session); `SOCKET_FRAME_TYPES` (`hello`, `pong`,
+> `error`, `watch_ack`, `status`) carry no `seq` and skip the floor check; use `CHAT_SOCKET_CLOSE.slow_consumer` (4408)
+> and `CHAT_SOCKET_LIMITS.max_watched`. Move the old callers off `chatApi.sendMessage` / `cancel` / `getSession` /
+> `streamNotifications` and delete those methods with the SSE routes. Never build a tool title or re-derive
+> "stopped" or the session actions: the server sends them.
 
 ## 0. Before changing anything (L-094)
 

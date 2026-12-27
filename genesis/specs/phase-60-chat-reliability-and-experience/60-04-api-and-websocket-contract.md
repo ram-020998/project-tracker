@@ -91,11 +91,17 @@ and Resolve first-turn frames move to the socket).
 
 Every other action is an HTTP call (§2). The socket carries no mutation.
 
+Socket `error` codes (added 2026-12-27 for 60-06, which updates `wire.py`'s value set, `contract.json` and the web
+types with them): `too_many_watched` (over `MAX_WATCHED`), `bad_frame` (text that is not JSON or fails the client
+frame model), `unknown_frame` (a `type` not in `CHAT_CLIENT_FRAME_TYPES`), `session_not_found` (a watched id with no
+session; the frame also carries `session_id`). A socket `error` never closes the socket; > 64 KiB still closes 1009.
+
 ### 3.3 Server → client frames
 
 Every frame: `{type, gen, …}`; session frames add `session_id` and `seq`. The socket frames `hello`, `pong`, `error`,
 `watch_ack` and `status` are not session frames: they carry no `seq` (`watch_ack` names its `session_id`, and its
-snapshot carries the floor). A socket `error` is `{type: "error", gen, code: "too_many_watched", detail}`. A frame
+snapshot carries the floor). A socket `error` is `{type: "error", gen, code, detail, session_id}` with `code` from
+§3.2's list and `session_id` `null` unless the code is `session_not_found`. A frame
 marked "as today" keeps today's fields (53-09, 55-07), with every key present (§1).
 
 | Frame | Fields | When |

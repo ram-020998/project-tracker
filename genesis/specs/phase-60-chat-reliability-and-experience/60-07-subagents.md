@@ -43,7 +43,9 @@
   `test_60_02_child_thinking_reaches_the_parent_tagged`): child text and thinking must **not** enter the parent's
   answer, segments or thinking block.
 - Map them to `subagent.started|update|ended` (60-04 §3.3) and a `SubagentRecord` (60-04 §4.7): input
-  (`rawInput.name`/`prompt`), thinking, tool lines, text, the final `Subagent Response`, status, times. Kept per turn
+  (`rawInput.name`/`prompt`), thinking, tool lines, text, the final `Subagent Response`, status, times. Genesis mints
+  `child_id` as `s-<12 hex>` and maps the engine's `agentSubtaskId` to it; the frames' `counts.tool_calls` and
+  `last_tool` feed the card's running line (60-04 As built "For 60-07"). Kept per turn
   on disk under the session folder (bulk, ADR-010) and referenced from the reply's `meta.subagents`.
 - **Credits (D14, ADR-032):** the engine meters one `turn_completion` for parent and child together (60-02 §2.5), so
   there is **no per-sub-agent figure**. The record's credits are `null` with `provenance: "unavailable"`; the parent
