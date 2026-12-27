@@ -1,6 +1,7 @@
 # 60-04 — HTTP + WebSocket API contract (the API sub-spec)
 
-> **Status:** SPEC-DRAFTED 2026-12-26. Repo: genesis (`genesis/chat/wire.py` new, `genesis/api/chat.py`,
+> **Status:** BUILT 2026-12-27 (genesis `e0a98d60`, `ff90e02d`, `6dc29729`, local; base `49f34d3e`; review SHIP at
+> round 3). SPEC-DRAFTED 2026-12-26. Repo: genesis (`genesis/chat/wire.py` new, `genesis/api/chat.py`,
 > `web/src/types/chat.ts`, `web/src/lib/api/chat.ts`, `web/src/test/fixtures/chat/`). Parent:
 > `specs/phase-60-chat-reliability-and-experience.md`. Built by **genesis-dev** after 60-02 (S2).
 > **This file is the one home of every chat shape** (L-109): 60-05..60-11 implement it and cite its sections; a shape
@@ -13,11 +14,17 @@
 
 - Every route under `/api` (ADR-028); the web client prepends `/api` centrally (L-010).
 - Errors: `{detail: str, code: str}` with the HTTP status in §6. Unknown session → 404 `session_not_found`.
-- Ids: `session_id` (existing `c-…`), `turn_id` (`t-<12 hex>`), `queue_id` (`q-…`), `change_id` (`f-…`),
-  `child_id` (sub-agent, `s-…`). Every id joined to a path is checked as one plain segment of an existing record
-  (L-128).
+- Ids: `session_id` (existing `c-…`, or `resolve-<run_id>`), `turn_id` (`t-<12 hex>`), `queue_id` (`q-<12 hex>`),
+  `change_id` (`f-<12 hex>`), `child_id` (sub-agent, `s-<12 hex>`); `tool_call_id` is the engine's, accepted when it
+  is one plain segment (`[A-Za-z0-9_][A-Za-z0-9_.:-]{0,199}`). Every id joined to a path is checked as one plain
+  segment of an existing record (L-128); a malformed id is `400 bad_id` (`wire.ID_PATTERNS`, `wire.check_id`).
 - `gen`: a random id minted when the server process starts. `seq`: a per-session integer, monotonic within a `gen`,
   carried by every live frame of that session and by the partial reply in the snapshot (D3 (3)).
+- **Keys (60-04 build):** every response body and frame carries **every key** of its shape; a field written `x?` here
+  is sent as `null` when absent, never omitted (one serializer, `wire.dump`). The exception is the stored-row parts of
+  a message (`meta`, `usage`, `events`): rows of every age are read as stored, so their keys are optional, an old
+  key passes through, and they are sent with exactly the keys they were stored with. Every model refuses an unknown
+  key, so a drift fails validation (both sides parse the same fixtures, §8).
 
 ## 2. HTTP routes
 
@@ -25,7 +32,7 @@
 
 | Route | Change |
 |---|---|
-| `GET /chat/sessions/{id}` | Adds `gen`, `seq` (the session's last live seq), `turn` (§4.2, `null` when idle), `queue` (§4.4), `has_older`; messages carry `meta` (§4.3). New query `limit` (default 100, max 500) and `before` (a message `seq`) to page older history (D4 item 14). |
+| `GET /chat/sessions/{id}` | Adds `gen`, `seq` (the session's last live seq), `turn` (§4.2, `null` when idle), `queue` (§4.4), `has_older`; `session` adds `pinned` and `actions` (below); messages carry `meta` (§4.3). New query `limit` (default 100, max 500) and `before` (a message `seq`) to page older history (D4 item 14). |
 | `POST /chat/sessions/{id}/messages` | **No longer a stream.** Body `{text, images?, quote?}` (`quote` §4.5). Returns `202 {turn_id, user_seq}`; the turn's output arrives on the socket (§3). Busy → `409 turn_running`. Too long → `400 prompt_too_long`. The SSE form stays only as the 60-06 → 60-09 adapter and is removed by 60-09. |
 | `POST /chat/sessions/{id}/cancel` | Body `{force?: bool}`. `force:false` = Stop (`session/cancel`); `force:true` = Force stop (ends the session's kiro-cli process; the next send starts it again with `session/load`). Returns `{ok, stop_state: "soft_pending"\|"killing"\|"idle"}`. |
 | `PATCH /chat/sessions/{id}` | Body adds `pinned?: bool` beside `title`. Pins: Chat-page modes only (D10 (3)); else `409 not_in_mode`. |
@@ -44,15 +51,15 @@
 | `PUT /chat/sessions/{id}/turn-limit` | `{secs: int \| null}` (null = follow global) → same; out of range → `400 limit_out_of_range` | 60-05 |
 | `GET /config/chat` / `PUT /config/chat` | `{turn_limit_secs, permission_wait_secs}` (defaults 14400, 600; umbrella §10) | 60-05 |
 | `GET /chat/sessions/{id}/tools/{tool_call_id}` | → `{input, output, output_truncated, output_ref?}` (a large payload by reference, L-021) | 60-08 |
-| `GET /chat/sessions/{id}/changes/{change_id}` | → `{path, kind: "text"\|"html", before, after}` (HTML as visible text, D7 (4)) | 60-08 |
-| `GET /chat/sessions/{id}/files` | → `[{path, size, mtime}]` of the working folder (`@` mentions, D10 (4)) | 60-08 |
+| `GET /chat/sessions/{id}/changes/{change_id}` | → `{path, kind: "text"\|"html", before, after}` (HTML as visible text, D7 (4); `before` is `null` for a create) | 60-08 |
+| `GET /chat/sessions/{id}/files` | → `[{path, size, mtime}]` of the working folder (`@` mentions, D10 (4); `mtime` ISO 8601 UTC) | 60-08 |
 | `POST /chat/sessions/{id}/messages/{seq}/regenerate` | `{}` → `202 {turn_id}`; adds a version to the reply at `seq` | 60-08 |
 | `POST /chat/sessions/{id}/messages/{seq}/version` | `{index}` → `{message}` (switch the shown version) | 60-08 |
 | `POST /chat/sessions/{id}/messages/{seq}/edit` | `{text}` → `202 {turn_id, user_seq}` (edit and resend) | 60-08 |
 | `POST /chat/sessions/{id}/rewind` | `{to_seq}` (a user message: it and every later row are hidden; its text and quote return to the composer, 60-08 §6) → `{ok, hidden: int, text, quote?}` | 60-08 |
 | `POST /chat/sessions/{id}/fork` | `{at_seq}` → `{session_id}` | 60-08 |
 | `POST /chat/sessions/{id}/title/generate` | `{}` → `{title}` | 60-08 |
-| `GET /chat/search` | `?q=&limit=` → `[{session_id, seq, title, snippet, ts}]` (Chat-page modes only) | 60-08 |
+| `GET /chat/search` | `?q=&limit=` (default 20, max 100) → `[{session_id, seq, title, snippet, ts}]` (Chat-page modes only) | 60-08 |
 | `GET /chat/sessions/{id}/subagents/{child_id}` | → `SubagentRecord` (§4.7) | 60-07 |
 
 Rerun routes (regenerate, version, edit, rewind, fork) return **`409 not_in_mode`** in the six stage modes and
@@ -86,7 +93,10 @@ Every other action is an HTTP call (§2). The socket carries no mutation.
 
 ### 3.3 Server → client frames
 
-Every frame: `{type, gen, …}`; session frames add `session_id` and `seq`.
+Every frame: `{type, gen, …}`; session frames add `session_id` and `seq`. The socket frames `hello`, `pong`, `error`,
+`watch_ack` and `status` are not session frames: they carry no `seq` (`watch_ack` names its `session_id`, and its
+snapshot carries the floor). A socket `error` is `{type: "error", gen, code: "too_many_watched", detail}`. A frame
+marked "as today" keeps today's fields (53-09, 55-07), with every key present (§1).
 
 | Frame | Fields | When |
 |---|---|---|
@@ -97,11 +107,11 @@ Every frame: `{type, gen, …}`; session frames add `session_id` and `seq`.
 | `agent.message` | `text` (a delta), `segment` | Text chunk |
 | `agent.thought` | `text` (a delta) | Reasoning chunk |
 | `agent.tool_call` | `tool_call_id`, `tool` (`@server/tool` or built-in id), `title` (§4.8), `target?: {kind: "file"\|"object"\|"document", label, ref?}`, `status: "pending"\|"running"`, `segment` | Tool start |
-| `agent.tool_update` | `tool_call_id`, `status: "running"\|"done"\|"failed"\|"denied"\|"cancelled"`, `preview?` (≤ 2 KiB), `has_output` | Tool progress / end |
+| `agent.tool_update` | `tool_call_id`, `status: "running"\|"done"\|"failed"\|"denied"\|"cancelled"`, `preview?` (≤ 2,048 characters, a cut one ending in `…`), `has_output` | Tool progress / end |
 | `agent.plan` | `entries: [{id, text, status: "pending"\|"in_progress"\|"done"}]` (the whole plan each time) | From kiro-cli's `todo_list` tool calls (D15, 60-08 §2a), or an ACP plan frame if a later kiro-cli sends one |
 | `agent.segment` | `segment` (new index), `reason: "tool"\|"steer"\|"engine_turn"` | A segment cut (persisted, D3 (5)) |
 | `file.changed` | `change_id`, `path`, `op: "create"\|"update"`, `kind` | A turn wrote a file (60-08) |
-| `subagent.started` / `subagent.update` / `subagent.ended` | `child_id`, `parent_tool_call_id`, `agent`, `status`, counts | Sub-agent life (60-07); full record via §2.2 |
+| `subagent.started` / `subagent.update` / `subagent.ended` | `child_id`, `parent_tool_call_id`, `agent`, `status: "running"\|"done"\|"failed"\|"denied"\|"cancelled"`, `counts: {tool_calls}`, `last_tool` (a `ToolLine` or `null`; the card's running line), `started_at`, `ended_at` (`null` while running) | Sub-agent life (60-07); full record via §2.2 |
 | `user.steer` | as today (53-09) | Steer delivered |
 | `queue.changed` | `queue` | Any queue change |
 | `permission.request` / `permission.resolved` | as today | Copilot asks |
@@ -138,7 +148,9 @@ tools: ToolLine[], plan?, files: FileChange[], seq}}` — the in-flight reply wi
 `{turn_id, outcome, stop_reason, limit?: {kind: "silence"\|"tool_stall"\|"compaction_failed"\|"backstop", value_s,
 scope}, error?: {code, detail}, cancel_ack?, segments: [{index, text}], tools: ToolLine[], plan?, files:
 FileChange[], subagents?: [child_id…], quote?, versions?: {index, count}, kind?: "continue"\|"steer"\|"edit"\|"genesis"}`.
-The 53-07 `meta.turn_status = "cancelled"` is read as `outcome: "stopped"` for old rows.
+`limit.scope` is `"session"` or `"global"` for the backstop and `null` for the fixed progress checks (60-04 build).
+The 53-07 `meta.turn_status = "cancelled"` is read as `outcome: "stopped"` for old rows (`wire.MessageMeta`'s own
+validator, the one reader: every way into the model drops the private keys and maps it).
 
 ### 4.4 `QueueItem`
 
@@ -204,8 +216,131 @@ title (L-109). `FileChange = {change_id, path, op, kind}`.
 
 ## As built
 
-_(genesis-dev: base commit, files, any contract change made during the build (made here first), test counts, review
-verdict.)_
+**BUILT 2026-12-27, review SHIP at round 3** (`reviews/60-04-review.md`). Handlers are not built here (by
+instruction): every §2.2 route answers `501 not_built`, the §2.1 routes still answer as before Phase 60, and the
+WebSocket route is not registered (60-06).
+
+- **Base:** genesis `49f34d3e` (master, v0.86.1 + the 60-02 commits).
+- **Commits (genesis master, local, not pushed):** `e0a98d60` (the contract, stubs, web types, client, fixtures,
+  tests); `ff90e02d` (review round 1: M1, M2, m1, n2, n3); `6dc29729` (review round 2: R2-M1, n4). `4138c7f7` and
+  `0f60ded1` between them are another session's test-isolation commits (`tests/conftest.py`,
+  `tests/test_config.py`), not 60-04.
+- **Changed:**
+  - `genesis/chat/wire.py` (new): Pydantic models of every §2–§4 body and §3 frame; `SERVER_FRAME_MODELS` →
+    `CHAT_FRAME_TYPES` (derived, so the list cannot drift from the models), `SOCKET_FRAME_TYPES`,
+    `CHAT_CLIENT_FRAME_TYPES`; `VALUE_SETS` (every Literal by name); `CHAT_ERROR_STATUS` (§6); `ID_PATTERNS` +
+    `check_id` (L-128); `CLOSE_CODES` and the limits; `parse_frame`, `parse_client_frame`, `dump` (the one
+    serializer), `error_body`, `read_meta`. `MessageMeta`'s own before-validator is the one reader of a stored
+    `meta` (drops `agent_text`, maps 53-07 `turn_status` → `outcome: "stopped"`); `_Stored` parts are written
+    back with the keys they were read with.
+  - `genesis/api/chat.py`: `_register_phase60_stubs` (the 20 §2.2 routes, typed by `response_model` and `wire`
+    bodies; `404 session_not_found`, then `400 bad_id`, then `501 not_built`); `_chat_error`.
+  - `genesis/chat/supervisor.py`: `_compose` writes `context_refs` as `{}` when a gate has no artifacts (it wrote
+    `[]` via `{} or []`; R2-M1).
+  - `web/src/types/chat.ts`: the Phase 60 section (every shape, `CHAT_VALUE_SETS` with the unions derived from it,
+    `CHAT_FRAME_TYPES`, `CHAT_FRAME_KEYS`, `parseChatFrame`, `hasExactKeys`, `CHAT_ERROR_CODES`,
+    `CHAT_SOCKET_CLOSE`, `CHAT_SOCKET_LIMITS`, `CHAT_MODES`); `ChatMessageMeta` gains the §4.3 keys; the old
+    `RunNotification.payload.context_refs` is now `Record<string, string>`.
+  - `web/src/lib/api/chat.ts`: `chatWireApi`, one method per §2.2 route plus the Phase 60 forms of the §2.1
+    routes (`snapshot`, `send`, `stop`, `patchSession`) and `socketUrl()`; `web/src/lib/api/client.ts`:
+    `socketUrl(path, loc)` beside `API_BASE` (ADR-028); exported from `lib/api/index.ts`.
+  - Fixtures `web/src/test/fixtures/chat/frames/` (one per frame type, `turn.ended__<outcome>` per outcome),
+    `client/` (`watch`, `ping`), `shapes/` (two snapshots: a partial reply + queue, and the card rows: limit,
+    interrupted, an old stopped row, a CR divider, a quoted user row, a continue row; queue; sub-agent record; every
+    §2.2 response and request body; two error bodies), and `contract.json` (written from `wire` by
+    `GENESIS_WRITE_CONTRACT_FIXTURES=1`: frame lists, outcomes, value sets, error codes, modes, routes, close codes,
+    limits). Synthetic text only (`PRB_*`, `prb-probe`; L-129).
+  - `web/static/`: unchanged (the new client code is tree-shaken until a component imports it; a fresh build left
+    `git status -- web/static` empty).
+- **Contract changes made here first (§1, §2.1, §2.2, §3.3, §4.3):** every key always present (optional = `null`,
+  one serializer), except the stored-row parts of a message; id formats (`q-/f-/s-<12 hex>`, `tool_call_id` one plain
+  segment, `bad_id`); `session.pinned` + `session.actions` in the session read; search `limit` default 20, max 100;
+  `ChangeDiff.before` null for a create; `SessionFile.mtime` ISO 8601 UTC; socket frames carry no `seq`, the socket
+  `error` frame shape; sub-agent frames carry `counts {tool_calls}`, `last_tool`, `started_at`, `ended_at` (the
+  mockup's card line); `preview` ≤ 2,048 characters (60-08 line 54 now cites it); `limit.scope` null for the fixed
+  progress checks; the meta reader is `MessageMeta`'s validator. The as-today `run.notification` payload's
+  `context_refs` is a name → path dict (what the gate sends), and a stored pre-60-04 `[]` reads as `{}`.
+- **Tests:** `tests/test_chat_wire.py` 128 (every fixture `dump(parse(f)) == f`; one fixture per frame type and
+  outcome; the frame list is the union; unknown type / extra / missing key refused; value limits; one reader of
+  `meta`; no inline Literal in any model; contract.json; §6 table; id checks; 20 routes 501 / 404 / 400 and
+  registered; bad bodies 422; §2.1 routes unchanged; the composed gate payload parses). `web/src/test/fixtures/
+  phase60-contract.test.ts` 86 (lists vs contract.json both ways, `expectTypeOf` union = list, every frame through
+  `parseChatFrame` + nested key tables, guard negatives, every shape file, every route through its `chatWireApi`
+  method at `/api…` with the body sent, a 501 keeps its code, `socketUrl`). A mutation (an extra key in
+  `frames/agent.thought.json`) failed both sides; the R2-M1 test fails on the old `or []` line.
+  Gates at `6dc29729`: backend `pytest -q -p no:warnings` **3175 passed, 5 skipped** (a first run had 5 failures in
+  `test_run_liveness.py` while another session ran its suite at the same time; 37 passed alone and the full rerun
+  was clean); `ruff check genesis` clean; web `npm run lint` 0 errors (20 old warnings), `typecheck` clean,
+  `npm test` 138 files, **2092 passed**. The old web chat's tests all pass.
+- **Review:** round 1 NEEDS_CHANGES (M1 `context_refs` typed as a list; M2 `read_meta` not enforced; m1 value sets
+  not compared; n1–n3); round 2 NEEDS_CHANGES (R2-M1 the producer still wrote `[]`; n4); round 3 **SHIP**, no
+  findings. No live acceptance needed (no handler, socket or UI).
+- **Decisions / deviations:** no ADR deviation. (1) The new client methods live in `chatWireApi` beside `chatApi`,
+  so the old chat keeps its `sendMessage`/`cancel`/`getSession` until 60-09 moves the callers and removes them.
+  (2) FastAPI's 422 stays the answer to a malformed body (§6 lists no 422). (3) Stubs do not gate by mode
+  (`not_in_mode`); that list is 60-08's. (4) `GET /notifications` `source: "chat"` (§2.1) is not touched: the
+  notifications types are 60-08's. (5) `supervisor.py` changed one line (R2-M1) because it is the producer of an
+  as-today frame.
+- **Lesson candidates:** (a) A fixture holding a fallback value (`[]`, `{}`) hides the real shape: a contract
+  fixture of a passthrough field needs a non-empty, real-shaped value, and the producer needs its own test through
+  the contract model (extends L-011 / L-083; M1, R2-M1). (b) "One reader" must be the model's own validator, not a
+  helper callers must remember: a nested model is validated straight from raw data (extends L-109 / L-131; M2).
+  (c) A parity check must cover every value set, not only the kind list: generate them from the Literals and fail
+  on an inline one (extends L-122; m1).
+- **Code-map changes:** `genesis/chat/wire.py` (new: the Phase 60 chat contract); `genesis/api/chat.py`
+  (`_register_phase60_stubs`); `web/src/types/chat.ts` (Phase 60 section, `parseChatFrame`);
+  `web/src/lib/api/chat.ts` (`chatWireApi`), `web/src/lib/api/client.ts` (`socketUrl`);
+  `web/src/test/fixtures/chat/{frames,client,shapes}/`, `chat/contract.json`, `phase60-contract.test.ts`;
+  `tests/test_chat_wire.py`.
+
+### For 60-05 (turn engine)
+
+- Build frames and rows through `wire` and send them with `wire.dump` only; store `turn.ended` before sending it
+  (L-093). Answer errors with `wire.error_body(code, detail)` and `CHAT_ERROR_STATUS` (the stubs' `_chat_error`).
+- Mint ids in the `ID_PATTERNS` forms (`t-/q-<12 hex>`) and check path ids with `check_id` before any lookup.
+- Replace the stubs for continue, queue (4 routes), turn-limit (2) and `/config/chat` (2); keep their path,
+  `response_model` and body models. In `tests/test_chat_wire.py`, take a built route out of the 501 / 404 / 400
+  stub tests and give it its own handler tests, but keep the §2.2 route list (`contract.json` `routes`, which the
+  web's route table is compared with) unchanged.
+- `TurnState.limit_s` is validated 300–86,400; the stored `meta` uses the `MessageMeta` keys (`outcome`, `limit`,
+  `segments`, `tools`, `files`, …); a row written by 60-05 needs no `turn_status`.
+- Map the engine's `stop_reason` as given (`str | None`); `outcome` is Genesis's.
+
+### For 60-06 (socket hub, snapshot)
+
+- Build `GET /chat/sessions/{id}` as `wire.SessionSnapshot` (with `session.pinned` and `session.actions`) and keep
+  the SSE adapter; the old body has only `session`, `messages`, `usage_total` (pinned by
+  `test_the_changed_routes_keep_their_current_behaviour`, which must change with it).
+- Count watched sessions in the hub: `WatchFrame` parses any number, and over `MAX_WATCHED` the answer is the socket
+  `error {code: "too_many_watched"}`. A malformed or unknown client frame has no code in §3.2 yet; add one to §3.2
+  first if the hub needs it.
+- `run.notification` and the Resolve frames are session frames with `seq`; replayed stored notification payloads go
+  through `RunNotificationPayload` (a stored `[]` becomes `{}`).
+- Declare `websockets` in `pyproject.toml` (D3 (7)); the Vite dev proxy needs `ws: true` for `/api` (and
+  `GENESIS_DEV_WEB_ORIGIN`, §3.1).
+- New existing-route 404s could carry `code: "session_not_found"`; today's routes send `{detail}` only.
+
+### For 60-07 (sub-agents)
+
+- `child_id` is Genesis's `s-<12 hex>`; the engine's `agentSubtaskId` maps to it. `SubagentRecord.credits` is
+  always `null` / `"unavailable"` (D14); `counts.tool_calls` and `last_tool` feed the card.
+
+### For 60-08 (actions)
+
+- Replace the stubs for tools, changes, files, regenerate, version, edit, rewind, fork, title and search; gate the
+  rerun routes with `not_in_mode` from the one list in `chat/mode_profile.py`, which also fills
+  `SessionActions`. `ToolLine.title` and `ToolTarget` come from `tool_titles.py`; `preview` ≤
+  `TOOL_PREVIEW_MAX` characters including the "…".
+- `VersionResult.message` is a `wire.ChatMessage` (its `meta` gets the one reader automatically).
+- `GET /notifications` `source: "chat"` is still to add, with its web type.
+
+### For 60-09 (web transport)
+
+- Use `chatWireApi` (and `chatWireApi.socketUrl()`), `parseChatFrame` (drop a `null` and re-read), `SOCKET_FRAME_TYPES`
+  (no floor check), `CHAT_SOCKET_CLOSE.slow_consumer` (4408) and `CHAT_SOCKET_LIMITS.max_watched`.
+- Move the old callers off `chatApi.sendMessage` / `cancel` / `getSession` / `streamNotifications` and delete them
+  with the SSE route; the golden fixtures and `phase60-contract.test.ts` stay the parity check.
+- Never build a tool title or re-derive "stopped" or the session actions: the server sends them.
 
 ## Context manifest
 

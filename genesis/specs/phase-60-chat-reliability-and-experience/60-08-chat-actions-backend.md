@@ -51,7 +51,7 @@ session read returns it as `session.actions`; every rerun/pin/search route check
 ## 3. Tool payloads by reference (L-021, ADR-010)
 
 Each tool call's full input and output is written to the session folder (`<session>/tools/<tool_call_id>.json`);
-frames and rows carry only `preview` (≤ 2 KiB) and `has_output`. `GET …/tools/{tool_call_id}` reads it, capped at
+frames and rows carry only `preview` (≤ 2,048 characters, `wire.TOOL_PREVIEW_MAX`, 60-04 §3.3) and `has_output`. `GET …/tools/{tool_call_id}` reads it, capped at
 1 MiB with `output_truncated`. Deleted with the session.
 
 ## 4. File changes per turn (D4 item 5, D8, D10 (10))
