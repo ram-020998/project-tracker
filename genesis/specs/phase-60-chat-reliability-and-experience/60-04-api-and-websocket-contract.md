@@ -43,7 +43,7 @@
 | Route | Body → response | Built by |
 |---|---|---|
 | `POST /chat/sessions/{id}/continue` | `{}` → `202 {turn_id, user_seq}`; starts a turn with the Genesis continue prompt (§4.6), stored as a user row `meta.kind="continue"`; also answers an interrupted card ("Resume") | 60-05 |
-| `POST /chat/sessions/{id}/queue` | `{text, images?, quote?}` → `{queue: QueueItem[]}` | 60-05 |
+| `POST /chat/sessions/{id}/queue` | `{text, images?, quote?}` → `{queue: QueueItem[]}` (60-05 build: at most `wire.IMAGES_MAX` = 4 images, each `data` at most `wire.IMAGE_DATA_MAX_CHARS` = 7,000,000 base64 characters, else FastAPI's 422; a queued message stores them) | 60-05 |
 | `PATCH /chat/sessions/{id}/queue/{queue_id}` | `{text}` → `{queue}`; `409 queue_item_sending` once it started | 60-05 |
 | `PUT /chat/sessions/{id}/queue/order` | `{ids: [...]}` (the full set) → `{queue}`; `400 queue_order_mismatch` | 60-05 |
 | `DELETE /chat/sessions/{id}/queue/{queue_id}` | → `{queue}` | 60-05 |

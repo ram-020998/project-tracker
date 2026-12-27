@@ -1,6 +1,7 @@
 # 60-05 — Turn engine: server-task turns, limits, abnormal ends, persistence, queue and m0034
 
-> **Status:** SPEC-DRAFTED 2026-12-26. Repo: genesis (`genesis/chat/manager.py`, `genesis/chat/store.py`,
+> **Status:** BUILT 2026-12-27 (genesis `b812b68c`, `5e49682b`, `e7172ad8`, `d22671c7`, local; base `6dc29729`;
+> review SHIP at round 3). SPEC-DRAFTED 2026-12-26. Repo: genesis (`genesis/chat/manager.py`, `genesis/chat/store.py`,
 > `genesis/chat/turns.py` new, `genesis/runtime/settings.py`, `packages/kiro-agent-sdk/src/kiro_agent_sdk/`,
 > `genesis/db/migrations/m0034_chat_turns.py` new, `genesis/api/chat.py`). Parent:
 > `specs/phase-60-chat-reliability-and-experience.md`. Built by **genesis-dev** after 60-04 (S3). Implements 60-04
@@ -149,8 +150,154 @@ Forward-only, additive (`genesis/db/migrations/m0034_chat_turns.py`, skill genes
 
 ## As built
 
-_(genesis-dev: base commit, the SDK changes, migration test on a store copy, test counts, review verdict, notes for
-60-06/60-08.)_
+**BUILT 2026-12-27, review SHIP at round 3** (`reviews/60-05-review.md`). No live acceptance in this sub-spec (the
+socket is 60-06's; 60-12 owns live acceptance, L-111).
+
+- **Base:** genesis `6dc29729` (master, v0.86.1 + 60-02 + 60-04, local).
+- **Commits (genesis master, local, not pushed):** `b812b68c` (all source and tests); `5e49682b` (`web/static`
+  rebuild only; a fresh build afterwards left it clean); `e7172ad8` (review round 1: M1, m1, m2, m3, n1, n2, n3);
+  `d22671c7` (review round 2: R2-m1, R2-m2).
+- **Changed:**
+  - **SDK** (`packages/kiro-agent-sdk`): `TRANSPORT_MARGIN_S` 30 → 60; the SDK default tool stall stays 300 s (chat
+    passes 720). A failed-compaction check in `TurnWatch` (`COMPACTION_FAILED_TIMEOUT_S` 60): `summarization_failed`
+    arms it when the frame arrives (read loop), `summarization_started` / `completed` disarm it, and it is suspended
+    while a tool runs or a permission request waits. New `SessionStatus` kinds, recorded in the read loop and yielded
+    in a turn: `user_message_id_assigned`, `turn_start`, `turn_end` (`stopReason`, `stopDetails`), `summarization_*`,
+    `pending_interaction`, `interaction_resolved`. `_result` reads `turn_end`'s reason when the answer says
+    `end_turn`; every other reason maps to a new code (`stop_max_tokens`, `stop_max_turn_requests`, `stop_refusal`,
+    `stop_error`, `stop_unknown`, plus `timeout_compaction_failed`), all in `ERROR_CODES`, never a success
+    (`errors.stop_reason_error`). `ResultMessage` gains `stop_details`, `answered` (False when the cancel grace ran out
+    with no answer) and `user_message_id`. `KiroAgentOptions.cancel_grace`; `client.prompt(…, turn_timeout=None)` and
+    `cancel()` use it. `test_public_surface.py` updated.
+  - **`genesis/chat/turns.py` (new) `TurnRunner`:** a turn is a server task that holds the session lock (released in
+    `run()`'s shielded `finally`). Frames go out through `ChatSession.publish` (`wire` model, `wire.dump`, the
+    session `seq`, the manager's `gen`); the 53-09 events go to listeners (the SSE adapter, Resolve's stream).
+    Segments are cut at a tool call, a delivered steer or an engine turn break and stored at each cut. The end is
+    computed once in `_store` (reply row + marker in one transaction) and `_announce` sends exactly that end. Outcomes
+    `end_turn` / `stopped` / `limit` / `error` / `interrupted`; a WARNING line per limit hit. Constants
+    `CHAT_TOOL_STALL_S` 720, `CHAT_SILENT_S` 600, `CHAT_COMPACTION_FAILED_S` 60 (a parity test pins it to the SDK
+    constant; Genesis imports only the SDK's public names), `CANCEL_ACK_WAIT_S` 10, `FORCE_STOP_WAIT_S` 15.
+  - **`genesis/chat/manager.py`:** `start_turn` (lock, user row, marker, runner); `stream_turn` only watches;
+    `start_genesis_turn` starts a runner and awaits it. `cancel(force)` returns the stop state; `continue_turn` with
+    `CONTINUE_PROMPT` / `continue_reason`. Queue: `queue_add`, `queue_edit`, `queue_reorder`, `queue_delete`,
+    `_dispatch_queue` (next item only after an `end_turn`). `turn_limit`, `get_turn_limit`, `set_turn_limit`.
+    `recover_interrupted` (startup, see decision 13; a cut command is stored as its command row). `subscribe_frames`,
+    `_fanout`, `notify_turn_end`, `add_turn_end_listener`. `chat_kiro_env` drops the engine's stream-idle watchdog
+    variables. `_on_permission` waits `permission_wait_for(setting, turn limit)` itself (an unanswered card is denied).
+    `aclose_all` (all sessions at once) and `delete_session` cancel the runner first. The closed-stream Stop
+    (`_finish_abandoned`) is gone. Helpers `latest_turn_meta`, `latest_outcome`, `last_end`.
+  - **`genesis/chat/store.py`:** `ChatTurnStore` (`finish` is a compare-and-set on `state = 'running'` in one
+    `BEGIN IMMEDIATE` transaction with the reply row); `ChatQueueStore` (every check-then-write starts with
+    `BEGIN IMMEDIATE`, L-091); `ChatStore.set_turn_limit`; `ChatMessageStore.set_kiro_message_id`, `get`,
+    `latest_prompt`; the m0034 fields on `ChatSessionRecord` / `ChatMessageRecord`.
+  - **`genesis/config/chat_settings.py` (new):** `{turn_limit_secs, permission_wait_secs}` in `<state>/chat.json`
+    (atomic write under the copilot `_path_lock`; a hand-edited file is read clamped).
+  - **`genesis/runtime/settings.py`:** `chat_turn_timeout` removed; `warn_retired_env` warns once per process if
+    `GENESIS_CHAT_TURN_TIMEOUT` is set.
+  - **m0034** (`genesis/db/migrations/m0034_chat_turns.py`): exactly as §8; `current_version` → 34.
+  - **`genesis/api/chat.py`:** `_register_phase60_turn_routes` builds the 9 routes (continue, queue ×4, turn-limit ×2,
+    `/config/chat` ×2) with the stubs' paths, `response_model`s and body models; the queue routes are `async` (they
+    publish frames). `POST …/cancel` takes an optional `{force}` and answers `{ok, stop_state}`. `POST …/messages`
+    starts the turn at the POST and streams the legacy events. `genesis/api/app.py`: `owner_lock=` and the startup
+    recovery call.
+  - **`genesis/chat/wire.py`:** `IMAGES_MAX` 4, `IMAGE_DATA_MAX_CHARS` 7,000,000 (a larger body is 422).
+  - **Web:** `steering.ts` `stoppedUserSeqs` also reads `meta.outcome === "stopped"`; the Phase 53 fixtures `cancel`,
+    `session-steered`, `session-stopped` regenerated; `phase53-contract.test.ts` updated; `web/static` rebuilt.
+- **Tests:** new `tests/test_chat_turns.py` (31), `tests/test_chat_turn_routes.py` (9), `tests/test_chat_migration_m0034.py`
+  (3), `packages/kiro-agent-sdk/tests/test_v3_turn_ends.py` (20). Changed: `test_chat_manager.py` (stored meta; "a turn
+  outlives a closed viewer" replaces the closed-stream Stop), `test_chat_v3_engine.py` (L-118 on the real client: a
+  closed viewer stops nothing, the Stop keeps the metered 0.0505 credits), `test_chat_store.py`, `test_chat_wire.py`
+  (a `BUILT` set: the built routes leave the 501 / 404 / 400 stub tests and stay in `contract.json`'s route list),
+  `test_phase53_api_contract.py`, `chat_fakes.py` (`turn_timeouts`, `close()` ends the turn), the local fake clients'
+  `prompt(…, turn_timeout=None)` and stored-meta asserts (`test_change_requests`, `test_chat_api`, `test_copilot_e2e`,
+  `test_copilot_mode`, `test_skills_api`), and the DB-version assertions 33 → 34 in 11 test files. Every clock wait is
+  a fake clock (L-135).
+  Mutations: removing `outcome is not None` from `request_stop` fails the M1 test; the R2-m1 command condition, the
+  `kind == "send"` guard, the startup call and the `owner_lock=` argument each fail their test.
+  **Gates at `d22671c7`:** SDK `pytest -q` **364 passed**, `ruff check src tests` clean; app `pytest -q -p no:warnings`
+  **3199 passed, 1 failed, 5 skipped** (22 min 43 s; the failure was
+  `test_run_liveness.py::test_live_reconnect_that_missed_nothing_gets_no_resync`, `['resync'] == ['run.final']`,
+  while the reviewer's targeted pytest ran at the same time: the known load flake of the run SSE, no chat path;
+  `tests/test_run_liveness.py` alone **37 passed**); `ruff check genesis` clean (the 66 errors of `ruff check genesis tests` are old F811 fixture
+  re-imports in files this change does not touch; the 60-05 test files are clean); chat subset 292 passed. At
+  `e7172ad8` the full app suite gave 3197 passed, 5 skipped (22 min 42 s). Web (unchanged since `5e49682b`): lint 0
+  errors (20 old warnings), typecheck clean, vitest 138 files / 2093 passed, a fresh build left `web/static` clean.
+- **m0034 on a real store copy (L-125):** an online backup (`.backup`) of the main store `~/.genesis/genesis.db`
+  (source opened read-only): v33 → v34, `integrity_check` ok, 0 `foreign_key_check` rows; 46 sessions, 170 messages,
+  519 runs and 311,666 run_events unchanged. The copy was deleted. Fleet stores were not touched.
+- **Review:** round 1 NEEDS_CHANGES (M1 a late Stop after the store changed the announced end and a late Force stop
+  killed a finished turn's client; m1 a cut command turn stored as a real turn; m2 recovery by pid liveness, not the
+  run-owner lock; m3 no test of the manual compact failure; n1–n5). Round 2 **SHIP** (R2-m1 a crash during
+  `/compact` recovered as a real turn; R2-m2 no test of the startup wiring; R2-n1). Round 3 **SHIP**, no findings
+  (L-136: the post-SHIP fixes reviewed). n4 done (`.scratch-60-05/` deleted); n5 is for genesis-docs.
+- **Decisions / deviations:** no ADR deviation.
+  1. The two settings live in `<state>/chat.json` beside `copilot.json`, not inside `copilot.json` (a deviation from
+     §2 3, accepted at review): `/config/copilot`'s body stays unchanged; same lock and atomic write.
+  2. An engine `cancelled` nobody asked for is `outcome: "error"`, `code: "stop_cancelled"` (§3: never ok).
+  3. `/clear` and `/compact` run as runner turns (`turn.started` … `turn.ended`); a manual compact's `{success:
+     false}` sends `session.status compaction: "failed"` and ends `error` / `command_failed`. A cut or crashed command
+     is stored `{command, ok: false, outcome: "interrupted"}`, never read as the latest real turn.
+  4. A queued message on an idle session whose last end was normal (or that has no turn) sends at once.
+  5. Shutdown and delete cancel the runner first; its reply is stored `interrupted` (shielded).
+  6. `ToolLine.title` is the SDK's own title until 60-08's `tool_titles.py`.
+  7. The engine watchdog variables are removed from chat's kiro-cli environment, not set to false.
+  8. `turn.ended` is sent only for a stored reply (`message_seq` is required); a failed store logs at ERROR.
+  9. Claimed (`sending`) queue rows are released at startup, under the same lock as recovery.
+  10. The continue prompt is sent as `Genesis: …` and stored as a user row `meta.kind = "continue"`; no Stop note.
+  11. The queue image bound (`IMAGES_MAX`, `IMAGE_DATA_MAX_CHARS`) was added to 60-04 §2.2 first.
+  12. The old web's "Stopped" label reads `meta.outcome` too (one web line; `web/static` rebuilt).
+  13. Recovery runs in the app's startup hook after `fail_orphaned_runs`, under the run-owner lock (L-097): with the
+      lock, every running marker of another generation is orphaned (no pid test); without it, the sweep and the queue
+      release are skipped with a WARNING. A manager built alone (no `owner_lock`) recovers in `__init__` by the pid
+      rule. **Accepted limit (as for `fail_orphaned_runs`):** if a second server B started while A held the lock and A
+      then restarts and wins it, A interrupts B's live chat turns; B's later `finish` loses the compare-and-set and
+      writes nothing, so that reply is lost, never duplicated.
+  14. After a failed or interrupted `/compact` the queue waits (the last end is not normal) while Continue refuses
+      (the last real turn ended normally), so only a send moves the queue on (R2-n1; see 60-09 below).
+- **Lesson candidates:** (a) The announced end must be the stored end: compute it once at the store and send that
+  value; any action after the store (a late Stop, a post-turn hook) must not change what is announced (L-093 / L-109
+  corollary; M1). (b) Taking a lock at construction time changes the lock timing of unrelated startup sweeps: moving
+  recovery into `ChatManager.__init__` with the run-owner lock broke the Test Design top-up reconcile, so a lock-holding
+  recovery belongs in the startup hook, with a test that the app calls it (L-094 / L-085; m2, R2-m2). (c) A recovery
+  that writes a reply must know what kind of turn it recovers: a cut command stored as a real turn lost the D15 note
+  (m1, R2-m1).
+- **Code-map changes:** `genesis/chat/turns.py` (new: `TurnRunner`, `legacy_events`, the chat limit constants);
+  `genesis/config/chat_settings.py` (new: `/config/chat`, `chat.json`); `genesis/db/migrations/m0034_chat_turns.py`
+  (new; DB v34); `genesis/chat/store.py` (`ChatTurnStore`, `ChatQueueStore`, `latest_prompt`); `genesis/chat/manager.py`
+  (`start_turn`, `continue_turn`, the queue, turn limits, `recover_interrupted`, `subscribe_frames`,
+  `add_turn_end_listener`, `chat_kiro_env`); `genesis/api/chat.py` (`_register_phase60_turn_routes`);
+  `genesis/api/app.py` (startup recovery); `packages/kiro-agent-sdk/tests/test_v3_turn_ends.py` (new).
+
+### For 60-06 (socket hub, snapshot)
+
+- Subscribe through `ChatManager.subscribe_frames(session_id)` (frames in `wire.dump` form, with `seq`) and read the
+  in-flight reply with `ChatManager.turn_state(session_id)` (`wire.TurnState`, `partial.seq` = the last frame's seq).
+- When a runner's `done` fires with no `turn.ended` (a failed store, decision 8), push a fresh snapshot.
+- The snapshot's `gen` / `seq` are the manager's `gen` and `ChatSession.seq`.
+- `POST /messages` returns 202 by calling `start_turn` (it already starts the turn at the POST; drop the SSE body).
+
+### For 60-07 (sub-agents)
+
+- Sub-agent frames arrive through the same runner (`_absorb`); add them there and publish through `ChatSession.publish`.
+
+### For 60-08 (actions)
+
+- Register the `chat` notification with `ChatManager.add_turn_end_listener` (`fn(session_id, turn_id, outcome,
+  turn_ended_frame)`; every end calls it once).
+- Build tool titles in place of `ToolLine.title` in `TurnRunner._tool_call`.
+- Fork at `chat_messages.kiro_message_id` (stored from `user_message_id_assigned`); create `chat_message_versions` rows
+  for regenerate (the table exists).
+
+### For 60-09 (web transport)
+
+- Remove the legacy listeners, `legacy_events` and `TurnRunner._legacy` with the SSE route; the web must read
+  `meta.outcome` (never `turn_status`).
+- After a failed or interrupted `/compact` with a waiting queue, offer "send to resume", not Continue (decision 14).
+
+### For genesis-docs
+
+- `docs/architecture/modules/configuration-and-secrets.md:811` and `chat-and-skills.md:218`, `:985` still name
+  `GENESIS_CHAT_TURN_TIMEOUT` (review n5).
 
 ## Context manifest
 
