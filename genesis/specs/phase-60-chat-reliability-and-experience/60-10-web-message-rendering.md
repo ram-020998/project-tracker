@@ -39,7 +39,8 @@
      variants add "A tool that was already running may still complete its work." (60-02 §1.5: the engine answers
      `cancelled` at once while a started MCP call runs to its end).
    - `error`: the error's plain detail and code, **Continue** when the session is usable, the model-unavailable and
-     sign-in cases pointing to Settings → Kiro.
+     sign-in cases pointing to Settings → Kiro. A failed `/clear` or `/compact` (`code: "command_failed"`, a command
+     row, 60-05 decision 3) shows the error without Continue.
    - `interrupted`: "Genesis restarted while this turn was running." with **Resume** (= continue).
    - `stopped`: a quiet "Stopped" line (today's label, moved from the user bubble to the reply).
    - **Compaction** (`session.status`): a divider "Compacted the conversation (context N %)" / "Compaction failed".

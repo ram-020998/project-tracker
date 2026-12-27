@@ -50,6 +50,9 @@ socket connects from each instance's own origin only.
   steering).
 - **State correction from the Q&A:** `context/state/current.md` says "demo is gone", but `demo-v1` (:8762,
   `~/.genesis-fleet/instances/demo-v1/state`) was running on 2026-12-26 (60-01 §2); fix the fleet line.
+- **Architecture docs (60-05 review n5):** `docs/architecture/modules/configuration-and-secrets.md:811` and
+  `chat-and-skills.md:218`, `:985` (genesis repo) still name `GENESIS_CHAT_TURN_TIMEOUT`; replace them with the
+  `/config/chat` setting (`<state>/chat.json`, 60-05 decision 1) and the per-session limit.
 - **Close a backlog item fixed during the phase:** `specs/backlog/phase-58-follow-ups.md` line 48 (and the 51-17
   review line 33): `tests/test_config.py::test_server_readiness_probe` no longer hangs on the macOS keychain (genesis
   `4138c7f7`, `0f60ded1`, local; review SHIP at round 2,

@@ -10,6 +10,12 @@
 > `not_in_mode` gate the stubs lack, from the one list in `mode_profile.py`, which also fills `wire.SessionActions`;
 > `preview` ≤ `wire.TOOL_PREVIEW_MAX` characters including the "…"; `VersionResult.message` is a `wire.ChatMessage`;
 > `GET /notifications` gains `source: "chat"` here, with its web type in `web/src/types` (60-04 did not touch it).
+> **Read first: 60-05's As built "For 60-08".** Register the `chat` notification with
+> `ChatManager.add_turn_end_listener` (`fn(session_id, turn_id, outcome, turn_ended_frame)`, called once per end; it
+> replaces §9's `notify_turn_end` wording); build titles in `TurnRunner._tool_call` in place of today's SDK title
+> (60-05 decision 6); fork at `chat_messages.kiro_message_id`; `chat_message_versions` exists (m0034). A failed or
+> interrupted `/clear` / `/compact` is stored as a command row `{command, ok: false}` (60-05 decision 3) and is never a
+> rerun target.
 
 ## 1. Per-surface actions (D8, D9, D10 (2), (3))
 

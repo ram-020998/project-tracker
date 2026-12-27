@@ -10,6 +10,10 @@
 > and `CHAT_SOCKET_LIMITS.max_watched`. Move the old callers off `chatApi.sendMessage` / `cancel` / `getSession` /
 > `streamNotifications` and delete those methods with the SSE routes. Never build a tool title or re-derive
 > "stopped" or the session actions: the server sends them.
+> **Read first: 60-05's As built "For 60-09".** Remove the legacy listeners, `legacy_events` and `TurnRunner._legacy`
+> with the SSE routes; the web reads `meta.outcome`, never `turn_status` (60-05 already taught `steering.ts` to read
+> it). After a failed or interrupted `/compact` with a waiting queue, the queue cards say "Send a message to resume"
+> and no Continue is offered (60-05 decision 14).
 
 ## 0. Before changing anything (L-094)
 

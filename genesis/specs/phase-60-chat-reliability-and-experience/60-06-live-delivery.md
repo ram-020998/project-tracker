@@ -12,6 +12,12 @@
 > this sub-spec. `run.notification` and Resolve frames are session frames with `seq`; stored notification payloads
 > replay through `RunNotificationPayload`. The existing chat routes' 404 bodies gain `code: "session_not_found"`
 > beside `detail` (additive).
+> **Read first: 60-05's As built "For 60-06".** Subscribe with `ChatManager.subscribe_frames(session_id)` (frames
+> already in `wire.dump` form with `seq`); build `turn.partial` from `ChatManager.turn_state(session_id)`
+> (`wire.TurnState`, `partial.seq` = the last frame's seq); the snapshot's `gen` / `seq` are the manager's `gen` and
+> `ChatSession.seq`. When a runner's `done` fires with no `turn.ended` (a failed store, 60-05 decision 8), push a fresh
+> snapshot to that session's watchers. `POST …/messages` becomes the 202 receipt by calling `start_turn` (it already
+> starts the turn at the POST) and its SSE body moves to the `…/messages/stream` adapter (§5).
 
 ## 1. Dependency (D3 (7))
 
