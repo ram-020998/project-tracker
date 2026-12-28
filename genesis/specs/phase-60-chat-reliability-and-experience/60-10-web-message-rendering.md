@@ -53,7 +53,11 @@
    clicking opens the diff in the side panel (§3), computed with `diff` (jsdiff, D7 (4)) from `GET …/changes/{id}`,
    line view with added/removed tokens, "too large to diff" when 60-08 skipped it. Stage chats keep their existing
    document actions; `SessionOutputs` stays below the thread.
-6. **Sub-agent card** (`SubagentCard.tsx`): `bot` on a `primary-subtle` tile, agent name, a status Badge (Running with a
+6. **Sub-agent card** (`SubagentCard.tsx`): placed on the parent's `invoke_sub_agent` tool line whose `tool_call_id`
+   equals the record's `parent_tool_call_id` (60-07 As built "For 60-10"); the line's status mirrors the record
+   (`denied` for a refusal). Live from `subagent.started|update|ended` (counts, `last_tool` for the running line);
+   after a reload mid-turn from `turn.partial.subagents` (read each with `chatWireApi.subagent`); stored from
+   `meta.subagents`. `bot` on a `primary-subtle` tile, agent name, a status Badge (Running with a
    spinner, Done with `circle-check`), tool count; **no credit figure** (D14: the turn footer's total includes it);
    click or Enter opens the side panel on it; a refused sub-agent shows the engine's reason.
 7. **Footer** (`TurnFooter.tsx`): duration, model (with today's `AnsweredBy` fallback note), credits
@@ -69,8 +73,9 @@
 ## 3. The side panel (`ChatSidePanel.tsx`)
 
 One right-hand panel per thread, opened by a sub-agent card, a file chip or "Show details" on a tool line; tabs
-inside it only for what is open (a sub-agent, a diff, a tool's Input/Output). Sub-agent view: status, model, input,
-thinking (the §2.2 block), output (markdown, live), tool lines (from `subagent.*` frames and `GET
+inside it only for what is open (a sub-agent, a diff, a tool's Input/Output). Sub-agent view: status, model, `input`,
+`thoughts` (the §2.2 block), `text` (the child's own words, markdown, live), `tools`, and `output` (its result, or the
+engine's refusal reason when `denied`) (from `subagent.*` frames and `GET
 …/subagents/{child_id}`); no credit figure (D14). Esc closes it and returns focus to the opener (D10 (9)); focus moves into it on open; as in the
 mockup it is a floating rounded sheet that pushes the thread aside, and it overlays the thread below 1100 px (the Phase
 58 panel rule). Its open state is per session.

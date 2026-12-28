@@ -16,6 +16,12 @@
 > (60-05 decision 6); fork at `chat_messages.kiro_message_id`; `chat_message_versions` exists (m0034). A failed or
 > interrupted `/clear` / `/compact` is stored as a command row `{command, ok: false}` (60-05 decision 3) and is never a
 > rerun target.
+> **Read first: 60-07's As built "For 60-08"** (genesis `d0d8f3f9`, `64706c97`): tool payloads and file copies go under
+> `Settings.chat_sessions_dir / <session_id>` (checked by `subagents.session_dir`; `delete_session` already removes
+> the folder); build titles in `TurnRunner._new_line` / `_update_line`, shared with sub-agent records, so both get
+> them; `GET …/tools/{tool_call_id}` also serves a sub-agent's own tool calls (they are in its record, not in the
+> reply's `meta.tools`): look them up there, 404 otherwise; a child's `todo_list` call goes to its record, never to the
+> parent's `agent.plan` (§2a); a rerun's fork + `session/load` already re-sends the target batch.
 > **Read first: 60-06's As built "For 60-07 / 60-08".** Publish frames with `ChatManager.publish(session_id, FrameCls,
 > …)` (never set a `seq`); build every `{message}` answer (version, edit) through `manager._wire_message`; gate the
 > rerun routes with `mode_profile.session_actions` (the same list the session read already sends); a pin or title
