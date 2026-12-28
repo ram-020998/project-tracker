@@ -33,9 +33,31 @@
    - **Secrets and memories:** fixtures and screenshots synthetic or redacted (L-129); no `/tmp` forensic copies in
      any commit.
 
-## 2. Live acceptance (on the fleet after a store copy check; the user confirms the visual items)
+## 2. Live acceptance (on a separate acceptance instance, D16; the user confirms the visual items)
 
-Run on main (:8760) after m0034 on a store copy (L-125), and on demo-v1 (:8762) where the 60-01 §2 cut turns happened.
+### 2.0 The acceptance environment (D16)
+
+Built by genesis-review before any row; nothing in the fleet (main :8760, userb :8761, demo-v1 :8762) or the dev
+checkout's `.venv` is changed or restarted.
+
+1. **Source:** a detached worktree of the candidate: `git -C <genesis> worktree add ~/.genesis-accept/60/src
+   f613051e` (or the head after any fix sub-spec; record the sha).
+2. **Venv:** `python3.13 -m venv ~/.genesis-accept/60/venv`, then from the worktree `GENESIS_STATE_DIR=~/.genesis-accept/60/state
+   scripts/install-packages.sh --python ~/.genesis-accept/60/venv/bin/python` (non-editable, the release's install
+   path). Record `uvicorn.__version__` (must be ≥ 0.52.1) and `websockets.__version__`.
+3. **State:** a copy of demo-v1's state folder (`~/.genesis-fleet/instances/demo-v1/state`, where the 60-01 cut turns
+   happened) into `~/.genesis-accept/60/state`: every file except the SQLite stores, logs and pid files by `rsync`;
+   `genesis.db` and `memory.db` by SQLite's online backup only (L-125), never a file copy. Secret files keep their
+   permissions and are never printed. Check demo-v1 has no active run first (L-061).
+4. **Start:** `GENESIS_STATE_DIR=~/.genesis-accept/60/state GENESIS_ARTIFACTS_DIR=~/.genesis-accept/60/artifacts
+   GENESIS_INSTANCE_NAME=accept-60 ~/.genesis-accept/60/venv/bin/genesis serve --host 127.0.0.1 --port 8770
+   --reports-port 8870`. The first start runs m0034 on the copy (record v33 → v34, `integrity_check`, row counts).
+5. **A17** (two instances) uses a second instance the same way: a copy of userb's state at port 8771 / 8871, the
+   same venv.
+6. **Teardown after the verdict:** stop both, delete `~/.genesis-accept/60/` (it holds real conversations, L-129),
+   remove the worktree (`git worktree remove`). Record it.
+
+Rows that say "the fleet" below run on this instance. A3 restarts this instance only.
 
 | # | Check | Pass when |
 |---|---|---|

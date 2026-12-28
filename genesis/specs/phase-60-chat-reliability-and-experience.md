@@ -1,7 +1,7 @@
 # Phase 60 — Chat that never loses a turn, with KiroCrew's chat functions in Genesis's own look
 
 > **Status:** SPEC-DRAFTED 2026-12-26 (genesis-spec); **60-02 and 60-03 BUILT 2026-12-27**, their As builts folded into
-> the later sub-specs. Decisions D1–D15
+> the later sub-specs. Decisions D1–D16
 > (`phase-60-chat-reliability-and-experience/60-01-findings.md` §7). Sub-specs:
 > `phase-60-chat-reliability-and-experience/60-01..60-13`. ADR drafts: `phase-60-chat-reliability-and-experience/adr-drafts.md`
 > (ADR-100, ADR-101).
@@ -51,6 +51,7 @@ quotes, sub-agent panels, plans, the motion), in a look that is Genesis's own (D
 | D13 | Amends D2: the silence check stays at the SDK's measured 600 s (Phase 53 W14: a healthy 287 s silence while composing a large document); a short "ended without a result" check only if 60-02 §1.3 shows kiro-cli does that (it showed it never does). |
 | D14 | Amends D10 (8): no per-sub-agent credits (the engine meters parent and child together, 60-02 §2.5; ADR-032). |
 | D15 | Amends D4 item 4: the plan checklist mirrors kiro-cli's `todo_list` tool (KiroCrew's model), behind a probe in 60-08 §2a; to the backlog if the probe fails (2.37.1 sends no ACP plan frames). |
+| D16 | Live acceptance on a separate acceptance instance (own non-editable venv, a copy of demo-v1's state, :8770/:8771), not the fleet; torn down after the verdict (60-12 §2.0). |
 
 ## 4. Current state (code-grounded — detail in `60-01-findings.md` §2–§3)
 
