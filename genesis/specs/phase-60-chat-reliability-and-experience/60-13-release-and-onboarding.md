@@ -57,6 +57,8 @@ socket connects from each instance's own origin only.
   `~/.genesis-fleet/instances/demo-v1/state`) was running on 2026-12-26 (60-01 §2); fix the fleet line.
 - **Sub-agents in chat (60-07 As built):** the 60-02 spike harness's `Case.product` does not send the new target batch;
   re-probing sub-agents on a kiro-cli upgrade needs it updated (add to `specs/backlog/kiro-cli-3x-reverify.md`).
+- **Architecture docs (60-09):** the genesis `docs/architecture` chat pages still describe the SSE send stream and the
+  notification stream, both deleted in 60-09 (`22aa31c7`); rewrite them for the socket (60-04 §3, ADR-100).
 - **Architecture docs (60-05 review n5):** `docs/architecture/modules/configuration-and-secrets.md:811` and
   `chat-and-skills.md:218`, `:985` (genesis repo) still name `GENESIS_CHAT_TURN_TIMEOUT`; replace them with the
   `/config/chat` setting (`<state>/chat.json`, 60-05 decision 1) and the per-session limit.

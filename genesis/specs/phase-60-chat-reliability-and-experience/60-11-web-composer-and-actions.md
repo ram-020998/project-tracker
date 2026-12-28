@@ -19,6 +19,20 @@
 > - The bell gets a tile for `source: "chat"` (`turn_done`, `turn_failed`); today they fall through `kindOf`'s default.
 > - The quote prompt line reads "Quoting you, <time>:" for the agent's words and "Quoting me, <time>:" for the
 >   person's (60-08 §5 as built); the quote card on screen still shows the author by name.
+> **Read first: 60-09's As built "For 60-11"** (genesis `22aa31c7`..`661c5feb`):
+> - Actions go through `chatLive()`: `send`, `stop(sid, force)`, `reread`, `showError`. Call `reread(sid)` after every
+>   rewind, edit, regenerate, version switch or fork. Add continue, queue and Force stop on `chatWireApi` the same way,
+>   showing errors with `showError`.
+> - `useLiveTurn` gives `busy`, `running`, `stopping` (the server's `stop_state`), `steers`, `unread`, `draft`; the
+>   queue is `SessionView.queue` (from `queue.changed` and the snapshot; nothing renders it yet).
+> - A queued message's text stays on screen until its user row is read; make `settling` a list keyed by `turn_id` so
+>   two turns ending within one round trip don't blink the first (review n7).
+> - Wire `chatLive().ackNotification` to the gate and terminal cards (review n2: nothing acks today, so
+>   `?unconsumed=true` returns every row each time).
+> - Review n8: seed the announcer's seen errors with the keys present at mount, so an undismissed error is not
+>   announced again on return.
+> - Alt+↑/↓ steps turns only while focus is in the transcript (60-09: Option+↑ moves the caret in a text box on macOS);
+>   ↑ recall in the composer is unaffected.
 
 ## 1. Quote (D4 item 9, 60-04 §4.5)
 

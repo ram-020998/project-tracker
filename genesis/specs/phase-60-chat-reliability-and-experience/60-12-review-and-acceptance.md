@@ -57,6 +57,7 @@ Run on main (:8760) after m0034 on a store copy (L-125), and on demo-v1 (:8762) 
 | A15 | Browsers | Chrome, Firefox, Safari: socket reconnect after sleeping the laptop; drag-drop; the side panel focus return |
 | A16 | Look | Side by side with the approved mockup revision; the user confirms it reads as Genesis, not KiroCrew |
 | A17 | Both instances | main and userb each keep their own sockets and sessions; a tab of one never receives the other's frames |
+| A18 | Live transport (60-09 As built "For 60-12") | Two tabs on one session both stream the same turn and end identically; after a laptop sleep mid-turn the thread catches up (visibility and silence re-reads); Force stop on a real stuck cancel. The 4408 path is not reachable on real data (632 KB maximum session) and is covered by tests only: record it as such. Re-run `scripts/probes/phase60-09-transcript.mjs` at 1024 / 1280 / 1440 px in light and dark after 60-10/60-11 restyled the rows |
 
 Screenshots are redacted of real conversations and memories before commit (L-129). A row not run is reported as "Not
 run", never as passed (L-110, L-111).

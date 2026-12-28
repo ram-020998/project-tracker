@@ -7,6 +7,18 @@
 > its icon and colour table, motion tokens and "how this differs from KiroCrew" list (60-03 As built). Two things it
 > shows are not built: per-sub-agent credits (D14) and anything 60-02 showed the engine does not send (see §2).
 > Implements D4 items 1–8 and 17.
+> **Read first: 60-09's As built "For 60-10"** (genesis `22aa31c7`..`661c5feb`):
+> - Render from `SessionView` (`live/reduce.ts`): `turn` and `settling` (`segments`, `thoughts`, `tools`, `files`,
+>   `subagents`, `plan`, `ended`), `subagentCards` (latest frame per child), `messages[].meta`. Replace `LiveTurnBlock`
+>   (`live/parts.tsx`) and the message pieces in `messages.tsx`, **keeping the row keys** (`m:<seq>`,
+>   `turn:<turn_id>`) so the swap stays one change.
+> - Smooth with `useSmoothStream(text, live)`, `live = !turn.ended`.
+> - The end cards' text stays in line with `endAnnouncement` (`live/announce.ts`). **No row may be a live region of its
+>   own** (the thread test counts them). With the Resolve restyle, fix review m6: Resolve's `ResultCard` and the
+>   failed-proposal alert are announced once through the thread's polite region, not again when scrolled back into
+>   view.
+> - `cards.tsx` uses `border-warning/40`, `border-danger/40`, `border-warning/50`, which generate no CSS (L-123):
+>   replace them with tokens.
 
 ## 1. Rules for every part
 
