@@ -73,6 +73,12 @@ carry tools the read-only chat must not have.
 5. Enforcement (60-02 §2.2): the parent projection lists `invoke_sub_agent` and two `subagent` rules (deny `*` except
    the allowed ids; allow them); each allowed target is a projection sent in the same `customAgents` batch, with tools
    ⊆ the parent's and the parent's rules; a child's own tool requests are judged by the parent session's policy.
+6. (60-07 build) Each chat has one target, `genesis-sub-<x>`, a projection of its own agent minus every tool whose call
+   reaches a person's card: the copilot's `@genesis-control` tools (ADR-033) and Resolve's `propose_action`
+   (ADR-089). A child's request in `ask` mode is refused, never shown to the person (given the child's call frame
+   arrives before its request, as every 60-02 recording shows; the withheld tools hold regardless).
+7. (60-07 build) A child's frames count as progress of its parent's `invoke_sub_agent` call, so the tool-stall limit
+   does not cut a sub-agent that is still streaming; a silent child still hits it.
 
 **Alternatives:** no sub-agents (option (b) of D5); sub-agents with any agent (rejected: breaks ADR-031).
 

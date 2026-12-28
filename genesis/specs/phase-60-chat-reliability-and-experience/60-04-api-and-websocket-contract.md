@@ -152,7 +152,9 @@ or process error) · `interrupted` (the app restarted mid-turn; written at start
 ### 4.2 `turn` (in the session read)
 
 `{turn_id, kind, started_at, limit_s, limit_scope, stop_state, partial: {segments: [{index, text}], thoughts: str,
-tools: ToolLine[], plan?, files: FileChange[], seq}}` — the in-flight reply with the same `seq` as the live frames.
+tools: ToolLine[], plan?, files: FileChange[], subagents: [child_id…], seq}}` — the in-flight reply with the same `seq`
+as the live frames. `subagents` lists this turn's sub-agents in start order (added 2026-12-28 by 60-07: after a reload
+mid-turn the view reads each card with `GET …/subagents/{child_id}`; an ended one sends no more frames).
 
 ### 4.3 Message `meta` (stored on the row)
 
@@ -183,10 +185,13 @@ you stopped; do not redo finished steps." `<reason>` comes from the stored `meta
 
 ### 4.7 `SubagentRecord`
 
-`{child_id, agent, status, input, thoughts, output, tools: ToolLine[], credits: null, provenance: "unavailable",
-started_at, ended_at}` (as much as 60-02 §2.3 shows arrives; missing parts are `null`, never invented). The engine
-meters parent and child in one `turn_completion` (60-02 §2.5), so a sub-agent never has its own credit figure (D14,
-ADR-032); the parent turn's total includes it.
+`{child_id, parent_tool_call_id, agent, status, input, thoughts, text, output, tools: ToolLine[], credits: null,
+provenance: "unavailable", started_at, ended_at}` (as much as 60-02 §2.3 shows arrives; missing parts are `null`, never
+invented). The engine meters parent and child in one `turn_completion` (60-02 §2.5), so a sub-agent never has its own
+credit figure (D14, ADR-032); the parent turn's total includes it. Added 2026-12-28 by 60-07:
+`parent_tool_call_id` (the parent's `invoke_sub_agent` tool line the card sits on, as in the frames; a stored reply's
+`meta.subagents` names only ids), and `text` (the child's own streamed text, kept out of the parent's reply; `output`
+is its final `Subagent Response`, or the engine's refusal reason for a `denied` one).
 
 ### 4.8 `ToolLine`, tool titles and `FileChange`
 
@@ -342,6 +347,8 @@ WebSocket route is not registered (60-06).
 
 - `child_id` is Genesis's `s-<12 hex>`; the engine's `agentSubtaskId` maps to it. `SubagentRecord.credits` is
   always `null` / `"unavailable"` (D14); `counts.tool_calls` and `last_tool` feed the card.
+- (60-07 build) `SubagentRecord` gained `parent_tool_call_id` and `text`, `PartialReply` gained `subagents` (§4.2,
+  §4.7; web types, fixtures and `contract.json` in the same commit).
 
 ### For 60-08 (actions)
 
