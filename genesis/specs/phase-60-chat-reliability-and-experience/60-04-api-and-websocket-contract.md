@@ -33,9 +33,10 @@
 | Route | Change |
 |---|---|
 | `GET /chat/sessions/{id}` | Adds `gen`, `seq` (the session's last live seq), `turn` (§4.2, `null` when idle), `queue` (§4.4), `has_older`; `session` adds `pinned` and `actions` (below); messages carry `meta` (§4.3). New query `limit` (default 100, max 500) and `before` (a message `seq`) to page older history (D4 item 14). |
-| `POST /chat/sessions/{id}/messages` | **No longer a stream.** Body `{text, images?, quote?}` (`quote` §4.5). Returns `202 {turn_id, user_seq}`; the turn's output arrives on the socket (§3). Busy → `409 turn_running`. Too long → `400 prompt_too_long`. The SSE form stays only as the 60-06 → 60-09 adapter and is removed by 60-09. |
+| `POST /chat/sessions/{id}/messages` | **No longer a stream.** Body `{text, images?, quote?}` (`quote` §4.5). Returns `202 {turn_id, user_seq}`; the turn's output arrives on the socket (§3). Busy → `409 turn_running`. Too long → `400 prompt_too_long`. The SSE form was only the 60-06 → 60-09 adapter; 60-09 removed it (§2.3). |
 | `POST /chat/sessions/{id}/cancel` | Body `{force?: bool}`. `force:false` = Stop (`session/cancel`); `force:true` = Force stop (ends the session's kiro-cli process; the next send starts it again with `session/load`). Returns `{ok, stop_state: "soft_pending"\|"killing"\|"idle"}`. |
 | `PATCH /chat/sessions/{id}` | Body adds `pinned?: bool` beside `title`. Pins: Chat-page modes only (D10 (3)); else `409 not_in_mode`. (60-08 build: a `title` is gated the same way by `actions.title`; the answer stays `{ok: true}`; a change publishes `session.changed`.) |
+| `GET /chat/sessions/{id}/notifications` | `?unconsumed=true` answers `RunNotificationRow[]` (§4.9) = `{id, session_id, run_id, kind, dedup_key, payload, created_at, consumed_at}`, oldest first (the stored `chat_notifications` columns; `consumed_at` null while unconsumed). Every `payload` is read through `wire.RunNotificationPayload` (a row stored before 60-04 with `context_refs: []` reads `{}`); a row that fails the model is logged at ERROR and left out, never a 500. The web reads it after each `watch_ack` (§5 step 1) and keys a card by `id`. (Added 2026-12-28 by 60-09.) |
 | `GET /notifications` | A new `source: "chat"` (D10 (6)); `link` opens the session at the turn. (60-08 build: `kind` is `turn_done` (ended `end_turn` or `stopped`) or `turn_failed` (`limit`, `error`); `link` is the session's page: `/chat/<id>`, a stage chat's stage page, Resolve's `/runs/<run_id>/resolve`; web type `Notification` in `web/src/types/notifications.ts`.) |
 
 ### 2.2 New
@@ -87,7 +88,7 @@ and Resolve first-turn frames move to the socket).
 
 | Frame | Meaning |
 |---|---|
-| `{type:"watch", sessions:[id,…]}` | The full set of sessions this tab shows (≤ 16; more → `error {code:"too_many_watched"}`). Replaces the previous set. |
+| `{type:"watch", sessions:[id,…], limits: {id: n} \| null}` | The full set of sessions this tab shows (≤ 16; more → `error {code:"too_many_watched"}`). Replaces the previous set. `limits` (optional, `null` = none) maps a watched id to the page size of its `watch_ack` snapshot, an integer 1–100 (default 100 = the §2.1 default); an id in `limits` that is not in `sessions`, or a value out of range, is `bad_frame`. A later `watch` that changes the limit of an already watched session does not send a new `watch_ack`; the hub's own resync (a fresh `watch_ack` after a runner ends without `turn.ended`) uses the limit the session was watched with. (Added 2026-12-28 by 60-09, 60-06 review n1: a session whose newest 100 rows exceed the 16 MiB send buffer would be closed 4408 on its own `watch_ack`; the web re-watches it with a smaller page.) |
 | `{type:"ping"}` | Optional; answered `{type:"pong"}`. |
 
 Every other action is an HTTP call (§2). The socket carries no mutation.
@@ -109,7 +110,7 @@ marked "as today" keeps today's fields (53-09, 55-07), with every key present (�
 | Frame | Fields | When |
 |---|---|---|
 | `hello` | `gen`, `server_version`, `status_interval_s: 5` | On accept |
-| `watch_ack` | `session_id`, `snapshot` (the §2.1 `GET /chat/sessions/{id}` body with `limit=100`) | Once per newly watched session; that session's live frames are **held** until this frame is sent and released right behind it (D3 (3)) |
+| `watch_ack` | `session_id`, `snapshot` (the §2.1 `GET /chat/sessions/{id}` body with `limit=100`, or the watch's `limits` value for that session) | Once per newly watched session; that session's live frames are **held** until this frame is sent and released right behind it (D3 (3)) |
 | `status` | `sessions: [{id, running, turn_id, stop_state}]` for watched sessions | Every 5 s (the silence watchdog's heartbeat) |
 | `turn.started` | `turn_id`, `user_seq`, `kind: "send"\|"continue"\|"queue"\|"regenerate"\|"edit"\|"genesis"`, `limit_s`, `limit_scope` | Turn dispatch |
 | `agent.message` | `text` (a delta), `segment` | Text chunk |
@@ -204,6 +205,13 @@ is its final `Subagent Response`, or the engine's refusal reason for a `denied` 
 `ToolLine = {tool_call_id, tool, title, target?, status, has_output}`. `title` is built **once, server-side**
 (`genesis/chat/tool_titles.py`, 60-08) from the arguments table in 60-02 §4.2; the web renders it and never builds a
 title (L-109). `FileChange = {change_id, path, op, kind}`.
+
+### 4.9 `RunNotificationRow`
+
+`{id: int, session_id, run_id, kind: "gate"\|"final", dedup_key, payload: RunNotificationPayload, created_at, consumed_at: string\|null}`
+(added 2026-12-28 by 60-09). `payload` is `{workflow_id, node, gate_kind, prompt, options, context_refs, status}`
+(every key present, absent ones null; `context_refs` a name → path map). The `run.notification` frame carries the same
+`id`, `kind` and `payload`. Fixture: `web/src/test/fixtures/chat/shapes/notification-rows.json`.
 
 ## 5. Client recovery contract (implemented by 60-09)
 
