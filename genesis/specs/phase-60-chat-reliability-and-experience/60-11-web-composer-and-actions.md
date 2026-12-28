@@ -33,6 +33,10 @@
 >   announced again on return.
 > - Alt+↑/↓ steps turns only while focus is in the transcript (60-09: Option+↑ moves the caret in a text box on macOS);
 >   ↑ recall in the composer is unaffected.
+> **Read first: 60-10's As built "For 60-11"** (genesis through `a887aa3d`): pass `onChangeLimit` into `EndActions` (the
+> limit card shows "Change turn time limit" only when it is given); add the §2 copy menu to `TurnFooter` (it has none
+> yet); `Composer.tsx` is untouched and the `WorkingStrip` already sits above it in `ChatThread` and `ResolveTab`; any
+> composer-side Continue goes through `render/continue.ts` (`useContinuing`), the same guard the end cards use.
 
 ## 1. Quote (D4 item 9, 60-04 §4.5)
 
