@@ -1,6 +1,7 @@
 # 60-12 — Review, hardening and live acceptance
 
-> **Status:** SPEC-DRAFTED 2026-12-26. Repo: genesis. Parent: `specs/phase-60-chat-reliability-and-experience.md`.
+> **Status:** SPEC-DRAFTED 2026-12-26; **run 2026-12-28: NEEDS_CHANGES** (`reviews/60-12-review.md`); fixes in 60-14 (D17),
+> then a scoped re-review (60-14 §3). Repo: genesis. Parent: `specs/phase-60-chat-reliability-and-experience.md`.
 > Run by **genesis-review** (read-only on code; writes `specs/phase-60-chat-reliability-and-experience/reviews/60-12-review.md`)
 > after 60-04..60-11 are BUILT (60-07 BUILT or DEFERRED). Findings go to a fix sub-spec (60-14) if needed, then a
 > scoped re-review.

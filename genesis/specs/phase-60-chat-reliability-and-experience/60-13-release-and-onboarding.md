@@ -21,7 +21,9 @@
 4. `npm run build`, commit `web/static/` separately; `git show --stat <sha> -- web/static` after the build settled
    (L-089); the release commit holds every changed file (L-056) and touches `web/**` (L-030).
 5. **One CI run of the candidate before the release commit** (L-112); then tag, push on the user's go-ahead; CI green
-   (packages, genesis, frontend, clean-install).
+   (packages, genesis, frontend, clean-install). The branch `release/v0.87.0-candidate` on origin (pushed by 60-12 for
+   pipeline #7983397) is reused: push the 60-14 head to it for that CI run, and delete it after the tag (each push and
+   the delete asked first). Starts only after 60-14's re-review is SHIP.
 6. genesis-workflows, playwright-appian and genesis-hub-site are not released (D12); no pin moves (L-057 checked:
    nothing pins the genesis app for chat). The release also carries the readiness-probe test fix (genesis `4138c7f7`,
    `0f60ded1`; test code only).
@@ -62,6 +64,10 @@ socket connects from each instance's own origin only.
   (60-10): `docs/architecture/modules/web-app.md` and `chat-and-skills.md` still describe the pre-60-10 message
   pieces; add `features/chat/render/` and `ToolLine.segment`. Also (60-11): `web-app.md`, `chat-and-skills.md` and
   `api.md` do not describe `features/chat/compose/`, the session-list marks or `GET /notifications?source=`.
+- **Backlog (60-12 review "Observations outside this phase"):** (1) a `genesis serve` started right after a graceful
+  stop failed twice on its reports port ("[Errno 48] Address already in use"): the ADR-085 reports server does not
+  reuse its address; (2) the HTTP API answers any `Host` (`http://127.0.0.1.nip.io:8770` loaded the SPA; only the
+  socket checks `Host`): a DNS-rebinding hardening item for the ADR-026 posture, not a Phase 60 change.
 - **Backlog (60-09, 60-11):** `tests/test_run_liveness.py`'s `/live` reconnect tests
   (`test_live_reconnect_that_missed_nothing_gets_no_resync` and a sibling) fail under load and pass alone; add a
   follow-up to make them load-independent (fake clock or an event wait instead of wall-clock timing, L-135).

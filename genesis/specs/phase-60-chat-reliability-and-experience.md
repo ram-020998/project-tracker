@@ -1,7 +1,7 @@
 # Phase 60 — Chat that never loses a turn, with KiroCrew's chat functions in Genesis's own look
 
 > **Status:** SPEC-DRAFTED 2026-12-26 (genesis-spec); **60-02 and 60-03 BUILT 2026-12-27**, their As builts folded into
-> the later sub-specs. Decisions D1–D16
+> the later sub-specs. Decisions D1–D17
 > (`phase-60-chat-reliability-and-experience/60-01-findings.md` §7). Sub-specs:
 > `phase-60-chat-reliability-and-experience/60-01..60-13`. ADR drafts: `phase-60-chat-reliability-and-experience/adr-drafts.md`
 > (ADR-100, ADR-101).
@@ -52,6 +52,7 @@ quotes, sub-agent panels, plans, the motion), in a look that is Genesis's own (D
 | D14 | Amends D10 (8): no per-sub-agent credits (the engine meters parent and child together, 60-02 §2.5; ADR-032). |
 | D15 | Amends D4 item 4: the plan checklist mirrors kiro-cli's `todo_list` tool (KiroCrew's model), behind a probe in 60-08 §2a; to the backlog if the probe fails (2.37.1 sends no ACP plan frames). |
 | D16 | Live acceptance on a separate acceptance instance (own non-editable venv, a copy of demo-v1's state, :8770/:8771), not the fleet; torn down after the verdict (60-12 §2.0). |
+| D17 | 60-14 fix pass after 60-12's NEEDS_CHANGES: B1 follow after send, B2 an unconfirmed stop drops the client (Force stop at 5 s), B3 deadline waits in tests, B4 server-side `difflib` hunks, plus m1, m2, n1–n3; a scoped re-review. |
 
 ## 4. Current state (code-grounded — detail in `60-01-findings.md` §2–§3)
 
@@ -115,7 +116,8 @@ commit each, both tested).
 | 60-09 | genesis (`web/src/features/chat/`, `web/src/lib/api/`) | Web transport + transcript engine |
 | 60-10 | genesis (`web/src/features/chat/`, `web/src/styles/`) | Web message rendering + motion |
 | 60-11 | genesis (`web/src/features/chat/`, `web/src/features/settings/`, `web/src/features/notifications/`, stage + Resolve hosts) | Web composer + actions |
-| 60-12 | genesis | Review, gates, live acceptance |
+| 60-12 | genesis | Review, gates, live acceptance — **run 2026-12-28: NEEDS_CHANGES** (`reviews/60-12-review.md`: B1 follow after send, B2 Force stop unreachable, B3 CI red #7983397, B4 large diffs; m1, m2, n1–n3). Every other live row passed or is recorded Not run; ≈ 263 credits |
+| 60-14 | genesis (`web/src/features/chat/`, `genesis/chat/`, `tests/test_chat_*.py`, probes) | Fix pass (D17): B1–B4, m1, m2, n1–n3; then a scoped re-review (§3) and one CI run of the fixed candidate |
 | 60-13 | genesis, project-tracker | Release + docs write-back |
 
 API sub-spec: **60-04**.
