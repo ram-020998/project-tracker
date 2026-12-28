@@ -7,8 +7,10 @@
 
 ## 1. Code review
 
-1. `genesis-ctx check --since <60-02's recorded base> --repo genesis`; answer every line OK / VIOLATION / N/A with
-   file and line. Per-sub-spec bases from each As built.
+1. `genesis-ctx check --since 892cccb4 --repo genesis` (the base 60-02 recorded; the phase diff also holds the
+   readiness-probe test fix `4138c7f7`, `0f60ded1`); answer every line OK / VIOLATION / N/A with file and line.
+   Per-sub-spec bases: 60-02 `892cccb4`, 60-04 `49f34d3e`, 60-05 `6dc29729`, 60-06 `d22671c7`, 60-07 `fdb91cc7`,
+   60-08 `64706c97`, 60-09 `e6923f6d`, 60-10 `661c5feb`, 60-11 `a887aa3d`; the candidate head is `f613051e`.
 2. Gates on a clean tree: backend `pytest` + `ruff` (genesis and kiro-agent-sdk); web `npm run lint && npm run
    typecheck && npm test`; `npm run build`, then `git show --stat <sha> -- web/static` after the build settled (L-089).
 3. **One CI run of the candidate before the release commit** (L-112), including the clean-install job (the new
@@ -59,6 +61,7 @@ Run on main (:8760) after m0034 on a store copy (L-125), and on demo-v1 (:8762) 
 | A17 | Both instances | main and userb each keep their own sockets and sessions; a tab of one never receives the other's frames |
 | A18 | Live transport (60-09 As built "For 60-12") | Two tabs on one session both stream the same turn and end identically; after a laptop sleep mid-turn the thread catches up (visibility and silence re-reads); Force stop on a real stuck cancel. The 4408 path is not reachable on real data (632 KB maximum session) and is covered by tests only: record it as such. Re-run `scripts/probes/phase60-09-transcript.mjs` at 1024 / 1280 / 1440 px in light and dark after 60-10/60-11 restyled the rows |
 | A19 | Rendering on real turns (60-10 As built "For 60-12") | Every end card from a real turn: a limit with an unconfirmed stop, an error, an interrupted turn after a restart; a sub-agent card and its panel; a stage chat's file chip and diff; tool lines with real Appian titles. Re-run `scripts/probes/phase60-10-rendering.mjs` and 60-09's probe on the fleet build, **including a stage chat** (60-10's probe covered only the Chat page and Resolve). Judge each against the approved mockup and 60-10's 14 recorded deviations |
+| A20 | Composer and actions (60-11 As built "For 60-12" and its review's lists, rounds 1–2) | **Safari / WebKit** (not installed for 60-11's probe): drag-drop of an image and the queue-card drag, plus a keyboard drag of a queue card in a real browser. A stage chat's running composer (split button, Stopping…, Force stop, queue cards) at 1024 px, light and dark. Resolve at 1024 px with Force stop: the two-line textarea against the mockup. Copy as rich text pasted into a real editor; a refused clipboard on a non-localhost `http://` origin shows its error. A real `soft_pending` over 10 s then Force stop: the partial reply kept, the session continues. The rail Chat dot and a toast when a turn ends while elsewhere or with the tab hidden; the bell links open the Chat page, the stage page and Resolve. Edit, Rewind, Regenerate and a version switch against real Kiro; a multi-line queued message edited and sent |
 
 Screenshots are redacted of real conversations and memories before commit (L-129). A row not run is reported as "Not
 run", never as passed (L-110, L-111).

@@ -60,7 +60,11 @@ socket connects from each instance's own origin only.
 - **Architecture docs (60-09):** the genesis `docs/architecture` chat pages still describe the SSE send stream and the
   notification stream, both deleted in 60-09 (`22aa31c7`); rewrite them for the socket (60-04 §3, ADR-100). Also
   (60-10): `docs/architecture/modules/web-app.md` and `chat-and-skills.md` still describe the pre-60-10 message
-  pieces; add `features/chat/render/` and `ToolLine.segment`.
+  pieces; add `features/chat/render/` and `ToolLine.segment`. Also (60-11): `web-app.md`, `chat-and-skills.md` and
+  `api.md` do not describe `features/chat/compose/`, the session-list marks or `GET /notifications?source=`.
+- **Backlog (60-09, 60-11):** `tests/test_run_liveness.py`'s `/live` reconnect tests
+  (`test_live_reconnect_that_missed_nothing_gets_no_resync` and a sibling) fail under load and pass alone; add a
+  follow-up to make them load-independent (fake clock or an event wait instead of wall-clock timing, L-135).
 - **Architecture docs (60-05 review n5):** `docs/architecture/modules/configuration-and-secrets.md:811` and
   `chat-and-skills.md:218`, `:985` (genesis repo) still name `GENESIS_CHAT_TURN_TIMEOUT`; replace them with the
   `/config/chat` setting (`<state>/chat.json`, 60-05 decision 1) and the per-session limit.
