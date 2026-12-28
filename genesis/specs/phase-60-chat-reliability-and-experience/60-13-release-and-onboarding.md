@@ -29,7 +29,7 @@
 8. **Release notes** (plain words): chat turns are no longer cut at 5 minutes; a turn keeps running when you reload,
    switch pages or close the tab, and you see it where you left it; a 4-hour backstop you can change in Settings →
    General → Kiro or per chat, with a card and Continue when it is reached; Genesis restarts leave a Resume card; tool
-   calls show what they touched; thinking, plans, file changes and diffs; sub-agents (if 60-07 shipped); quote, copy,
+   calls show what they touched; thinking, file changes and diffs; sub-agents (if 60-07 shipped); quote, copy,
    queue, Force stop; edit, regenerate, rewind and fork on the Chat page (not in stage chats or Resolve, by design);
    search, pins and auto-titles; chat notifications; `GENESIS_CHAT_TURN_TIMEOUT` is no longer read. Name every 60-12
    row not run (L-111).

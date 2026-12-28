@@ -6,6 +6,19 @@
 > approved 60-03 mockup, revision 1 (2026-12-27): the Steer | Queue SegmentedControl by the send button (send icon
 > `corner-down-right` / `list-plus`), the quote card above the bubble (`text-quote`), and its other choices in 60-03's
 > As built. Implements D4 items 9–13, 15, 16 and D10 (1)–(6), (9).
+> **Read first: 60-08's As built "For 60-11"** (genesis `1cd7e70e`..`e6923f6d`):
+> - Gate every action on `session.actions` (now with `title`); show `409 not_in_mode` and `409 turn_running` plainly.
+> - Rewind returns `{text, quote}` for the composer; Edit's body is `{text}` (the quote comes from the original row;
+>   images are not re-sent, so the editor says so); a version switch answers `{message}`.
+> - **Fork is offered on replies only** (a fork at your own message, or inside an unanswered exchange, answers `404
+>   message_not_found`); this replaces "Fork from here on any message" in §6.
+> - Search answers `[{session_id, seq, title, snippet, ts}]` (a title hit points at the session's newest visible
+>   seq); a quote of a message outside the session answers 404 and an excerpt over 500 characters 422 (cap it in the
+>   composer); `@` files from `GET …/files`; pins by `PATCH {pinned}` with a list-item type added to
+>   `web/src/types/chat.ts`.
+> - The bell gets a tile for `source: "chat"` (`turn_done`, `turn_failed`); today they fall through `kindOf`'s default.
+> - The quote prompt line reads "Quoting you, <time>:" for the agent's words and "Quoting me, <time>:" for the
+>   person's (60-08 §5 as built); the quote card on screen still shows the author by name.
 
 ## 1. Quote (D4 item 9, 60-04 §4.5)
 
@@ -58,7 +71,7 @@ Shown only when `session.actions` allows them (never derived in the web, 60-04 �
 - **Regenerate** on the last reply; **version arrows** ("2 / 3") on a reply with versions.
 - **Rewind to here** on a user message (ConfirmDialog with the count hidden); the message's text and quote return to
   the composer (60-08 §6).
-- **Fork from here** on any message → opens the new session.
+- **Fork from here** on a reply (60-08: not on your own messages) → opens the new session.
 - **Session list** (Chat page): search box (debounced `GET /chat/search`, hits open the session at the message),
   pin/unpin, rename inline (double-click or ✎; today's PATCH), auto-titles shown like any title, and the approved
   mockup's row marks: running, unread, stopped at its limit.

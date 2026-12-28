@@ -61,6 +61,12 @@
    `meta.subagents`. `bot` on a `primary-subtle` tile, agent name, a status Badge (Running with a
    spinner, Done with `circle-check`), tool count; **no credit figure** (D14: the turn footer's total includes it);
    click or Enter opens the side panel on it; a refused sub-agent shows the engine's reason.
+6a. **From 60-08's As built "For 60-10":** use `ToolLine.title` / `target` as given (never build one); a
+   `file.changed` frame carries one `change_id` per path per turn (re-sent on each write) and `meta.files` is the final
+   list; an empty diff (a file written back to its first content) reads "no change"; a `too_large` change (not text,
+   over 2 MiB, past the turn's budget, or removed by the end) has no text and says why; `kind: "html"` diffs are
+   already visible text; `meta.rerun` (`via`, `error`) can show a small "Restarted from a summary" note when a rerun
+   fell back to the preamble.
 7. **Footer** (`TurnFooter.tsx`): duration, model (with today's `AnsweredBy` fallback note), credits
    (`CreditBadge`, real with provenance "metered", or "partial" on a turn that ended early, ADR-032; no "incl. N from
    sub-agents" line, D14), the copy menu (60-11 §2).

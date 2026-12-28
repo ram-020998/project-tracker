@@ -14,6 +14,12 @@
 > with the SSE routes; the web reads `meta.outcome`, never `turn_status` (60-05 already taught `steering.ts` to read
 > it). After a failed or interrupted `/compact` with a waiting queue, the queue cards say "Send a message to resume"
 > and no Continue is offered (60-05 decision 14).
+> **Read first: 60-08's As built "For 60-09"** (genesis `1cd7e70e`..`e6923f6d`): no frame announces hidden rows or a
+> version change, so re-read `GET /chat/sessions/{id}` after every rewind, edit, regenerate, version switch or fork
+> (other tabs catch up on their next re-read); a regenerate's `turn.ended.message_seq` is the **same** reply row (now
+> showing the new version): replace it, never append; apply `session.changed` `title` / `pinned` when not null (it
+> follows `turn.ended` on a new chat's first turn); when the SSE paths go, remove the old-web branch of
+> `ChatTurnNotifier` (notices then depend on the socket watch alone).
 > **Read first: 60-06's As built "For 60-09"** (genesis `61aeb333`..`fdb91cc7`):
 > - After each `watch_ack`, read `GET …/notifications?unconsumed=true` and key each card by its `id` (a row can arrive
 >   both as a frame and in the list). **m5:** in the same commit, give that route a contract shape: read each payload
