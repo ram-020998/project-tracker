@@ -32,6 +32,7 @@
 
 | Route | Change |
 |---|---|
+| `GET /chat/sessions` | (Added 2026-12-30 by 60-11.) The Chat panel's list: each row is a session with `pinned` (60-08, pinned first) and the row marks the server decides (60-11 §6, L-109): `running` (a turn holds the session now, `ChatManager.is_busy`), `outcome` (the latest turn's, read by `manager.latest_outcome` over the session's newest 20 visible rows; `null` before any turn) and `unread` (an unread `source: "chat"` notice names the session, `ChatTurnNotifier.unread_sessions`). Web type `ChatSessionListItem`; fixture `chat/session-list.json` (recorded by `tests/test_chat_actions.py`). |
 | `GET /chat/sessions/{id}` | Adds `gen`, `seq` (the session's last live seq), `turn` (§4.2, `null` when idle), `queue` (§4.4), `has_older`; `session` adds `pinned` and `actions` (below); messages carry `meta` (§4.3). New query `limit` (default 100, max 500) and `before` (a message `seq`) to page older history (D4 item 14). |
 | `POST /chat/sessions/{id}/messages` | **No longer a stream.** Body `{text, images?, quote?}` (`quote` §4.5). Returns `202 {turn_id, user_seq}`; the turn's output arrives on the socket (§3). Busy → `409 turn_running`. Too long → `400 prompt_too_long`. The SSE form was only the 60-06 → 60-09 adapter; 60-09 removed it (§2.3). |
 | `POST /chat/sessions/{id}/cancel` | Body `{force?: bool}`. `force:false` = Stop (`session/cancel`); `force:true` = Force stop (ends the session's kiro-cli process; the next send starts it again with `session/load`). Returns `{ok, stop_state: "soft_pending"\|"killing"\|"idle"}`. |

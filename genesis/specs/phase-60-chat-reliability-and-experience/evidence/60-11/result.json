@@ -1,0 +1,5081 @@
+{
+ "results": {
+  "idle-1024-light": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 72,
+    "r": 1024,
+    "t": 643,
+    "b": 900,
+    "w": 952,
+    "h": 257
+   },
+   "textarea": {
+    "l": 84,
+    "r": 1012,
+    "t": 803,
+    "b": 861,
+    "w": 928,
+    "h": 58
+   },
+   "group": {
+    "l": 920,
+    "r": 1004,
+    "t": 828,
+    "b": 860,
+    "w": 84,
+    "h": 32
+   },
+   "split": null,
+   "text_right": 915,
+   "split_tabs_lines": null,
+   "chip": {
+    "l": 84,
+    "r": 1012,
+    "t": 692,
+    "b": 760,
+    "w": 928,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 88,
+    "r": 198,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [],
+   "header": {
+    "l": 72,
+    "r": 1024,
+    "t": 0,
+    "b": 48,
+    "w": 952,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.98,
+    "chip_head": 7.98,
+    "card_text": null,
+    "queue_head": null,
+    "waiting": null,
+    "tab_on": null,
+    "tab_off": null,
+    "quote_card": 7.05,
+    "header_title": 17.88
+   }
+  },
+  "contrast@idle-1024-light": {
+   "chip_text": 7.98,
+   "chip_head": 7.98,
+   "card_text": null,
+   "queue_head": null,
+   "waiting": null,
+   "tab_on": null,
+   "tab_off": null,
+   "quote_card": 7.05,
+   "header_title": 17.88
+  },
+  "running-1024-light": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 72,
+    "r": 1024,
+    "t": 521,
+    "b": 900,
+    "w": 952,
+    "h": 380
+   },
+   "textarea": {
+    "l": 84,
+    "r": 1012,
+    "t": 803,
+    "b": 861,
+    "w": 928,
+    "h": 58
+   },
+   "group": {
+    "l": 759,
+    "r": 1004,
+    "t": 828,
+    "b": 860,
+    "w": 245,
+    "h": 32
+   },
+   "split": {
+    "l": 803,
+    "r": 914,
+    "t": 830,
+    "b": 858,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 747,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": {
+    "l": 84,
+    "r": 1012,
+    "t": 692,
+    "b": 760,
+    "w": 928,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 88,
+    "r": 198,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [
+    {
+     "l": 84,
+     "r": 1012,
+     "t": 590,
+     "b": 628,
+     "w": 928,
+     "h": 38
+    },
+    {
+     "l": 84,
+     "r": 1012,
+     "t": 632,
+     "b": 684,
+     "w": 928,
+     "h": 52
+    }
+   ],
+   "header": {
+    "l": 72,
+    "r": 1024,
+    "t": 0,
+    "b": 48,
+    "w": 952,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.98,
+    "chip_head": 7.98,
+    "card_text": 17.88,
+    "queue_head": 7.38,
+    "waiting": null,
+    "tab_on": 17.88,
+    "tab_off": 5.18,
+    "quote_card": 7.05,
+    "header_title": 17.88
+   }
+  },
+  "running-1024-light-stopping": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 72,
+    "r": 1024,
+    "t": 521,
+    "b": 900,
+    "w": 952,
+    "h": 380
+   },
+   "textarea": {
+    "l": 84,
+    "r": 1012,
+    "t": 803,
+    "b": 861,
+    "w": 928,
+    "h": 58
+   },
+   "group": {
+    "l": 689,
+    "r": 1004,
+    "t": 828,
+    "b": 860,
+    "w": 315,
+    "h": 32
+   },
+   "split": {
+    "l": 733,
+    "r": 844,
+    "t": 830,
+    "b": 858,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 667,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": {
+    "l": 84,
+    "r": 1012,
+    "t": 692,
+    "b": 760,
+    "w": 928,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 88,
+    "r": 198,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [
+    {
+     "l": 84,
+     "r": 1012,
+     "t": 590,
+     "b": 628,
+     "w": 928,
+     "h": 38
+    },
+    {
+     "l": 84,
+     "r": 1012,
+     "t": 632,
+     "b": 684,
+     "w": 928,
+     "h": 52
+    }
+   ],
+   "header": {
+    "l": 72,
+    "r": 1024,
+    "t": 0,
+    "b": 48,
+    "w": 952,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.98,
+    "chip_head": 7.98,
+    "card_text": 17.88,
+    "queue_head": 7.38,
+    "waiting": null,
+    "tab_on": 17.88,
+    "tab_off": 5.18,
+    "quote_card": 7.05,
+    "header_title": 17.88
+   }
+  },
+  "running-1024-light-force": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 72,
+    "r": 1024,
+    "t": 521,
+    "b": 900,
+    "w": 952,
+    "h": 380
+   },
+   "textarea": {
+    "l": 84,
+    "r": 1012,
+    "t": 803,
+    "b": 861,
+    "w": 928,
+    "h": 58
+   },
+   "group": {
+    "l": 690,
+    "r": 1004,
+    "t": 828,
+    "b": 860,
+    "w": 314,
+    "h": 32
+   },
+   "split": {
+    "l": 734,
+    "r": 845,
+    "t": 830,
+    "b": 858,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 667,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": {
+    "l": 84,
+    "r": 1012,
+    "t": 692,
+    "b": 760,
+    "w": 928,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 88,
+    "r": 198,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [
+    {
+     "l": 84,
+     "r": 1012,
+     "t": 590,
+     "b": 628,
+     "w": 928,
+     "h": 38
+    },
+    {
+     "l": 84,
+     "r": 1012,
+     "t": 632,
+     "b": 684,
+     "w": 928,
+     "h": 52
+    }
+   ],
+   "header": {
+    "l": 72,
+    "r": 1024,
+    "t": 0,
+    "b": 48,
+    "w": 952,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.98,
+    "chip_head": 7.98,
+    "card_text": 17.88,
+    "queue_head": 7.38,
+    "waiting": null,
+    "tab_on": 17.88,
+    "tab_off": 5.18,
+    "quote_card": 7.05,
+    "header_title": 17.88
+   }
+  },
+  "contrast@running-1024-light": {
+   "chip_text": 7.98,
+   "chip_head": 7.98,
+   "card_text": 17.88,
+   "queue_head": 7.38,
+   "waiting": null,
+   "tab_on": 17.88,
+   "tab_off": 5.18,
+   "quote_card": 7.05,
+   "header_title": 17.88
+  },
+  "idle-1024-dark": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 72,
+    "r": 1024,
+    "t": 643,
+    "b": 900,
+    "w": 952,
+    "h": 257
+   },
+   "textarea": {
+    "l": 84,
+    "r": 1012,
+    "t": 803,
+    "b": 861,
+    "w": 928,
+    "h": 58
+   },
+   "group": {
+    "l": 920,
+    "r": 1004,
+    "t": 828,
+    "b": 860,
+    "w": 84,
+    "h": 32
+   },
+   "split": null,
+   "text_right": 915,
+   "split_tabs_lines": null,
+   "chip": {
+    "l": 84,
+    "r": 1012,
+    "t": 692,
+    "b": 760,
+    "w": 928,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 88,
+    "r": 198,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [],
+   "header": {
+    "l": 72,
+    "r": 1024,
+    "t": 0,
+    "b": 48,
+    "w": 952,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.99,
+    "chip_head": 7.99,
+    "card_text": null,
+    "queue_head": null,
+    "waiting": null,
+    "tab_on": null,
+    "tab_off": null,
+    "quote_card": 7.38,
+    "header_title": 16.14
+   }
+  },
+  "contrast@idle-1024-dark": {
+   "chip_text": 7.99,
+   "chip_head": 7.99,
+   "card_text": null,
+   "queue_head": null,
+   "waiting": null,
+   "tab_on": null,
+   "tab_off": null,
+   "quote_card": 7.38,
+   "header_title": 16.14
+  },
+  "running-1024-dark": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 72,
+    "r": 1024,
+    "t": 521,
+    "b": 900,
+    "w": 952,
+    "h": 380
+   },
+   "textarea": {
+    "l": 84,
+    "r": 1012,
+    "t": 803,
+    "b": 861,
+    "w": 928,
+    "h": 58
+   },
+   "group": {
+    "l": 759,
+    "r": 1004,
+    "t": 828,
+    "b": 860,
+    "w": 245,
+    "h": 32
+   },
+   "split": {
+    "l": 803,
+    "r": 914,
+    "t": 830,
+    "b": 858,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 747,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": {
+    "l": 84,
+    "r": 1012,
+    "t": 692,
+    "b": 760,
+    "w": 928,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 88,
+    "r": 198,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [
+    {
+     "l": 84,
+     "r": 1012,
+     "t": 590,
+     "b": 628,
+     "w": 928,
+     "h": 38
+    },
+    {
+     "l": 84,
+     "r": 1012,
+     "t": 632,
+     "b": 684,
+     "w": 928,
+     "h": 52
+    }
+   ],
+   "header": {
+    "l": 72,
+    "r": 1024,
+    "t": 0,
+    "b": 48,
+    "w": 952,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.99,
+    "chip_head": 7.99,
+    "card_text": 16.14,
+    "queue_head": 8.5,
+    "waiting": null,
+    "tab_on": 16.14,
+    "tab_off": 4.61,
+    "quote_card": 7.38,
+    "header_title": 16.14
+   }
+  },
+  "running-1024-dark-stopping": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 72,
+    "r": 1024,
+    "t": 521,
+    "b": 900,
+    "w": 952,
+    "h": 380
+   },
+   "textarea": {
+    "l": 84,
+    "r": 1012,
+    "t": 803,
+    "b": 861,
+    "w": 928,
+    "h": 58
+   },
+   "group": {
+    "l": 689,
+    "r": 1004,
+    "t": 828,
+    "b": 860,
+    "w": 315,
+    "h": 32
+   },
+   "split": {
+    "l": 733,
+    "r": 844,
+    "t": 830,
+    "b": 858,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 667,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": {
+    "l": 84,
+    "r": 1012,
+    "t": 692,
+    "b": 760,
+    "w": 928,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 88,
+    "r": 198,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [
+    {
+     "l": 84,
+     "r": 1012,
+     "t": 590,
+     "b": 628,
+     "w": 928,
+     "h": 38
+    },
+    {
+     "l": 84,
+     "r": 1012,
+     "t": 632,
+     "b": 684,
+     "w": 928,
+     "h": 52
+    }
+   ],
+   "header": {
+    "l": 72,
+    "r": 1024,
+    "t": 0,
+    "b": 48,
+    "w": 952,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.99,
+    "chip_head": 7.99,
+    "card_text": 16.14,
+    "queue_head": 8.5,
+    "waiting": null,
+    "tab_on": 16.14,
+    "tab_off": 4.61,
+    "quote_card": 7.38,
+    "header_title": 16.14
+   }
+  },
+  "running-1024-dark-force": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 72,
+    "r": 1024,
+    "t": 521,
+    "b": 900,
+    "w": 952,
+    "h": 380
+   },
+   "textarea": {
+    "l": 84,
+    "r": 1012,
+    "t": 803,
+    "b": 861,
+    "w": 928,
+    "h": 58
+   },
+   "group": {
+    "l": 690,
+    "r": 1004,
+    "t": 828,
+    "b": 860,
+    "w": 314,
+    "h": 32
+   },
+   "split": {
+    "l": 734,
+    "r": 845,
+    "t": 830,
+    "b": 858,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 667,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": {
+    "l": 84,
+    "r": 1012,
+    "t": 692,
+    "b": 760,
+    "w": 928,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 88,
+    "r": 198,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [
+    {
+     "l": 84,
+     "r": 1012,
+     "t": 590,
+     "b": 628,
+     "w": 928,
+     "h": 38
+    },
+    {
+     "l": 84,
+     "r": 1012,
+     "t": 632,
+     "b": 684,
+     "w": 928,
+     "h": 52
+    }
+   ],
+   "header": {
+    "l": 72,
+    "r": 1024,
+    "t": 0,
+    "b": 48,
+    "w": 952,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.99,
+    "chip_head": 7.99,
+    "card_text": 16.14,
+    "queue_head": 8.5,
+    "waiting": null,
+    "tab_on": 16.14,
+    "tab_off": 4.61,
+    "quote_card": 7.38,
+    "header_title": 16.14
+   }
+  },
+  "contrast@running-1024-dark": {
+   "chip_text": 7.99,
+   "chip_head": 7.99,
+   "card_text": 16.14,
+   "queue_head": 8.5,
+   "waiting": null,
+   "tab_on": 16.14,
+   "tab_off": 4.61,
+   "quote_card": 7.38,
+   "header_title": 16.14
+  },
+  "idle-1280-light": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1280,
+    "t": 643,
+    "b": 900,
+    "w": 960,
+    "h": 257
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1268,
+    "t": 803,
+    "b": 861,
+    "w": 936,
+    "h": 58
+   },
+   "group": {
+    "l": 1176,
+    "r": 1260,
+    "t": 828,
+    "b": 860,
+    "w": 84,
+    "h": 32
+   },
+   "split": null,
+   "text_right": 1171,
+   "split_tabs_lines": null,
+   "chip": {
+    "l": 332,
+    "r": 1268,
+    "t": 692,
+    "b": 760,
+    "w": 936,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 336,
+    "r": 446,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [],
+   "header": {
+    "l": 320,
+    "r": 1280,
+    "t": 0,
+    "b": 48,
+    "w": 960,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.98,
+    "chip_head": 7.98,
+    "card_text": null,
+    "queue_head": null,
+    "waiting": null,
+    "tab_on": null,
+    "tab_off": null,
+    "quote_card": 7.05,
+    "header_title": 17.88
+   }
+  },
+  "contrast@idle-1280-light": {
+   "chip_text": 7.98,
+   "chip_head": 7.98,
+   "card_text": null,
+   "queue_head": null,
+   "waiting": null,
+   "tab_on": null,
+   "tab_off": null,
+   "quote_card": 7.05,
+   "header_title": 17.88
+  },
+  "running-1280-light": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1280,
+    "t": 521,
+    "b": 900,
+    "w": 960,
+    "h": 380
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1268,
+    "t": 803,
+    "b": 861,
+    "w": 936,
+    "h": 58
+   },
+   "group": {
+    "l": 1015,
+    "r": 1260,
+    "t": 828,
+    "b": 860,
+    "w": 245,
+    "h": 32
+   },
+   "split": {
+    "l": 1059,
+    "r": 1170,
+    "t": 830,
+    "b": 858,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 1003,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": {
+    "l": 332,
+    "r": 1268,
+    "t": 692,
+    "b": 760,
+    "w": 936,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 336,
+    "r": 446,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [
+    {
+     "l": 332,
+     "r": 1268,
+     "t": 590,
+     "b": 628,
+     "w": 936,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1268,
+     "t": 632,
+     "b": 684,
+     "w": 936,
+     "h": 52
+    }
+   ],
+   "header": {
+    "l": 320,
+    "r": 1280,
+    "t": 0,
+    "b": 48,
+    "w": 960,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.98,
+    "chip_head": 7.98,
+    "card_text": 17.88,
+    "queue_head": 7.38,
+    "waiting": null,
+    "tab_on": 17.88,
+    "tab_off": 5.18,
+    "quote_card": 7.05,
+    "header_title": 17.88
+   }
+  },
+  "running-1280-light-stopping": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1280,
+    "t": 521,
+    "b": 900,
+    "w": 960,
+    "h": 380
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1268,
+    "t": 803,
+    "b": 861,
+    "w": 936,
+    "h": 58
+   },
+   "group": {
+    "l": 945,
+    "r": 1260,
+    "t": 828,
+    "b": 860,
+    "w": 315,
+    "h": 32
+   },
+   "split": {
+    "l": 989,
+    "r": 1100,
+    "t": 830,
+    "b": 858,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 923,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": {
+    "l": 332,
+    "r": 1268,
+    "t": 692,
+    "b": 760,
+    "w": 936,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 336,
+    "r": 446,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [
+    {
+     "l": 332,
+     "r": 1268,
+     "t": 590,
+     "b": 628,
+     "w": 936,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1268,
+     "t": 632,
+     "b": 684,
+     "w": 936,
+     "h": 52
+    }
+   ],
+   "header": {
+    "l": 320,
+    "r": 1280,
+    "t": 0,
+    "b": 48,
+    "w": 960,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.98,
+    "chip_head": 7.98,
+    "card_text": 17.88,
+    "queue_head": 7.38,
+    "waiting": null,
+    "tab_on": 17.88,
+    "tab_off": 5.18,
+    "quote_card": 7.05,
+    "header_title": 17.88
+   }
+  },
+  "running-1280-light-force": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1280,
+    "t": 521,
+    "b": 900,
+    "w": 960,
+    "h": 380
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1268,
+    "t": 803,
+    "b": 861,
+    "w": 936,
+    "h": 58
+   },
+   "group": {
+    "l": 946,
+    "r": 1260,
+    "t": 828,
+    "b": 860,
+    "w": 314,
+    "h": 32
+   },
+   "split": {
+    "l": 990,
+    "r": 1101,
+    "t": 830,
+    "b": 858,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 923,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": {
+    "l": 332,
+    "r": 1268,
+    "t": 692,
+    "b": 760,
+    "w": 936,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 336,
+    "r": 446,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [
+    {
+     "l": 332,
+     "r": 1268,
+     "t": 590,
+     "b": 628,
+     "w": 936,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1268,
+     "t": 632,
+     "b": 684,
+     "w": 936,
+     "h": 52
+    }
+   ],
+   "header": {
+    "l": 320,
+    "r": 1280,
+    "t": 0,
+    "b": 48,
+    "w": 960,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.98,
+    "chip_head": 7.98,
+    "card_text": 17.88,
+    "queue_head": 7.38,
+    "waiting": null,
+    "tab_on": 17.88,
+    "tab_off": 5.18,
+    "quote_card": 7.05,
+    "header_title": 17.88
+   }
+  },
+  "contrast@running-1280-light": {
+   "chip_text": 7.98,
+   "chip_head": 7.98,
+   "card_text": 17.88,
+   "queue_head": 7.38,
+   "waiting": null,
+   "tab_on": 17.88,
+   "tab_off": 5.18,
+   "quote_card": 7.05,
+   "header_title": 17.88
+  },
+  "idle-1280-dark": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1280,
+    "t": 643,
+    "b": 900,
+    "w": 960,
+    "h": 257
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1268,
+    "t": 803,
+    "b": 861,
+    "w": 936,
+    "h": 58
+   },
+   "group": {
+    "l": 1176,
+    "r": 1260,
+    "t": 828,
+    "b": 860,
+    "w": 84,
+    "h": 32
+   },
+   "split": null,
+   "text_right": 1171,
+   "split_tabs_lines": null,
+   "chip": {
+    "l": 332,
+    "r": 1268,
+    "t": 692,
+    "b": 760,
+    "w": 936,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 336,
+    "r": 446,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [],
+   "header": {
+    "l": 320,
+    "r": 1280,
+    "t": 0,
+    "b": 48,
+    "w": 960,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.99,
+    "chip_head": 7.99,
+    "card_text": null,
+    "queue_head": null,
+    "waiting": null,
+    "tab_on": null,
+    "tab_off": null,
+    "quote_card": 7.38,
+    "header_title": 16.14
+   }
+  },
+  "contrast@idle-1280-dark": {
+   "chip_text": 7.99,
+   "chip_head": 7.99,
+   "card_text": null,
+   "queue_head": null,
+   "waiting": null,
+   "tab_on": null,
+   "tab_off": null,
+   "quote_card": 7.38,
+   "header_title": 16.14
+  },
+  "running-1280-dark": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1280,
+    "t": 521,
+    "b": 900,
+    "w": 960,
+    "h": 380
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1268,
+    "t": 803,
+    "b": 861,
+    "w": 936,
+    "h": 58
+   },
+   "group": {
+    "l": 1015,
+    "r": 1260,
+    "t": 828,
+    "b": 860,
+    "w": 245,
+    "h": 32
+   },
+   "split": {
+    "l": 1059,
+    "r": 1170,
+    "t": 830,
+    "b": 858,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 1003,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": {
+    "l": 332,
+    "r": 1268,
+    "t": 692,
+    "b": 760,
+    "w": 936,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 336,
+    "r": 446,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [
+    {
+     "l": 332,
+     "r": 1268,
+     "t": 590,
+     "b": 628,
+     "w": 936,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1268,
+     "t": 632,
+     "b": 684,
+     "w": 936,
+     "h": 52
+    }
+   ],
+   "header": {
+    "l": 320,
+    "r": 1280,
+    "t": 0,
+    "b": 48,
+    "w": 960,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.99,
+    "chip_head": 7.99,
+    "card_text": 16.14,
+    "queue_head": 8.5,
+    "waiting": null,
+    "tab_on": 16.14,
+    "tab_off": 4.61,
+    "quote_card": 7.38,
+    "header_title": 16.14
+   }
+  },
+  "running-1280-dark-stopping": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1280,
+    "t": 521,
+    "b": 900,
+    "w": 960,
+    "h": 380
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1268,
+    "t": 803,
+    "b": 861,
+    "w": 936,
+    "h": 58
+   },
+   "group": {
+    "l": 945,
+    "r": 1260,
+    "t": 828,
+    "b": 860,
+    "w": 315,
+    "h": 32
+   },
+   "split": {
+    "l": 989,
+    "r": 1100,
+    "t": 830,
+    "b": 858,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 923,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": {
+    "l": 332,
+    "r": 1268,
+    "t": 692,
+    "b": 760,
+    "w": 936,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 336,
+    "r": 446,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [
+    {
+     "l": 332,
+     "r": 1268,
+     "t": 590,
+     "b": 628,
+     "w": 936,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1268,
+     "t": 632,
+     "b": 684,
+     "w": 936,
+     "h": 52
+    }
+   ],
+   "header": {
+    "l": 320,
+    "r": 1280,
+    "t": 0,
+    "b": 48,
+    "w": 960,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.99,
+    "chip_head": 7.99,
+    "card_text": 16.14,
+    "queue_head": 8.5,
+    "waiting": null,
+    "tab_on": 16.14,
+    "tab_off": 4.61,
+    "quote_card": 7.38,
+    "header_title": 16.14
+   }
+  },
+  "running-1280-dark-force": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1280,
+    "t": 521,
+    "b": 900,
+    "w": 960,
+    "h": 380
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1268,
+    "t": 803,
+    "b": 861,
+    "w": 936,
+    "h": 58
+   },
+   "group": {
+    "l": 946,
+    "r": 1260,
+    "t": 828,
+    "b": 860,
+    "w": 314,
+    "h": 32
+   },
+   "split": {
+    "l": 990,
+    "r": 1101,
+    "t": 830,
+    "b": 858,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 923,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": {
+    "l": 332,
+    "r": 1268,
+    "t": 692,
+    "b": 760,
+    "w": 936,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 336,
+    "r": 446,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [
+    {
+     "l": 332,
+     "r": 1268,
+     "t": 590,
+     "b": 628,
+     "w": 936,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1268,
+     "t": 632,
+     "b": 684,
+     "w": 936,
+     "h": 52
+    }
+   ],
+   "header": {
+    "l": 320,
+    "r": 1280,
+    "t": 0,
+    "b": 48,
+    "w": 960,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.99,
+    "chip_head": 7.99,
+    "card_text": 16.14,
+    "queue_head": 8.5,
+    "waiting": null,
+    "tab_on": 16.14,
+    "tab_off": 4.61,
+    "quote_card": 7.38,
+    "header_title": 16.14
+   }
+  },
+  "contrast@running-1280-dark": {
+   "chip_text": 7.99,
+   "chip_head": 7.99,
+   "card_text": 16.14,
+   "queue_head": 8.5,
+   "waiting": null,
+   "tab_on": 16.14,
+   "tab_off": 4.61,
+   "quote_card": 7.38,
+   "header_title": 16.14
+  },
+  "idle-1440-light": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1440,
+    "t": 643,
+    "b": 900,
+    "w": 1120,
+    "h": 257
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1428,
+    "t": 803,
+    "b": 861,
+    "w": 1096,
+    "h": 58
+   },
+   "group": {
+    "l": 1336,
+    "r": 1420,
+    "t": 828,
+    "b": 860,
+    "w": 84,
+    "h": 32
+   },
+   "split": null,
+   "text_right": 1331,
+   "split_tabs_lines": null,
+   "chip": {
+    "l": 332,
+    "r": 1428,
+    "t": 692,
+    "b": 760,
+    "w": 1096,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 336,
+    "r": 446,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [],
+   "header": {
+    "l": 320,
+    "r": 1440,
+    "t": 0,
+    "b": 48,
+    "w": 1120,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.98,
+    "chip_head": 7.98,
+    "card_text": null,
+    "queue_head": null,
+    "waiting": null,
+    "tab_on": null,
+    "tab_off": null,
+    "quote_card": 7.05,
+    "header_title": 17.88
+   }
+  },
+  "contrast@idle-1440-light": {
+   "chip_text": 7.98,
+   "chip_head": 7.98,
+   "card_text": null,
+   "queue_head": null,
+   "waiting": null,
+   "tab_on": null,
+   "tab_off": null,
+   "quote_card": 7.05,
+   "header_title": 17.88
+  },
+  "running-1440-light": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1440,
+    "t": 521,
+    "b": 900,
+    "w": 1120,
+    "h": 380
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1428,
+    "t": 803,
+    "b": 861,
+    "w": 1096,
+    "h": 58
+   },
+   "group": {
+    "l": 1175,
+    "r": 1420,
+    "t": 828,
+    "b": 860,
+    "w": 245,
+    "h": 32
+   },
+   "split": {
+    "l": 1219,
+    "r": 1330,
+    "t": 830,
+    "b": 858,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 1163,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": {
+    "l": 332,
+    "r": 1428,
+    "t": 692,
+    "b": 760,
+    "w": 1096,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 336,
+    "r": 446,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [
+    {
+     "l": 332,
+     "r": 1428,
+     "t": 590,
+     "b": 628,
+     "w": 1096,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1428,
+     "t": 632,
+     "b": 684,
+     "w": 1096,
+     "h": 52
+    }
+   ],
+   "header": {
+    "l": 320,
+    "r": 1440,
+    "t": 0,
+    "b": 48,
+    "w": 1120,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.98,
+    "chip_head": 7.98,
+    "card_text": 17.88,
+    "queue_head": 7.38,
+    "waiting": null,
+    "tab_on": 17.88,
+    "tab_off": 5.18,
+    "quote_card": 7.05,
+    "header_title": 17.88
+   }
+  },
+  "running-1440-light-stopping": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1440,
+    "t": 521,
+    "b": 900,
+    "w": 1120,
+    "h": 380
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1428,
+    "t": 803,
+    "b": 861,
+    "w": 1096,
+    "h": 58
+   },
+   "group": {
+    "l": 1105,
+    "r": 1420,
+    "t": 828,
+    "b": 860,
+    "w": 315,
+    "h": 32
+   },
+   "split": {
+    "l": 1149,
+    "r": 1260,
+    "t": 830,
+    "b": 858,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 1083,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": {
+    "l": 332,
+    "r": 1428,
+    "t": 692,
+    "b": 760,
+    "w": 1096,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 336,
+    "r": 446,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [
+    {
+     "l": 332,
+     "r": 1428,
+     "t": 590,
+     "b": 628,
+     "w": 1096,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1428,
+     "t": 632,
+     "b": 684,
+     "w": 1096,
+     "h": 52
+    }
+   ],
+   "header": {
+    "l": 320,
+    "r": 1440,
+    "t": 0,
+    "b": 48,
+    "w": 1120,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.98,
+    "chip_head": 7.98,
+    "card_text": 17.88,
+    "queue_head": 7.38,
+    "waiting": null,
+    "tab_on": 17.88,
+    "tab_off": 5.18,
+    "quote_card": 7.05,
+    "header_title": 17.88
+   }
+  },
+  "running-1440-light-force": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1440,
+    "t": 521,
+    "b": 900,
+    "w": 1120,
+    "h": 380
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1428,
+    "t": 803,
+    "b": 861,
+    "w": 1096,
+    "h": 58
+   },
+   "group": {
+    "l": 1106,
+    "r": 1420,
+    "t": 828,
+    "b": 860,
+    "w": 314,
+    "h": 32
+   },
+   "split": {
+    "l": 1150,
+    "r": 1261,
+    "t": 830,
+    "b": 858,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 1083,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": {
+    "l": 332,
+    "r": 1428,
+    "t": 692,
+    "b": 760,
+    "w": 1096,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 336,
+    "r": 446,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [
+    {
+     "l": 332,
+     "r": 1428,
+     "t": 590,
+     "b": 628,
+     "w": 1096,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1428,
+     "t": 632,
+     "b": 684,
+     "w": 1096,
+     "h": 52
+    }
+   ],
+   "header": {
+    "l": 320,
+    "r": 1440,
+    "t": 0,
+    "b": 48,
+    "w": 1120,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.98,
+    "chip_head": 7.98,
+    "card_text": 17.88,
+    "queue_head": 7.38,
+    "waiting": null,
+    "tab_on": 17.88,
+    "tab_off": 5.18,
+    "quote_card": 7.05,
+    "header_title": 17.88
+   }
+  },
+  "contrast@running-1440-light": {
+   "chip_text": 7.98,
+   "chip_head": 7.98,
+   "card_text": 17.88,
+   "queue_head": 7.38,
+   "waiting": null,
+   "tab_on": 17.88,
+   "tab_off": 5.18,
+   "quote_card": 7.05,
+   "header_title": 17.88
+  },
+  "idle-1440-dark": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1440,
+    "t": 643,
+    "b": 900,
+    "w": 1120,
+    "h": 257
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1428,
+    "t": 803,
+    "b": 861,
+    "w": 1096,
+    "h": 58
+   },
+   "group": {
+    "l": 1336,
+    "r": 1420,
+    "t": 828,
+    "b": 860,
+    "w": 84,
+    "h": 32
+   },
+   "split": null,
+   "text_right": 1331,
+   "split_tabs_lines": null,
+   "chip": {
+    "l": 332,
+    "r": 1428,
+    "t": 692,
+    "b": 760,
+    "w": 1096,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 336,
+    "r": 446,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [],
+   "header": {
+    "l": 320,
+    "r": 1440,
+    "t": 0,
+    "b": 48,
+    "w": 1120,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.99,
+    "chip_head": 7.99,
+    "card_text": null,
+    "queue_head": null,
+    "waiting": null,
+    "tab_on": null,
+    "tab_off": null,
+    "quote_card": 7.38,
+    "header_title": 16.14
+   }
+  },
+  "contrast@idle-1440-dark": {
+   "chip_text": 7.99,
+   "chip_head": 7.99,
+   "card_text": null,
+   "queue_head": null,
+   "waiting": null,
+   "tab_on": null,
+   "tab_off": null,
+   "quote_card": 7.38,
+   "header_title": 16.14
+  },
+  "running-1440-dark": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1440,
+    "t": 521,
+    "b": 900,
+    "w": 1120,
+    "h": 380
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1428,
+    "t": 803,
+    "b": 861,
+    "w": 1096,
+    "h": 58
+   },
+   "group": {
+    "l": 1175,
+    "r": 1420,
+    "t": 828,
+    "b": 860,
+    "w": 245,
+    "h": 32
+   },
+   "split": {
+    "l": 1219,
+    "r": 1330,
+    "t": 830,
+    "b": 858,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 1163,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": {
+    "l": 332,
+    "r": 1428,
+    "t": 692,
+    "b": 760,
+    "w": 1096,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 336,
+    "r": 446,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [
+    {
+     "l": 332,
+     "r": 1428,
+     "t": 590,
+     "b": 628,
+     "w": 1096,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1428,
+     "t": 632,
+     "b": 684,
+     "w": 1096,
+     "h": 52
+    }
+   ],
+   "header": {
+    "l": 320,
+    "r": 1440,
+    "t": 0,
+    "b": 48,
+    "w": 1120,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.99,
+    "chip_head": 7.99,
+    "card_text": 16.14,
+    "queue_head": 8.5,
+    "waiting": null,
+    "tab_on": 16.14,
+    "tab_off": 4.61,
+    "quote_card": 7.38,
+    "header_title": 16.14
+   }
+  },
+  "running-1440-dark-stopping": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1440,
+    "t": 521,
+    "b": 900,
+    "w": 1120,
+    "h": 380
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1428,
+    "t": 803,
+    "b": 861,
+    "w": 1096,
+    "h": 58
+   },
+   "group": {
+    "l": 1105,
+    "r": 1420,
+    "t": 828,
+    "b": 860,
+    "w": 315,
+    "h": 32
+   },
+   "split": {
+    "l": 1149,
+    "r": 1260,
+    "t": 830,
+    "b": 858,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 1083,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": {
+    "l": 332,
+    "r": 1428,
+    "t": 692,
+    "b": 760,
+    "w": 1096,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 336,
+    "r": 446,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [
+    {
+     "l": 332,
+     "r": 1428,
+     "t": 590,
+     "b": 628,
+     "w": 1096,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1428,
+     "t": 632,
+     "b": 684,
+     "w": 1096,
+     "h": 52
+    }
+   ],
+   "header": {
+    "l": 320,
+    "r": 1440,
+    "t": 0,
+    "b": 48,
+    "w": 1120,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.99,
+    "chip_head": 7.99,
+    "card_text": 16.14,
+    "queue_head": 8.5,
+    "waiting": null,
+    "tab_on": 16.14,
+    "tab_off": 4.61,
+    "quote_card": 7.38,
+    "header_title": 16.14
+   }
+  },
+  "running-1440-dark-force": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1440,
+    "t": 521,
+    "b": 900,
+    "w": 1120,
+    "h": 380
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1428,
+    "t": 803,
+    "b": 861,
+    "w": 1096,
+    "h": 58
+   },
+   "group": {
+    "l": 1106,
+    "r": 1420,
+    "t": 828,
+    "b": 860,
+    "w": 314,
+    "h": 32
+   },
+   "split": {
+    "l": 1150,
+    "r": 1261,
+    "t": 830,
+    "b": 858,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 1083,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": {
+    "l": 332,
+    "r": 1428,
+    "t": 692,
+    "b": 760,
+    "w": 1096,
+    "h": 68
+   },
+   "image_chip": {
+    "l": 336,
+    "r": 446,
+    "t": 768,
+    "b": 795,
+    "w": 110,
+    "h": 27
+   },
+   "cards": [
+    {
+     "l": 332,
+     "r": 1428,
+     "t": 590,
+     "b": 628,
+     "w": 1096,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1428,
+     "t": 632,
+     "b": 684,
+     "w": 1096,
+     "h": 52
+    }
+   ],
+   "header": {
+    "l": 320,
+    "r": 1440,
+    "t": 0,
+    "b": 48,
+    "w": 1120,
+    "h": 48
+   },
+   "spill": [],
+   "contrast": {
+    "chip_text": 7.99,
+    "chip_head": 7.99,
+    "card_text": 16.14,
+    "queue_head": 8.5,
+    "waiting": null,
+    "tab_on": 16.14,
+    "tab_off": 4.61,
+    "quote_card": 7.38,
+    "header_title": 16.14
+   }
+  },
+  "contrast@running-1440-dark": {
+   "chip_text": 7.99,
+   "chip_head": 7.99,
+   "card_text": 16.14,
+   "queue_head": 8.5,
+   "waiting": null,
+   "tab_on": 16.14,
+   "tab_off": 4.61,
+   "quote_card": 7.38,
+   "header_title": 16.14
+  },
+  "resolve-1024-light": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 72,
+    "r": 744,
+    "t": 643,
+    "b": 876,
+    "w": 672,
+    "h": 233
+   },
+   "textarea": {
+    "l": 84,
+    "r": 732,
+    "t": 778,
+    "b": 836,
+    "w": 648,
+    "h": 58
+   },
+   "group": {
+    "l": 479,
+    "r": 724,
+    "t": 803,
+    "b": 835,
+    "w": 245,
+    "h": 32
+   },
+   "split": {
+    "l": 523,
+    "r": 634,
+    "t": 805,
+    "b": 833,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 467,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": null,
+   "image_chip": null,
+   "cards": [
+    {
+     "l": 84,
+     "r": 732,
+     "t": 676,
+     "b": 714,
+     "w": 648,
+     "h": 38
+    },
+    {
+     "l": 84,
+     "r": 732,
+     "t": 718,
+     "b": 770,
+     "w": 648,
+     "h": 52
+    }
+   ],
+   "header": null,
+   "spill": [],
+   "contrast": {
+    "chip_text": null,
+    "chip_head": null,
+    "card_text": 17.88,
+    "queue_head": 7.38,
+    "waiting": null,
+    "tab_on": 17.88,
+    "tab_off": 5.18,
+    "quote_card": null,
+    "header_title": null
+   }
+  },
+  "resolve-1024-light-force": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 72,
+    "r": 744,
+    "t": 643,
+    "b": 876,
+    "w": 672,
+    "h": 233
+   },
+   "textarea": {
+    "l": 84,
+    "r": 732,
+    "t": 778,
+    "b": 836,
+    "w": 648,
+    "h": 58
+   },
+   "group": {
+    "l": 410,
+    "r": 724,
+    "t": 803,
+    "b": 835,
+    "w": 314,
+    "h": 32
+   },
+   "split": {
+    "l": 454,
+    "r": 565,
+    "t": 805,
+    "b": 833,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 387,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": null,
+   "image_chip": null,
+   "cards": [
+    {
+     "l": 84,
+     "r": 732,
+     "t": 676,
+     "b": 714,
+     "w": 648,
+     "h": 38
+    },
+    {
+     "l": 84,
+     "r": 732,
+     "t": 718,
+     "b": 770,
+     "w": 648,
+     "h": 52
+    }
+   ],
+   "header": null,
+   "spill": [],
+   "contrast": {
+    "chip_text": null,
+    "chip_head": null,
+    "card_text": 17.88,
+    "queue_head": 7.38,
+    "waiting": null,
+    "tab_on": 17.88,
+    "tab_off": 5.18,
+    "quote_card": null,
+    "header_title": null
+   }
+  },
+  "resolve-1024-dark": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 72,
+    "r": 744,
+    "t": 643,
+    "b": 876,
+    "w": 672,
+    "h": 233
+   },
+   "textarea": {
+    "l": 84,
+    "r": 732,
+    "t": 778,
+    "b": 836,
+    "w": 648,
+    "h": 58
+   },
+   "group": {
+    "l": 479,
+    "r": 724,
+    "t": 803,
+    "b": 835,
+    "w": 245,
+    "h": 32
+   },
+   "split": {
+    "l": 523,
+    "r": 634,
+    "t": 805,
+    "b": 833,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 467,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": null,
+   "image_chip": null,
+   "cards": [
+    {
+     "l": 84,
+     "r": 732,
+     "t": 676,
+     "b": 714,
+     "w": 648,
+     "h": 38
+    },
+    {
+     "l": 84,
+     "r": 732,
+     "t": 718,
+     "b": 770,
+     "w": 648,
+     "h": 52
+    }
+   ],
+   "header": null,
+   "spill": [],
+   "contrast": {
+    "chip_text": null,
+    "chip_head": null,
+    "card_text": 16.14,
+    "queue_head": 8.5,
+    "waiting": null,
+    "tab_on": 16.14,
+    "tab_off": 4.61,
+    "quote_card": null,
+    "header_title": null
+   }
+  },
+  "resolve-1024-dark-force": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 72,
+    "r": 744,
+    "t": 643,
+    "b": 876,
+    "w": 672,
+    "h": 233
+   },
+   "textarea": {
+    "l": 84,
+    "r": 732,
+    "t": 778,
+    "b": 836,
+    "w": 648,
+    "h": 58
+   },
+   "group": {
+    "l": 410,
+    "r": 724,
+    "t": 803,
+    "b": 835,
+    "w": 314,
+    "h": 32
+   },
+   "split": {
+    "l": 454,
+    "r": 565,
+    "t": 805,
+    "b": 833,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 387,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": null,
+   "image_chip": null,
+   "cards": [
+    {
+     "l": 84,
+     "r": 732,
+     "t": 676,
+     "b": 714,
+     "w": 648,
+     "h": 38
+    },
+    {
+     "l": 84,
+     "r": 732,
+     "t": 718,
+     "b": 770,
+     "w": 648,
+     "h": 52
+    }
+   ],
+   "header": null,
+   "spill": [],
+   "contrast": {
+    "chip_text": null,
+    "chip_head": null,
+    "card_text": 16.14,
+    "queue_head": 8.5,
+    "waiting": null,
+    "tab_on": 16.14,
+    "tab_off": 4.61,
+    "quote_card": null,
+    "header_title": null
+   }
+  },
+  "resolve-1280-light": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1000,
+    "t": 643,
+    "b": 876,
+    "w": 680,
+    "h": 233
+   },
+   "textarea": {
+    "l": 332,
+    "r": 988,
+    "t": 778,
+    "b": 836,
+    "w": 656,
+    "h": 58
+   },
+   "group": {
+    "l": 735,
+    "r": 980,
+    "t": 803,
+    "b": 835,
+    "w": 245,
+    "h": 32
+   },
+   "split": {
+    "l": 779,
+    "r": 890,
+    "t": 805,
+    "b": 833,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 723,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": null,
+   "image_chip": null,
+   "cards": [
+    {
+     "l": 332,
+     "r": 988,
+     "t": 676,
+     "b": 714,
+     "w": 656,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 988,
+     "t": 718,
+     "b": 770,
+     "w": 656,
+     "h": 52
+    }
+   ],
+   "header": null,
+   "spill": [],
+   "contrast": {
+    "chip_text": null,
+    "chip_head": null,
+    "card_text": 17.88,
+    "queue_head": 7.38,
+    "waiting": null,
+    "tab_on": 17.88,
+    "tab_off": 5.18,
+    "quote_card": null,
+    "header_title": null
+   }
+  },
+  "resolve-1280-light-force": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1000,
+    "t": 643,
+    "b": 876,
+    "w": 680,
+    "h": 233
+   },
+   "textarea": {
+    "l": 332,
+    "r": 988,
+    "t": 778,
+    "b": 836,
+    "w": 656,
+    "h": 58
+   },
+   "group": {
+    "l": 666,
+    "r": 980,
+    "t": 803,
+    "b": 835,
+    "w": 314,
+    "h": 32
+   },
+   "split": {
+    "l": 710,
+    "r": 821,
+    "t": 805,
+    "b": 833,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 643,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": null,
+   "image_chip": null,
+   "cards": [
+    {
+     "l": 332,
+     "r": 988,
+     "t": 676,
+     "b": 714,
+     "w": 656,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 988,
+     "t": 718,
+     "b": 770,
+     "w": 656,
+     "h": 52
+    }
+   ],
+   "header": null,
+   "spill": [],
+   "contrast": {
+    "chip_text": null,
+    "chip_head": null,
+    "card_text": 17.88,
+    "queue_head": 7.38,
+    "waiting": null,
+    "tab_on": 17.88,
+    "tab_off": 5.18,
+    "quote_card": null,
+    "header_title": null
+   }
+  },
+  "resolve-1280-dark": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1000,
+    "t": 643,
+    "b": 876,
+    "w": 680,
+    "h": 233
+   },
+   "textarea": {
+    "l": 332,
+    "r": 988,
+    "t": 778,
+    "b": 836,
+    "w": 656,
+    "h": 58
+   },
+   "group": {
+    "l": 735,
+    "r": 980,
+    "t": 803,
+    "b": 835,
+    "w": 245,
+    "h": 32
+   },
+   "split": {
+    "l": 779,
+    "r": 890,
+    "t": 805,
+    "b": 833,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 723,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": null,
+   "image_chip": null,
+   "cards": [
+    {
+     "l": 332,
+     "r": 988,
+     "t": 676,
+     "b": 714,
+     "w": 656,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 988,
+     "t": 718,
+     "b": 770,
+     "w": 656,
+     "h": 52
+    }
+   ],
+   "header": null,
+   "spill": [],
+   "contrast": {
+    "chip_text": null,
+    "chip_head": null,
+    "card_text": 16.14,
+    "queue_head": 8.5,
+    "waiting": null,
+    "tab_on": 16.14,
+    "tab_off": 4.61,
+    "quote_card": null,
+    "header_title": null
+   }
+  },
+  "resolve-1280-dark-force": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1000,
+    "t": 643,
+    "b": 876,
+    "w": 680,
+    "h": 233
+   },
+   "textarea": {
+    "l": 332,
+    "r": 988,
+    "t": 778,
+    "b": 836,
+    "w": 656,
+    "h": 58
+   },
+   "group": {
+    "l": 666,
+    "r": 980,
+    "t": 803,
+    "b": 835,
+    "w": 314,
+    "h": 32
+   },
+   "split": {
+    "l": 710,
+    "r": 821,
+    "t": 805,
+    "b": 833,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 643,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": null,
+   "image_chip": null,
+   "cards": [
+    {
+     "l": 332,
+     "r": 988,
+     "t": 676,
+     "b": 714,
+     "w": 656,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 988,
+     "t": 718,
+     "b": 770,
+     "w": 656,
+     "h": 52
+    }
+   ],
+   "header": null,
+   "spill": [],
+   "contrast": {
+    "chip_text": null,
+    "chip_head": null,
+    "card_text": 16.14,
+    "queue_head": 8.5,
+    "waiting": null,
+    "tab_on": 16.14,
+    "tab_off": 4.61,
+    "quote_card": null,
+    "header_title": null
+   }
+  },
+  "resolve-1440-light": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1160,
+    "t": 643,
+    "b": 876,
+    "w": 840,
+    "h": 233
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1148,
+    "t": 778,
+    "b": 836,
+    "w": 816,
+    "h": 58
+   },
+   "group": {
+    "l": 895,
+    "r": 1140,
+    "t": 803,
+    "b": 835,
+    "w": 245,
+    "h": 32
+   },
+   "split": {
+    "l": 939,
+    "r": 1050,
+    "t": 805,
+    "b": 833,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 883,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": null,
+   "image_chip": null,
+   "cards": [
+    {
+     "l": 332,
+     "r": 1148,
+     "t": 676,
+     "b": 714,
+     "w": 816,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1148,
+     "t": 718,
+     "b": 770,
+     "w": 816,
+     "h": 52
+    }
+   ],
+   "header": null,
+   "spill": [],
+   "contrast": {
+    "chip_text": null,
+    "chip_head": null,
+    "card_text": 17.88,
+    "queue_head": 7.38,
+    "waiting": null,
+    "tab_on": 17.88,
+    "tab_off": 5.18,
+    "quote_card": null,
+    "header_title": null
+   }
+  },
+  "resolve-1440-light-force": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1160,
+    "t": 643,
+    "b": 876,
+    "w": 840,
+    "h": 233
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1148,
+    "t": 778,
+    "b": 836,
+    "w": 816,
+    "h": 58
+   },
+   "group": {
+    "l": 826,
+    "r": 1140,
+    "t": 803,
+    "b": 835,
+    "w": 314,
+    "h": 32
+   },
+   "split": {
+    "l": 870,
+    "r": 981,
+    "t": 805,
+    "b": 833,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 803,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": null,
+   "image_chip": null,
+   "cards": [
+    {
+     "l": 332,
+     "r": 1148,
+     "t": 676,
+     "b": 714,
+     "w": 816,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1148,
+     "t": 718,
+     "b": 770,
+     "w": 816,
+     "h": 52
+    }
+   ],
+   "header": null,
+   "spill": [],
+   "contrast": {
+    "chip_text": null,
+    "chip_head": null,
+    "card_text": 17.88,
+    "queue_head": 7.38,
+    "waiting": null,
+    "tab_on": 17.88,
+    "tab_off": 5.18,
+    "quote_card": null,
+    "header_title": null
+   }
+  },
+  "resolve-1440-dark": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1160,
+    "t": 643,
+    "b": 876,
+    "w": 840,
+    "h": 233
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1148,
+    "t": 778,
+    "b": 836,
+    "w": 816,
+    "h": 58
+   },
+   "group": {
+    "l": 895,
+    "r": 1140,
+    "t": 803,
+    "b": 835,
+    "w": 245,
+    "h": 32
+   },
+   "split": {
+    "l": 939,
+    "r": 1050,
+    "t": 805,
+    "b": 833,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 883,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": null,
+   "image_chip": null,
+   "cards": [
+    {
+     "l": 332,
+     "r": 1148,
+     "t": 676,
+     "b": 714,
+     "w": 816,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1148,
+     "t": 718,
+     "b": 770,
+     "w": 816,
+     "h": 52
+    }
+   ],
+   "header": null,
+   "spill": [],
+   "contrast": {
+    "chip_text": null,
+    "chip_head": null,
+    "card_text": 16.14,
+    "queue_head": 8.5,
+    "waiting": null,
+    "tab_on": 16.14,
+    "tab_off": 4.61,
+    "quote_card": null,
+    "header_title": null
+   }
+  },
+  "resolve-1440-dark-force": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "composer": {
+    "l": 320,
+    "r": 1160,
+    "t": 643,
+    "b": 876,
+    "w": 840,
+    "h": 233
+   },
+   "textarea": {
+    "l": 332,
+    "r": 1148,
+    "t": 778,
+    "b": 836,
+    "w": 816,
+    "h": 58
+   },
+   "group": {
+    "l": 826,
+    "r": 1140,
+    "t": 803,
+    "b": 835,
+    "w": 314,
+    "h": 32
+   },
+   "split": {
+    "l": 870,
+    "r": 981,
+    "t": 805,
+    "b": 833,
+    "w": 111,
+    "h": 28
+   },
+   "text_right": 803,
+   "split_tabs_lines": [
+    1,
+    1
+   ],
+   "chip": null,
+   "image_chip": null,
+   "cards": [
+    {
+     "l": 332,
+     "r": 1148,
+     "t": 676,
+     "b": 714,
+     "w": 816,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1148,
+     "t": 718,
+     "b": 770,
+     "w": 816,
+     "h": 52
+    }
+   ],
+   "header": null,
+   "spill": [],
+   "contrast": {
+    "chip_text": null,
+    "chip_head": null,
+    "card_text": 16.14,
+    "queue_head": 8.5,
+    "waiting": null,
+    "tab_on": 16.14,
+    "tab_off": 4.61,
+    "quote_card": null,
+    "header_title": null
+   }
+  },
+  "drag-chromium": {
+   "drop": {
+    "overlay": true,
+    "chip": true,
+    "note": "Only images can be attached here: notes.pdf was not added."
+   },
+   "order": [
+    [
+     "q-0a0b0c0d0e02",
+     "q-0a0b0c0d0e01"
+    ]
+   ],
+   "shown": [
+    "q-0a0b0c0d0e02",
+    "q-0a0b0c0d0e01"
+   ]
+  },
+  "drag-firefox": {
+   "drop": {
+    "overlay": true,
+    "chip": true,
+    "note": "Only images can be attached here: notes.pdf was not added."
+   },
+   "order": [
+    [
+     "q-0a0b0c0d0e02",
+     "q-0a0b0c0d0e01"
+    ]
+   ],
+   "shown": [
+    "q-0a0b0c0d0e02",
+    "q-0a0b0c0d0e01"
+   ]
+  }
+ },
+ "checks": [
+  {
+   "name": "tailwind resolves (idle-1024-light)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (idle-1024-light)",
+   "ok": true
+  },
+  {
+   "name": "nothing spills out of the composer (idle-1024-light)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "the text never runs under the buttons (idle-1024-light)",
+   "ok": true,
+   "detail": {
+    "text_right": 915,
+    "group": {
+     "l": 920,
+     "r": 1004,
+     "t": 828,
+     "b": 860,
+     "w": 84,
+     "h": 32
+    }
+   }
+  },
+  {
+   "name": "the button group sits inside the textarea (idle-1024-light)",
+   "ok": true,
+   "detail": {
+    "l": 920,
+    "r": 1004,
+    "t": 828,
+    "b": 860,
+    "w": 84,
+    "h": 32
+   }
+  },
+  {
+   "name": "the quote chip and the image chip are inside the composer (idle-1024-light)",
+   "ok": true,
+   "detail": {
+    "chip": {
+     "l": 84,
+     "r": 1012,
+     "t": 692,
+     "b": 760,
+     "w": 928,
+     "h": 68
+    },
+    "image": {
+     "l": 88,
+     "r": 198,
+     "t": 768,
+     "b": 795,
+     "w": 110,
+     "h": 27
+    }
+   }
+  },
+  {
+   "name": "the Chat page header is drawn (idle-1024-light)",
+   "ok": true,
+   "detail": {
+    "l": 72,
+    "r": 1024,
+    "t": 0,
+    "b": 48,
+    "w": 952,
+    "h": 48
+   }
+  },
+  {
+   "name": "contrast meets AA on the new texts (idle-1024-light)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "tailwind resolves (running-1024-light)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (running-1024-light)",
+   "ok": true
+  },
+  {
+   "name": "nothing spills out of the composer (running-1024-light)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "the text never runs under the buttons (running-1024-light)",
+   "ok": true,
+   "detail": {
+    "text_right": 747,
+    "group": {
+     "l": 759,
+     "r": 1004,
+     "t": 828,
+     "b": 860,
+     "w": 245,
+     "h": 32
+    }
+   }
+  },
+  {
+   "name": "the button group sits inside the textarea (running-1024-light)",
+   "ok": true,
+   "detail": {
+    "l": 759,
+    "r": 1004,
+    "t": 828,
+    "b": 860,
+    "w": 245,
+    "h": 32
+   }
+  },
+  {
+   "name": "the quote chip and the image chip are inside the composer (running-1024-light)",
+   "ok": true,
+   "detail": {
+    "chip": {
+     "l": 84,
+     "r": 1012,
+     "t": 692,
+     "b": 760,
+     "w": 928,
+     "h": 68
+    },
+    "image": {
+     "l": 88,
+     "r": 198,
+     "t": 768,
+     "b": 795,
+     "w": 110,
+     "h": 27
+    }
+   }
+  },
+  {
+   "name": "the Chat page header is drawn (running-1024-light)",
+   "ok": true,
+   "detail": {
+    "l": 72,
+    "r": 1024,
+    "t": 0,
+    "b": 48,
+    "w": 952,
+    "h": 48
+   }
+  },
+  {
+   "name": "Steer | Queue on one line each (running-1024-light)",
+   "ok": true,
+   "detail": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "two queue cards inside the composer (running-1024-light)",
+   "ok": true,
+   "detail": [
+    {
+     "l": 84,
+     "r": 1012,
+     "t": 590,
+     "b": 628,
+     "w": 928,
+     "h": 38
+    },
+    {
+     "l": 84,
+     "r": 1012,
+     "t": 632,
+     "b": 684,
+     "w": 928,
+     "h": 52
+    }
+   ]
+  },
+  {
+   "name": "Stopping…: the text stays clear of the buttons, nothing spills (running-1024-light)",
+   "ok": true,
+   "detail": {
+    "text_right": 667,
+    "group": {
+     "l": 689,
+     "r": 1004,
+     "t": 828,
+     "b": 860,
+     "w": 315,
+     "h": 32
+    },
+    "spill": []
+   }
+  },
+  {
+   "name": "Force stop: the text stays clear of the buttons, nothing spills (running-1024-light)",
+   "ok": true,
+   "detail": {
+    "text_right": 667,
+    "group": {
+     "l": 690,
+     "r": 1004,
+     "t": 828,
+     "b": 860,
+     "w": 314,
+     "h": 32
+    },
+    "spill": []
+   }
+  },
+  {
+   "name": "contrast meets AA on the new texts (running-1024-light)",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "name": "tailwind resolves (idle-1024-dark)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (idle-1024-dark)",
+   "ok": true
+  },
+  {
+   "name": "nothing spills out of the composer (idle-1024-dark)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "the text never runs under the buttons (idle-1024-dark)",
+   "ok": true,
+   "detail": {
+    "text_right": 915,
+    "group": {
+     "l": 920,
+     "r": 1004,
+     "t": 828,
+     "b": 860,
+     "w": 84,
+     "h": 32
+    }
+   }
+  },
+  {
+   "name": "the button group sits inside the textarea (idle-1024-dark)",
+   "ok": true,
+   "detail": {
+    "l": 920,
+    "r": 1004,
+    "t": 828,
+    "b": 860,
+    "w": 84,
+    "h": 32
+   }
+  },
+  {
+   "name": "the quote chip and the image chip are inside the composer (idle-1024-dark)",
+   "ok": true,
+   "detail": {
+    "chip": {
+     "l": 84,
+     "r": 1012,
+     "t": 692,
+     "b": 760,
+     "w": 928,
+     "h": 68
+    },
+    "image": {
+     "l": 88,
+     "r": 198,
+     "t": 768,
+     "b": 795,
+     "w": 110,
+     "h": 27
+    }
+   }
+  },
+  {
+   "name": "the Chat page header is drawn (idle-1024-dark)",
+   "ok": true,
+   "detail": {
+    "l": 72,
+    "r": 1024,
+    "t": 0,
+    "b": 48,
+    "w": 952,
+    "h": 48
+   }
+  },
+  {
+   "name": "contrast meets AA on the new texts (idle-1024-dark)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "tailwind resolves (running-1024-dark)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (running-1024-dark)",
+   "ok": true
+  },
+  {
+   "name": "nothing spills out of the composer (running-1024-dark)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "the text never runs under the buttons (running-1024-dark)",
+   "ok": true,
+   "detail": {
+    "text_right": 747,
+    "group": {
+     "l": 759,
+     "r": 1004,
+     "t": 828,
+     "b": 860,
+     "w": 245,
+     "h": 32
+    }
+   }
+  },
+  {
+   "name": "the button group sits inside the textarea (running-1024-dark)",
+   "ok": true,
+   "detail": {
+    "l": 759,
+    "r": 1004,
+    "t": 828,
+    "b": 860,
+    "w": 245,
+    "h": 32
+   }
+  },
+  {
+   "name": "the quote chip and the image chip are inside the composer (running-1024-dark)",
+   "ok": true,
+   "detail": {
+    "chip": {
+     "l": 84,
+     "r": 1012,
+     "t": 692,
+     "b": 760,
+     "w": 928,
+     "h": 68
+    },
+    "image": {
+     "l": 88,
+     "r": 198,
+     "t": 768,
+     "b": 795,
+     "w": 110,
+     "h": 27
+    }
+   }
+  },
+  {
+   "name": "the Chat page header is drawn (running-1024-dark)",
+   "ok": true,
+   "detail": {
+    "l": 72,
+    "r": 1024,
+    "t": 0,
+    "b": 48,
+    "w": 952,
+    "h": 48
+   }
+  },
+  {
+   "name": "Steer | Queue on one line each (running-1024-dark)",
+   "ok": true,
+   "detail": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "two queue cards inside the composer (running-1024-dark)",
+   "ok": true,
+   "detail": [
+    {
+     "l": 84,
+     "r": 1012,
+     "t": 590,
+     "b": 628,
+     "w": 928,
+     "h": 38
+    },
+    {
+     "l": 84,
+     "r": 1012,
+     "t": 632,
+     "b": 684,
+     "w": 928,
+     "h": 52
+    }
+   ]
+  },
+  {
+   "name": "Stopping…: the text stays clear of the buttons, nothing spills (running-1024-dark)",
+   "ok": true,
+   "detail": {
+    "text_right": 667,
+    "group": {
+     "l": 689,
+     "r": 1004,
+     "t": 828,
+     "b": 860,
+     "w": 315,
+     "h": 32
+    },
+    "spill": []
+   }
+  },
+  {
+   "name": "Force stop: the text stays clear of the buttons, nothing spills (running-1024-dark)",
+   "ok": true,
+   "detail": {
+    "text_right": 667,
+    "group": {
+     "l": 690,
+     "r": 1004,
+     "t": 828,
+     "b": 860,
+     "w": 314,
+     "h": 32
+    },
+    "spill": []
+   }
+  },
+  {
+   "name": "contrast meets AA on the new texts (running-1024-dark)",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "name": "tailwind resolves (idle-1280-light)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (idle-1280-light)",
+   "ok": true
+  },
+  {
+   "name": "nothing spills out of the composer (idle-1280-light)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "the text never runs under the buttons (idle-1280-light)",
+   "ok": true,
+   "detail": {
+    "text_right": 1171,
+    "group": {
+     "l": 1176,
+     "r": 1260,
+     "t": 828,
+     "b": 860,
+     "w": 84,
+     "h": 32
+    }
+   }
+  },
+  {
+   "name": "the button group sits inside the textarea (idle-1280-light)",
+   "ok": true,
+   "detail": {
+    "l": 1176,
+    "r": 1260,
+    "t": 828,
+    "b": 860,
+    "w": 84,
+    "h": 32
+   }
+  },
+  {
+   "name": "the quote chip and the image chip are inside the composer (idle-1280-light)",
+   "ok": true,
+   "detail": {
+    "chip": {
+     "l": 332,
+     "r": 1268,
+     "t": 692,
+     "b": 760,
+     "w": 936,
+     "h": 68
+    },
+    "image": {
+     "l": 336,
+     "r": 446,
+     "t": 768,
+     "b": 795,
+     "w": 110,
+     "h": 27
+    }
+   }
+  },
+  {
+   "name": "the Chat page header is drawn (idle-1280-light)",
+   "ok": true,
+   "detail": {
+    "l": 320,
+    "r": 1280,
+    "t": 0,
+    "b": 48,
+    "w": 960,
+    "h": 48
+   }
+  },
+  {
+   "name": "contrast meets AA on the new texts (idle-1280-light)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "tailwind resolves (running-1280-light)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (running-1280-light)",
+   "ok": true
+  },
+  {
+   "name": "nothing spills out of the composer (running-1280-light)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "the text never runs under the buttons (running-1280-light)",
+   "ok": true,
+   "detail": {
+    "text_right": 1003,
+    "group": {
+     "l": 1015,
+     "r": 1260,
+     "t": 828,
+     "b": 860,
+     "w": 245,
+     "h": 32
+    }
+   }
+  },
+  {
+   "name": "the button group sits inside the textarea (running-1280-light)",
+   "ok": true,
+   "detail": {
+    "l": 1015,
+    "r": 1260,
+    "t": 828,
+    "b": 860,
+    "w": 245,
+    "h": 32
+   }
+  },
+  {
+   "name": "the quote chip and the image chip are inside the composer (running-1280-light)",
+   "ok": true,
+   "detail": {
+    "chip": {
+     "l": 332,
+     "r": 1268,
+     "t": 692,
+     "b": 760,
+     "w": 936,
+     "h": 68
+    },
+    "image": {
+     "l": 336,
+     "r": 446,
+     "t": 768,
+     "b": 795,
+     "w": 110,
+     "h": 27
+    }
+   }
+  },
+  {
+   "name": "the Chat page header is drawn (running-1280-light)",
+   "ok": true,
+   "detail": {
+    "l": 320,
+    "r": 1280,
+    "t": 0,
+    "b": 48,
+    "w": 960,
+    "h": 48
+   }
+  },
+  {
+   "name": "Steer | Queue on one line each (running-1280-light)",
+   "ok": true,
+   "detail": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "two queue cards inside the composer (running-1280-light)",
+   "ok": true,
+   "detail": [
+    {
+     "l": 332,
+     "r": 1268,
+     "t": 590,
+     "b": 628,
+     "w": 936,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1268,
+     "t": 632,
+     "b": 684,
+     "w": 936,
+     "h": 52
+    }
+   ]
+  },
+  {
+   "name": "Stopping…: the text stays clear of the buttons, nothing spills (running-1280-light)",
+   "ok": true,
+   "detail": {
+    "text_right": 923,
+    "group": {
+     "l": 945,
+     "r": 1260,
+     "t": 828,
+     "b": 860,
+     "w": 315,
+     "h": 32
+    },
+    "spill": []
+   }
+  },
+  {
+   "name": "Force stop: the text stays clear of the buttons, nothing spills (running-1280-light)",
+   "ok": true,
+   "detail": {
+    "text_right": 923,
+    "group": {
+     "l": 946,
+     "r": 1260,
+     "t": 828,
+     "b": 860,
+     "w": 314,
+     "h": 32
+    },
+    "spill": []
+   }
+  },
+  {
+   "name": "contrast meets AA on the new texts (running-1280-light)",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "name": "tailwind resolves (idle-1280-dark)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (idle-1280-dark)",
+   "ok": true
+  },
+  {
+   "name": "nothing spills out of the composer (idle-1280-dark)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "the text never runs under the buttons (idle-1280-dark)",
+   "ok": true,
+   "detail": {
+    "text_right": 1171,
+    "group": {
+     "l": 1176,
+     "r": 1260,
+     "t": 828,
+     "b": 860,
+     "w": 84,
+     "h": 32
+    }
+   }
+  },
+  {
+   "name": "the button group sits inside the textarea (idle-1280-dark)",
+   "ok": true,
+   "detail": {
+    "l": 1176,
+    "r": 1260,
+    "t": 828,
+    "b": 860,
+    "w": 84,
+    "h": 32
+   }
+  },
+  {
+   "name": "the quote chip and the image chip are inside the composer (idle-1280-dark)",
+   "ok": true,
+   "detail": {
+    "chip": {
+     "l": 332,
+     "r": 1268,
+     "t": 692,
+     "b": 760,
+     "w": 936,
+     "h": 68
+    },
+    "image": {
+     "l": 336,
+     "r": 446,
+     "t": 768,
+     "b": 795,
+     "w": 110,
+     "h": 27
+    }
+   }
+  },
+  {
+   "name": "the Chat page header is drawn (idle-1280-dark)",
+   "ok": true,
+   "detail": {
+    "l": 320,
+    "r": 1280,
+    "t": 0,
+    "b": 48,
+    "w": 960,
+    "h": 48
+   }
+  },
+  {
+   "name": "contrast meets AA on the new texts (idle-1280-dark)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "tailwind resolves (running-1280-dark)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (running-1280-dark)",
+   "ok": true
+  },
+  {
+   "name": "nothing spills out of the composer (running-1280-dark)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "the text never runs under the buttons (running-1280-dark)",
+   "ok": true,
+   "detail": {
+    "text_right": 1003,
+    "group": {
+     "l": 1015,
+     "r": 1260,
+     "t": 828,
+     "b": 860,
+     "w": 245,
+     "h": 32
+    }
+   }
+  },
+  {
+   "name": "the button group sits inside the textarea (running-1280-dark)",
+   "ok": true,
+   "detail": {
+    "l": 1015,
+    "r": 1260,
+    "t": 828,
+    "b": 860,
+    "w": 245,
+    "h": 32
+   }
+  },
+  {
+   "name": "the quote chip and the image chip are inside the composer (running-1280-dark)",
+   "ok": true,
+   "detail": {
+    "chip": {
+     "l": 332,
+     "r": 1268,
+     "t": 692,
+     "b": 760,
+     "w": 936,
+     "h": 68
+    },
+    "image": {
+     "l": 336,
+     "r": 446,
+     "t": 768,
+     "b": 795,
+     "w": 110,
+     "h": 27
+    }
+   }
+  },
+  {
+   "name": "the Chat page header is drawn (running-1280-dark)",
+   "ok": true,
+   "detail": {
+    "l": 320,
+    "r": 1280,
+    "t": 0,
+    "b": 48,
+    "w": 960,
+    "h": 48
+   }
+  },
+  {
+   "name": "Steer | Queue on one line each (running-1280-dark)",
+   "ok": true,
+   "detail": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "two queue cards inside the composer (running-1280-dark)",
+   "ok": true,
+   "detail": [
+    {
+     "l": 332,
+     "r": 1268,
+     "t": 590,
+     "b": 628,
+     "w": 936,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1268,
+     "t": 632,
+     "b": 684,
+     "w": 936,
+     "h": 52
+    }
+   ]
+  },
+  {
+   "name": "Stopping…: the text stays clear of the buttons, nothing spills (running-1280-dark)",
+   "ok": true,
+   "detail": {
+    "text_right": 923,
+    "group": {
+     "l": 945,
+     "r": 1260,
+     "t": 828,
+     "b": 860,
+     "w": 315,
+     "h": 32
+    },
+    "spill": []
+   }
+  },
+  {
+   "name": "Force stop: the text stays clear of the buttons, nothing spills (running-1280-dark)",
+   "ok": true,
+   "detail": {
+    "text_right": 923,
+    "group": {
+     "l": 946,
+     "r": 1260,
+     "t": 828,
+     "b": 860,
+     "w": 314,
+     "h": 32
+    },
+    "spill": []
+   }
+  },
+  {
+   "name": "contrast meets AA on the new texts (running-1280-dark)",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "name": "tailwind resolves (idle-1440-light)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (idle-1440-light)",
+   "ok": true
+  },
+  {
+   "name": "nothing spills out of the composer (idle-1440-light)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "the text never runs under the buttons (idle-1440-light)",
+   "ok": true,
+   "detail": {
+    "text_right": 1331,
+    "group": {
+     "l": 1336,
+     "r": 1420,
+     "t": 828,
+     "b": 860,
+     "w": 84,
+     "h": 32
+    }
+   }
+  },
+  {
+   "name": "the button group sits inside the textarea (idle-1440-light)",
+   "ok": true,
+   "detail": {
+    "l": 1336,
+    "r": 1420,
+    "t": 828,
+    "b": 860,
+    "w": 84,
+    "h": 32
+   }
+  },
+  {
+   "name": "the quote chip and the image chip are inside the composer (idle-1440-light)",
+   "ok": true,
+   "detail": {
+    "chip": {
+     "l": 332,
+     "r": 1428,
+     "t": 692,
+     "b": 760,
+     "w": 1096,
+     "h": 68
+    },
+    "image": {
+     "l": 336,
+     "r": 446,
+     "t": 768,
+     "b": 795,
+     "w": 110,
+     "h": 27
+    }
+   }
+  },
+  {
+   "name": "the Chat page header is drawn (idle-1440-light)",
+   "ok": true,
+   "detail": {
+    "l": 320,
+    "r": 1440,
+    "t": 0,
+    "b": 48,
+    "w": 1120,
+    "h": 48
+   }
+  },
+  {
+   "name": "contrast meets AA on the new texts (idle-1440-light)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "tailwind resolves (running-1440-light)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (running-1440-light)",
+   "ok": true
+  },
+  {
+   "name": "nothing spills out of the composer (running-1440-light)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "the text never runs under the buttons (running-1440-light)",
+   "ok": true,
+   "detail": {
+    "text_right": 1163,
+    "group": {
+     "l": 1175,
+     "r": 1420,
+     "t": 828,
+     "b": 860,
+     "w": 245,
+     "h": 32
+    }
+   }
+  },
+  {
+   "name": "the button group sits inside the textarea (running-1440-light)",
+   "ok": true,
+   "detail": {
+    "l": 1175,
+    "r": 1420,
+    "t": 828,
+    "b": 860,
+    "w": 245,
+    "h": 32
+   }
+  },
+  {
+   "name": "the quote chip and the image chip are inside the composer (running-1440-light)",
+   "ok": true,
+   "detail": {
+    "chip": {
+     "l": 332,
+     "r": 1428,
+     "t": 692,
+     "b": 760,
+     "w": 1096,
+     "h": 68
+    },
+    "image": {
+     "l": 336,
+     "r": 446,
+     "t": 768,
+     "b": 795,
+     "w": 110,
+     "h": 27
+    }
+   }
+  },
+  {
+   "name": "the Chat page header is drawn (running-1440-light)",
+   "ok": true,
+   "detail": {
+    "l": 320,
+    "r": 1440,
+    "t": 0,
+    "b": 48,
+    "w": 1120,
+    "h": 48
+   }
+  },
+  {
+   "name": "Steer | Queue on one line each (running-1440-light)",
+   "ok": true,
+   "detail": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "two queue cards inside the composer (running-1440-light)",
+   "ok": true,
+   "detail": [
+    {
+     "l": 332,
+     "r": 1428,
+     "t": 590,
+     "b": 628,
+     "w": 1096,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1428,
+     "t": 632,
+     "b": 684,
+     "w": 1096,
+     "h": 52
+    }
+   ]
+  },
+  {
+   "name": "Stopping…: the text stays clear of the buttons, nothing spills (running-1440-light)",
+   "ok": true,
+   "detail": {
+    "text_right": 1083,
+    "group": {
+     "l": 1105,
+     "r": 1420,
+     "t": 828,
+     "b": 860,
+     "w": 315,
+     "h": 32
+    },
+    "spill": []
+   }
+  },
+  {
+   "name": "Force stop: the text stays clear of the buttons, nothing spills (running-1440-light)",
+   "ok": true,
+   "detail": {
+    "text_right": 1083,
+    "group": {
+     "l": 1106,
+     "r": 1420,
+     "t": 828,
+     "b": 860,
+     "w": 314,
+     "h": 32
+    },
+    "spill": []
+   }
+  },
+  {
+   "name": "contrast meets AA on the new texts (running-1440-light)",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "name": "tailwind resolves (idle-1440-dark)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (idle-1440-dark)",
+   "ok": true
+  },
+  {
+   "name": "nothing spills out of the composer (idle-1440-dark)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "the text never runs under the buttons (idle-1440-dark)",
+   "ok": true,
+   "detail": {
+    "text_right": 1331,
+    "group": {
+     "l": 1336,
+     "r": 1420,
+     "t": 828,
+     "b": 860,
+     "w": 84,
+     "h": 32
+    }
+   }
+  },
+  {
+   "name": "the button group sits inside the textarea (idle-1440-dark)",
+   "ok": true,
+   "detail": {
+    "l": 1336,
+    "r": 1420,
+    "t": 828,
+    "b": 860,
+    "w": 84,
+    "h": 32
+   }
+  },
+  {
+   "name": "the quote chip and the image chip are inside the composer (idle-1440-dark)",
+   "ok": true,
+   "detail": {
+    "chip": {
+     "l": 332,
+     "r": 1428,
+     "t": 692,
+     "b": 760,
+     "w": 1096,
+     "h": 68
+    },
+    "image": {
+     "l": 336,
+     "r": 446,
+     "t": 768,
+     "b": 795,
+     "w": 110,
+     "h": 27
+    }
+   }
+  },
+  {
+   "name": "the Chat page header is drawn (idle-1440-dark)",
+   "ok": true,
+   "detail": {
+    "l": 320,
+    "r": 1440,
+    "t": 0,
+    "b": 48,
+    "w": 1120,
+    "h": 48
+   }
+  },
+  {
+   "name": "contrast meets AA on the new texts (idle-1440-dark)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "tailwind resolves (running-1440-dark)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (running-1440-dark)",
+   "ok": true
+  },
+  {
+   "name": "nothing spills out of the composer (running-1440-dark)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "the text never runs under the buttons (running-1440-dark)",
+   "ok": true,
+   "detail": {
+    "text_right": 1163,
+    "group": {
+     "l": 1175,
+     "r": 1420,
+     "t": 828,
+     "b": 860,
+     "w": 245,
+     "h": 32
+    }
+   }
+  },
+  {
+   "name": "the button group sits inside the textarea (running-1440-dark)",
+   "ok": true,
+   "detail": {
+    "l": 1175,
+    "r": 1420,
+    "t": 828,
+    "b": 860,
+    "w": 245,
+    "h": 32
+   }
+  },
+  {
+   "name": "the quote chip and the image chip are inside the composer (running-1440-dark)",
+   "ok": true,
+   "detail": {
+    "chip": {
+     "l": 332,
+     "r": 1428,
+     "t": 692,
+     "b": 760,
+     "w": 1096,
+     "h": 68
+    },
+    "image": {
+     "l": 336,
+     "r": 446,
+     "t": 768,
+     "b": 795,
+     "w": 110,
+     "h": 27
+    }
+   }
+  },
+  {
+   "name": "the Chat page header is drawn (running-1440-dark)",
+   "ok": true,
+   "detail": {
+    "l": 320,
+    "r": 1440,
+    "t": 0,
+    "b": 48,
+    "w": 1120,
+    "h": 48
+   }
+  },
+  {
+   "name": "Steer | Queue on one line each (running-1440-dark)",
+   "ok": true,
+   "detail": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "two queue cards inside the composer (running-1440-dark)",
+   "ok": true,
+   "detail": [
+    {
+     "l": 332,
+     "r": 1428,
+     "t": 590,
+     "b": 628,
+     "w": 1096,
+     "h": 38
+    },
+    {
+     "l": 332,
+     "r": 1428,
+     "t": 632,
+     "b": 684,
+     "w": 1096,
+     "h": 52
+    }
+   ]
+  },
+  {
+   "name": "Stopping…: the text stays clear of the buttons, nothing spills (running-1440-dark)",
+   "ok": true,
+   "detail": {
+    "text_right": 1083,
+    "group": {
+     "l": 1105,
+     "r": 1420,
+     "t": 828,
+     "b": 860,
+     "w": 315,
+     "h": 32
+    },
+    "spill": []
+   }
+  },
+  {
+   "name": "Force stop: the text stays clear of the buttons, nothing spills (running-1440-dark)",
+   "ok": true,
+   "detail": {
+    "text_right": 1083,
+    "group": {
+     "l": 1106,
+     "r": 1420,
+     "t": 828,
+     "b": 860,
+     "w": 314,
+     "h": 32
+    },
+    "spill": []
+   }
+  },
+  {
+   "name": "contrast meets AA on the new texts (running-1440-dark)",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "name": "Resolve: no sideways page scroll (resolve-1024-light)",
+   "ok": true
+  },
+  {
+   "name": "Resolve: nothing spills out of the composer (resolve-1024-light)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "Resolve: the text stays clear of the buttons (resolve-1024-light)",
+   "ok": true,
+   "detail": {
+    "text_right": 467,
+    "group": {
+     "l": 479,
+     "r": 724,
+     "t": 803,
+     "b": 835,
+     "w": 245,
+     "h": 32
+    },
+    "textarea": {
+     "l": 84,
+     "r": 732,
+     "t": 778,
+     "b": 836,
+     "w": 648,
+     "h": 58
+    }
+   }
+  },
+  {
+   "name": "Resolve: Steer | Queue on one line each, two queue cards inside (resolve-1024-light)",
+   "ok": true,
+   "detail": {
+    "tabs": [
+     1,
+     1
+    ],
+    "cards": [
+     {
+      "l": 84,
+      "r": 732,
+      "t": 676,
+      "b": 714,
+      "w": 648,
+      "h": 38
+     },
+     {
+      "l": 84,
+      "r": 732,
+      "t": 718,
+      "b": 770,
+      "w": 648,
+      "h": 52
+     }
+    ]
+   }
+  },
+  {
+   "name": "Resolve: no Chat page header and no ⋯ chat menu (resolve-1024-light)",
+   "ok": true
+  },
+  {
+   "name": "Resolve: Force stop keeps the text clear of the buttons, nothing spills (resolve-1024-light)",
+   "ok": true,
+   "detail": {
+    "text_right": 387,
+    "group": {
+     "l": 410,
+     "r": 724,
+     "t": 803,
+     "b": 835,
+     "w": 314,
+     "h": 32
+    },
+    "textarea": {
+     "l": 84,
+     "r": 732,
+     "t": 778,
+     "b": 836,
+     "w": 648,
+     "h": 58
+    },
+    "spill": []
+   }
+  },
+  {
+   "name": "Resolve: no sideways page scroll (resolve-1024-dark)",
+   "ok": true
+  },
+  {
+   "name": "Resolve: nothing spills out of the composer (resolve-1024-dark)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "Resolve: the text stays clear of the buttons (resolve-1024-dark)",
+   "ok": true,
+   "detail": {
+    "text_right": 467,
+    "group": {
+     "l": 479,
+     "r": 724,
+     "t": 803,
+     "b": 835,
+     "w": 245,
+     "h": 32
+    },
+    "textarea": {
+     "l": 84,
+     "r": 732,
+     "t": 778,
+     "b": 836,
+     "w": 648,
+     "h": 58
+    }
+   }
+  },
+  {
+   "name": "Resolve: Steer | Queue on one line each, two queue cards inside (resolve-1024-dark)",
+   "ok": true,
+   "detail": {
+    "tabs": [
+     1,
+     1
+    ],
+    "cards": [
+     {
+      "l": 84,
+      "r": 732,
+      "t": 676,
+      "b": 714,
+      "w": 648,
+      "h": 38
+     },
+     {
+      "l": 84,
+      "r": 732,
+      "t": 718,
+      "b": 770,
+      "w": 648,
+      "h": 52
+     }
+    ]
+   }
+  },
+  {
+   "name": "Resolve: no Chat page header and no ⋯ chat menu (resolve-1024-dark)",
+   "ok": true
+  },
+  {
+   "name": "Resolve: Force stop keeps the text clear of the buttons, nothing spills (resolve-1024-dark)",
+   "ok": true,
+   "detail": {
+    "text_right": 387,
+    "group": {
+     "l": 410,
+     "r": 724,
+     "t": 803,
+     "b": 835,
+     "w": 314,
+     "h": 32
+    },
+    "textarea": {
+     "l": 84,
+     "r": 732,
+     "t": 778,
+     "b": 836,
+     "w": 648,
+     "h": 58
+    },
+    "spill": []
+   }
+  },
+  {
+   "name": "Resolve: no sideways page scroll (resolve-1280-light)",
+   "ok": true
+  },
+  {
+   "name": "Resolve: nothing spills out of the composer (resolve-1280-light)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "Resolve: the text stays clear of the buttons (resolve-1280-light)",
+   "ok": true,
+   "detail": {
+    "text_right": 723,
+    "group": {
+     "l": 735,
+     "r": 980,
+     "t": 803,
+     "b": 835,
+     "w": 245,
+     "h": 32
+    },
+    "textarea": {
+     "l": 332,
+     "r": 988,
+     "t": 778,
+     "b": 836,
+     "w": 656,
+     "h": 58
+    }
+   }
+  },
+  {
+   "name": "Resolve: Steer | Queue on one line each, two queue cards inside (resolve-1280-light)",
+   "ok": true,
+   "detail": {
+    "tabs": [
+     1,
+     1
+    ],
+    "cards": [
+     {
+      "l": 332,
+      "r": 988,
+      "t": 676,
+      "b": 714,
+      "w": 656,
+      "h": 38
+     },
+     {
+      "l": 332,
+      "r": 988,
+      "t": 718,
+      "b": 770,
+      "w": 656,
+      "h": 52
+     }
+    ]
+   }
+  },
+  {
+   "name": "Resolve: no Chat page header and no ⋯ chat menu (resolve-1280-light)",
+   "ok": true
+  },
+  {
+   "name": "Resolve: Force stop keeps the text clear of the buttons, nothing spills (resolve-1280-light)",
+   "ok": true,
+   "detail": {
+    "text_right": 643,
+    "group": {
+     "l": 666,
+     "r": 980,
+     "t": 803,
+     "b": 835,
+     "w": 314,
+     "h": 32
+    },
+    "textarea": {
+     "l": 332,
+     "r": 988,
+     "t": 778,
+     "b": 836,
+     "w": 656,
+     "h": 58
+    },
+    "spill": []
+   }
+  },
+  {
+   "name": "Resolve: no sideways page scroll (resolve-1280-dark)",
+   "ok": true
+  },
+  {
+   "name": "Resolve: nothing spills out of the composer (resolve-1280-dark)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "Resolve: the text stays clear of the buttons (resolve-1280-dark)",
+   "ok": true,
+   "detail": {
+    "text_right": 723,
+    "group": {
+     "l": 735,
+     "r": 980,
+     "t": 803,
+     "b": 835,
+     "w": 245,
+     "h": 32
+    },
+    "textarea": {
+     "l": 332,
+     "r": 988,
+     "t": 778,
+     "b": 836,
+     "w": 656,
+     "h": 58
+    }
+   }
+  },
+  {
+   "name": "Resolve: Steer | Queue on one line each, two queue cards inside (resolve-1280-dark)",
+   "ok": true,
+   "detail": {
+    "tabs": [
+     1,
+     1
+    ],
+    "cards": [
+     {
+      "l": 332,
+      "r": 988,
+      "t": 676,
+      "b": 714,
+      "w": 656,
+      "h": 38
+     },
+     {
+      "l": 332,
+      "r": 988,
+      "t": 718,
+      "b": 770,
+      "w": 656,
+      "h": 52
+     }
+    ]
+   }
+  },
+  {
+   "name": "Resolve: no Chat page header and no ⋯ chat menu (resolve-1280-dark)",
+   "ok": true
+  },
+  {
+   "name": "Resolve: Force stop keeps the text clear of the buttons, nothing spills (resolve-1280-dark)",
+   "ok": true,
+   "detail": {
+    "text_right": 643,
+    "group": {
+     "l": 666,
+     "r": 980,
+     "t": 803,
+     "b": 835,
+     "w": 314,
+     "h": 32
+    },
+    "textarea": {
+     "l": 332,
+     "r": 988,
+     "t": 778,
+     "b": 836,
+     "w": 656,
+     "h": 58
+    },
+    "spill": []
+   }
+  },
+  {
+   "name": "Resolve: no sideways page scroll (resolve-1440-light)",
+   "ok": true
+  },
+  {
+   "name": "Resolve: nothing spills out of the composer (resolve-1440-light)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "Resolve: the text stays clear of the buttons (resolve-1440-light)",
+   "ok": true,
+   "detail": {
+    "text_right": 883,
+    "group": {
+     "l": 895,
+     "r": 1140,
+     "t": 803,
+     "b": 835,
+     "w": 245,
+     "h": 32
+    },
+    "textarea": {
+     "l": 332,
+     "r": 1148,
+     "t": 778,
+     "b": 836,
+     "w": 816,
+     "h": 58
+    }
+   }
+  },
+  {
+   "name": "Resolve: Steer | Queue on one line each, two queue cards inside (resolve-1440-light)",
+   "ok": true,
+   "detail": {
+    "tabs": [
+     1,
+     1
+    ],
+    "cards": [
+     {
+      "l": 332,
+      "r": 1148,
+      "t": 676,
+      "b": 714,
+      "w": 816,
+      "h": 38
+     },
+     {
+      "l": 332,
+      "r": 1148,
+      "t": 718,
+      "b": 770,
+      "w": 816,
+      "h": 52
+     }
+    ]
+   }
+  },
+  {
+   "name": "Resolve: no Chat page header and no ⋯ chat menu (resolve-1440-light)",
+   "ok": true
+  },
+  {
+   "name": "Resolve: Force stop keeps the text clear of the buttons, nothing spills (resolve-1440-light)",
+   "ok": true,
+   "detail": {
+    "text_right": 803,
+    "group": {
+     "l": 826,
+     "r": 1140,
+     "t": 803,
+     "b": 835,
+     "w": 314,
+     "h": 32
+    },
+    "textarea": {
+     "l": 332,
+     "r": 1148,
+     "t": 778,
+     "b": 836,
+     "w": 816,
+     "h": 58
+    },
+    "spill": []
+   }
+  },
+  {
+   "name": "Resolve: no sideways page scroll (resolve-1440-dark)",
+   "ok": true
+  },
+  {
+   "name": "Resolve: nothing spills out of the composer (resolve-1440-dark)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "Resolve: the text stays clear of the buttons (resolve-1440-dark)",
+   "ok": true,
+   "detail": {
+    "text_right": 883,
+    "group": {
+     "l": 895,
+     "r": 1140,
+     "t": 803,
+     "b": 835,
+     "w": 245,
+     "h": 32
+    },
+    "textarea": {
+     "l": 332,
+     "r": 1148,
+     "t": 778,
+     "b": 836,
+     "w": 816,
+     "h": 58
+    }
+   }
+  },
+  {
+   "name": "Resolve: Steer | Queue on one line each, two queue cards inside (resolve-1440-dark)",
+   "ok": true,
+   "detail": {
+    "tabs": [
+     1,
+     1
+    ],
+    "cards": [
+     {
+      "l": 332,
+      "r": 1148,
+      "t": 676,
+      "b": 714,
+      "w": 816,
+      "h": 38
+     },
+     {
+      "l": 332,
+      "r": 1148,
+      "t": 718,
+      "b": 770,
+      "w": 816,
+      "h": 52
+     }
+    ]
+   }
+  },
+  {
+   "name": "Resolve: no Chat page header and no ⋯ chat menu (resolve-1440-dark)",
+   "ok": true
+  },
+  {
+   "name": "Resolve: Force stop keeps the text clear of the buttons, nothing spills (resolve-1440-dark)",
+   "ok": true,
+   "detail": {
+    "text_right": 803,
+    "group": {
+     "l": 826,
+     "r": 1140,
+     "t": 803,
+     "b": 835,
+     "w": 314,
+     "h": 32
+    },
+    "textarea": {
+     "l": 332,
+     "r": 1148,
+     "t": 778,
+     "b": 836,
+     "w": 816,
+     "h": 58
+    },
+    "spill": []
+   }
+  },
+  {
+   "name": "chromium: dropping an image shows the overlay and its chip, the PDF is refused",
+   "ok": true,
+   "detail": {
+    "overlay": true,
+    "chip": true,
+    "note": "Only images can be attached here: notes.pdf was not added."
+   }
+  },
+  {
+   "name": "chromium: dragging card 1 below card 2 PUTs the new order and shows it",
+   "ok": true,
+   "detail": {
+    "order": [
+     [
+      "q-0a0b0c0d0e02",
+      "q-0a0b0c0d0e01"
+     ]
+    ],
+    "shown": [
+     "q-0a0b0c0d0e02",
+     "q-0a0b0c0d0e01"
+    ]
+   }
+  },
+  {
+   "name": "firefox: dropping an image shows the overlay and its chip, the PDF is refused",
+   "ok": true,
+   "detail": {
+    "overlay": true,
+    "chip": true,
+    "note": "Only images can be attached here: notes.pdf was not added."
+   }
+  },
+  {
+   "name": "firefox: dragging card 1 below card 2 PUTs the new order and shows it",
+   "ok": true,
+   "detail": {
+    "order": [
+     [
+      "q-0a0b0c0d0e02",
+      "q-0a0b0c0d0e01"
+     ]
+    ],
+    "shown": [
+     "q-0a0b0c0d0e02",
+     "q-0a0b0c0d0e01"
+    ]
+   }
+  },
+  {
+   "name": "webkit: launches",
+   "ok": false,
+   "detail": "Error: browserType.launch: Executable doesn't exist at /Users/ramaswamy.u/Library/Caches/ms-playwright/webkit-2272/pw_run.sh"
+  }
+ ]
+}
