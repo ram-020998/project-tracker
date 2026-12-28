@@ -35,8 +35,8 @@
 | `GET /chat/sessions/{id}` | Adds `gen`, `seq` (the session's last live seq), `turn` (§4.2, `null` when idle), `queue` (§4.4), `has_older`; `session` adds `pinned` and `actions` (below); messages carry `meta` (§4.3). New query `limit` (default 100, max 500) and `before` (a message `seq`) to page older history (D4 item 14). |
 | `POST /chat/sessions/{id}/messages` | **No longer a stream.** Body `{text, images?, quote?}` (`quote` §4.5). Returns `202 {turn_id, user_seq}`; the turn's output arrives on the socket (§3). Busy → `409 turn_running`. Too long → `400 prompt_too_long`. The SSE form stays only as the 60-06 → 60-09 adapter and is removed by 60-09. |
 | `POST /chat/sessions/{id}/cancel` | Body `{force?: bool}`. `force:false` = Stop (`session/cancel`); `force:true` = Force stop (ends the session's kiro-cli process; the next send starts it again with `session/load`). Returns `{ok, stop_state: "soft_pending"\|"killing"\|"idle"}`. |
-| `PATCH /chat/sessions/{id}` | Body adds `pinned?: bool` beside `title`. Pins: Chat-page modes only (D10 (3)); else `409 not_in_mode`. |
-| `GET /notifications` | A new `source: "chat"` (D10 (6)); `link` opens the session at the turn. |
+| `PATCH /chat/sessions/{id}` | Body adds `pinned?: bool` beside `title`. Pins: Chat-page modes only (D10 (3)); else `409 not_in_mode`. (60-08 build: a `title` is gated the same way by `actions.title`; the answer stays `{ok: true}`; a change publishes `session.changed`.) |
+| `GET /notifications` | A new `source: "chat"` (D10 (6)); `link` opens the session at the turn. (60-08 build: `kind` is `turn_done` (ended `end_turn` or `stopped`) or `turn_failed` (`limit`, `error`); `link` is the session's page: `/chat/<id>`, a stage chat's stage page, Resolve's `/runs/<run_id>/resolve`; web type `Notification` in `web/src/types/notifications.ts`.) |
 
 ### 2.2 New
 
@@ -50,8 +50,8 @@
 | `GET /chat/sessions/{id}/turn-limit` | → `{secs \| null, scope: "session"\|"global", global_secs, min: 300, max: 86400}` | 60-05 |
 | `PUT /chat/sessions/{id}/turn-limit` | `{secs: int \| null}` (null = follow global) → same; out of range → `400 limit_out_of_range` | 60-05 |
 | `GET /config/chat` / `PUT /config/chat` | `{turn_limit_secs, permission_wait_secs}` (defaults 14400, 600; umbrella §10) | 60-05 |
-| `GET /chat/sessions/{id}/tools/{tool_call_id}` | → `{input, output, output_truncated, output_ref?}` (a large payload by reference, L-021) | 60-08 |
-| `GET /chat/sessions/{id}/changes/{change_id}` | → `{path, kind: "text"\|"html", before, after}` (HTML as visible text, D7 (4); `before` is `null` for a create) | 60-08 |
+| `GET /chat/sessions/{id}/tools/{tool_call_id}` | → `{input, output, output_truncated, output_ref?}` (a large payload by reference, L-021; 60-08 build: `output` capped at 1 MiB, `output_ref` is always `null`, the full payload stays in the session folder) | 60-08 |
+| `GET /chat/sessions/{id}/changes/{change_id}` | → `{path, kind: "text"\|"html", before, after, too_large}` (HTML as visible text, D7 (4); `before` is `null` for a create; added 2026-12-28 by 60-08: `too_large` true for a file that is not text, over 2 MiB, past the turn's 20 MiB copy budget, or gone when the turn ended, and then `before` and `after` are both `null`; a file written back to its first content is an `update` with `before == after`) | 60-08 |
 | `GET /chat/sessions/{id}/files` | → `[{path, size, mtime}]` of the working folder (`@` mentions, D10 (4); `mtime` ISO 8601 UTC) | 60-08 |
 | `POST /chat/sessions/{id}/messages/{seq}/regenerate` | `{}` → `202 {turn_id}`; adds a version to the reply at `seq` | 60-08 |
 | `POST /chat/sessions/{id}/messages/{seq}/version` | `{index}` → `{message}` (switch the shown version) | 60-08 |
@@ -64,7 +64,8 @@
 
 Rerun routes (regenerate, version, edit, rewind, fork) return **`409 not_in_mode`** in the six stage modes and
 `run_resolve` (D8, D9, D10 (2)); one list in code decides it (`genesis/chat/mode_profile.py`), and `GET /chat/sessions/{id}`
-returns `session.actions: {rewind, edit, regenerate, fork, pin, search}` booleans from that list so the web never
+returns `session.actions: {rewind, edit, regenerate, fork, pin, search, title}` booleans (`title` added 2026-12-28 by
+60-08: rename, auto-title and `title/generate` are Chat-page only, D10 (3)) from that list so the web never
 re-derives it (L-109).
 
 ### 2.3 Removed (by 60-09, with their web callers)
@@ -168,6 +169,11 @@ An assistant row with no outcome (no `meta`, or a `meta` without one; every row 
 `outcome: "end_turn"` (60-06 §4; added 2026-12-27 by 60-06 review m3): the only key added to a stored part. A message
 row is read by one function, `genesis/chat/manager.py` `_wire_message` (the session read and `watch_ack`; 60-08's
 `{message}` answers go through it too).
+Added 2026-12-28 by 60-08: `hidden_by?` (the rewind id `r-<12 hex>` that hid the row: a hidden row is kept but never
+sent, exported, searched or read by memory distillation) and `rerun?: {via: "fork"|"preamble"|"new", error?}` on the
+first reply after a rerun re-primed the Kiro session (`fork` = `session/fork` + `session/load` activated; `new` =
+nothing kept, a fresh session; `preamble` = the fork or load failed, so a fresh session got the kept rows as a
+preamble, with the failure in `error`). A regenerated reply keeps its `seq`; `versions.index` is the shown version.
 
 ### 4.4 `QueueItem`
 
@@ -220,7 +226,7 @@ title (L-109). `FileChange = {change_id, path, op, kind}`.
 | 400 | `prompt_too_long`, `empty_message`, `limit_out_of_range`, `queue_order_mismatch`, `bad_id` |
 | 404 | `session_not_found`, `message_not_found`, `queue_item_not_found`, `change_not_found`, `tool_call_not_found`, `subagent_not_found` |
 | 409 | `turn_running`, `not_running`, `not_in_mode`, `queue_item_sending`, `nothing_to_continue` |
-| 501 | `not_built` (stubs only, gone by 60-08's end) |
+| ~~501~~ | ~~`not_built`~~ (stubs only; removed 2026-12-28 by 60-08 with the last stub, from `wire.py`, the web types and the fixtures) |
 
 ## 7. Web types and client
 
@@ -358,6 +364,8 @@ WebSocket route is not registered (60-06).
   `TOOL_PREVIEW_MAX` characters including the "…".
 - `VersionResult.message` is a `wire.ChatMessage` (its `meta` gets the one reader automatically).
 - `GET /notifications` `source: "chat"` is still to add, with its web type.
+- (60-08 build) `SessionActions.title`, `ChangeDiff.too_large` (`before` / `after` null with it), `MessageMeta.hidden_by`
+  and `MessageMeta.rerun` (§2.1, §2.2, §4.3; web types, fixtures and `contract.json` in the same commit).
 
 ### For 60-09 (web transport)
 

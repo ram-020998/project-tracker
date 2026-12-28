@@ -110,7 +110,7 @@ commit each, both tested).
 | 60-05 | genesis (`genesis/chat/`, `packages/kiro-agent-sdk/src/`, `genesis/runtime/settings.py`, `genesis/db/migrations/`) | Turn engine, limits, persistence, queue, m0034 |
 | 60-06 | genesis (`genesis/chat/`, `genesis/api/`, `pyproject.toml`) | WebSocket hub, snapshot, Origin/Host, Resolve first turn |
 | 60-07 | genesis (`genesis/chat/`, `genesis/agents/`, `packages/kiro-agent-sdk/src/`) | Sub-agents (60-02 §2 PASSED: go ahead) |
-| 60-08 | genesis (`genesis/chat/`, `genesis/api/`) | Chat actions backend |
+| 60-08 | genesis (`genesis/chat/`, `genesis/api/`) | Chat actions backend — **BUILT** 2026-12-28 (genesis `1cd7e70e`, `7f726c8f`, `e6923f6d`, local; base `64706c97`; review SHIP at round 3). Reruns by `session/fork` + `session/load` in a new process (preamble fallback); `not_built` gone with the last stub. **§2a todo_list probe FAILED** (kiro-cli 2.37.1's v3 engine has no `todo_list` tool; evidence `scripts/spikes/60-08/`): no projection change, D4 item 4 moved to `specs/backlog/phase-60-follow-ups.md` §1, 60-10 §2.4 not built |
 | 60-09 | genesis (`web/src/features/chat/`, `web/src/lib/api/`) | Web transport + transcript engine |
 | 60-10 | genesis (`web/src/features/chat/`, `web/src/styles/`) | Web message rendering + motion |
 | 60-11 | genesis (`web/src/features/chat/`, `web/src/features/settings/`, `web/src/features/notifications/`, stage + Resolve hosts) | Web composer + actions |

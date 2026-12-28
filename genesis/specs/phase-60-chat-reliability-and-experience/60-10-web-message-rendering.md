@@ -45,7 +45,8 @@
    - `stopped`: a quiet "Stopped" line (today's label, moved from the user bubble to the reply).
    - **Compaction** (`session.status`): a divider "Compacted the conversation (context N %)" / "Compaction failed".
    - **Gap marker** (60-09 §2) and **Continued** divider (60-05 §7).
-4. **Plan** (`PlanChecklist.tsx`, only if 60-08 §2a passed, D15): the latest `agent.plan` entries (from kiro-cli's
+4. **Plan** (`PlanChecklist.tsx`, only if 60-08 §2a passed, D15) — **NOT BUILT: 60-08 §2a FAILED** (2026-12-28; no
+   `todo_list` tool on kiro-cli 2.37.1's v3 engine; `specs/backlog/phase-60-follow-ups.md` §1). Was: the latest `agent.plan` entries (from kiro-cli's
    `todo_list` tool) with pending / in-progress / done states as the approved mockup draws them (`list-checks` card,
    thin primary bar; steps circle / loader / circle-check), pinned above the composer while the turn runs and folded
    into the reply after. Read-only.
