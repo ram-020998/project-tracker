@@ -1,0 +1,7506 @@
+{
+ "results": {
+  "finished@1024-light-indigo": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 164,
+    "r": 932,
+    "t": -118,
+    "b": -72,
+    "w": 768,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "false",
+    "box": {
+     "l": 1028,
+     "r": 1468,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   },
+   "bell": {
+    "l": 960,
+    "r": 1004,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "16px",
+   "section_w": 952,
+   "push": null,
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4,
+    "cancelled_icon": 5.42,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.42,
+    "limit_title": 14.01,
+    "limit_body": 6.25,
+    "error_title": 14,
+    "interrupted_title": 13.85,
+    "provenance": 7.05,
+    "code_fn": 5.55,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": null,
+    "diff_del": null,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "contrast@1024-light-indigo": {
+   "failed_icon": 5.71,
+   "denied_icon": 4,
+   "cancelled_icon": 5.42,
+   "done_icon": 4.43,
+   "failed_label": null,
+   "denied_label": null,
+   "cancelled_label": 5.42,
+   "limit_title": 14.01,
+   "limit_body": 6.25,
+   "error_title": 14,
+   "interrupted_title": 13.85,
+   "provenance": 7.05,
+   "code_fn": 5.55,
+   "code_str": null,
+   "code_num": null,
+   "code_com": 5.18,
+   "code_key": null,
+   "diff_add": null,
+   "diff_del": null,
+   "sub_badge": null
+  },
+  "panel@1024-light-indigo": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 88,
+    "r": 560,
+    "t": -1516,
+    "b": -1470,
+    "w": 472,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 960,
+    "r": 1004,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "464px",
+   "section_w": 952,
+   "push": "true",
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4.35,
+    "cancelled_icon": 5.42,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.42,
+    "limit_title": 14.01,
+    "limit_body": 6.25,
+    "error_title": 14,
+    "interrupted_title": 13.85,
+    "provenance": 7.05,
+    "code_fn": 5.55,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": 15.21,
+    "diff_del": 6.74,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "finished@1024-light-ocean": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 164,
+    "r": 932,
+    "t": -118,
+    "b": -72,
+    "w": 768,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "false",
+    "box": {
+     "l": 1028,
+     "r": 1468,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   },
+   "bell": {
+    "l": 960,
+    "r": 1004,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "16px",
+   "section_w": 952,
+   "push": null,
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4,
+    "cancelled_icon": 5.42,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.42,
+    "limit_title": 14.01,
+    "limit_body": 6.25,
+    "error_title": 14,
+    "interrupted_title": 13.85,
+    "provenance": 7.05,
+    "code_fn": 4.73,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": null,
+    "diff_del": null,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "contrast@1024-light-ocean": {
+   "failed_icon": 5.71,
+   "denied_icon": 4,
+   "cancelled_icon": 5.42,
+   "done_icon": 4.43,
+   "failed_label": null,
+   "denied_label": null,
+   "cancelled_label": 5.42,
+   "limit_title": 14.01,
+   "limit_body": 6.25,
+   "error_title": 14,
+   "interrupted_title": 13.85,
+   "provenance": 7.05,
+   "code_fn": 4.73,
+   "code_str": null,
+   "code_num": null,
+   "code_com": 5.18,
+   "code_key": null,
+   "diff_add": null,
+   "diff_del": null,
+   "sub_badge": null
+  },
+  "panel@1024-light-ocean": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 88,
+    "r": 560,
+    "t": -1516,
+    "b": -1470,
+    "w": 472,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 960,
+    "r": 1004,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "464px",
+   "section_w": 952,
+   "push": "true",
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4.35,
+    "cancelled_icon": 5.42,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.42,
+    "limit_title": 14.01,
+    "limit_body": 6.25,
+    "error_title": 14,
+    "interrupted_title": 13.85,
+    "provenance": 7.05,
+    "code_fn": 4.73,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": 15.21,
+    "diff_del": 6.74,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "finished@1024-light-ember": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 164,
+    "r": 932,
+    "t": -118,
+    "b": -72,
+    "w": 768,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "false",
+    "box": {
+     "l": 1028,
+     "r": 1468,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   },
+   "bell": {
+    "l": 960,
+    "r": 1004,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "16px",
+   "section_w": 952,
+   "push": null,
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4,
+    "cancelled_icon": 5.42,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.42,
+    "limit_title": 14.01,
+    "limit_body": 6.25,
+    "error_title": 14,
+    "interrupted_title": 13.85,
+    "provenance": 7.05,
+    "code_fn": 4.9,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": null,
+    "diff_del": null,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "contrast@1024-light-ember": {
+   "failed_icon": 5.71,
+   "denied_icon": 4,
+   "cancelled_icon": 5.42,
+   "done_icon": 4.43,
+   "failed_label": null,
+   "denied_label": null,
+   "cancelled_label": 5.42,
+   "limit_title": 14.01,
+   "limit_body": 6.25,
+   "error_title": 14,
+   "interrupted_title": 13.85,
+   "provenance": 7.05,
+   "code_fn": 4.9,
+   "code_str": null,
+   "code_num": null,
+   "code_com": 5.18,
+   "code_key": null,
+   "diff_add": null,
+   "diff_del": null,
+   "sub_badge": null
+  },
+  "panel@1024-light-ember": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 88,
+    "r": 560,
+    "t": -1516,
+    "b": -1470,
+    "w": 472,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 960,
+    "r": 1004,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "464px",
+   "section_w": 952,
+   "push": "true",
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4.35,
+    "cancelled_icon": 5.42,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.42,
+    "limit_title": 14.01,
+    "limit_body": 6.25,
+    "error_title": 14,
+    "interrupted_title": 13.85,
+    "provenance": 7.05,
+    "code_fn": 4.9,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": 15.21,
+    "diff_del": 6.74,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "finished@1024-dark-indigo": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 164,
+    "r": 932,
+    "t": -118,
+    "b": -72,
+    "w": 768,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "false",
+    "box": {
+     "l": 1028,
+     "r": 1468,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   },
+   "bell": {
+    "l": 960,
+    "r": 1004,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "16px",
+   "section_w": 952,
+   "push": null,
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 5.84,
+    "cancelled_icon": 5.31,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.31,
+    "limit_title": 13.67,
+    "limit_body": 6.76,
+    "error_title": 14.55,
+    "interrupted_title": 13.59,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": null,
+    "diff_del": null,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "contrast@1024-dark-indigo": {
+   "failed_icon": 5.04,
+   "denied_icon": 5.84,
+   "cancelled_icon": 5.31,
+   "done_icon": 6.65,
+   "failed_label": null,
+   "denied_label": null,
+   "cancelled_label": 5.31,
+   "limit_title": 13.67,
+   "limit_body": 6.76,
+   "error_title": 14.55,
+   "interrupted_title": 13.59,
+   "provenance": 7.38,
+   "code_fn": null,
+   "code_str": null,
+   "code_num": null,
+   "code_com": 4.61,
+   "code_key": null,
+   "diff_add": null,
+   "diff_del": null,
+   "sub_badge": null
+  },
+  "panel@1024-dark-indigo": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 88,
+    "r": 560,
+    "t": -1516,
+    "b": -1470,
+    "w": 472,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 960,
+    "r": 1004,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "464px",
+   "section_w": 952,
+   "push": "true",
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 6.69,
+    "cancelled_icon": 5.31,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.31,
+    "limit_title": 13.67,
+    "limit_body": 6.76,
+    "error_title": 14.55,
+    "interrupted_title": 13.59,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": 12.56,
+    "diff_del": 6.66,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "finished@1024-dark-ocean": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 164,
+    "r": 932,
+    "t": -118,
+    "b": -72,
+    "w": 768,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "false",
+    "box": {
+     "l": 1028,
+     "r": 1468,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   },
+   "bell": {
+    "l": 960,
+    "r": 1004,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "16px",
+   "section_w": 952,
+   "push": null,
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 5.84,
+    "cancelled_icon": 5.31,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.31,
+    "limit_title": 13.67,
+    "limit_body": 6.76,
+    "error_title": 14.55,
+    "interrupted_title": 13.59,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": null,
+    "diff_del": null,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "contrast@1024-dark-ocean": {
+   "failed_icon": 5.04,
+   "denied_icon": 5.84,
+   "cancelled_icon": 5.31,
+   "done_icon": 6.65,
+   "failed_label": null,
+   "denied_label": null,
+   "cancelled_label": 5.31,
+   "limit_title": 13.67,
+   "limit_body": 6.76,
+   "error_title": 14.55,
+   "interrupted_title": 13.59,
+   "provenance": 7.38,
+   "code_fn": null,
+   "code_str": null,
+   "code_num": null,
+   "code_com": 4.61,
+   "code_key": null,
+   "diff_add": null,
+   "diff_del": null,
+   "sub_badge": null
+  },
+  "panel@1024-dark-ocean": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 88,
+    "r": 560,
+    "t": -1516,
+    "b": -1470,
+    "w": 472,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 960,
+    "r": 1004,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "464px",
+   "section_w": 952,
+   "push": "true",
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 6.69,
+    "cancelled_icon": 5.31,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.31,
+    "limit_title": 13.67,
+    "limit_body": 6.76,
+    "error_title": 14.55,
+    "interrupted_title": 13.59,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": 12.56,
+    "diff_del": 6.66,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "finished@1024-dark-ember": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 164,
+    "r": 932,
+    "t": -118,
+    "b": -72,
+    "w": 768,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "false",
+    "box": {
+     "l": 1028,
+     "r": 1468,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   },
+   "bell": {
+    "l": 960,
+    "r": 1004,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "16px",
+   "section_w": 952,
+   "push": null,
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 5.84,
+    "cancelled_icon": 5.31,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.31,
+    "limit_title": 13.67,
+    "limit_body": 6.76,
+    "error_title": 14.55,
+    "interrupted_title": 13.59,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": null,
+    "diff_del": null,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "contrast@1024-dark-ember": {
+   "failed_icon": 5.04,
+   "denied_icon": 5.84,
+   "cancelled_icon": 5.31,
+   "done_icon": 6.65,
+   "failed_label": null,
+   "denied_label": null,
+   "cancelled_label": 5.31,
+   "limit_title": 13.67,
+   "limit_body": 6.76,
+   "error_title": 14.55,
+   "interrupted_title": 13.59,
+   "provenance": 7.38,
+   "code_fn": null,
+   "code_str": null,
+   "code_num": null,
+   "code_com": 4.61,
+   "code_key": null,
+   "diff_add": null,
+   "diff_del": null,
+   "sub_badge": null
+  },
+  "panel@1024-dark-ember": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 88,
+    "r": 560,
+    "t": -1516,
+    "b": -1470,
+    "w": 472,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 960,
+    "r": 1004,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "464px",
+   "section_w": 952,
+   "push": "true",
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 6.69,
+    "cancelled_icon": 5.31,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.31,
+    "limit_title": 13.67,
+    "limit_body": 6.76,
+    "error_title": 14.55,
+    "interrupted_title": 13.59,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": 12.56,
+    "diff_del": 6.66,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "finished@1280-light-indigo": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 416,
+    "r": 1184,
+    "t": -118,
+    "b": -72,
+    "w": 768,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "false",
+    "box": {
+     "l": 1284,
+     "r": 1724,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   },
+   "bell": {
+    "l": 1216,
+    "r": 1260,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": true,
+   "scroll_pr": "16px",
+   "section_w": 960,
+   "push": null,
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4,
+    "cancelled_icon": 5.42,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.42,
+    "limit_title": 14.01,
+    "limit_body": 6.25,
+    "error_title": 14,
+    "interrupted_title": 13.85,
+    "provenance": 7.05,
+    "code_fn": 5.55,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": null,
+    "diff_del": null,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "contrast@1280-light-indigo": {
+   "failed_icon": 5.71,
+   "denied_icon": 4,
+   "cancelled_icon": 5.42,
+   "done_icon": 4.43,
+   "failed_label": null,
+   "denied_label": null,
+   "cancelled_label": 5.42,
+   "limit_title": 14.01,
+   "limit_body": 6.25,
+   "error_title": 14,
+   "interrupted_title": 13.85,
+   "provenance": 7.05,
+   "code_fn": 5.55,
+   "code_str": null,
+   "code_num": null,
+   "code_com": 5.18,
+   "code_key": null,
+   "diff_add": null,
+   "diff_del": null,
+   "sub_badge": null
+  },
+  "panel@1280-light-indigo": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 336,
+    "r": 816,
+    "t": -1516,
+    "b": -1470,
+    "w": 480,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 1216,
+    "r": 1260,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "464px",
+   "section_w": 960,
+   "push": "true",
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4.35,
+    "cancelled_icon": 5.42,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.42,
+    "limit_title": 14.01,
+    "limit_body": 6.25,
+    "error_title": 14,
+    "interrupted_title": 13.85,
+    "provenance": 7.05,
+    "code_fn": 5.55,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": 15.21,
+    "diff_del": 6.74,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "finished@1280-light-ocean": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 416,
+    "r": 1184,
+    "t": -118,
+    "b": -72,
+    "w": 768,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "false",
+    "box": {
+     "l": 1284,
+     "r": 1724,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   },
+   "bell": {
+    "l": 1216,
+    "r": 1260,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": true,
+   "scroll_pr": "16px",
+   "section_w": 960,
+   "push": null,
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4,
+    "cancelled_icon": 5.42,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.42,
+    "limit_title": 14.01,
+    "limit_body": 6.25,
+    "error_title": 14,
+    "interrupted_title": 13.85,
+    "provenance": 7.05,
+    "code_fn": 4.73,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": null,
+    "diff_del": null,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "contrast@1280-light-ocean": {
+   "failed_icon": 5.71,
+   "denied_icon": 4,
+   "cancelled_icon": 5.42,
+   "done_icon": 4.43,
+   "failed_label": null,
+   "denied_label": null,
+   "cancelled_label": 5.42,
+   "limit_title": 14.01,
+   "limit_body": 6.25,
+   "error_title": 14,
+   "interrupted_title": 13.85,
+   "provenance": 7.05,
+   "code_fn": 4.73,
+   "code_str": null,
+   "code_num": null,
+   "code_com": 5.18,
+   "code_key": null,
+   "diff_add": null,
+   "diff_del": null,
+   "sub_badge": null
+  },
+  "panel@1280-light-ocean": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 336,
+    "r": 816,
+    "t": -1516,
+    "b": -1470,
+    "w": 480,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 1216,
+    "r": 1260,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "464px",
+   "section_w": 960,
+   "push": "true",
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4.35,
+    "cancelled_icon": 5.42,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.42,
+    "limit_title": 14.01,
+    "limit_body": 6.25,
+    "error_title": 14,
+    "interrupted_title": 13.85,
+    "provenance": 7.05,
+    "code_fn": 4.73,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": 15.21,
+    "diff_del": 6.74,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "finished@1280-light-ember": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 416,
+    "r": 1184,
+    "t": -118,
+    "b": -72,
+    "w": 768,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "false",
+    "box": {
+     "l": 1284,
+     "r": 1724,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   },
+   "bell": {
+    "l": 1216,
+    "r": 1260,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": true,
+   "scroll_pr": "16px",
+   "section_w": 960,
+   "push": null,
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4.35,
+    "cancelled_icon": 5.42,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.42,
+    "limit_title": 14.01,
+    "limit_body": 6.25,
+    "error_title": 14,
+    "interrupted_title": 13.85,
+    "provenance": 7.05,
+    "code_fn": 4.9,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": null,
+    "diff_del": null,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "contrast@1280-light-ember": {
+   "failed_icon": 5.71,
+   "denied_icon": 4.35,
+   "cancelled_icon": 5.42,
+   "done_icon": 4.43,
+   "failed_label": null,
+   "denied_label": null,
+   "cancelled_label": 5.42,
+   "limit_title": 14.01,
+   "limit_body": 6.25,
+   "error_title": 14,
+   "interrupted_title": 13.85,
+   "provenance": 7.05,
+   "code_fn": 4.9,
+   "code_str": null,
+   "code_num": null,
+   "code_com": 5.18,
+   "code_key": null,
+   "diff_add": null,
+   "diff_del": null,
+   "sub_badge": null
+  },
+  "panel@1280-light-ember": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 336,
+    "r": 816,
+    "t": -1516,
+    "b": -1470,
+    "w": 480,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 1216,
+    "r": 1260,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "464px",
+   "section_w": 960,
+   "push": "true",
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4.35,
+    "cancelled_icon": 5.42,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.42,
+    "limit_title": 14.01,
+    "limit_body": 6.25,
+    "error_title": 14,
+    "interrupted_title": 13.85,
+    "provenance": 7.05,
+    "code_fn": 4.9,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": 15.21,
+    "diff_del": 6.74,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "finished@1280-dark-indigo": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 416,
+    "r": 1184,
+    "t": -118,
+    "b": -72,
+    "w": 768,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "false",
+    "box": {
+     "l": 1284,
+     "r": 1724,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   },
+   "bell": {
+    "l": 1216,
+    "r": 1260,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": true,
+   "scroll_pr": "16px",
+   "section_w": 960,
+   "push": null,
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 5.84,
+    "cancelled_icon": 5.31,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.31,
+    "limit_title": 13.67,
+    "limit_body": 6.76,
+    "error_title": 14.55,
+    "interrupted_title": 13.59,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": null,
+    "diff_del": null,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "contrast@1280-dark-indigo": {
+   "failed_icon": 5.04,
+   "denied_icon": 5.84,
+   "cancelled_icon": 5.31,
+   "done_icon": 6.65,
+   "failed_label": null,
+   "denied_label": null,
+   "cancelled_label": 5.31,
+   "limit_title": 13.67,
+   "limit_body": 6.76,
+   "error_title": 14.55,
+   "interrupted_title": 13.59,
+   "provenance": 7.38,
+   "code_fn": null,
+   "code_str": null,
+   "code_num": null,
+   "code_com": 4.61,
+   "code_key": null,
+   "diff_add": null,
+   "diff_del": null,
+   "sub_badge": null
+  },
+  "panel@1280-dark-indigo": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 336,
+    "r": 816,
+    "t": -1516,
+    "b": -1470,
+    "w": 480,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 1216,
+    "r": 1260,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "464px",
+   "section_w": 960,
+   "push": "true",
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 6.69,
+    "cancelled_icon": 5.31,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.31,
+    "limit_title": 13.67,
+    "limit_body": 6.76,
+    "error_title": 14.55,
+    "interrupted_title": 13.59,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": 12.56,
+    "diff_del": 6.66,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "finished@1280-dark-ocean": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 416,
+    "r": 1184,
+    "t": -118,
+    "b": -72,
+    "w": 768,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "false",
+    "box": {
+     "l": 1284,
+     "r": 1724,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   },
+   "bell": {
+    "l": 1216,
+    "r": 1260,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": true,
+   "scroll_pr": "16px",
+   "section_w": 960,
+   "push": null,
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 6.69,
+    "cancelled_icon": 5.31,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.31,
+    "limit_title": 13.67,
+    "limit_body": 6.76,
+    "error_title": 14.55,
+    "interrupted_title": 13.59,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": null,
+    "diff_del": null,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "contrast@1280-dark-ocean": {
+   "failed_icon": 5.04,
+   "denied_icon": 6.69,
+   "cancelled_icon": 5.31,
+   "done_icon": 6.65,
+   "failed_label": null,
+   "denied_label": null,
+   "cancelled_label": 5.31,
+   "limit_title": 13.67,
+   "limit_body": 6.76,
+   "error_title": 14.55,
+   "interrupted_title": 13.59,
+   "provenance": 7.38,
+   "code_fn": null,
+   "code_str": null,
+   "code_num": null,
+   "code_com": 4.61,
+   "code_key": null,
+   "diff_add": null,
+   "diff_del": null,
+   "sub_badge": null
+  },
+  "panel@1280-dark-ocean": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 336,
+    "r": 816,
+    "t": -1516,
+    "b": -1470,
+    "w": 480,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 1216,
+    "r": 1260,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "464px",
+   "section_w": 960,
+   "push": "true",
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 6.69,
+    "cancelled_icon": 5.31,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.31,
+    "limit_title": 13.67,
+    "limit_body": 6.76,
+    "error_title": 14.55,
+    "interrupted_title": 13.59,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": 12.56,
+    "diff_del": 6.66,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "finished@1280-dark-ember": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 416,
+    "r": 1184,
+    "t": -118,
+    "b": -72,
+    "w": 768,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "false",
+    "box": {
+     "l": 1284,
+     "r": 1724,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   },
+   "bell": {
+    "l": 1216,
+    "r": 1260,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": true,
+   "scroll_pr": "16px",
+   "section_w": 960,
+   "push": null,
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 5.84,
+    "cancelled_icon": 5.31,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.31,
+    "limit_title": 13.67,
+    "limit_body": 6.76,
+    "error_title": 14.55,
+    "interrupted_title": 13.59,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": null,
+    "diff_del": null,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "contrast@1280-dark-ember": {
+   "failed_icon": 5.04,
+   "denied_icon": 5.84,
+   "cancelled_icon": 5.31,
+   "done_icon": 6.65,
+   "failed_label": null,
+   "denied_label": null,
+   "cancelled_label": 5.31,
+   "limit_title": 13.67,
+   "limit_body": 6.76,
+   "error_title": 14.55,
+   "interrupted_title": 13.59,
+   "provenance": 7.38,
+   "code_fn": null,
+   "code_str": null,
+   "code_num": null,
+   "code_com": 4.61,
+   "code_key": null,
+   "diff_add": null,
+   "diff_del": null,
+   "sub_badge": null
+  },
+  "panel@1280-dark-ember": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 336,
+    "r": 816,
+    "t": -1516,
+    "b": -1470,
+    "w": 480,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 1216,
+    "r": 1260,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "464px",
+   "section_w": 960,
+   "push": "true",
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 6.69,
+    "cancelled_icon": 5.31,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.31,
+    "limit_title": 13.67,
+    "limit_body": 6.76,
+    "error_title": 14.55,
+    "interrupted_title": 13.59,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": 12.56,
+    "diff_del": 6.66,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "finished@1440-light-indigo": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 496,
+    "r": 1264,
+    "t": -118,
+    "b": -72,
+    "w": 768,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "false",
+    "box": {
+     "l": 1444,
+     "r": 1884,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   },
+   "bell": {
+    "l": 1376,
+    "r": 1420,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": true,
+   "scroll_pr": "16px",
+   "section_w": 1120,
+   "push": null,
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4.35,
+    "cancelled_icon": 5.42,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.42,
+    "limit_title": 14.01,
+    "limit_body": 6.25,
+    "error_title": 14,
+    "interrupted_title": 13.85,
+    "provenance": 7.05,
+    "code_fn": 5.55,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": null,
+    "diff_del": null,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "contrast@1440-light-indigo": {
+   "failed_icon": 5.71,
+   "denied_icon": 4.35,
+   "cancelled_icon": 5.42,
+   "done_icon": 4.43,
+   "failed_label": null,
+   "denied_label": null,
+   "cancelled_label": 5.42,
+   "limit_title": 14.01,
+   "limit_body": 6.25,
+   "error_title": 14,
+   "interrupted_title": 13.85,
+   "provenance": 7.05,
+   "code_fn": 5.55,
+   "code_str": null,
+   "code_num": null,
+   "code_com": 5.18,
+   "code_key": null,
+   "diff_add": null,
+   "diff_del": null,
+   "sub_badge": null
+  },
+  "panel@1440-light-indigo": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 336,
+    "r": 976,
+    "t": -1496,
+    "b": -1450,
+    "w": 640,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 1376,
+    "r": 1420,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "464px",
+   "section_w": 1120,
+   "push": "true",
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4.35,
+    "cancelled_icon": 5.42,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.42,
+    "limit_title": 14.01,
+    "limit_body": 6.25,
+    "error_title": 14,
+    "interrupted_title": 13.85,
+    "provenance": 7.05,
+    "code_fn": 5.55,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": 15.21,
+    "diff_del": 6.74,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "finished@1440-light-ocean": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 496,
+    "r": 1264,
+    "t": -118,
+    "b": -72,
+    "w": 768,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "false",
+    "box": {
+     "l": 1444,
+     "r": 1884,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   },
+   "bell": {
+    "l": 1376,
+    "r": 1420,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": true,
+   "scroll_pr": "16px",
+   "section_w": 1120,
+   "push": null,
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4,
+    "cancelled_icon": 5.42,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.42,
+    "limit_title": 14.01,
+    "limit_body": 6.25,
+    "error_title": 14,
+    "interrupted_title": 13.85,
+    "provenance": 7.05,
+    "code_fn": 4.73,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": null,
+    "diff_del": null,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "contrast@1440-light-ocean": {
+   "failed_icon": 5.71,
+   "denied_icon": 4,
+   "cancelled_icon": 5.42,
+   "done_icon": 4.43,
+   "failed_label": null,
+   "denied_label": null,
+   "cancelled_label": 5.42,
+   "limit_title": 14.01,
+   "limit_body": 6.25,
+   "error_title": 14,
+   "interrupted_title": 13.85,
+   "provenance": 7.05,
+   "code_fn": 4.73,
+   "code_str": null,
+   "code_num": null,
+   "code_com": 5.18,
+   "code_key": null,
+   "diff_add": null,
+   "diff_del": null,
+   "sub_badge": null
+  },
+  "panel@1440-light-ocean": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 336,
+    "r": 976,
+    "t": -1496,
+    "b": -1450,
+    "w": 640,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 1376,
+    "r": 1420,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "464px",
+   "section_w": 1120,
+   "push": "true",
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4.35,
+    "cancelled_icon": 5.42,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.42,
+    "limit_title": 14.01,
+    "limit_body": 6.25,
+    "error_title": 14,
+    "interrupted_title": 13.85,
+    "provenance": 7.05,
+    "code_fn": 4.73,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": 15.21,
+    "diff_del": 6.74,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "finished@1440-light-ember": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 496,
+    "r": 1264,
+    "t": -118,
+    "b": -72,
+    "w": 768,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "false",
+    "box": {
+     "l": 1444,
+     "r": 1884,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   },
+   "bell": {
+    "l": 1376,
+    "r": 1420,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": true,
+   "scroll_pr": "16px",
+   "section_w": 1120,
+   "push": null,
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4,
+    "cancelled_icon": 5.42,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.42,
+    "limit_title": 14.01,
+    "limit_body": 6.25,
+    "error_title": 14,
+    "interrupted_title": 13.85,
+    "provenance": 7.05,
+    "code_fn": 4.9,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": null,
+    "diff_del": null,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "contrast@1440-light-ember": {
+   "failed_icon": 5.71,
+   "denied_icon": 4,
+   "cancelled_icon": 5.42,
+   "done_icon": 4.43,
+   "failed_label": null,
+   "denied_label": null,
+   "cancelled_label": 5.42,
+   "limit_title": 14.01,
+   "limit_body": 6.25,
+   "error_title": 14,
+   "interrupted_title": 13.85,
+   "provenance": 7.05,
+   "code_fn": 4.9,
+   "code_str": null,
+   "code_num": null,
+   "code_com": 5.18,
+   "code_key": null,
+   "diff_add": null,
+   "diff_del": null,
+   "sub_badge": null
+  },
+  "panel@1440-light-ember": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 336,
+    "r": 976,
+    "t": -1496,
+    "b": -1450,
+    "w": 640,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 1376,
+    "r": 1420,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "464px",
+   "section_w": 1120,
+   "push": "true",
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4.35,
+    "cancelled_icon": 5.42,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.42,
+    "limit_title": 14.01,
+    "limit_body": 6.25,
+    "error_title": 14,
+    "interrupted_title": 13.85,
+    "provenance": 7.05,
+    "code_fn": 4.9,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": 15.21,
+    "diff_del": 6.74,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "finished@1440-dark-indigo": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 496,
+    "r": 1264,
+    "t": -118,
+    "b": -72,
+    "w": 768,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "false",
+    "box": {
+     "l": 1444,
+     "r": 1884,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   },
+   "bell": {
+    "l": 1376,
+    "r": 1420,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": true,
+   "scroll_pr": "16px",
+   "section_w": 1120,
+   "push": null,
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 6.69,
+    "cancelled_icon": 5.31,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.31,
+    "limit_title": 13.67,
+    "limit_body": 6.76,
+    "error_title": 14.55,
+    "interrupted_title": 13.59,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": null,
+    "diff_del": null,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "contrast@1440-dark-indigo": {
+   "failed_icon": 5.04,
+   "denied_icon": 6.69,
+   "cancelled_icon": 5.31,
+   "done_icon": 6.65,
+   "failed_label": null,
+   "denied_label": null,
+   "cancelled_label": 5.31,
+   "limit_title": 13.67,
+   "limit_body": 6.76,
+   "error_title": 14.55,
+   "interrupted_title": 13.59,
+   "provenance": 7.38,
+   "code_fn": null,
+   "code_str": null,
+   "code_num": null,
+   "code_com": 4.61,
+   "code_key": null,
+   "diff_add": null,
+   "diff_del": null,
+   "sub_badge": null
+  },
+  "panel@1440-dark-indigo": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 336,
+    "r": 976,
+    "t": -1496,
+    "b": -1450,
+    "w": 640,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 1376,
+    "r": 1420,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "464px",
+   "section_w": 1120,
+   "push": "true",
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 6.69,
+    "cancelled_icon": 5.31,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.31,
+    "limit_title": 13.67,
+    "limit_body": 6.76,
+    "error_title": 14.55,
+    "interrupted_title": 13.59,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": 12.56,
+    "diff_del": 6.66,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "finished@1440-dark-ocean": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 496,
+    "r": 1264,
+    "t": -118,
+    "b": -72,
+    "w": 768,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "false",
+    "box": {
+     "l": 1444,
+     "r": 1884,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   },
+   "bell": {
+    "l": 1376,
+    "r": 1420,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": true,
+   "scroll_pr": "16px",
+   "section_w": 1120,
+   "push": null,
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 6.69,
+    "cancelled_icon": 5.31,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.31,
+    "limit_title": 13.67,
+    "limit_body": 6.76,
+    "error_title": 14.55,
+    "interrupted_title": 13.59,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": null,
+    "diff_del": null,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "contrast@1440-dark-ocean": {
+   "failed_icon": 5.04,
+   "denied_icon": 6.69,
+   "cancelled_icon": 5.31,
+   "done_icon": 6.65,
+   "failed_label": null,
+   "denied_label": null,
+   "cancelled_label": 5.31,
+   "limit_title": 13.67,
+   "limit_body": 6.76,
+   "error_title": 14.55,
+   "interrupted_title": 13.59,
+   "provenance": 7.38,
+   "code_fn": null,
+   "code_str": null,
+   "code_num": null,
+   "code_com": 4.61,
+   "code_key": null,
+   "diff_add": null,
+   "diff_del": null,
+   "sub_badge": null
+  },
+  "panel@1440-dark-ocean": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 336,
+    "r": 976,
+    "t": -1496,
+    "b": -1450,
+    "w": 640,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 1376,
+    "r": 1420,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "464px",
+   "section_w": 1120,
+   "push": "true",
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 6.69,
+    "cancelled_icon": 5.31,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.31,
+    "limit_title": 13.67,
+    "limit_body": 6.76,
+    "error_title": 14.55,
+    "interrupted_title": 13.59,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": 12.56,
+    "diff_del": 6.66,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "finished@1440-dark-ember": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 496,
+    "r": 1264,
+    "t": -118,
+    "b": -72,
+    "w": 768,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "false",
+    "box": {
+     "l": 1444,
+     "r": 1884,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   },
+   "bell": {
+    "l": 1376,
+    "r": 1420,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": true,
+   "scroll_pr": "16px",
+   "section_w": 1120,
+   "push": null,
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 6.69,
+    "cancelled_icon": 5.31,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.31,
+    "limit_title": 13.67,
+    "limit_body": 6.76,
+    "error_title": 14.55,
+    "interrupted_title": 13.59,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": null,
+    "diff_del": null,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "contrast@1440-dark-ember": {
+   "failed_icon": 5.04,
+   "denied_icon": 6.69,
+   "cancelled_icon": 5.31,
+   "done_icon": 6.65,
+   "failed_label": null,
+   "denied_label": null,
+   "cancelled_label": 5.31,
+   "limit_title": 13.67,
+   "limit_body": 6.76,
+   "error_title": 14.55,
+   "interrupted_title": 13.59,
+   "provenance": 7.38,
+   "code_fn": null,
+   "code_str": null,
+   "code_num": null,
+   "code_com": 4.61,
+   "code_key": null,
+   "diff_add": null,
+   "diff_del": null,
+   "sub_badge": null
+  },
+  "panel@1440-dark-ember": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 336,
+    "r": 976,
+    "t": -1496,
+    "b": -1450,
+    "w": 640,
+    "h": 46
+   },
+   "tool_line_h": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 1376,
+    "r": 1420,
+    "t": 713,
+    "b": 753,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "464px",
+   "section_w": 1120,
+   "push": "true",
+   "cards": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 6.69,
+    "cancelled_icon": 5.31,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": 5.31,
+    "limit_title": 13.67,
+    "limit_body": 6.76,
+    "error_title": 14.55,
+    "interrupted_title": 13.59,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": 12.56,
+    "diff_del": 6.66,
+    "sub_badge": null
+   },
+   "animations": 0
+  },
+  "panel@resolve-1100-light": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 336,
+    "r": 804,
+    "t": -1150,
+    "b": -1054,
+    "w": 468,
+    "h": 96
+   },
+   "tool_line_h": [],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 368,
+     "r": 808,
+     "t": 221,
+     "b": 692,
+     "w": 440,
+     "h": 472
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 1036,
+    "r": 1080,
+    "t": 840,
+    "b": 880,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "16px",
+   "section_w": 500,
+   "push": null,
+   "cards": [],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4.35,
+    "cancelled_icon": null,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": null,
+    "limit_title": null,
+    "limit_body": null,
+    "error_title": null,
+    "interrupted_title": null,
+    "provenance": 7.05,
+    "code_fn": 5.55,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": 15.21,
+    "diff_del": 6.74,
+    "sub_badge": null
+   },
+   "animations": 1
+  },
+  "panel@resolve-1100-dark": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 336,
+    "r": 804,
+    "t": -1150,
+    "b": -1054,
+    "w": 468,
+    "h": 96
+   },
+   "tool_line_h": [],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 368,
+     "r": 808,
+     "t": 221,
+     "b": 692,
+     "w": 440,
+     "h": 472
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 1036,
+    "r": 1080,
+    "t": 840,
+    "b": 880,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "16px",
+   "section_w": 500,
+   "push": null,
+   "cards": [],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 6.69,
+    "cancelled_icon": null,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": null,
+    "limit_title": null,
+    "limit_body": null,
+    "error_title": null,
+    "interrupted_title": null,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": 12.56,
+    "diff_del": 6.66,
+    "sub_badge": null
+   },
+   "animations": 1
+  },
+  "panel@resolve-1280-light": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 336,
+    "r": 984,
+    "t": -926,
+    "b": -850,
+    "w": 648,
+    "h": 76
+   },
+   "tool_line_h": [],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 548,
+     "r": 988,
+     "t": 221,
+     "b": 692,
+     "w": 440,
+     "h": 472
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 1216,
+    "r": 1260,
+    "t": 840,
+    "b": 880,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "16px",
+   "section_w": 680,
+   "push": null,
+   "cards": [],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4.35,
+    "cancelled_icon": null,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": null,
+    "limit_title": null,
+    "limit_body": null,
+    "error_title": null,
+    "interrupted_title": null,
+    "provenance": 7.05,
+    "code_fn": 5.55,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": 15.21,
+    "diff_del": 6.74,
+    "sub_badge": null
+   },
+   "animations": 1
+  },
+  "panel@resolve-1280-dark": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 336,
+    "r": 984,
+    "t": -926,
+    "b": -850,
+    "w": 648,
+    "h": 76
+   },
+   "tool_line_h": [],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 548,
+     "r": 988,
+     "t": 221,
+     "b": 692,
+     "w": 440,
+     "h": 472
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 1216,
+    "r": 1260,
+    "t": 840,
+    "b": 880,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "16px",
+   "section_w": 680,
+   "push": null,
+   "cards": [],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 6.69,
+    "cancelled_icon": null,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": null,
+    "limit_title": null,
+    "limit_body": null,
+    "error_title": null,
+    "interrupted_title": null,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": 12.56,
+    "diff_del": 6.66,
+    "sub_badge": null
+   },
+   "animations": 1
+  },
+  "panel@resolve-1440-light": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 356,
+    "r": 1124,
+    "t": -846,
+    "b": -790,
+    "w": 768,
+    "h": 56
+   },
+   "tool_line_h": [],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 708,
+     "r": 1148,
+     "t": 221,
+     "b": 692,
+     "w": 440,
+     "h": 472
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 1376,
+    "r": 1420,
+    "t": 840,
+    "b": 880,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "16px",
+   "section_w": 840,
+   "push": null,
+   "cards": [],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.71,
+    "denied_icon": 4.35,
+    "cancelled_icon": null,
+    "done_icon": 4.43,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": null,
+    "limit_title": null,
+    "limit_body": null,
+    "error_title": null,
+    "interrupted_title": null,
+    "provenance": 7.05,
+    "code_fn": 5.55,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 5.18,
+    "code_key": null,
+    "diff_add": 15.21,
+    "diff_del": 6.74,
+    "sub_badge": null
+   },
+   "animations": 1
+  },
+  "panel@resolve-1440-dark": {
+   "tailwind_ok": true,
+   "page_hscroll": false,
+   "column": {
+    "l": 356,
+    "r": 1124,
+    "t": -846,
+    "b": -790,
+    "w": 768,
+    "h": 56
+   },
+   "tool_line_h": [],
+   "overflow": [],
+   "hljs": 74,
+   "table_rows": 4,
+   "panel": {
+    "open": "true",
+    "box": {
+     "l": 708,
+     "r": 1148,
+     "t": 221,
+     "b": 692,
+     "w": 440,
+     "h": 472
+    },
+    "visible": "visible"
+   },
+   "bell": {
+    "l": 1376,
+    "r": 1420,
+    "t": 840,
+    "b": 880,
+    "w": 44,
+    "h": 40
+   },
+   "minimap": false,
+   "scroll_pr": "16px",
+   "section_w": 840,
+   "push": null,
+   "cards": [],
+   "live_regions_in_rows": 0,
+   "contrast": {
+    "failed_icon": 5.04,
+    "denied_icon": 6.69,
+    "cancelled_icon": null,
+    "done_icon": 6.65,
+    "failed_label": null,
+    "denied_label": null,
+    "cancelled_label": null,
+    "limit_title": null,
+    "limit_body": null,
+    "error_title": null,
+    "interrupted_title": null,
+    "provenance": 7.38,
+    "code_fn": null,
+    "code_str": null,
+    "code_num": null,
+    "code_com": 4.61,
+    "code_key": null,
+    "diff_add": 12.56,
+    "diff_del": 6.66,
+    "sub_badge": null
+   },
+   "animations": 1
+  },
+  "running@1280-light-indigo-motion": {
+   "mid": {
+    "tailwind_ok": true,
+    "page_hscroll": false,
+    "column": {
+     "l": 416,
+     "r": 1184,
+     "t": 16,
+     "b": 62,
+     "w": 768,
+     "h": 46
+    },
+    "tool_line_h": [
+     28,
+     28,
+     28,
+     28
+    ],
+    "overflow": [],
+    "hljs": 0,
+    "table_rows": null,
+    "panel": {
+     "open": "false",
+     "box": {
+      "l": 1284,
+      "r": 1724,
+      "t": 12,
+      "b": 658,
+      "w": 440,
+      "h": 646
+     },
+     "visible": "hidden"
+    },
+    "bell": {
+     "l": 1216,
+     "r": 1260,
+     "t": 670,
+     "b": 710,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false,
+    "scroll_pr": "16px",
+    "section_w": 960,
+    "push": null,
+    "cards": [],
+    "live_regions_in_rows": 0,
+    "contrast": {
+     "failed_icon": null,
+     "denied_icon": null,
+     "cancelled_icon": null,
+     "done_icon": 4.43,
+     "failed_label": null,
+     "denied_label": null,
+     "cancelled_label": null,
+     "limit_title": null,
+     "limit_body": null,
+     "error_title": null,
+     "interrupted_title": null,
+     "provenance": null,
+     "code_fn": null,
+     "code_str": null,
+     "code_num": null,
+     "code_com": null,
+     "code_key": null,
+     "diff_add": null,
+     "diff_del": null,
+     "sub_badge": null
+    },
+    "animations": 7
+   },
+   "tail": {
+    "words": 7,
+    "caret": 1,
+    "strip": "Working0:294 tool calls (1 not done)· Writing the replyLimit 4 h · keeps running if you leave",
+    "group_open": "false"
+   },
+   "run": {
+    "tailwind_ok": true,
+    "page_hscroll": false,
+    "column": {
+     "l": 416,
+     "r": 1184,
+     "t": 16,
+     "b": 62,
+     "w": 768,
+     "h": 46
+    },
+    "tool_line_h": [],
+    "overflow": [],
+    "hljs": 0,
+    "table_rows": null,
+    "panel": {
+     "open": "false",
+     "box": {
+      "l": 1284,
+      "r": 1724,
+      "t": 12,
+      "b": 658,
+      "w": 440,
+      "h": 646
+     },
+     "visible": "hidden"
+    },
+    "bell": {
+     "l": 1216,
+     "r": 1260,
+     "t": 670,
+     "b": 710,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false,
+    "scroll_pr": "16px",
+    "section_w": 960,
+    "push": null,
+    "cards": [],
+    "live_regions_in_rows": 0,
+    "contrast": {
+     "failed_icon": 5.71,
+     "denied_icon": null,
+     "cancelled_icon": null,
+     "done_icon": 4.43,
+     "failed_label": null,
+     "denied_label": null,
+     "cancelled_label": null,
+     "limit_title": null,
+     "limit_body": null,
+     "error_title": null,
+     "interrupted_title": null,
+     "provenance": null,
+     "code_fn": null,
+     "code_str": null,
+     "code_num": null,
+     "code_com": null,
+     "code_key": null,
+     "diff_add": null,
+     "diff_del": null,
+     "sub_badge": null
+    },
+    "animations": 10
+   }
+  },
+  "running@1440-dark-ocean-motion": {
+   "mid": {
+    "tailwind_ok": true,
+    "page_hscroll": false,
+    "column": {
+     "l": 496,
+     "r": 1264,
+     "t": 16,
+     "b": 62,
+     "w": 768,
+     "h": 46
+    },
+    "tool_line_h": [
+     28,
+     28,
+     28,
+     28
+    ],
+    "overflow": [],
+    "hljs": 0,
+    "table_rows": null,
+    "panel": {
+     "open": "false",
+     "box": {
+      "l": 1444,
+      "r": 1884,
+      "t": 12,
+      "b": 658,
+      "w": 440,
+      "h": 646
+     },
+     "visible": "hidden"
+    },
+    "bell": {
+     "l": 1376,
+     "r": 1420,
+     "t": 670,
+     "b": 710,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false,
+    "scroll_pr": "16px",
+    "section_w": 1120,
+    "push": null,
+    "cards": [],
+    "live_regions_in_rows": 0,
+    "contrast": {
+     "failed_icon": null,
+     "denied_icon": null,
+     "cancelled_icon": null,
+     "done_icon": 6.65,
+     "failed_label": null,
+     "denied_label": null,
+     "cancelled_label": null,
+     "limit_title": null,
+     "limit_body": null,
+     "error_title": null,
+     "interrupted_title": null,
+     "provenance": null,
+     "code_fn": null,
+     "code_str": null,
+     "code_num": null,
+     "code_com": null,
+     "code_key": null,
+     "diff_add": null,
+     "diff_del": null,
+     "sub_badge": null
+    },
+    "animations": 7
+   },
+   "tail": {
+    "words": 7,
+    "caret": 1,
+    "strip": "Working0:294 tool calls (1 not done)· Writing the replyLimit 4 h · keeps running if you leave",
+    "group_open": "false"
+   },
+   "run": {
+    "tailwind_ok": true,
+    "page_hscroll": false,
+    "column": {
+     "l": 496,
+     "r": 1264,
+     "t": 16,
+     "b": 62,
+     "w": 768,
+     "h": 46
+    },
+    "tool_line_h": [],
+    "overflow": [],
+    "hljs": 0,
+    "table_rows": null,
+    "panel": {
+     "open": "false",
+     "box": {
+      "l": 1444,
+      "r": 1884,
+      "t": 12,
+      "b": 658,
+      "w": 440,
+      "h": 646
+     },
+     "visible": "hidden"
+    },
+    "bell": {
+     "l": 1376,
+     "r": 1420,
+     "t": 670,
+     "b": 710,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false,
+    "scroll_pr": "16px",
+    "section_w": 1120,
+    "push": null,
+    "cards": [],
+    "live_regions_in_rows": 0,
+    "contrast": {
+     "failed_icon": 5.04,
+     "denied_icon": null,
+     "cancelled_icon": null,
+     "done_icon": 6.65,
+     "failed_label": null,
+     "denied_label": null,
+     "cancelled_label": null,
+     "limit_title": null,
+     "limit_body": null,
+     "error_title": null,
+     "interrupted_title": null,
+     "provenance": null,
+     "code_fn": null,
+     "code_str": null,
+     "code_num": null,
+     "code_com": null,
+     "code_key": null,
+     "diff_add": null,
+     "diff_del": null,
+     "sub_badge": null
+    },
+    "animations": 11
+   }
+  },
+  "running@1024-light-ember-motion": {
+   "mid": {
+    "tailwind_ok": true,
+    "page_hscroll": false,
+    "column": {
+     "l": 164,
+     "r": 932,
+     "t": 16,
+     "b": 62,
+     "w": 768,
+     "h": 46
+    },
+    "tool_line_h": [
+     28,
+     28,
+     28,
+     28
+    ],
+    "overflow": [],
+    "hljs": 0,
+    "table_rows": null,
+    "panel": {
+     "open": "false",
+     "box": {
+      "l": 1028,
+      "r": 1468,
+      "t": 12,
+      "b": 658,
+      "w": 440,
+      "h": 646
+     },
+     "visible": "hidden"
+    },
+    "bell": {
+     "l": 960,
+     "r": 1004,
+     "t": 670,
+     "b": 710,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false,
+    "scroll_pr": "16px",
+    "section_w": 952,
+    "push": null,
+    "cards": [],
+    "live_regions_in_rows": 0,
+    "contrast": {
+     "failed_icon": null,
+     "denied_icon": null,
+     "cancelled_icon": null,
+     "done_icon": 4.43,
+     "failed_label": null,
+     "denied_label": null,
+     "cancelled_label": null,
+     "limit_title": null,
+     "limit_body": null,
+     "error_title": null,
+     "interrupted_title": null,
+     "provenance": null,
+     "code_fn": null,
+     "code_str": null,
+     "code_num": null,
+     "code_com": null,
+     "code_key": null,
+     "diff_add": null,
+     "diff_del": null,
+     "sub_badge": null
+    },
+    "animations": 7
+   },
+   "tail": {
+    "words": 7,
+    "caret": 1,
+    "strip": "Working0:294 tool calls (1 not done)· Writing the replyLimit 4 h · keeps running if you leave",
+    "group_open": "false"
+   },
+   "run": {
+    "tailwind_ok": true,
+    "page_hscroll": false,
+    "column": {
+     "l": 164,
+     "r": 932,
+     "t": 16,
+     "b": 62,
+     "w": 768,
+     "h": 46
+    },
+    "tool_line_h": [],
+    "overflow": [],
+    "hljs": 0,
+    "table_rows": null,
+    "panel": {
+     "open": "false",
+     "box": {
+      "l": 1028,
+      "r": 1468,
+      "t": 12,
+      "b": 658,
+      "w": 440,
+      "h": 646
+     },
+     "visible": "hidden"
+    },
+    "bell": {
+     "l": 960,
+     "r": 1004,
+     "t": 670,
+     "b": 710,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false,
+    "scroll_pr": "16px",
+    "section_w": 952,
+    "push": null,
+    "cards": [],
+    "live_regions_in_rows": 0,
+    "contrast": {
+     "failed_icon": 5.71,
+     "denied_icon": null,
+     "cancelled_icon": null,
+     "done_icon": 4.43,
+     "failed_label": null,
+     "denied_label": null,
+     "cancelled_label": null,
+     "limit_title": null,
+     "limit_body": null,
+     "error_title": null,
+     "interrupted_title": null,
+     "provenance": null,
+     "code_fn": null,
+     "code_str": null,
+     "code_num": null,
+     "code_com": null,
+     "code_key": null,
+     "diff_add": null,
+     "diff_del": null,
+     "sub_badge": null
+    },
+    "animations": 10
+   }
+  },
+  "running@1280-light-indigo-reduced": {
+   "mid": {
+    "tailwind_ok": true,
+    "page_hscroll": false,
+    "column": {
+     "l": 416,
+     "r": 1184,
+     "t": 16,
+     "b": 62,
+     "w": 768,
+     "h": 46
+    },
+    "tool_line_h": [
+     28,
+     28,
+     28,
+     28
+    ],
+    "overflow": [],
+    "hljs": 0,
+    "table_rows": null,
+    "panel": {
+     "open": "false",
+     "box": {
+      "l": 1284,
+      "r": 1724,
+      "t": 12,
+      "b": 658,
+      "w": 440,
+      "h": 646
+     },
+     "visible": "hidden"
+    },
+    "bell": {
+     "l": 1216,
+     "r": 1260,
+     "t": 670,
+     "b": 710,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false,
+    "scroll_pr": "16px",
+    "section_w": 960,
+    "push": null,
+    "cards": [],
+    "live_regions_in_rows": 0,
+    "contrast": {
+     "failed_icon": null,
+     "denied_icon": null,
+     "cancelled_icon": null,
+     "done_icon": 4.43,
+     "failed_label": null,
+     "denied_label": null,
+     "cancelled_label": null,
+     "limit_title": null,
+     "limit_body": null,
+     "error_title": null,
+     "interrupted_title": null,
+     "provenance": null,
+     "code_fn": null,
+     "code_str": null,
+     "code_num": null,
+     "code_com": null,
+     "code_key": null,
+     "diff_add": null,
+     "diff_del": null,
+     "sub_badge": null
+    },
+    "animations": 0
+   },
+   "tail": {
+    "words": 0,
+    "caret": 1,
+    "strip": "Working0:294 tool calls (1 not done)· Writing the replyLimit 4 h · keeps running if you leave",
+    "group_open": "false"
+   },
+   "run": {
+    "tailwind_ok": true,
+    "page_hscroll": false,
+    "column": {
+     "l": 416,
+     "r": 1184,
+     "t": 16,
+     "b": 62,
+     "w": 768,
+     "h": 46
+    },
+    "tool_line_h": [],
+    "overflow": [],
+    "hljs": 0,
+    "table_rows": null,
+    "panel": {
+     "open": "false",
+     "box": {
+      "l": 1284,
+      "r": 1724,
+      "t": 12,
+      "b": 658,
+      "w": 440,
+      "h": 646
+     },
+     "visible": "hidden"
+    },
+    "bell": {
+     "l": 1216,
+     "r": 1260,
+     "t": 670,
+     "b": 710,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false,
+    "scroll_pr": "16px",
+    "section_w": 960,
+    "push": null,
+    "cards": [],
+    "live_regions_in_rows": 0,
+    "contrast": {
+     "failed_icon": 5.71,
+     "denied_icon": null,
+     "cancelled_icon": null,
+     "done_icon": 4.43,
+     "failed_label": null,
+     "denied_label": null,
+     "cancelled_label": null,
+     "limit_title": null,
+     "limit_body": null,
+     "error_title": null,
+     "interrupted_title": null,
+     "provenance": null,
+     "code_fn": null,
+     "code_str": null,
+     "code_num": null,
+     "code_com": null,
+     "code_key": null,
+     "diff_add": null,
+     "diff_del": null,
+     "sub_badge": null
+    },
+    "animations": 0
+   }
+  },
+  "running@1440-dark-ocean-reduced": {
+   "mid": {
+    "tailwind_ok": true,
+    "page_hscroll": false,
+    "column": {
+     "l": 496,
+     "r": 1264,
+     "t": 16,
+     "b": 62,
+     "w": 768,
+     "h": 46
+    },
+    "tool_line_h": [
+     28,
+     28,
+     28,
+     28
+    ],
+    "overflow": [],
+    "hljs": 0,
+    "table_rows": null,
+    "panel": {
+     "open": "false",
+     "box": {
+      "l": 1444,
+      "r": 1884,
+      "t": 12,
+      "b": 658,
+      "w": 440,
+      "h": 646
+     },
+     "visible": "hidden"
+    },
+    "bell": {
+     "l": 1376,
+     "r": 1420,
+     "t": 670,
+     "b": 710,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false,
+    "scroll_pr": "16px",
+    "section_w": 1120,
+    "push": null,
+    "cards": [],
+    "live_regions_in_rows": 0,
+    "contrast": {
+     "failed_icon": null,
+     "denied_icon": null,
+     "cancelled_icon": null,
+     "done_icon": 6.65,
+     "failed_label": null,
+     "denied_label": null,
+     "cancelled_label": null,
+     "limit_title": null,
+     "limit_body": null,
+     "error_title": null,
+     "interrupted_title": null,
+     "provenance": null,
+     "code_fn": null,
+     "code_str": null,
+     "code_num": null,
+     "code_com": null,
+     "code_key": null,
+     "diff_add": null,
+     "diff_del": null,
+     "sub_badge": null
+    },
+    "animations": 0
+   },
+   "tail": {
+    "words": 0,
+    "caret": 1,
+    "strip": "Working0:294 tool calls (1 not done)· Writing the replyLimit 4 h · keeps running if you leave",
+    "group_open": "false"
+   },
+   "run": {
+    "tailwind_ok": true,
+    "page_hscroll": false,
+    "column": {
+     "l": 496,
+     "r": 1264,
+     "t": 16,
+     "b": 62,
+     "w": 768,
+     "h": 46
+    },
+    "tool_line_h": [],
+    "overflow": [],
+    "hljs": 0,
+    "table_rows": null,
+    "panel": {
+     "open": "false",
+     "box": {
+      "l": 1444,
+      "r": 1884,
+      "t": 12,
+      "b": 658,
+      "w": 440,
+      "h": 646
+     },
+     "visible": "hidden"
+    },
+    "bell": {
+     "l": 1376,
+     "r": 1420,
+     "t": 670,
+     "b": 710,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false,
+    "scroll_pr": "16px",
+    "section_w": 1120,
+    "push": null,
+    "cards": [],
+    "live_regions_in_rows": 0,
+    "contrast": {
+     "failed_icon": 5.04,
+     "denied_icon": null,
+     "cancelled_icon": null,
+     "done_icon": 6.65,
+     "failed_label": null,
+     "denied_label": null,
+     "cancelled_label": null,
+     "limit_title": null,
+     "limit_body": null,
+     "error_title": null,
+     "interrupted_title": null,
+     "provenance": null,
+     "code_fn": null,
+     "code_str": null,
+     "code_num": null,
+     "code_com": null,
+     "code_key": null,
+     "diff_add": null,
+     "diff_del": null,
+     "sub_badge": null
+    },
+    "animations": 0
+   }
+  },
+  "running@1024-light-ember-reduced": {
+   "mid": {
+    "tailwind_ok": true,
+    "page_hscroll": false,
+    "column": {
+     "l": 164,
+     "r": 932,
+     "t": 16,
+     "b": 62,
+     "w": 768,
+     "h": 46
+    },
+    "tool_line_h": [
+     28,
+     28,
+     28,
+     28
+    ],
+    "overflow": [],
+    "hljs": 0,
+    "table_rows": null,
+    "panel": {
+     "open": "false",
+     "box": {
+      "l": 1028,
+      "r": 1468,
+      "t": 12,
+      "b": 658,
+      "w": 440,
+      "h": 646
+     },
+     "visible": "hidden"
+    },
+    "bell": {
+     "l": 960,
+     "r": 1004,
+     "t": 670,
+     "b": 710,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false,
+    "scroll_pr": "16px",
+    "section_w": 952,
+    "push": null,
+    "cards": [],
+    "live_regions_in_rows": 0,
+    "contrast": {
+     "failed_icon": null,
+     "denied_icon": null,
+     "cancelled_icon": null,
+     "done_icon": 4.43,
+     "failed_label": null,
+     "denied_label": null,
+     "cancelled_label": null,
+     "limit_title": null,
+     "limit_body": null,
+     "error_title": null,
+     "interrupted_title": null,
+     "provenance": null,
+     "code_fn": null,
+     "code_str": null,
+     "code_num": null,
+     "code_com": null,
+     "code_key": null,
+     "diff_add": null,
+     "diff_del": null,
+     "sub_badge": null
+    },
+    "animations": 0
+   },
+   "tail": {
+    "words": 0,
+    "caret": 1,
+    "strip": "Working0:294 tool calls (1 not done)· Writing the replyLimit 4 h · keeps running if you leave",
+    "group_open": "false"
+   },
+   "run": {
+    "tailwind_ok": true,
+    "page_hscroll": false,
+    "column": {
+     "l": 164,
+     "r": 932,
+     "t": 16,
+     "b": 62,
+     "w": 768,
+     "h": 46
+    },
+    "tool_line_h": [],
+    "overflow": [],
+    "hljs": 0,
+    "table_rows": null,
+    "panel": {
+     "open": "false",
+     "box": {
+      "l": 1028,
+      "r": 1468,
+      "t": 12,
+      "b": 658,
+      "w": 440,
+      "h": 646
+     },
+     "visible": "hidden"
+    },
+    "bell": {
+     "l": 960,
+     "r": 1004,
+     "t": 670,
+     "b": 710,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false,
+    "scroll_pr": "16px",
+    "section_w": 952,
+    "push": null,
+    "cards": [],
+    "live_regions_in_rows": 0,
+    "contrast": {
+     "failed_icon": 5.71,
+     "denied_icon": null,
+     "cancelled_icon": null,
+     "done_icon": 4.43,
+     "failed_label": null,
+     "denied_label": null,
+     "cancelled_label": null,
+     "limit_title": null,
+     "limit_body": null,
+     "error_title": null,
+     "interrupted_title": null,
+     "provenance": null,
+     "code_fn": null,
+     "code_str": null,
+     "code_num": null,
+     "code_com": null,
+     "code_key": null,
+     "diff_add": null,
+     "diff_del": null,
+     "sub_badge": null
+    },
+    "animations": 0
+   }
+  }
+ },
+ "checks": [
+  {
+   "name": "tailwind resolves (1024-light-indigo)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (1024-light-indigo)",
+   "ok": true
+  },
+  {
+   "name": "tool lines are 28 px rows (1024-light-indigo)",
+   "ok": true,
+   "detail": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "nothing spills out of a reply (1024-light-indigo)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "highlight.js coloured the code (1024-light-indigo)",
+   "ok": true,
+   "detail": 74
+  },
+  {
+   "name": "the table has its 4 rows (1024-light-indigo)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "no row is a live region (1024-light-indigo)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "every end card is drawn (1024-light-indigo)",
+   "ok": true,
+   "detail": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ]
+  },
+  {
+   "name": "contrast meets AA on the parts shown (1024-light-indigo)",
+   "ok": true,
+   "detail": 12
+  },
+  {
+   "name": "panel open, inside the window (1024-light-indigo)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "panel clear of the corner bell, no minimap on it (1024-light-indigo)",
+   "ok": true,
+   "detail": {
+    "panel": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "bell": {
+     "l": 960,
+     "r": 1004,
+     "t": 713,
+     "b": 753,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false
+   }
+  },
+  {
+   "name": "panel pushes the transcript aside (thread 952 px, 1024-light-indigo)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 88,
+     "r": 560,
+     "t": -1516,
+     "b": -1470,
+     "w": 472,
+     "h": 46
+    },
+    "panel": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    }
+   }
+  },
+  {
+   "name": "diff contrast (1024-light-indigo)",
+   "ok": true,
+   "detail": {
+    "add": 15.21,
+    "del": 6.74
+   }
+  },
+  {
+   "name": "Esc closes the panel (1024-light-indigo)",
+   "ok": true,
+   "detail": {
+    "open": "false",
+    "box": {
+     "l": 1028,
+     "r": 1468,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   }
+  },
+  {
+   "name": "tailwind resolves (1024-light-ocean)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (1024-light-ocean)",
+   "ok": true
+  },
+  {
+   "name": "tool lines are 28 px rows (1024-light-ocean)",
+   "ok": true,
+   "detail": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "nothing spills out of a reply (1024-light-ocean)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "highlight.js coloured the code (1024-light-ocean)",
+   "ok": true,
+   "detail": 74
+  },
+  {
+   "name": "the table has its 4 rows (1024-light-ocean)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "no row is a live region (1024-light-ocean)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "every end card is drawn (1024-light-ocean)",
+   "ok": true,
+   "detail": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ]
+  },
+  {
+   "name": "contrast meets AA on the parts shown (1024-light-ocean)",
+   "ok": true,
+   "detail": 12
+  },
+  {
+   "name": "panel open, inside the window (1024-light-ocean)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "panel clear of the corner bell, no minimap on it (1024-light-ocean)",
+   "ok": true,
+   "detail": {
+    "panel": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "bell": {
+     "l": 960,
+     "r": 1004,
+     "t": 713,
+     "b": 753,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false
+   }
+  },
+  {
+   "name": "panel pushes the transcript aside (thread 952 px, 1024-light-ocean)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 88,
+     "r": 560,
+     "t": -1516,
+     "b": -1470,
+     "w": 472,
+     "h": 46
+    },
+    "panel": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    }
+   }
+  },
+  {
+   "name": "diff contrast (1024-light-ocean)",
+   "ok": true,
+   "detail": {
+    "add": 15.21,
+    "del": 6.74
+   }
+  },
+  {
+   "name": "Esc closes the panel (1024-light-ocean)",
+   "ok": true,
+   "detail": {
+    "open": "false",
+    "box": {
+     "l": 1028,
+     "r": 1468,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   }
+  },
+  {
+   "name": "tailwind resolves (1024-light-ember)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (1024-light-ember)",
+   "ok": true
+  },
+  {
+   "name": "tool lines are 28 px rows (1024-light-ember)",
+   "ok": true,
+   "detail": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "nothing spills out of a reply (1024-light-ember)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "highlight.js coloured the code (1024-light-ember)",
+   "ok": true,
+   "detail": 74
+  },
+  {
+   "name": "the table has its 4 rows (1024-light-ember)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "no row is a live region (1024-light-ember)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "every end card is drawn (1024-light-ember)",
+   "ok": true,
+   "detail": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ]
+  },
+  {
+   "name": "contrast meets AA on the parts shown (1024-light-ember)",
+   "ok": true,
+   "detail": 12
+  },
+  {
+   "name": "panel open, inside the window (1024-light-ember)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "panel clear of the corner bell, no minimap on it (1024-light-ember)",
+   "ok": true,
+   "detail": {
+    "panel": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "bell": {
+     "l": 960,
+     "r": 1004,
+     "t": 713,
+     "b": 753,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false
+   }
+  },
+  {
+   "name": "panel pushes the transcript aside (thread 952 px, 1024-light-ember)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 88,
+     "r": 560,
+     "t": -1516,
+     "b": -1470,
+     "w": 472,
+     "h": 46
+    },
+    "panel": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    }
+   }
+  },
+  {
+   "name": "diff contrast (1024-light-ember)",
+   "ok": true,
+   "detail": {
+    "add": 15.21,
+    "del": 6.74
+   }
+  },
+  {
+   "name": "Esc closes the panel (1024-light-ember)",
+   "ok": true,
+   "detail": {
+    "open": "false",
+    "box": {
+     "l": 1028,
+     "r": 1468,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   }
+  },
+  {
+   "name": "tailwind resolves (1024-dark-indigo)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (1024-dark-indigo)",
+   "ok": true
+  },
+  {
+   "name": "tool lines are 28 px rows (1024-dark-indigo)",
+   "ok": true,
+   "detail": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "nothing spills out of a reply (1024-dark-indigo)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "highlight.js coloured the code (1024-dark-indigo)",
+   "ok": true,
+   "detail": 74
+  },
+  {
+   "name": "the table has its 4 rows (1024-dark-indigo)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "no row is a live region (1024-dark-indigo)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "every end card is drawn (1024-dark-indigo)",
+   "ok": true,
+   "detail": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ]
+  },
+  {
+   "name": "contrast meets AA on the parts shown (1024-dark-indigo)",
+   "ok": true,
+   "detail": 11
+  },
+  {
+   "name": "panel open, inside the window (1024-dark-indigo)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "panel clear of the corner bell, no minimap on it (1024-dark-indigo)",
+   "ok": true,
+   "detail": {
+    "panel": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "bell": {
+     "l": 960,
+     "r": 1004,
+     "t": 713,
+     "b": 753,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false
+   }
+  },
+  {
+   "name": "panel pushes the transcript aside (thread 952 px, 1024-dark-indigo)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 88,
+     "r": 560,
+     "t": -1516,
+     "b": -1470,
+     "w": 472,
+     "h": 46
+    },
+    "panel": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    }
+   }
+  },
+  {
+   "name": "diff contrast (1024-dark-indigo)",
+   "ok": true,
+   "detail": {
+    "add": 12.56,
+    "del": 6.66
+   }
+  },
+  {
+   "name": "Esc closes the panel (1024-dark-indigo)",
+   "ok": true,
+   "detail": {
+    "open": "false",
+    "box": {
+     "l": 1028,
+     "r": 1468,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   }
+  },
+  {
+   "name": "tailwind resolves (1024-dark-ocean)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (1024-dark-ocean)",
+   "ok": true
+  },
+  {
+   "name": "tool lines are 28 px rows (1024-dark-ocean)",
+   "ok": true,
+   "detail": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "nothing spills out of a reply (1024-dark-ocean)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "highlight.js coloured the code (1024-dark-ocean)",
+   "ok": true,
+   "detail": 74
+  },
+  {
+   "name": "the table has its 4 rows (1024-dark-ocean)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "no row is a live region (1024-dark-ocean)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "every end card is drawn (1024-dark-ocean)",
+   "ok": true,
+   "detail": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ]
+  },
+  {
+   "name": "contrast meets AA on the parts shown (1024-dark-ocean)",
+   "ok": true,
+   "detail": 11
+  },
+  {
+   "name": "panel open, inside the window (1024-dark-ocean)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "panel clear of the corner bell, no minimap on it (1024-dark-ocean)",
+   "ok": true,
+   "detail": {
+    "panel": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "bell": {
+     "l": 960,
+     "r": 1004,
+     "t": 713,
+     "b": 753,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false
+   }
+  },
+  {
+   "name": "panel pushes the transcript aside (thread 952 px, 1024-dark-ocean)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 88,
+     "r": 560,
+     "t": -1516,
+     "b": -1470,
+     "w": 472,
+     "h": 46
+    },
+    "panel": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    }
+   }
+  },
+  {
+   "name": "diff contrast (1024-dark-ocean)",
+   "ok": true,
+   "detail": {
+    "add": 12.56,
+    "del": 6.66
+   }
+  },
+  {
+   "name": "Esc closes the panel (1024-dark-ocean)",
+   "ok": true,
+   "detail": {
+    "open": "false",
+    "box": {
+     "l": 1028,
+     "r": 1468,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   }
+  },
+  {
+   "name": "tailwind resolves (1024-dark-ember)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (1024-dark-ember)",
+   "ok": true
+  },
+  {
+   "name": "tool lines are 28 px rows (1024-dark-ember)",
+   "ok": true,
+   "detail": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "nothing spills out of a reply (1024-dark-ember)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "highlight.js coloured the code (1024-dark-ember)",
+   "ok": true,
+   "detail": 74
+  },
+  {
+   "name": "the table has its 4 rows (1024-dark-ember)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "no row is a live region (1024-dark-ember)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "every end card is drawn (1024-dark-ember)",
+   "ok": true,
+   "detail": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ]
+  },
+  {
+   "name": "contrast meets AA on the parts shown (1024-dark-ember)",
+   "ok": true,
+   "detail": 11
+  },
+  {
+   "name": "panel open, inside the window (1024-dark-ember)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "panel clear of the corner bell, no minimap on it (1024-dark-ember)",
+   "ok": true,
+   "detail": {
+    "panel": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "bell": {
+     "l": 960,
+     "r": 1004,
+     "t": 713,
+     "b": 753,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false
+   }
+  },
+  {
+   "name": "panel pushes the transcript aside (thread 952 px, 1024-dark-ember)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 88,
+     "r": 560,
+     "t": -1516,
+     "b": -1470,
+     "w": 472,
+     "h": 46
+    },
+    "panel": {
+     "l": 572,
+     "r": 1012,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    }
+   }
+  },
+  {
+   "name": "diff contrast (1024-dark-ember)",
+   "ok": true,
+   "detail": {
+    "add": 12.56,
+    "del": 6.66
+   }
+  },
+  {
+   "name": "Esc closes the panel (1024-dark-ember)",
+   "ok": true,
+   "detail": {
+    "open": "false",
+    "box": {
+     "l": 1028,
+     "r": 1468,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   }
+  },
+  {
+   "name": "tailwind resolves (1280-light-indigo)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (1280-light-indigo)",
+   "ok": true
+  },
+  {
+   "name": "tool lines are 28 px rows (1280-light-indigo)",
+   "ok": true,
+   "detail": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "nothing spills out of a reply (1280-light-indigo)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "highlight.js coloured the code (1280-light-indigo)",
+   "ok": true,
+   "detail": 74
+  },
+  {
+   "name": "the table has its 4 rows (1280-light-indigo)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "no row is a live region (1280-light-indigo)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "every end card is drawn (1280-light-indigo)",
+   "ok": true,
+   "detail": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ]
+  },
+  {
+   "name": "contrast meets AA on the parts shown (1280-light-indigo)",
+   "ok": true,
+   "detail": 12
+  },
+  {
+   "name": "panel open, inside the window (1280-light-indigo)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "panel clear of the corner bell, no minimap on it (1280-light-indigo)",
+   "ok": true,
+   "detail": {
+    "panel": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "bell": {
+     "l": 1216,
+     "r": 1260,
+     "t": 713,
+     "b": 753,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false
+   }
+  },
+  {
+   "name": "panel pushes the transcript aside (thread 960 px, 1280-light-indigo)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 336,
+     "r": 816,
+     "t": -1516,
+     "b": -1470,
+     "w": 480,
+     "h": 46
+    },
+    "panel": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    }
+   }
+  },
+  {
+   "name": "diff contrast (1280-light-indigo)",
+   "ok": true,
+   "detail": {
+    "add": 15.21,
+    "del": 6.74
+   }
+  },
+  {
+   "name": "Esc closes the panel (1280-light-indigo)",
+   "ok": true,
+   "detail": {
+    "open": "false",
+    "box": {
+     "l": 1284,
+     "r": 1724,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   }
+  },
+  {
+   "name": "tailwind resolves (1280-light-ocean)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (1280-light-ocean)",
+   "ok": true
+  },
+  {
+   "name": "tool lines are 28 px rows (1280-light-ocean)",
+   "ok": true,
+   "detail": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "nothing spills out of a reply (1280-light-ocean)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "highlight.js coloured the code (1280-light-ocean)",
+   "ok": true,
+   "detail": 74
+  },
+  {
+   "name": "the table has its 4 rows (1280-light-ocean)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "no row is a live region (1280-light-ocean)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "every end card is drawn (1280-light-ocean)",
+   "ok": true,
+   "detail": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ]
+  },
+  {
+   "name": "contrast meets AA on the parts shown (1280-light-ocean)",
+   "ok": true,
+   "detail": 12
+  },
+  {
+   "name": "panel open, inside the window (1280-light-ocean)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "panel clear of the corner bell, no minimap on it (1280-light-ocean)",
+   "ok": true,
+   "detail": {
+    "panel": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "bell": {
+     "l": 1216,
+     "r": 1260,
+     "t": 713,
+     "b": 753,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false
+   }
+  },
+  {
+   "name": "panel pushes the transcript aside (thread 960 px, 1280-light-ocean)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 336,
+     "r": 816,
+     "t": -1516,
+     "b": -1470,
+     "w": 480,
+     "h": 46
+    },
+    "panel": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    }
+   }
+  },
+  {
+   "name": "diff contrast (1280-light-ocean)",
+   "ok": true,
+   "detail": {
+    "add": 15.21,
+    "del": 6.74
+   }
+  },
+  {
+   "name": "Esc closes the panel (1280-light-ocean)",
+   "ok": true,
+   "detail": {
+    "open": "false",
+    "box": {
+     "l": 1284,
+     "r": 1724,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   }
+  },
+  {
+   "name": "tailwind resolves (1280-light-ember)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (1280-light-ember)",
+   "ok": true
+  },
+  {
+   "name": "tool lines are 28 px rows (1280-light-ember)",
+   "ok": true,
+   "detail": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "nothing spills out of a reply (1280-light-ember)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "highlight.js coloured the code (1280-light-ember)",
+   "ok": true,
+   "detail": 74
+  },
+  {
+   "name": "the table has its 4 rows (1280-light-ember)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "no row is a live region (1280-light-ember)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "every end card is drawn (1280-light-ember)",
+   "ok": true,
+   "detail": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ]
+  },
+  {
+   "name": "contrast meets AA on the parts shown (1280-light-ember)",
+   "ok": true,
+   "detail": 12
+  },
+  {
+   "name": "panel open, inside the window (1280-light-ember)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "panel clear of the corner bell, no minimap on it (1280-light-ember)",
+   "ok": true,
+   "detail": {
+    "panel": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "bell": {
+     "l": 1216,
+     "r": 1260,
+     "t": 713,
+     "b": 753,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false
+   }
+  },
+  {
+   "name": "panel pushes the transcript aside (thread 960 px, 1280-light-ember)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 336,
+     "r": 816,
+     "t": -1516,
+     "b": -1470,
+     "w": 480,
+     "h": 46
+    },
+    "panel": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    }
+   }
+  },
+  {
+   "name": "diff contrast (1280-light-ember)",
+   "ok": true,
+   "detail": {
+    "add": 15.21,
+    "del": 6.74
+   }
+  },
+  {
+   "name": "Esc closes the panel (1280-light-ember)",
+   "ok": true,
+   "detail": {
+    "open": "false",
+    "box": {
+     "l": 1284,
+     "r": 1724,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   }
+  },
+  {
+   "name": "tailwind resolves (1280-dark-indigo)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (1280-dark-indigo)",
+   "ok": true
+  },
+  {
+   "name": "tool lines are 28 px rows (1280-dark-indigo)",
+   "ok": true,
+   "detail": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "nothing spills out of a reply (1280-dark-indigo)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "highlight.js coloured the code (1280-dark-indigo)",
+   "ok": true,
+   "detail": 74
+  },
+  {
+   "name": "the table has its 4 rows (1280-dark-indigo)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "no row is a live region (1280-dark-indigo)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "every end card is drawn (1280-dark-indigo)",
+   "ok": true,
+   "detail": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ]
+  },
+  {
+   "name": "contrast meets AA on the parts shown (1280-dark-indigo)",
+   "ok": true,
+   "detail": 11
+  },
+  {
+   "name": "panel open, inside the window (1280-dark-indigo)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "panel clear of the corner bell, no minimap on it (1280-dark-indigo)",
+   "ok": true,
+   "detail": {
+    "panel": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "bell": {
+     "l": 1216,
+     "r": 1260,
+     "t": 713,
+     "b": 753,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false
+   }
+  },
+  {
+   "name": "panel pushes the transcript aside (thread 960 px, 1280-dark-indigo)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 336,
+     "r": 816,
+     "t": -1516,
+     "b": -1470,
+     "w": 480,
+     "h": 46
+    },
+    "panel": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    }
+   }
+  },
+  {
+   "name": "diff contrast (1280-dark-indigo)",
+   "ok": true,
+   "detail": {
+    "add": 12.56,
+    "del": 6.66
+   }
+  },
+  {
+   "name": "Esc closes the panel (1280-dark-indigo)",
+   "ok": true,
+   "detail": {
+    "open": "false",
+    "box": {
+     "l": 1284,
+     "r": 1724,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   }
+  },
+  {
+   "name": "tailwind resolves (1280-dark-ocean)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (1280-dark-ocean)",
+   "ok": true
+  },
+  {
+   "name": "tool lines are 28 px rows (1280-dark-ocean)",
+   "ok": true,
+   "detail": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "nothing spills out of a reply (1280-dark-ocean)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "highlight.js coloured the code (1280-dark-ocean)",
+   "ok": true,
+   "detail": 74
+  },
+  {
+   "name": "the table has its 4 rows (1280-dark-ocean)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "no row is a live region (1280-dark-ocean)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "every end card is drawn (1280-dark-ocean)",
+   "ok": true,
+   "detail": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ]
+  },
+  {
+   "name": "contrast meets AA on the parts shown (1280-dark-ocean)",
+   "ok": true,
+   "detail": 11
+  },
+  {
+   "name": "panel open, inside the window (1280-dark-ocean)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "panel clear of the corner bell, no minimap on it (1280-dark-ocean)",
+   "ok": true,
+   "detail": {
+    "panel": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "bell": {
+     "l": 1216,
+     "r": 1260,
+     "t": 713,
+     "b": 753,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false
+   }
+  },
+  {
+   "name": "panel pushes the transcript aside (thread 960 px, 1280-dark-ocean)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 336,
+     "r": 816,
+     "t": -1516,
+     "b": -1470,
+     "w": 480,
+     "h": 46
+    },
+    "panel": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    }
+   }
+  },
+  {
+   "name": "diff contrast (1280-dark-ocean)",
+   "ok": true,
+   "detail": {
+    "add": 12.56,
+    "del": 6.66
+   }
+  },
+  {
+   "name": "Esc closes the panel (1280-dark-ocean)",
+   "ok": true,
+   "detail": {
+    "open": "false",
+    "box": {
+     "l": 1284,
+     "r": 1724,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   }
+  },
+  {
+   "name": "tailwind resolves (1280-dark-ember)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (1280-dark-ember)",
+   "ok": true
+  },
+  {
+   "name": "tool lines are 28 px rows (1280-dark-ember)",
+   "ok": true,
+   "detail": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "nothing spills out of a reply (1280-dark-ember)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "highlight.js coloured the code (1280-dark-ember)",
+   "ok": true,
+   "detail": 74
+  },
+  {
+   "name": "the table has its 4 rows (1280-dark-ember)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "no row is a live region (1280-dark-ember)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "every end card is drawn (1280-dark-ember)",
+   "ok": true,
+   "detail": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ]
+  },
+  {
+   "name": "contrast meets AA on the parts shown (1280-dark-ember)",
+   "ok": true,
+   "detail": 11
+  },
+  {
+   "name": "panel open, inside the window (1280-dark-ember)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "panel clear of the corner bell, no minimap on it (1280-dark-ember)",
+   "ok": true,
+   "detail": {
+    "panel": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "bell": {
+     "l": 1216,
+     "r": 1260,
+     "t": 713,
+     "b": 753,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false
+   }
+  },
+  {
+   "name": "panel pushes the transcript aside (thread 960 px, 1280-dark-ember)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 336,
+     "r": 816,
+     "t": -1516,
+     "b": -1470,
+     "w": 480,
+     "h": 46
+    },
+    "panel": {
+     "l": 828,
+     "r": 1268,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    }
+   }
+  },
+  {
+   "name": "diff contrast (1280-dark-ember)",
+   "ok": true,
+   "detail": {
+    "add": 12.56,
+    "del": 6.66
+   }
+  },
+  {
+   "name": "Esc closes the panel (1280-dark-ember)",
+   "ok": true,
+   "detail": {
+    "open": "false",
+    "box": {
+     "l": 1284,
+     "r": 1724,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   }
+  },
+  {
+   "name": "tailwind resolves (1440-light-indigo)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (1440-light-indigo)",
+   "ok": true
+  },
+  {
+   "name": "tool lines are 28 px rows (1440-light-indigo)",
+   "ok": true,
+   "detail": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "nothing spills out of a reply (1440-light-indigo)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "highlight.js coloured the code (1440-light-indigo)",
+   "ok": true,
+   "detail": 74
+  },
+  {
+   "name": "the table has its 4 rows (1440-light-indigo)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "no row is a live region (1440-light-indigo)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "every end card is drawn (1440-light-indigo)",
+   "ok": true,
+   "detail": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ]
+  },
+  {
+   "name": "contrast meets AA on the parts shown (1440-light-indigo)",
+   "ok": true,
+   "detail": 12
+  },
+  {
+   "name": "panel open, inside the window (1440-light-indigo)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "panel clear of the corner bell, no minimap on it (1440-light-indigo)",
+   "ok": true,
+   "detail": {
+    "panel": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "bell": {
+     "l": 1376,
+     "r": 1420,
+     "t": 713,
+     "b": 753,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false
+   }
+  },
+  {
+   "name": "panel pushes the transcript aside (thread 1120 px, 1440-light-indigo)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 336,
+     "r": 976,
+     "t": -1496,
+     "b": -1450,
+     "w": 640,
+     "h": 46
+    },
+    "panel": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    }
+   }
+  },
+  {
+   "name": "diff contrast (1440-light-indigo)",
+   "ok": true,
+   "detail": {
+    "add": 15.21,
+    "del": 6.74
+   }
+  },
+  {
+   "name": "Esc closes the panel (1440-light-indigo)",
+   "ok": true,
+   "detail": {
+    "open": "false",
+    "box": {
+     "l": 1444,
+     "r": 1884,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   }
+  },
+  {
+   "name": "tailwind resolves (1440-light-ocean)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (1440-light-ocean)",
+   "ok": true
+  },
+  {
+   "name": "tool lines are 28 px rows (1440-light-ocean)",
+   "ok": true,
+   "detail": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "nothing spills out of a reply (1440-light-ocean)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "highlight.js coloured the code (1440-light-ocean)",
+   "ok": true,
+   "detail": 74
+  },
+  {
+   "name": "the table has its 4 rows (1440-light-ocean)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "no row is a live region (1440-light-ocean)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "every end card is drawn (1440-light-ocean)",
+   "ok": true,
+   "detail": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ]
+  },
+  {
+   "name": "contrast meets AA on the parts shown (1440-light-ocean)",
+   "ok": true,
+   "detail": 12
+  },
+  {
+   "name": "panel open, inside the window (1440-light-ocean)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "panel clear of the corner bell, no minimap on it (1440-light-ocean)",
+   "ok": true,
+   "detail": {
+    "panel": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "bell": {
+     "l": 1376,
+     "r": 1420,
+     "t": 713,
+     "b": 753,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false
+   }
+  },
+  {
+   "name": "panel pushes the transcript aside (thread 1120 px, 1440-light-ocean)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 336,
+     "r": 976,
+     "t": -1496,
+     "b": -1450,
+     "w": 640,
+     "h": 46
+    },
+    "panel": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    }
+   }
+  },
+  {
+   "name": "diff contrast (1440-light-ocean)",
+   "ok": true,
+   "detail": {
+    "add": 15.21,
+    "del": 6.74
+   }
+  },
+  {
+   "name": "Esc closes the panel (1440-light-ocean)",
+   "ok": true,
+   "detail": {
+    "open": "false",
+    "box": {
+     "l": 1444,
+     "r": 1884,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   }
+  },
+  {
+   "name": "tailwind resolves (1440-light-ember)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (1440-light-ember)",
+   "ok": true
+  },
+  {
+   "name": "tool lines are 28 px rows (1440-light-ember)",
+   "ok": true,
+   "detail": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "nothing spills out of a reply (1440-light-ember)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "highlight.js coloured the code (1440-light-ember)",
+   "ok": true,
+   "detail": 74
+  },
+  {
+   "name": "the table has its 4 rows (1440-light-ember)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "no row is a live region (1440-light-ember)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "every end card is drawn (1440-light-ember)",
+   "ok": true,
+   "detail": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ]
+  },
+  {
+   "name": "contrast meets AA on the parts shown (1440-light-ember)",
+   "ok": true,
+   "detail": 12
+  },
+  {
+   "name": "panel open, inside the window (1440-light-ember)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "panel clear of the corner bell, no minimap on it (1440-light-ember)",
+   "ok": true,
+   "detail": {
+    "panel": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "bell": {
+     "l": 1376,
+     "r": 1420,
+     "t": 713,
+     "b": 753,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false
+   }
+  },
+  {
+   "name": "panel pushes the transcript aside (thread 1120 px, 1440-light-ember)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 336,
+     "r": 976,
+     "t": -1496,
+     "b": -1450,
+     "w": 640,
+     "h": 46
+    },
+    "panel": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    }
+   }
+  },
+  {
+   "name": "diff contrast (1440-light-ember)",
+   "ok": true,
+   "detail": {
+    "add": 15.21,
+    "del": 6.74
+   }
+  },
+  {
+   "name": "Esc closes the panel (1440-light-ember)",
+   "ok": true,
+   "detail": {
+    "open": "false",
+    "box": {
+     "l": 1444,
+     "r": 1884,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   }
+  },
+  {
+   "name": "tailwind resolves (1440-dark-indigo)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (1440-dark-indigo)",
+   "ok": true
+  },
+  {
+   "name": "tool lines are 28 px rows (1440-dark-indigo)",
+   "ok": true,
+   "detail": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "nothing spills out of a reply (1440-dark-indigo)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "highlight.js coloured the code (1440-dark-indigo)",
+   "ok": true,
+   "detail": 74
+  },
+  {
+   "name": "the table has its 4 rows (1440-dark-indigo)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "no row is a live region (1440-dark-indigo)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "every end card is drawn (1440-dark-indigo)",
+   "ok": true,
+   "detail": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ]
+  },
+  {
+   "name": "contrast meets AA on the parts shown (1440-dark-indigo)",
+   "ok": true,
+   "detail": 11
+  },
+  {
+   "name": "panel open, inside the window (1440-dark-indigo)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "panel clear of the corner bell, no minimap on it (1440-dark-indigo)",
+   "ok": true,
+   "detail": {
+    "panel": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "bell": {
+     "l": 1376,
+     "r": 1420,
+     "t": 713,
+     "b": 753,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false
+   }
+  },
+  {
+   "name": "panel pushes the transcript aside (thread 1120 px, 1440-dark-indigo)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 336,
+     "r": 976,
+     "t": -1496,
+     "b": -1450,
+     "w": 640,
+     "h": 46
+    },
+    "panel": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    }
+   }
+  },
+  {
+   "name": "diff contrast (1440-dark-indigo)",
+   "ok": true,
+   "detail": {
+    "add": 12.56,
+    "del": 6.66
+   }
+  },
+  {
+   "name": "Esc closes the panel (1440-dark-indigo)",
+   "ok": true,
+   "detail": {
+    "open": "false",
+    "box": {
+     "l": 1444,
+     "r": 1884,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   }
+  },
+  {
+   "name": "tailwind resolves (1440-dark-ocean)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (1440-dark-ocean)",
+   "ok": true
+  },
+  {
+   "name": "tool lines are 28 px rows (1440-dark-ocean)",
+   "ok": true,
+   "detail": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "nothing spills out of a reply (1440-dark-ocean)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "highlight.js coloured the code (1440-dark-ocean)",
+   "ok": true,
+   "detail": 74
+  },
+  {
+   "name": "the table has its 4 rows (1440-dark-ocean)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "no row is a live region (1440-dark-ocean)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "every end card is drawn (1440-dark-ocean)",
+   "ok": true,
+   "detail": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ]
+  },
+  {
+   "name": "contrast meets AA on the parts shown (1440-dark-ocean)",
+   "ok": true,
+   "detail": 11
+  },
+  {
+   "name": "panel open, inside the window (1440-dark-ocean)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "panel clear of the corner bell, no minimap on it (1440-dark-ocean)",
+   "ok": true,
+   "detail": {
+    "panel": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "bell": {
+     "l": 1376,
+     "r": 1420,
+     "t": 713,
+     "b": 753,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false
+   }
+  },
+  {
+   "name": "panel pushes the transcript aside (thread 1120 px, 1440-dark-ocean)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 336,
+     "r": 976,
+     "t": -1496,
+     "b": -1450,
+     "w": 640,
+     "h": 46
+    },
+    "panel": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    }
+   }
+  },
+  {
+   "name": "diff contrast (1440-dark-ocean)",
+   "ok": true,
+   "detail": {
+    "add": 12.56,
+    "del": 6.66
+   }
+  },
+  {
+   "name": "Esc closes the panel (1440-dark-ocean)",
+   "ok": true,
+   "detail": {
+    "open": "false",
+    "box": {
+     "l": 1444,
+     "r": 1884,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   }
+  },
+  {
+   "name": "tailwind resolves (1440-dark-ember)",
+   "ok": true
+  },
+  {
+   "name": "no sideways page scroll (1440-dark-ember)",
+   "ok": true
+  },
+  {
+   "name": "tool lines are 28 px rows (1440-dark-ember)",
+   "ok": true,
+   "detail": [
+    28,
+    28,
+    28,
+    28
+   ]
+  },
+  {
+   "name": "nothing spills out of a reply (1440-dark-ember)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "highlight.js coloured the code (1440-dark-ember)",
+   "ok": true,
+   "detail": 74
+  },
+  {
+   "name": "the table has its 4 rows (1440-dark-ember)",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "name": "no row is a live region (1440-dark-ember)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "every end card is drawn (1440-dark-ember)",
+   "ok": true,
+   "detail": [
+    "limit-unconfirmed",
+    "error",
+    "interrupted",
+    "stopped"
+   ]
+  },
+  {
+   "name": "contrast meets AA on the parts shown (1440-dark-ember)",
+   "ok": true,
+   "detail": 11
+  },
+  {
+   "name": "panel open, inside the window (1440-dark-ember)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "panel clear of the corner bell, no minimap on it (1440-dark-ember)",
+   "ok": true,
+   "detail": {
+    "panel": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "bell": {
+     "l": 1376,
+     "r": 1420,
+     "t": 713,
+     "b": 753,
+     "w": 44,
+     "h": 40
+    },
+    "minimap": false
+   }
+  },
+  {
+   "name": "panel pushes the transcript aside (thread 1120 px, 1440-dark-ember)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 336,
+     "r": 976,
+     "t": -1496,
+     "b": -1450,
+     "w": 640,
+     "h": 46
+    },
+    "panel": {
+     "l": 988,
+     "r": 1428,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    }
+   }
+  },
+  {
+   "name": "diff contrast (1440-dark-ember)",
+   "ok": true,
+   "detail": {
+    "add": 12.56,
+    "del": 6.66
+   }
+  },
+  {
+   "name": "Esc closes the panel (1440-dark-ember)",
+   "ok": true,
+   "detail": {
+    "open": "false",
+    "box": {
+     "l": 1444,
+     "r": 1884,
+     "t": 12,
+     "b": 701,
+     "w": 440,
+     "h": 689
+    },
+    "visible": "hidden"
+   }
+  },
+  {
+   "name": "Resolve: panel open inside the window (resolve-1100-light)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 368,
+     "r": 808,
+     "t": 221,
+     "b": 692,
+     "w": 440,
+     "h": 472
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "Resolve: panel overlays the narrower thread, rows keep their width (500 px, resolve-1100-light)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 336,
+     "r": 804,
+     "t": -1150,
+     "b": -1054,
+     "w": 468,
+     "h": 96
+    },
+    "pr": "16px"
+   }
+  },
+  {
+   "name": "Resolve: no sideways page scroll (resolve-1100-light)",
+   "ok": true
+  },
+  {
+   "name": "Resolve: panel open inside the window (resolve-1100-dark)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 368,
+     "r": 808,
+     "t": 221,
+     "b": 692,
+     "w": 440,
+     "h": 472
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "Resolve: panel overlays the narrower thread, rows keep their width (500 px, resolve-1100-dark)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 336,
+     "r": 804,
+     "t": -1150,
+     "b": -1054,
+     "w": 468,
+     "h": 96
+    },
+    "pr": "16px"
+   }
+  },
+  {
+   "name": "Resolve: no sideways page scroll (resolve-1100-dark)",
+   "ok": true
+  },
+  {
+   "name": "Resolve: panel open inside the window (resolve-1280-light)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 548,
+     "r": 988,
+     "t": 221,
+     "b": 692,
+     "w": 440,
+     "h": 472
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "Resolve: panel overlays the narrower thread, rows keep their width (680 px, resolve-1280-light)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 336,
+     "r": 984,
+     "t": -926,
+     "b": -850,
+     "w": 648,
+     "h": 76
+    },
+    "pr": "16px"
+   }
+  },
+  {
+   "name": "Resolve: no sideways page scroll (resolve-1280-light)",
+   "ok": true
+  },
+  {
+   "name": "Resolve: panel open inside the window (resolve-1280-dark)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 548,
+     "r": 988,
+     "t": 221,
+     "b": 692,
+     "w": 440,
+     "h": 472
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "Resolve: panel overlays the narrower thread, rows keep their width (680 px, resolve-1280-dark)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 336,
+     "r": 984,
+     "t": -926,
+     "b": -850,
+     "w": 648,
+     "h": 76
+    },
+    "pr": "16px"
+   }
+  },
+  {
+   "name": "Resolve: no sideways page scroll (resolve-1280-dark)",
+   "ok": true
+  },
+  {
+   "name": "Resolve: panel open inside the window (resolve-1440-light)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 708,
+     "r": 1148,
+     "t": 221,
+     "b": 692,
+     "w": 440,
+     "h": 472
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "Resolve: panel overlays the narrower thread, rows keep their width (840 px, resolve-1440-light)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 356,
+     "r": 1124,
+     "t": -846,
+     "b": -790,
+     "w": 768,
+     "h": 56
+    },
+    "pr": "16px"
+   }
+  },
+  {
+   "name": "Resolve: no sideways page scroll (resolve-1440-light)",
+   "ok": true
+  },
+  {
+   "name": "Resolve: panel open inside the window (resolve-1440-dark)",
+   "ok": true,
+   "detail": {
+    "open": "true",
+    "box": {
+     "l": 708,
+     "r": 1148,
+     "t": 221,
+     "b": 692,
+     "w": 440,
+     "h": 472
+    },
+    "visible": "visible"
+   }
+  },
+  {
+   "name": "Resolve: panel overlays the narrower thread, rows keep their width (840 px, resolve-1440-dark)",
+   "ok": true,
+   "detail": {
+    "col": {
+     "l": 356,
+     "r": 1124,
+     "t": -846,
+     "b": -790,
+     "w": 768,
+     "h": 56
+    },
+    "pr": "16px"
+   }
+  },
+  {
+   "name": "Resolve: no sideways page scroll (resolve-1440-dark)",
+   "ok": true
+  },
+  {
+   "name": "working strip: time, tool count, step, limit (1280-light-indigo-motion)",
+   "ok": true,
+   "detail": "Working0:294 tool calls (1 not done)· Writing the replyLimit 4 h · keeps running if you leave"
+  },
+  {
+   "name": "the live reply has a caret (1280-light-indigo-motion)",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "motion on: animations run (spinner, sheen, caret, fades) (1280-light-indigo-motion)",
+   "ok": true,
+   "detail": {
+    "mid": 7,
+    "run": 10
+   }
+  },
+  {
+   "name": "motion on: the live tail's words are spans (1280-light-indigo-motion)",
+   "ok": true,
+   "detail": 7
+  },
+  {
+   "name": "after the end: no strip, the group folded, no caret (1280-light-indigo-motion)",
+   "ok": true,
+   "detail": {
+    "strip": false,
+    "group_open": "false",
+    "caret": 0
+   }
+  },
+  {
+   "name": "working strip: time, tool count, step, limit (1440-dark-ocean-motion)",
+   "ok": true,
+   "detail": "Working0:294 tool calls (1 not done)· Writing the replyLimit 4 h · keeps running if you leave"
+  },
+  {
+   "name": "the live reply has a caret (1440-dark-ocean-motion)",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "motion on: animations run (spinner, sheen, caret, fades) (1440-dark-ocean-motion)",
+   "ok": true,
+   "detail": {
+    "mid": 7,
+    "run": 11
+   }
+  },
+  {
+   "name": "motion on: the live tail's words are spans (1440-dark-ocean-motion)",
+   "ok": true,
+   "detail": 7
+  },
+  {
+   "name": "after the end: no strip, the group folded, no caret (1440-dark-ocean-motion)",
+   "ok": true,
+   "detail": {
+    "strip": false,
+    "group_open": "false",
+    "caret": 0
+   }
+  },
+  {
+   "name": "working strip: time, tool count, step, limit (1024-light-ember-motion)",
+   "ok": true,
+   "detail": "Working0:294 tool calls (1 not done)· Writing the replyLimit 4 h · keeps running if you leave"
+  },
+  {
+   "name": "the live reply has a caret (1024-light-ember-motion)",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "motion on: animations run (spinner, sheen, caret, fades) (1024-light-ember-motion)",
+   "ok": true,
+   "detail": {
+    "mid": 7,
+    "run": 10
+   }
+  },
+  {
+   "name": "motion on: the live tail's words are spans (1024-light-ember-motion)",
+   "ok": true,
+   "detail": 7
+  },
+  {
+   "name": "after the end: no strip, the group folded, no caret (1024-light-ember-motion)",
+   "ok": true,
+   "detail": {
+    "strip": false,
+    "group_open": "false",
+    "caret": 0
+   }
+  },
+  {
+   "name": "working strip: time, tool count, step, limit (1280-light-indigo-reduced)",
+   "ok": true,
+   "detail": "Working0:294 tool calls (1 not done)· Writing the replyLimit 4 h · keeps running if you leave"
+  },
+  {
+   "name": "the live reply has a caret (1280-light-indigo-reduced)",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "reduced motion: no running animation (1280-light-indigo-reduced)",
+   "ok": true,
+   "detail": {
+    "mid": 0,
+    "run": 0
+   }
+  },
+  {
+   "name": "reduced motion: no word-fade spans (1280-light-indigo-reduced)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "after the end: no strip, the group folded, no caret (1280-light-indigo-reduced)",
+   "ok": true,
+   "detail": {
+    "strip": false,
+    "group_open": "false",
+    "caret": 0
+   }
+  },
+  {
+   "name": "working strip: time, tool count, step, limit (1440-dark-ocean-reduced)",
+   "ok": true,
+   "detail": "Working0:294 tool calls (1 not done)· Writing the replyLimit 4 h · keeps running if you leave"
+  },
+  {
+   "name": "the live reply has a caret (1440-dark-ocean-reduced)",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "reduced motion: no running animation (1440-dark-ocean-reduced)",
+   "ok": true,
+   "detail": {
+    "mid": 0,
+    "run": 0
+   }
+  },
+  {
+   "name": "reduced motion: no word-fade spans (1440-dark-ocean-reduced)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "after the end: no strip, the group folded, no caret (1440-dark-ocean-reduced)",
+   "ok": true,
+   "detail": {
+    "strip": false,
+    "group_open": "false",
+    "caret": 0
+   }
+  },
+  {
+   "name": "working strip: time, tool count, step, limit (1024-light-ember-reduced)",
+   "ok": true,
+   "detail": "Working0:294 tool calls (1 not done)· Writing the replyLimit 4 h · keeps running if you leave"
+  },
+  {
+   "name": "the live reply has a caret (1024-light-ember-reduced)",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "reduced motion: no running animation (1024-light-ember-reduced)",
+   "ok": true,
+   "detail": {
+    "mid": 0,
+    "run": 0
+   }
+  },
+  {
+   "name": "reduced motion: no word-fade spans (1024-light-ember-reduced)",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "name": "after the end: no strip, the group folded, no caret (1024-light-ember-reduced)",
+   "ok": true,
+   "detail": {
+    "strip": false,
+    "group_open": "false",
+    "caret": 0
+   }
+  }
+ ]
+}

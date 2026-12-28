@@ -202,9 +202,12 @@ is its final `Subagent Response`, or the engine's refusal reason for a `denied` 
 
 ### 4.8 `ToolLine`, tool titles and `FileChange`
 
-`ToolLine = {tool_call_id, tool, title, target?, status, has_output}`. `title` is built **once, server-side**
+`ToolLine = {tool_call_id, tool, title, target?, status, has_output, segment}`. `title` is built **once, server-side**
 (`genesis/chat/tool_titles.py`, 60-08) from the arguments table in 60-02 §4.2; the web renders it and never builds a
-title (L-109). `FileChange = {change_id, path, op, kind}`.
+title (L-109). `FileChange = {change_id, path, op, kind}`. Added 2026-12-29 by 60-10: `segment` (the reply segment the
+call comes before, the live `agent.tool_call` frame's own `segment`; null on a sub-agent's own lines and on a line
+stored before 60-10), so the live frames, the snapshot's partial and a stored `meta.tools` place a line between the
+same two texts.
 
 ### 4.9 `RunNotificationRow`
 
