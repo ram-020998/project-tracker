@@ -92,7 +92,97 @@ socket connects from each instance's own origin only.
 
 ## As run
 
-_(genesis-release, then genesis-docs.)_
+### Release half (genesis-release, 2026-12-29)
+
+**Version.** Latest tag before release was `v0.86.1`; Phase 59 did not release, so the next minor is **v0.87.0** (matches
+§1.1). App + the three `packages/` at one shared version (ADR-080). `CORE_MAJOR` stays **1**
+(`packages/genesis-core/genesis_core/types.py`); parser `KB_FORMAT_VERSION` stays **1**.
+
+**Version locations bumped** `0.86.1 → 0.87.0` (all 7; `tests/test_version_sync.py` 6 passed):
+`pyproject.toml`, `packages/genesis-core/pyproject.toml`, `packages/kiro-agent-sdk/pyproject.toml`,
+`packages/genesis-appian-parser/pyproject.toml`, the parser `__version__`
+(`packages/genesis-appian-parser/genesis_appian_parser/__init__.py`), `create_app` (`genesis/api/app.py`
+`FastAPI(version=…)`), and `web/src/version.ts` `GENESIS_VERSION`.
+
+**Release commits (genesis master), on the 60-14 head `0c58c775`:**
+- `fe62d878` — the 7 version files only (source bump). Holds every changed non-bundle file (L-056); touches `web/**`
+  via `web/src/version.ts` (L-030).
+- `169808af` — `web/static` rebuilt (`npm run build`), 86 files, committed separately (L-089). A fresh rebuild after
+  the commit left `git status --short --untracked-files=all` empty (deterministic); `git show --stat 169808af --
+  web/static` confirmed only bundle files.
+
+No commit landed after `0c58c775` other than the version bump and `web/static`. The readiness-probe test fix
+(`4138c7f7`, `0f60ded1`; test code only, §1.6) was already an ancestor of `0c58c775`, so no fresh candidate CI was
+needed (§1.5). The candidate branch `release/v0.87.0-candidate` (head `0c58c775`) ran CI **#7992883**, all six jobs
+green (verified via `glab`).
+
+**Push + CI (never read CI variables, L-100):**
+- **Master** pushed `6ab0b51c..169808af` (fast-forward, 48 commits). Pipeline **#7993996** (ref `master`, sha
+  `169808af`) — **success**, all six jobs (`genesis`, `genesis-core`, `kiro-agent-sdk`, `genesis-appian-parser`,
+  `frontend`, `clean-install`), ~45 min (13:29→14:14 UTC).
+- **Tag** `v0.87.0` (annotated) created at `169808af` and pushed. Pipeline **#7994358** (ref `v0.87.0`, tag:true, sha
+  `169808af`) — started with all six jobs; four green (`clean-install`, `genesis-core`, `kiro-agent-sdk`,
+  `genesis-appian-parser`) when the operator took over monitoring. **Record its final six-job-green status here once
+  confirmed.**
+
+**Dependencies & migration (in the shipped tree):** `uvicorn>=0.52.1` (60-06 review m2: 0.51 has no WebSocket write
+flow control) and `websockets>=15.0.1` (D3 (7); was only transitive) in `pyproject.toml`;
+`@tanstack/react-virtual 3.15.4`, `highlight.js 11.12.0`, `diff 9.0.0` pinned exactly in `web/package.json` (D7), the
+lockfile committed. Migration **m0034** (`genesis/db/migrations/m0034_chat_turns.py`) takes the DB to **v34** (chat
+turn status/stop reason, reply segments, quotes, reply versions, session titles + pins, the queue, the per-session
+limit).
+
+**Not released (D12):** genesis-workflows, playwright-appian, genesis-hub-site are untouched. No pin moved (L-057
+checked: nothing pins the genesis app for chat; genesis-workflows keeps its existing genesis pin).
+
+### Release notes (plain words — §1.8)
+
+- Chat turns are no longer cut off at 5 minutes.
+- A turn keeps running when you reload the page, switch pages or close the tab; you see it where you left it when you
+  come back.
+- There is a 4-hour backstop you can change in Settings → General → Kiro, or per chat from the chat's ⋯ menu; when it
+  is reached the turn stops with a card and a Continue button.
+- If Genesis itself restarts mid-turn, the chat shows a Resume card.
+- Tool calls now show what they touched (the file, document or Appian object by name), with thinking, file changes and
+  diffs; a stage chat's document edits show a before/after diff.
+- Chat agents can run Kiro sub-agents (60-07 shipped), shown as a card with a side panel (input, thinking, output, tool
+  calls); there is no separate per-sub-agent credit figure (D14).
+- Quote a reply, copy as Markdown or rich text, queue messages while a turn runs, and Force stop a stuck turn.
+- Edit, regenerate (with versions), rewind and fork are on the Chat page only — not in the stage chats or Resolve, by
+  design (D8, D9, D10 (2)).
+- Session search, rename with auto-titles, and pins (Chat page).
+- A notification when a turn finishes or fails in a chat you are not watching.
+- `GENESIS_CHAT_TURN_TIMEOUT` is no longer read; the limit lives in Settings and per chat.
+
+**Known issue (D18, m-1 — fix planned for v0.87.x, `specs/backlog/phase-60-follow-ups.md` §2):** if Kiro freezes and
+does not confirm a Stop, Genesis restarts it, which takes up to about 8 seconds. During that window another tab or a
+reload shows the chat as idle, and a send there is refused with "a turn is already in progress". Wait a few seconds and
+send again.
+
+**Not run / covered only by tests (L-111):** Safari / WebKit (the user's choice); the "too large to compare" chip
+(`too_large`) and the B4 5 MB / 2 s diff cut on a real turn (not reachable from a real chat — tests only); the
+`model_unavailable` → Settings → Kiro variant on Resolve (unit-tested only); a VoiceOver pass of the new unconfirmed
+wording (the live-region text was read from the DOM, not heard); the B3 delay-injection timing proof was not re-run
+(the green Linux CI run is the evidence). See `reviews/60-14-review.md` "Not checked".
+
+### Deploy (§2, §1.3a) — PENDING the tag CI green + the operator's per-instance go-ahead
+
+Not started. To run on each instance only after `v0.87.0` CI is green, never while a run or chat turn is active
+(L-061), asking before each instance:
+- Online backup (`.backup`, L-125) of `genesis.db` and `memory.db` for main, userb and demo-v1 (demo-v1 is already at
+  v34, 60-12 review §2.0).
+- Reinstall with `scripts/install-packages.sh` (the dev venv + fleet run uvicorn 0.51.0 today); check
+  `uvicorn.__version__ >= 0.52.1`.
+- Restart; record `m0034` v33 → v34 with `chat_sessions` / `chat_messages` row counts on main and userb.
+- Open one chat per surface on each instance and watch one turn end; the socket connects from the instance's own
+  origin only.
+
+### Remaining gated steps (genesis-release)
+1. Confirm tag pipeline **#7994358** green (all six jobs) — operator monitoring.
+2. Delete `origin`'s `release/v0.87.0-candidate` after the tag (ask first).
+3. Deploy as above (ask before each instance).
+
+_(genesis-docs does the §3 write-back next.)_
 
 ## Context manifest
 

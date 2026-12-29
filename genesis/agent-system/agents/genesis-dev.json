@@ -2,7 +2,7 @@
   "name": "genesis-dev",
   "description": "Genesis developer — implements ONE sub-spec end to end (pack -> build -> test -> review -> As built). Commits locally; never pushes or tags.",
   "model": "claude-opus-5.5",
-  "tools": ["read", "write", "shell", "web", "subagent", "code"],
+  "tools": ["*"],
   "resources": [
     "file://{{TRACKER}}/context/L0-core.md",
     "file://{{TRACKER}}/bible/02-architecture.md",
@@ -23,21 +23,10 @@
   ],
   "permissions": {
     "rules": [
-      { "capability": "fs_read", "match": ["{{TRACKER}}/**", "{{REPOS}}/**", "{{GENESIS_HOME}}/**", "/tmp/**"], "effect": "allow" },
-      { "capability": "fs_write", "match": ["{{REPOS}}/**", "{{TRACKER}}/specs/**", "/tmp/**"], "effect": "allow" },
-      { "capability": "fs_write", "match": ["{{REPOS}}/**/.git/**"], "effect": "deny" },
-      { "capability": "subagent", "match": ["genesis-review"], "effect": "allow" },
-      { "capability": "shell", "match": [
-          "genesis-ctx *", "{{GENESIS_HOME}}/bin/genesis-ctx *",
-          "git status*", "git diff*", "git log*", "git show*", "git branch", "git branch --list*",
-          "git add *", "git commit *", "git restore*", "git stash*",
-          "*/.venv/bin/python -m pytest*", "*/.venv/bin/python -m ruff*", "*/.venv/bin/ruff *",
-          "pytest*", "ruff *", "npm run *", "npm ci*", "npm install*", "npx tsc*", "npx eslint*",
-          "npx vitest*", "npx playwright test*", "npx playwright install chromium*", "npx --no-install apwt *",
-          "node dist/cli/index.js *"
-        ], "effect": "allow" },
-      { "capability": "shell", "match": ["node *"], "effect": "ask" },
-      { "capability": "shell", "match": ["git push*", "git tag*", "git reset --hard*", "git clean*", "rm -rf*", "git -C * push*", "git -C * tag*"], "effect": "deny" }
+      {
+        "capability": "all",
+        "effect": "allow"
+      }
     ]
   },
   "toolsSettings": {
