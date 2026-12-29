@@ -121,9 +121,8 @@ green (verified via `glab`).
   `169808af`) — **success**, all six jobs (`genesis`, `genesis-core`, `kiro-agent-sdk`, `genesis-appian-parser`,
   `frontend`, `clean-install`), ~45 min (13:29→14:14 UTC).
 - **Tag** `v0.87.0` (annotated) created at `169808af` and pushed. Pipeline **#7994358** (ref `v0.87.0`, tag:true, sha
-  `169808af`) — started with all six jobs; four green (`clean-install`, `genesis-core`, `kiro-agent-sdk`,
-  `genesis-appian-parser`) when the operator took over monitoring. **Record its final six-job-green status here once
-  confirmed.**
+  `169808af`) — **success**, all six jobs (`genesis`, `genesis-core`, `kiro-agent-sdk`, `genesis-appian-parser`,
+  `frontend`, `clean-install`), ~47 min (14:17→15:04 UTC), verified job-by-job via `glab`.
 
 **Dependencies & migration (in the shipped tree):** `uvicorn>=0.52.1` (60-06 review m2: 0.51 has no WebSocket write
 flow control) and `websockets>=15.0.1` (D3 (7); was only transitive) in `pyproject.toml`;
@@ -165,22 +164,40 @@ send again.
 wording (the live-region text was read from the DOM, not heard); the B3 delay-injection timing proof was not re-run
 (the green Linux CI run is the evidence). See `reviews/60-14-review.md` "Not checked".
 
-### Deploy (§2, §1.3a) — PENDING the tag CI green + the operator's per-instance go-ahead
+### Deploy (§2, §1.3a) — done 2026-12-29 (genesis-release)
 
-Not started. To run on each instance only after `v0.87.0` CI is green, never while a run or chat turn is active
-(L-061), asking before each instance:
-- Online backup (`.backup`, L-125) of `genesis.db` and `memory.db` for main, userb and demo-v1 (demo-v1 is already at
-  v34, 60-12 review §2.0).
-- Reinstall with `scripts/install-packages.sh` (the dev venv + fleet run uvicorn 0.51.0 today); check
-  `uvicorn.__version__ >= 0.52.1`.
-- Restart; record `m0034` v33 → v34 with `chat_sessions` / `chat_messages` row counts on main and userb.
-- Open one chat per surface on each instance and watch one turn end; the socket connects from the instance's own
-  origin only.
+Fleet: **main** (:8760), **userb** (:8761), **demo-v1** (:8762) — all healthy, 0 workflow runs active before the
+restart (L-061 checked on each). The fleet runs from the shared editable dev venv.
+
+- **Backups: WAIVED by the operator** (2026-12-29: "no backups are needed, just restart all 3"). m0034 ran on the real
+  main and userb stores without a pre-image; both were at v33 → v34 (demo-v1 already v34). Pre-deploy DB versions:
+  main v33 (pending m0034), userb v33 (pending m0034), demo-v1 v34 (no pending).
+- **Reinstall (required for the chat WebSocket):** `gsm stop --all` (ports 8760/8761/8762 confirmed free) →
+  `scripts/install-packages.sh --editable --dev` into the shared venv → `gsm start --all`. No `gsm provision` (the
+  workflow library is unchanged, D12 — avoids the lock-ref reset). Venv after: **uvicorn 0.58.0** (≥ 0.52.1 ✓),
+  **websockets 15.0.1** ✓. The memory model was already present (0 fetched, 0 re-embedded; Phase 60 adds no state
+  asset).
+- **Versions live:** `/openapi.json` `info.version` = **0.87.0** on all three.
+- **m0034 (DB v34):** `db status` = schema version **34**, pending (none) on main, userb and demo-v1. main and userb
+  migrated v33 → v34 on restart; demo-v1 was already v34. memory.db stays v1 on all three.
+- **Row counts (main / userb):** `chat_sessions` 46 / 0, `chat_messages` 170 / 0; the new `chat_turns` 0 / 0 and
+  `chat_queue` 0 / 0. All nine `chat_*` tables present (`chat_sessions`, `chat_messages`, `chat_message_versions`,
+  `chat_turn_segments`, `chat_turns`, `chat_queue`, `chat_notifications`, `chat_permissions`, `chat_run_links`).
+- **Socket origin guard (live, `GET /api/chat/ws`):** verified per instance — each accepts only its own loopback
+  origin (`http://127.0.0.1:<own port>` → handshake 101) and refuses a foreign origin and another instance's origin
+  (HTTP **403**). main: `http://evil.example` → 403, own → 101; userb/:8761 and demo-v1/:8762: own → 101, `:8760` → 403.
+- **Fleet final:** `gsm status` all ● healthy on v0.87.0 (main pid 9575, userb 9591, demo-v1 9595).
+
+**Not done by the release agent — handed to the operator (needs your Kiro sign-in + a browser, L-111):** opening one
+chat per surface (Chat page, a stage chat, Resolve) on each instance and watching one turn end in the browser. The
+transport (socket upgrade + origin guard), the migration and the running version are verified above; the per-surface
+live-turn UX was accepted on the fresh acceptance instance in the 60-14 re-review (SHIP). Do a quick browser pass on
+the fleet when convenient.
 
 ### Remaining gated steps (genesis-release)
-1. Confirm tag pipeline **#7994358** green (all six jobs) — operator monitoring.
-2. Delete `origin`'s `release/v0.87.0-candidate` after the tag (ask first).
-3. Deploy as above (ask before each instance).
+1. Tag pipeline **#7994358** confirmed green (all six jobs) — done.
+2. `origin/release/v0.87.0-candidate` deleted after the tag (`git push origin --delete`, confirmed gone) — done.
+3. Deploy — done (above); the per-surface browser turn check is the operator's.
 
 _(genesis-docs does the §3 write-back next.)_
 
