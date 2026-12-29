@@ -117,7 +117,7 @@ commit each, both tested).
 | 60-10 | genesis (`web/src/features/chat/`, `web/src/styles/`) | Web message rendering + motion |
 | 60-11 | genesis (`web/src/features/chat/`, `web/src/features/settings/`, `web/src/features/notifications/`, stage + Resolve hosts) | Web composer + actions |
 | 60-12 | genesis | Review, gates, live acceptance — **run 2026-12-28: NEEDS_CHANGES** (`reviews/60-12-review.md`: B1 follow after send, B2 Force stop unreachable, B3 CI red #7983397, B4 large diffs; m1, m2, n1–n3). Every other live row passed or is recorded Not run; ≈ 263 credits |
-| 60-14 | genesis (`web/src/features/chat/`, `genesis/chat/`, `tests/test_chat_*.py`, probes) | Fix pass (D17): B1–B4, m1, m2, n1–n3; then a scoped re-review (§3) and one CI run of the fixed candidate |
+| 60-14 | genesis (`web/src/features/chat/`, `genesis/chat/`, `tests/test_chat_*.py`, probes) | Fix pass (D17): B1–B4, m1, m2, n1–n3 — **BUILT** 2026-12-29 (genesis `cbdb5848`, `0c58c775`, local; base `f613051e`); **re-review SHIP** (`reviews/60-14-review.md`): every blocker and minor holds on real turns; CI pipeline **#7992883** at `0c58c775` green (all six jobs); open: m-1 (the session read says idle while Genesis kills a frozen engine), n-1..n-3; A7 `too_large` tests only; Safari Not run (the user's choice) |
 | 60-13 | genesis, project-tracker | Release + docs write-back |
 
 API sub-spec: **60-04**.
