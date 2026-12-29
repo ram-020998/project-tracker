@@ -368,9 +368,9 @@ status = "accepted"
 areas = ["api", "web-shell", "web-runs", "runs-worker", "config-secrets"]
 paths = []
 amends = []
-amended_by = ["ADR-085"]
+amended_by = ["ADR-085", "ADR-100"]
 superseded_by = ""
-rule = "ALL backend endpoints live under `/api` (+ SPA history fallback; only static Playwright reports sit on their own loopback origin, ADR-085); the client prepends `/api` centrally — never in components."
+rule = "ALL backend endpoints live under `/api` (+ SPA history fallback; reports on their own loopback origin, ADR-085; the chat WebSocket is /api/chat/ws, ADR-100); the client prepends `/api` centrally — never in components."
 reviewed_fp = "bdfe26648d7d321e"
 b04 = "skip"
 
@@ -404,9 +404,9 @@ status = "accepted"
 areas = ["chat", "runs-worker", "config-secrets"]
 paths = []
 amends = []
-amended_by = ["ADR-033", "ADR-034", "ADR-045", "ADR-076", "ADR-086", "ADR-089"]
+amended_by = ["ADR-033", "ADR-034", "ADR-045", "ADR-076", "ADR-086", "ADR-089", "ADR-101"]
 superseded_by = ""
-rule = "Chat is read-only: it observes/answers, never orchestrates or mutates; trust is fail-closed (read-only `@server/tool` allowlist + `auto_deny`); writes only in the per-session sandbox (ADR-034)."
+rule = "Chat is read-only: observes/answers, never orchestrates or mutates; trust fail-closed (read-only `@server/tool` allowlist + `auto_deny`); writes only in the per-session sandbox (ADR-034); sub-agents no wider (ADR-101)."
 reviewed_fp = "13c6db4fedd19a48"
 b04 = "include"
 
@@ -1055,9 +1055,9 @@ status = "accepted"
 areas = ["sdk-acp", "chat", "core-engine", "config-secrets", "security"]
 paths = []
 amends = ["ADR-029", "ADR-031", "ADR-032", "ADR-034", "ADR-045", "ADR-069", "ADR-083"]
-amended_by = []
+amended_by = ["ADR-101"]
 superseded_by = ""
-rule = "Start Kiro only as kiro-cli acp --agent-engine v3 under a Genesis-owned KIRO_HOME (nothing loaded from ~/.kiro; reads unscoped); trust: a projected agent, activation verified, fail closed; skills only from Genesis."
+rule = "Run Kiro only as kiro-cli acp --agent-engine v3 under a Genesis-owned KIRO_HOME (no ~/.kiro; reads unscoped); trust: projected agents, sub-agents too (ADR-101), activation verified, fail closed; Genesis skills only."
 reviewed_fp = "ea666e81cd67a0b1"
 
 [ADR-087]
@@ -1202,3 +1202,25 @@ amended_by = []
 superseded_by = ""
 rule = "A per-instance allow_qa_on_dev_host flag (CLI only, default off) lets the QA host equal the Dev host — never another environment's — with a warning wherever it applies; removed once a separate QA environment exists."
 reviewed_fp = "555f43d683617aa5"
+
+[ADR-100]
+title = "Chat turn delivery: server-task turns over one checked WebSocket (Phase 60)"
+status = "accepted"
+areas = ["chat", "api", "security"]
+paths = []
+amends = ["ADR-028"]
+amended_by = []
+superseded_by = ""
+rule = "A chat turn is a server task no viewer can cancel; live output goes over one Origin/Host-checked WebSocket under /api; every loss re-reads the session with its partial reply; a limit hit is a stored, visible card."
+reviewed_fp = "772b4a9463af4f7a"
+
+[ADR-101]
+title = "Sub-agents in chat, fail closed (Phase 60)"
+status = "accepted"
+areas = ["chat", "sdk-acp", "security"]
+paths = []
+amends = ["ADR-031", "ADR-086"]
+amended_by = []
+superseded_by = ""
+rule = "A chat agent may start Kiro sub-agents only as one Genesis-projected target per chat with equal or narrower trust; every other target is denied by rule (fail closed); sub-agents get no credit figure of their own."
+reviewed_fp = "20235f7d3f05a1a6"

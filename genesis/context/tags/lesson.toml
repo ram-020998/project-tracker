@@ -514,10 +514,10 @@ rule = ""
 reviewed_fp = "c9c3692b0516bf60"
 
 [L-083]
-areas = ["features-stages", "stories-workbench"]
+areas = ["features-stages", "stories-workbench", "chat"]
 phase = "46"
 rule = ""
-reviewed_fp = "dd8281f464869479"
+reviewed_fp = "5a42c5b00ad73684"
 
 [L-084]
 areas = ["collaboration-hub", "appian-integration", "features-stages", "hub-site"]
@@ -577,13 +577,13 @@ reviewed_fp = "d3d659bec6a2cd04"
 areas = ["runs-worker", "features-stages", "stories-workbench", "chat"]
 phase = "49"
 rule = ""
-reviewed_fp = "d717824b00e1f558"
+reviewed_fp = "f61dd0579e9f17ee"
 
 [L-094]
 areas = ["features-stages", "collaboration-hub", "stories-workbench", "web-shell", "runs-worker", "browser-testing"]
 phase = "49"
 rule = ""
-reviewed_fp = "96e95765c6edd03c"
+reviewed_fp = "f078bc0fac99d72b"
 
 [L-095]
 areas = ["stories-workbench", "kb-sync", "features-stages"]
@@ -673,13 +673,13 @@ reviewed_fp = "916737fe297d48cd"
 areas = ["browser-testing", "workflows-library", "api"]
 phase = "51"
 rule = ""
-reviewed_fp = "2e1bfe12aac7c093"
+reviewed_fp = "32e70a88e42433f7"
 
 [L-110]
 areas = ["browser-testing", "workflows-library"]
 phase = "51"
 rule = ""
-reviewed_fp = "6fd9d374d0694428"
+reviewed_fp = "fc0b2ad47afc998d"
 
 [L-111]
 areas = ["release-ci"]
@@ -697,13 +697,13 @@ reviewed_fp = "96e01ec5a9b7a647"
 areas = ["sdk-acp", "security", "chat", "core-engine"]
 phase = "53"
 rule = ""
-reviewed_fp = "fc6ec8bfa51028cc"
+reviewed_fp = "58200059a05b469b"
 
 [L-114]
 areas = ["sdk-acp", "core-engine", "chat"]
 phase = "53"
 rule = ""
-reviewed_fp = "01b969f22b751a9d"
+reviewed_fp = "7595851d0ab4279a"
 
 [L-115]
 areas = ["workflows-library", "browser-testing", "chat", "core-engine"]
@@ -715,13 +715,13 @@ reviewed_fp = "33791388427f2a38"
 areas = ["core-engine", "security", "config-secrets"]
 phase = "53"
 rule = ""
-reviewed_fp = "3c503552201966ef"
+reviewed_fp = "ae0cc0efe2be03a4"
 
 [L-117]
 areas = ["sdk-acp", "security", "chat"]
 phase = "53"
 rule = ""
-reviewed_fp = "cc4ff4a8205fbb95"
+reviewed_fp = "f067efa47565bbed"
 
 [L-118]
 areas = ["chat", "api"]
@@ -748,10 +748,10 @@ rule = ""
 reviewed_fp = "8ca14aba28676615"
 
 [L-122]
-areas = ["runs-worker", "web-runs", "core-engine"]
+areas = ["runs-worker", "web-runs", "core-engine", "chat"]
 phase = "54"
 rule = ""
-reviewed_fp = "0497f89c5a1cce0a"
+reviewed_fp = "b5f94b62502346d2"
 
 [L-123]
 areas = ["web-shell", "web-runs", "stories-workbench", "features-stages"]
@@ -805,7 +805,7 @@ reviewed_fp = "46614a285aed04b1"
 areas = ["security", "memory", "appian-integration"]
 phase = "55"
 rule = ""
-reviewed_fp = "c2a276f4f981ec05"
+reviewed_fp = "97017f11a6571af6"
 
 [L-132]
 areas = ["distribution", "config-secrets", "api"]
@@ -826,10 +826,10 @@ rule = ""
 reviewed_fp = "e67db0cc0298a620"
 
 [L-135]
-areas = ["browser-testing", "release-ci"]
+areas = ["browser-testing", "release-ci", "chat"]
 phase = "57"
 rule = ""
-reviewed_fp = "0855ff6dd579f84a"
+reviewed_fp = "29423d199c0652c2"
 
 [L-136]
 areas = ["release-ci"]
@@ -850,13 +850,37 @@ rule = ""
 reviewed_fp = "d68d5c4db7fa1842"
 
 [L-139]
-areas = ["db", "runs-worker"]
+areas = ["db", "runs-worker", "chat"]
 phase = "58"
 rule = ""
-reviewed_fp = "cdd27220e5b61ff5"
+reviewed_fp = "c14fba27508cb5bf"
 
 [L-140]
 areas = ["config-secrets"]
 phase = "58"
 rule = ""
 reviewed_fp = "0ad8d502d0996011"
+
+[L-141]
+areas = ["chat", "api", "distribution"]
+phase = "60"
+rule = ""
+reviewed_fp = "93ab5351ebaf5701"
+
+[L-142]
+areas = ["sdk-acp", "chat"]
+phase = "60"
+rule = ""
+reviewed_fp = "735cf7c1d2040dff"
+
+[L-143]
+areas = ["chat", "web-shell", "web-runs"]
+phase = "60"
+rule = ""
+reviewed_fp = "fe785633545008da"
+
+[L-144]
+areas = ["web-shell", "chat"]
+phase = "60"
+rule = ""
+reviewed_fp = "001667268e1c15ba"

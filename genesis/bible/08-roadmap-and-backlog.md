@@ -43,6 +43,7 @@ Shipped-phase detail now lives in `archive/bible-08-shipped-phases.md` (Phase 47
 - [Backlog — Phase 53 follow-ups (non-SDK KiroCrew ideas, Phase 52 path-rule input, readiness and chat nits, the D27 clock test, release leftovers)](../specs/backlog/phase-53-follow-ups.md)
 - [Backlog — Phase 54 follow-ups (m7, the parser bundle order, the umbrella's deferred scope, build findings, the flaky reap test)](../specs/backlog/phase-54-follow-ups.md)
 - [Backlog — Phase 55 follow-ups (the check-failed label, flakes, the umbrella's deferred scope: agent-written brief, versions, `mark_used`, anchor normalization; build findings; the library steering)](../specs/backlog/phase-55-follow-ups.md)
+- [Backlog — Phase 60 follow-ups (the plan checklist, m-1 the idle read during an engine kill (v0.87.x), review nits, Kiro's history after a kill, `read_file` truncation, the `/live` flakes, the reports-port reuse, the HTTP `Host` check)](../specs/backlog/phase-60-follow-ups.md)
 - [Backlog — Skill → Workflow Migration Program (formerly Phase 8)](../specs/backlog/skill-migration-program.md)
 - [Backlog — The Object Wiki as agent grounding/memory](../specs/backlog/wiki-as-agent-memory.md)
 - [Backlog — Story → Object Wiki cross-link ("Objects changed" on the story Implementation tab; ⌘K over wiki objects)](../specs/backlog/wiki-story-cross-link.md)

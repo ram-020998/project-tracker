@@ -2,7 +2,7 @@
 
 > **Status:** BUILT 2026-12-20 (§As built), review SHIP at round 2 (`reviews/58-17-review.md`). Base genesis `89116cd9`
 > (v0.86.1 = `6ab0b51c` + one docs commit); commits `8d3a1bbd`, `7f9e8a30`, `fe02ee73`, `892cccb4` (local, not pushed).
-> Release open (genesis v0.86.2).
+> Release: **shipped in genesis v0.87.0** (2026-12-29, with Phase 60); v0.86.2 was never tagged.
 > Was: SPEC-DRAFTED 2026-12-18. Repo: genesis (`web/`). Parent: `specs/phase-58-ui-revamp.md`. Decision D39.
 > Built by **genesis-dev**, reviewed by **genesis-review** (with a real-browser probe), released by **genesis-release**
 > as **genesis v0.86.2** (web only; no migration; genesis-workflows, playwright-appian and genesis-fleet unchanged).

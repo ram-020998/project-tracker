@@ -34,6 +34,14 @@ What the 3.x notes say that touches Phase 53:
    - W6 (load), W7 and W7b (steer), W8 (compact), W10 (model; try again to capture a fallback frame), W15 (tool ids
      and rules) and W19 (Stop, with the D15 note).
    Re-run the D19 projection probe for every caller shape, and `check_kiro()` against the real binary.
+2a. **Sub-agents in chat (ADR-101, Phase 60-07):** re-run the 60-02 §2 cases (`scripts/spikes/60-02/probe.py`
+   `sub-*`, with their negative control `sub-control-open`) to re-prove that the `subagent` deny/allow rule pair still
+   refuses every target but `genesis-sub-<x>`, that the child's frames still carry `_meta.kiro.agentSubtaskId`, and
+   that one `turn_completion` still meters parent and child together. First update the harness: `lib.py`
+   `Case.product` still builds 60-02's single agent; make it send `project_agents`' batch (the parent plus its
+   projected target) as the product does (60-07 decision 9). Also re-run `scripts/spikes/60-08/probe.py todo-tool`
+   (`todo-control`, `self-test`) for the deferred plan checklist (`specs/backlog/phase-60-follow-ups.md` §1) and check
+   whether `read_file` still cuts at 30,000 characters (§5 there).
 3. For every behaviour that differs, add a 3.x fixture beside the 2.37.1 one (both stay, so both versions are
    tested), and fix the SDK: for example the fallback-agent name, reserved ids, and preflight parsing.
 4. Add the verified 3.x version to `tool_ids.json` `kiro_cli_verified`. Keep 2.37.1 while it is still in use.

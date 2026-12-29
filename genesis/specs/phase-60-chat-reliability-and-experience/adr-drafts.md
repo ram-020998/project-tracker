@@ -1,5 +1,9 @@
 # Phase 60 — ADR drafts (filed by genesis-docs at 60-13 with `genesis-ctx add adr`)
 
+> **Filed 2026-12-29** as ADR-100 and ADR-101 in `reference/decision-log.md` (Accepted), each reconciled with what was
+> built (600 s silence, D13; the unconfirmed-stop drop, D17 (1); `uvicorn>=0.52.1`; child frames as the parent call's
+> progress; no per-sub-agent credits, D14). The decision log is the home; this file is the draft history.
+
 > Confirmed with the user 2026-12-26 (D11). ADR-100 and ADR-101 are the next free ids after ADR-099; check again at
 > filing. ADR-101 is filed only if 60-02's sub-agent probe passed and 60-07 was built (D5 (4)); otherwise drop it and
 > say so in the progress doc.

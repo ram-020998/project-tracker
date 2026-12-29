@@ -244,6 +244,12 @@ Detailed, evidence-backed records of what was actually built each phase live in
 
 From Phase 47 on: ≤ 5 lines per phase; detail lives in `progress/`.
 
+- **2026-12-29 — Phase 60 (chat reliability and experience): 🚢 SHIPPED, live acceptance partly open — genesis v0.87.0 (m0034, DB v34; ADR-100/101).**
+  Chat turns are server tasks over one checked WebSocket (no 300 s cut, nothing lost on reload or restart), a 4 h
+  backstop card, KiroCrew's functions (tool lines, diffs, sub-agents, quote/queue/reruns, search, notices). CI tag
+  #7994358 green; app pytest 3533, vitest 2240, SDK 454. ≈ 304 metered credits. Known issue m-1 (v0.87.x); Safari, the
+  `too_large` chip live and the post-deploy per-surface turn NOT run (L-111). L-141–L-144.
+
 - **2026-12-16 — Phase 57 (test flow model) + Phase 58 (UI revamp): 🚢 SHIPPED, live acceptance partly open — playwright-appian v0.4.1 → genesis v0.86.0 → v0.86.1 (2026-12-17) → genesis-workflows v0.30.0 (m0031–m0033, DB v33; ADR-095/096/097/098/099).**
   Per-app flow model + route-planned execution + regression packs + a Flow map; the rail + context panel, Light/Dark/System
   + seven colour themes, consistent page parts, a needs-you strip, run metrics on Runs; v0.86.1 adds the instance banner,

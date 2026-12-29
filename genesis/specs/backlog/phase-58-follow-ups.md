@@ -41,12 +41,14 @@ The three optional nits left at the scoped re-review (58-09 round 4 SHIP). See `
 
 ## 5. Test flakes and a hanging test
 
-- `tests/test_run_liveness.py::test_live_reconnect_that_missed_a_hint_gets_one_resync_and_no_replay` — a timing flake
-  under load (D37, the 58-10 post-release review).
-- `tests/test_run_liveness.py::test_live_reconnect_that_missed_nothing_gets_no_resync` — a timing flake under load
-  (the 58-02 review, carried from Phase 55). Give both a deterministic wait for the `run.final` frame.
-- `tests/test_config.py::test_server_readiness_probe` **hangs** when a real docker (Colima) is running — it blocks on a
-  host docker keychain prompt. Stub the handshake or give it a timeout (57-05 §8.8, 57-13 §7).
+- `tests/test_run_liveness.py::test_live_reconnect_that_missed_a_hint_gets_one_resync_and_no_replay` and
+  `::test_live_reconnect_that_missed_nothing_gets_no_resync` — timing flakes under load. **Moved** to
+  `specs/backlog/phase-60-follow-ups.md` §6 (seen again in 60-04, 60-05, 60-07, 60-09 and 60-11); that is their one home.
+- ~~`tests/test_config.py::test_server_readiness_probe` **hangs** when a real docker (Colima) is running — it blocks on a
+  host docker keychain prompt. Stub the handshake or give it a timeout (57-05 §8.8, 57-13 §7).~~ **Closed 2026-12-29:**
+  fixed by genesis `4138c7f7` (the handshake stub) and `0f60ded1` (a `DOCKER_CONFIG` with a `config.json` that has a
+  non-empty `auths` and no `credsStore`, so Docker never calls the keychain helper; L-131); review SHIP at round 2
+  (`specs/backlog/reviews/58fu-readiness-probe-keychain-hang-review.md`); shipped in genesis v0.87.0.
 
 ## 6. The temporary QA-on-Dev-host override — remove it (ADR-099)
 

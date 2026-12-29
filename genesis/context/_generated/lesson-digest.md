@@ -143,3 +143,7 @@ Full text: `genesis-ctx lesson <ID>`. Areas: `genesis-ctx area <name>`.
 - L-138 — If the URL or data decides a value a page shows, derive it during render, not in an effect: an effect syncs it one render late, so the wrong frame is drawn once — catch it with a MutationObserver (Phase 58).
 - L-139 — A 'newest per key' reader built on a paged list inherits the page size: read it in one SQL window, test it with more than a page of newer rows, and check the test against the old code so it fails on the bug (Phase 58).
 - L-140 — A CLI that writes a store the server also writes makes in-process locks insufficient: put a cross-process file lock on every writer of the file (extends L-019) (Phase 58).
+- L-141 — Probe a server's real write flow control before designing backpressure on a queue, and pin the version that has it: uvicorn below 0.52.1 queued 2.5 GB in 30 s while the hub queue stayed at 65 KB (Phase 60).
+- L-142 — On v3 a cancelled answer does not stop a running MCP call, and a frozen kiro-cli never answers a cancel: treat an unconfirmed cancel as a dead engine, kill its process tree, load the session anew (Phase 60).
+- L-143 — A real-browser probe guards a behaviour only while every later change to that view re-runs it: 60-10 broke 60-09's follow (543 px) unseen until 60-12; sample continuously, on every host surface (Phase 60).
+- L-144 — Edit text that may hold line breaks in a Textarea (an <input> strips them), and open a popover from a Radix menu item only after the menu's focus restore, or it closes at once (Phase 60).

@@ -1,6 +1,7 @@
 # 60-13 — Release and onboarding
 
-> **Status:** SPEC-DRAFTED 2026-12-26; **ready 2026-12-29**: 60-14 re-review SHIP, CI #7992883 green at `0c58c775`;
+> **Status:** **DONE 2026-12-29** — released genesis v0.87.0 (As run below), write-back done (genesis-docs, §3:
+> `progress/phase-60-chat-reliability-and-experience.md`). SPEC-DRAFTED 2026-12-26; **ready 2026-12-29**: 60-14 re-review SHIP, CI #7992883 green at `0c58c775`;
 > release with m-1 open as a known issue (D18). Repos: genesis, project-tracker. Parent:
 > `specs/phase-60-chat-reliability-and-experience.md`. Run by **genesis-release** (asks before every tag and push), then
 > **genesis-docs** for the write-back. Starts after 60-12 = SHIP with its live acceptance done, or an explicit user

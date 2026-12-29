@@ -184,3 +184,6 @@ areas = ["browser-testing", "db", "api", "web-runs", "features-stages", "stories
 
 ["Phase 58 — UI revamp: the rail and context panel, colour themes, consistent pages (genesis v0.86.0; +v0.86.1 = 58-14/15/16; ADR-097/098/099)"]
 areas = ["web-shell", "api", "web-runs", "config-secrets", "runs-worker", "kb-sync", "features-stages", "stories-workbench", "browser-testing", "hub-site"]
+
+["Phase 60 — Chat reliability and experience: server-task turns over one WebSocket, KiroCrew's chat functions (genesis v0.87.0; m0034, DB v34; ADR-100/101)"]
+areas = ["chat", "api", "sdk-acp", "db", "config-secrets", "web-shell", "security"]

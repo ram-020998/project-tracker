@@ -51,3 +51,60 @@
   not in Kiro's own session history, so the next Continue may redo work the partial already shows.
 - **To consider:** include the kept partial (or a short summary of it) in the continue prompt when the last end was a
   kill (`cancel_ack: "unconfirmed"`); measure the credit cost first.
+
+## 5. `read_file` cuts a document at 30,000 characters (60-02 §1.2)
+
+- **What:** on kiro-cli 2.37.1, the engine's `read_file` returned the first 30,000 characters of a 347,241-byte
+  document ("truncated to fit the available context") in 0.01 s, and a one-line document cannot be paged by line
+  (60-02 decision 2: the first `silence-b` run's model refused to write). A stage chat may therefore not see the whole
+  of a large document (real stage documents are 280–360 KB of HTML, 60-12 B4).
+- **To investigate:** whether `read_file`'s `offset` / `limit` page past the cut on a multi-line document (60-02 §4.2
+  records both arguments), and whether a stage chat's steering should tell the agent to page; measure on the real stage
+  documents first. Re-check on a kiro-cli upgrade (`specs/backlog/kiro-cli-3x-reverify.md`).
+
+## 6. The `/live` reconnect tests flake under load (moved from `phase-58-follow-ups.md` §5)
+
+- **What:** `tests/test_run_liveness.py::test_live_reconnect_that_missed_nothing_gets_no_resync` (`['resync'] ==
+  ['run.final']`) and its sibling `::test_live_reconnect_that_missed_a_hint_gets_one_resync_and_no_replay` fail when
+  another suite runs at the same time and pass alone (37/37). Seen in 60-04, 60-05, 60-07, 60-09 and 60-11 (the 58-02
+  and 58-10 reviews and Phase 55 before them). No Phase 60 change touches Run Detail's `/live`.
+- **Fix:** make them load-independent: a fake clock or a wait for the `run.final` frame instead of wall-clock timing
+  (L-135, as `chat_fakes.until` did for the chat tests in 60-14 B3).
+
+## 7. The reports server does not reuse its port after a stop (60-12 review observation)
+
+- **What:** a `genesis serve` started right after a graceful stop failed twice with "could not open its reports port
+  8870 ([Errno 48] Address already in use)". The ADR-085 reports server (app port + 100) seems not to set address
+  reuse, so a restart within the socket's `TIME_WAIT` fails. Pre-existing; seen on the 60-12 acceptance instance.
+- **To do:** reproduce (stop, then start at once), set `SO_REUSEADDR` on the reports listener (not `SO_REUSEPORT`, so
+  two live servers still cannot share it), with a test that restarts on the same port.
+
+## 8. The HTTP API answers any `Host` (60-12 review observation; ADR-026 hardening)
+
+- **What:** `http://127.0.0.1.nip.io:8770` loaded the SPA and the API: only the chat socket checks `Host`
+  (`genesis/api/chat_ws.py`, ADR-100), and it refused that origin, so the chat stayed empty there. A page on a
+  rebinding DNS name could therefore reach the local API (DNS rebinding). Pre-existing; not a Phase 60 change.
+- **To do:** a `Host` allow-list middleware for every HTTP route (the loopback names on the bound port, plus the
+  `--i-understand-no-auth` bind's own address, ADR-026), sharing `chat_ws.allowed_hosts`, with a bypass and a positive
+  corpus (L-088). The ADR-085 reports origin already checks `Host`.
+
+## 9. The 60-02 spike harness predates the sub-agent target batch
+
+- **What:** `scripts/spikes/60-02/lib.py` `Case.product` builds the single agent of 60-02, not 60-07's
+  `project_agents` batch (the parent plus its `genesis-sub-<x>` target), so re-running the §2 sub-agent cases on a new
+  kiro-cli would not probe the product's shape (60-07 decision 9, L-117). Detail and the re-probe steps:
+  `specs/backlog/kiro-cli-3x-reverify.md` §2 item 2a.
+
+## 10. Optional nits left open in reviews
+
+- 60-08 round 3: n-R3-1 a repeated note line in `fork_session`; n-R3-2 no test pins the "in <app>" title form, and
+  `get_hub_objects` / `get_shared_objects` read "Get … <app>"; n-R3-3 one fork-of-fork assert accepts both `fork` and
+  `preamble`; n-R3-4 the refusal says "no reply yet" where the reply failed to store.
+- 60-12 Not checked, still not run: the `model_unavailable` → Settings → Kiro variant on Resolve (unit-tested only),
+  A11's Resolve bell link, rerun buttons clicked in a browser (the mechanism ran live through the API), the 4408
+  slow-consumer path (unreachable on real data), and the `too_large` chip on a real turn (tests only).
+- Found by the write-back's architecture review (code, not docs): module docstrings still say "ADR-100 draft" /
+  "ADR-101 draft" (`genesis/chat/{turns,hub,subagents,mode_profile}.py`, `genesis/api/chat_ws.py`, the SDK's
+  `__init__.py` / `agent_spec.py`, `tests/test_chat_subagents.py`), and `tests/test_chat_api.py` still calls itself
+  "chat API + SSE"; the web never sends the contract's client `ping` frame (`live/socket.ts` sends only `watch`);
+  `chatWireApi.generateTitle` (`POST …/title/generate`) has no caller in the web.

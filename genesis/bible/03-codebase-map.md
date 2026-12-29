@@ -1457,3 +1457,74 @@ genesis-hub-site/     58-13 ports the Phase 58 design (rail, context panel, pale
                       assets/js/{theme,core,shell,pages-home,pages-app,pages-board,main}.js, tools/smoke.cjs (BUILT, not
                       released). Its own docs are the home: genesis-hub-site/docs/ (porting-genesis-ui.md, component-map.md).
 ```
+
+**Phase 60 — Chat reliability and experience: server-task turns over one WebSocket, KiroCrew's chat functions (genesis v0.87.0; m0034, DB v34; ADR-100/101):**
+```
+genesis/genesis/
+  chat/wire.py           the Phase 60 chat contract (Pydantic): every HTTP body + socket frame; SERVER_FRAME_MODELS →
+                         CHAT_FRAME_TYPES, SOCKET_FRAME_TYPES, CHAT_CLIENT_FRAME_TYPES; VALUE_SETS (every Literal by name);
+                         CHAT_ERROR_STATUS; ID_PATTERNS + check_id (L-128); CLOSE_CODES + limits (TURN_LIMIT_MIN/MAX/DEFAULT_S
+                         300/86,400/14,400, PERMISSION_WAIT_DEFAULT_S 600, DIFF_* 60-14); parse_frame, dump (the one
+                         serializer), error_body; MessageMeta's validator = the one meta reader; RunNotificationRow,
+                         ToolLine.segment, ChangeDiff (too_large, hunks), SubagentRecord, SessionSnapshot.
+  chat/turns.py          TurnRunner (a turn is a server task holding the session lock): _absorb, segments cut + stored at each
+                         cut, _store (end computed once, reply + marker in one tx) → _announce; outcomes end_turn/stopped/
+                         limit/error/interrupted; CHAT_TOOL_STALL_S 720, CHAT_SILENT_S 600, CHAT_COMPACTION_FAILED_S 60,
+                         CANCEL_ACK_WAIT_S 10, FORCE_STOP_WAIT_S 15; an unconfirmed end drops the client (60-14 B2); _usage
+                         (the model, m1); _new_line/_update_line (titles, segment); sub-agent split (_subagent_*); _fold.
+  chat/hub.py            ChatHub: one feed per watched session (ChatManager.subscribe_frames → FrameSubscription), hold behind
+                         the snapshot + release floor, status every 5 s, backpressure over queue + held + transport buffer
+                         (4408; 1009/1011/1012), per-watch limits, shielded cleanup that never touches a turn (L-118).
+  api/chat_ws.py         GET /api/chat/ws: refusal(scope) (exact loopback Origin + Host on the bound port, 403 + one WARNING
+                         before accept), dev_origin (GENESIS_DEV_WEB_ORIGIN), allowed_origins/hosts, find_transport.
+  chat/tool_titles.py    title_for(tool, arguments, raw, root, resolve_object, resolve_app) → (title, target); ARGS (129 tools
+                         from the 60-02 table), kb_resolver (UUID by KB name only when confirmed, L-095), kb_app_resolver.
+  chat/files.py          tool payloads (tools/<id>.json, 1 MiB output cap), TurnFiles (sha256 manifests, L-130; content-addressed
+                         blobs/), visible_text (HTML without markup or data-cid), read_change, line_hunks + with_server_diff
+                         (difflib over 400,000 chars, 2 s / 5 MB bounds), list_files (@), copy_session_dir.
+  chat/reruns.py         plan_prime (kiro_session_id cleared before any await), apply_prime / fork_kiro (session/fork, then
+                         session/load in a new process), rewind, edit_plan, regenerate_plan, switch_version, fork_session,
+                         auto_title, search.  chat/notices.py ChatTurnNotifier (only when no socket watches), chat_link,
+                         unread_sessions.
+  chat/subagents.py      SubagentRun, new_child_id (s-<12 hex>), end_status, records at <state>/chat-sessions/<id>/subagents/
+                         (Settings.chat_sessions_dir), session_dir (one plain segment), delete_session_dir (ADR-101).
+  chat/manager.py        start_turn, continue_turn, cancel(force), the queue (queue_add/edit/reorder/delete, _dispatch_queue),
+                         turn limits, recover_interrupted (startup, run-owner lock), publish/session_seq/snapshot/_wire_message,
+                         subagent, add_turn_end_listener, chat_kiro_env; stream_turn and the SSE paths removed (60-09).
+  chat/store.py          ChatTurnStore (finish = CAS, BEGIN IMMEDIATE), ChatQueueStore, visible()/VISIBLE_SQL, page, search,
+                         versions (archive/show_version), hide_from, copy_rows.  chat/mode_profile.py SESSION_ACTIONS,
+                         session_actions, allows, subagent_target(_id), _withheld, subagent_hint.
+  config/chat_settings.py  /config/chat: {turn_limit_secs, permission_wait_secs} in <state>/chat.json (atomic, clamped).
+  runtime/settings.py    chat_turn_timeout removed; warn_retired_env (GENESIS_CHAT_TURN_TIMEOUT warns once); chat_sessions_dir.
+  db/migrations/m0034_chat_turns.py  DB v34: chat_turns, chat_turn_segments, chat_queue, chat_message_versions, session title
+                         source + pinned + turn limit, chat_messages.kiro_message_id.
+  api/chat.py            _register_phase60_turn_routes, _register_phase60_action_routes, ChatSessionNotFound +
+                         install_chat_errors, the session list marks (running, outcome, unread), _quote_refusal.
+  runtime/notifications.py NotificationStore.list(source=); api/notifications.py GET /notifications?source= (L-139).
+genesis/packages/kiro-agent-sdk/src/kiro_agent_sdk/
+  timeouts/session/client  TRANSPORT_MARGIN_S 60, TurnWatch compaction-failed check, SessionStatus kinds (user_message_id_
+                         assigned, turn_start/turn_end, summarization_*, pending_interaction), stop-reason codes, cancel_grace,
+                         ResultMessage.answered/stop_details/user_message_id; fork_session + Session._foreign.
+  agent_spec.py          SubagentTarget, TrustPolicy.subagent_tool/subagent_targets/wider_parts, subagent_rules, project_agents.
+  updates.py             SubagentFrame / subagent_frame (agentSubtaskId split).  tool_ids.json `subagent`.
+genesis/web/src/features/chat/
+  live/                  the socket client + transcript engine: socket.ts (ChatSocket: backoff, 4408/1006, silence watchdog),
+                         reduce.ts (SessionView: snapshot + replay floor, settling, dispatched), store.ts (chatLive(): re-reads,
+                         batching, send), hooks.ts (useChatLive, useLiveTurn), Transcript.tsx (@tanstack/react-virtual, pill,
+                         minimap, one polite live region), follow.ts (followThroughResize, 60-14 B1), rows, parts, smooth, announce.
+  render/                one ReplyModel (model.ts) drawn by Reply.tsx for live, snapshot and stored replies: ToolLine,
+                         ThinkingBlock, TurnEndCard + endText, continue, FileChips/FileDiff/diff (jsdiff; server hunks), SubagentCard,
+                         ChatSidePanel + panel, TurnFooter, WorkingStrip, ChatMarkdown/markdown/liveTail, highlight + hljs (lazy).
+  compose/               store (quote, Steer|Queue, model picker), quote/QuoteCard/SelectionToolbar, jump (?m=), MessageActions +
+                         reruns, UserMessage, QueueCards/queue (@dnd-kit), StopControl (Force stop at 5 s), input, limits/TurnLimit,
+                         ChatMenu.  messages.tsx (UserBubble, SystemNudge, CrDivider, McpNoticeCard).
+  (also) lib/api/chat.ts chatWireApi (+ socketUrl in lib/api/client.ts); lib/api/sse.ts (Run Detail only); types/chat.ts Phase 60
+                         section (parseChatFrame, CHAT_VALUE_SETS); settings/components/ChatTurnSettings.tsx; notifications/
+                         chat-notices.ts + ChatNoticeToasts.tsx; test/chat-live.ts, test/chat-server.ts; fixtures chat/{frames,
+                         client,shapes}/ + contract.json.
+genesis/scripts/       spikes/60-02/ (probes on kiro-cli 2.37.1; Case.product still builds the single agent), spikes/60-08/
+                       (todo_list FAIL), probes/chat_ws_smoke.py (CI clean-install), probes/phase60-09-transcript.mjs,
+                       phase60-10-rendering.mjs, phase60-11-composer.mjs.
+Removed: POST …/messages as SSE and …/messages/stream, GET …/notifications/stream, legacy_events, stream_turn, useChatTurn,
+useSession, useSessionNotifications, useResolveStream, AssistantBlock/LiveAssistant, stoppedUserSeqs.
+```

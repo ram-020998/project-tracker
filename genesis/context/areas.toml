@@ -186,7 +186,14 @@ paths    = ["genesis/genesis/chat/**", "genesis/genesis/skills/**",
             # Phase 55 (ADR-089): the run-bound Resolve chat, its MCP server, routes and web tab
             "genesis/genesis/mcp/resolve_server.py", "genesis/genesis/api/resolve_routes.py",
             "genesis/web/src/features/run-detail/components/resolve/**", "genesis/web/src/types/resolve.ts",
-            "genesis/web/src/lib/api/resolve.ts"]
+            "genesis/web/src/lib/api/resolve.ts",
+            # Phase 60 (ADR-100/101): the chat socket, its settings, the chat wire types and client, chat notices
+            "genesis/genesis/api/chat_ws.py", "genesis/genesis/api/chat.py", "genesis/genesis/config/chat_settings.py",
+            "genesis/web/src/types/chat.ts", "genesis/web/src/lib/api/chat.ts",
+            "genesis/web/src/features/notifications/chat-notices.ts",
+            "genesis/web/src/features/notifications/ChatNoticeToasts.tsx",
+            "genesis/web/src/features/settings/components/ChatTurnSettings.tsx",
+            "genesis/web/src/test/fixtures/chat/**"]
 keywords = ["chat", "copilot", "chat mode", "skill", "steering", "session"]
 skills   = ["genesis-backend-dev", "genesis-web-dev"]
 gates    = ["cd genesis/packages/kiro-agent-sdk && ../../.venv/bin/python -m pytest -q",

@@ -1,6 +1,10 @@
 # Phase 60 — Chat that never loses a turn, with KiroCrew's chat functions in Genesis's own look
 
-> **Status:** SPEC-DRAFTED 2026-12-26 (genesis-spec); **60-02 and 60-03 BUILT 2026-12-27**, their As builts folded into
+> **Status:** 🚢 **SHIPPED 2026-12-29 in genesis v0.87.0** (tag pipeline #7994358 green; m0034, DB v34; ADR-100 and
+> ADR-101 Accepted; write-back done, `progress/phase-60-chat-reliability-and-experience.md`). **Live acceptance partly
+> open (L-111):** known issue m-1 (D18, fix v0.87.x); Safari not run; the `too_large` chip tests only; the post-deploy
+> per-surface turn on the fleet open until the user confirms it. SPEC-DRAFTED 2026-12-26 (genesis-spec); **60-02 and
+> 60-03 BUILT 2026-12-27**, their As builts folded into
 > the later sub-specs. Decisions D1–D18
 > (`phase-60-chat-reliability-and-experience/60-01-findings.md` §7). Sub-specs:
 > `phase-60-chat-reliability-and-experience/60-01..60-13`. ADR drafts: `phase-60-chat-reliability-and-experience/adr-drafts.md`
@@ -119,7 +123,7 @@ commit each, both tested).
 | 60-11 | genesis (`web/src/features/chat/`, `web/src/features/settings/`, `web/src/features/notifications/`, stage + Resolve hosts) | Web composer + actions |
 | 60-12 | genesis | Review, gates, live acceptance — **run 2026-12-28: NEEDS_CHANGES** (`reviews/60-12-review.md`: B1 follow after send, B2 Force stop unreachable, B3 CI red #7983397, B4 large diffs; m1, m2, n1–n3). Every other live row passed or is recorded Not run; ≈ 263 credits |
 | 60-14 | genesis (`web/src/features/chat/`, `genesis/chat/`, `tests/test_chat_*.py`, probes) | Fix pass (D17): B1–B4, m1, m2, n1–n3 — **BUILT** 2026-12-29 (genesis `cbdb5848`, `0c58c775`, local; base `f613051e`); **re-review SHIP** (`reviews/60-14-review.md`): every blocker and minor holds on real turns; CI pipeline **#7992883** at `0c58c775` green (all six jobs); open: m-1 (the session read says idle while Genesis kills a frozen engine), n-1..n-3; A7 `too_large` tests only; Safari Not run (the user's choice) |
-| 60-13 | genesis, project-tracker | Release + docs write-back |
+| 60-13 | genesis, project-tracker | Release + docs write-back — **DONE 2026-12-29**: genesis **v0.87.0** (`fe62d878`, `169808af`; master #7993996 and tag #7994358 green); fleet main/userb/demo-v1 on v0.87.0, DB v34; ADR-100/101 filed, L-141–L-144, the progress doc, the architecture docs (genesis `b58bf7a4`, local) |
 
 API sub-spec: **60-04**.
 
