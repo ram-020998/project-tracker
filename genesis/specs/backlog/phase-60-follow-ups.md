@@ -20,3 +20,34 @@
   kiro-cli (`specs/backlog/kiro-cli-3x-reverify.md`); if the v3 engine gains a todo tool or starts sending ACP `plan`
   frames, build 60-08 §2a 2 (add the tool to every mode's projection, map its calls or the plan frames to
   `agent.plan`, store the last list on `meta.plan`) and 60-10 §2.4.
+
+## 2. m-1: the chat reads as idle while Genesis kills a frozen engine (60-14 re-review, D18)
+
+- **What:** when Kiro does not confirm a Stop or a limit's cancel, Genesis kills its kiro-cli tree before announcing
+  the end (60-14 decision 3, D17 (1)); that takes up to ~8 s after the 10 s grace (8.1 s after Stop, 8.3 s after Force
+  stop, measured). Meanwhile the session read already reports the chat as idle: a reload or a second tab shows the end
+  card and an idle composer, and a send there fails with a `409 turn_running` banner; the first tab keeps a Force stop
+  button that does nothing after 10 s. Nothing is lost, and the next send after the end works.
+- **Source:** `specs/phase-60-chat-reliability-and-experience/reviews/60-14-review.md`, finding m-1.
+- **Fix (the reviewer's smallest):** report the turn as running (`stop_state: "killing"`) until `turn.ended` is sent,
+  and show the existing disabled "killing" spinner in place of Force stop during the drop. Test with a fake client
+  whose `cancel()` never answers: the snapshot and `status` say running/killing until the end frame; a reload in
+  between shows the spinner, never an idle composer.
+- **Ships as:** a v0.87.x patch after the Phase 60 release (D18); the release notes name it as a known issue.
+
+## 3. Nits from the 60-14 re-review
+
+- **n-1:** the "Jump to latest" pill flashes for 50–200 ms when the working strip appears or disappears (one 50 ms
+  sample 158 px from the end on a stage chat at 1440 px; the view still ends at the end). Hide the pill while a resize
+  re-pin is pending.
+- **n-2:** the probes' "the strip shrank the scroller" check also passes when the scroller grows (it did in 60-10's
+  stage and Resolve cases); make it assert the direction it means, or drop it in favour of the follow check.
+- **n-3:** the reply footer shows the model id (`claude-haiku-5.5`) rather than its display name; use the name the
+  model list (`GET /chat/models`) gives.
+
+## 4. Kiro's history lacks the partial reply after a kill (60-14 re-review observation)
+
+- **What:** after Genesis kills a frozen engine (or Force stop), the partial reply Genesis kept is in `genesis.db` but
+  not in Kiro's own session history, so the next Continue may redo work the partial already shows.
+- **To consider:** include the kept partial (or a short summary of it) in the continue prompt when the last end was a
+  kill (`cancel_ack: "unconfirmed"`); measure the credit cost first.

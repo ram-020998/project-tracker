@@ -1,6 +1,7 @@
 # 60-13 — Release and onboarding
 
-> **Status:** SPEC-DRAFTED 2026-12-26. Repos: genesis, project-tracker. Parent:
+> **Status:** SPEC-DRAFTED 2026-12-26; **ready 2026-12-29**: 60-14 re-review SHIP, CI #7992883 green at `0c58c775`;
+> release with m-1 open as a known issue (D18). Repos: genesis, project-tracker. Parent:
 > `specs/phase-60-chat-reliability-and-experience.md`. Run by **genesis-release** (asks before every tag and push), then
 > **genesis-docs** for the write-back. Starts after 60-12 = SHIP with its live acceptance done, or an explicit user
 > decision to release first (then said plainly in the release notes, README row and state, L-111). One release (D12).
@@ -20,10 +21,11 @@
    the restart runs m0034 on the real store (L-125).
 4. `npm run build`, commit `web/static/` separately; `git show --stat <sha> -- web/static` after the build settled
    (L-089); the release commit holds every changed file (L-056) and touches `web/**` (L-030).
-5. **One CI run of the candidate before the release commit** (L-112); then tag, push on the user's go-ahead; CI green
-   (packages, genesis, frontend, clean-install). The branch `release/v0.87.0-candidate` on origin (pushed by 60-12 for
-   pipeline #7983397) is reused: push the 60-14 head to it for that CI run, and delete it after the tag (each push and
-   the delete asked first). Starts only after 60-14's re-review is SHIP.
+5. **One CI run of the candidate before the release commit** (L-112): **done** — `release/v0.87.0-candidate` at the
+   60-14 head `0c58c775`, pipeline **#7992883**, all six jobs green (60-14 review). If any commit lands after
+   `0c58c775` before the release commit (the version bump and `web/static` aside), run CI on the candidate again. Then
+   tag, push on the user's go-ahead; CI green (packages, genesis, frontend, clean-install). Delete
+   `release/v0.87.0-candidate` after the tag (asked first).
 6. genesis-workflows, playwright-appian and genesis-hub-site are not released (D12); no pin moves (L-057 checked:
    nothing pins the genesis app for chat). The release also carries the readiness-probe test fix (genesis `4138c7f7`,
    `0f60ded1`; test code only).
@@ -34,7 +36,11 @@
    calls show what they touched; thinking, file changes and diffs; sub-agents (if 60-07 shipped); quote, copy,
    queue, Force stop; edit, regenerate, rewind and fork on the Chat page (not in stage chats or Resolve, by design);
    search, pins and auto-titles; chat notifications; `GENESIS_CHAT_TURN_TIMEOUT` is no longer read. Name every 60-12
-   row not run (L-111).
+   row not run (L-111). **Known issue (D18):** if Kiro freezes and does not confirm a Stop, Genesis restarts it, which
+   takes up to about 8 seconds; during that time another tab or a reload shows the chat as idle and a send there is
+   refused with "a turn is already in progress"; wait a few seconds and send again (fix planned for v0.87.x,
+   `specs/backlog/phase-60-follow-ups.md` §2). **Not run:** Safari (the user's choice); A7's "too large to compare"
+   chip on a real turn (covered by tests only).
 
 ## 2. Deploy
 

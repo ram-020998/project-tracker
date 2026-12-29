@@ -1,7 +1,7 @@
 # Phase 60 — Chat that never loses a turn, with KiroCrew's chat functions in Genesis's own look
 
 > **Status:** SPEC-DRAFTED 2026-12-26 (genesis-spec); **60-02 and 60-03 BUILT 2026-12-27**, their As builts folded into
-> the later sub-specs. Decisions D1–D17
+> the later sub-specs. Decisions D1–D18
 > (`phase-60-chat-reliability-and-experience/60-01-findings.md` §7). Sub-specs:
 > `phase-60-chat-reliability-and-experience/60-01..60-13`. ADR drafts: `phase-60-chat-reliability-and-experience/adr-drafts.md`
 > (ADR-100, ADR-101).
@@ -53,6 +53,7 @@ quotes, sub-agent panels, plans, the motion), in a look that is Genesis's own (D
 | D15 | Amends D4 item 4: the plan checklist mirrors kiro-cli's `todo_list` tool (KiroCrew's model), behind a probe in 60-08 §2a; to the backlog if the probe fails (2.37.1 sends no ACP plan frames). |
 | D16 | Live acceptance on a separate acceptance instance (own non-editable venv, a copy of demo-v1's state, :8770/:8771), not the fleet; torn down after the verdict (60-12 §2.0). |
 | D17 | 60-14 fix pass after 60-12's NEEDS_CHANGES: B1 follow after send, B2 an unconfirmed stop drops the client (Force stop at 5 s), B3 deadline waits in tests, B4 server-side `difflib` hunks, plus m1, m2, n1–n3; a scoped re-review. |
+| D18 | Release with 60-14's m-1 (idle shown during the ~8 s kill of a frozen engine) open: backlog for v0.87.x, a known issue in the release notes. |
 
 ## 4. Current state (code-grounded — detail in `60-01-findings.md` §2–§3)
 
