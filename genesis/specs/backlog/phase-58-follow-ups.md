@@ -179,3 +179,40 @@ compare in a spec (a proposed Phase 59): split the job into parallel CI jobs by 
 (`-n auto`) after finding tests that share state (the SQLite files, ports, the `test_config` docker probe in §5),
 and run only the affected tests locally while CI keeps the full set. L-112 applies: whatever runs locally must also
 run in the CI image.
+
+### As built (2026-12-31, genesis-dev; local only, not pushed)
+
+The genesis app suite runs in parallel by default: `[tool.pytest.ini_options] addopts = "-n auto --dist worksteal"`,
+with `pytest-xdist==3.9.0` and `execnet==2.1.2` pinned in the dev extra. No gate command and no `.gitlab-ci.yml` line
+changed. `-n 0` runs one process (one test: 0.7 s at `-n 0`, 3.7 s at `-n auto`). Review: SHIP at round 4
+(`reviews/58fu-11-test-suite-xdist-review.md`). Scratch evidence: `/tmp/testspeed/`, `/tmp/colima/gr-58fu11/`.
+
+- **Commits** (genesis master, base `b58bf7a4`; the 61-02 commits `d12fecb3`, `9cd3c38d`, `b7b126ad` from another
+  session sit between them): `991d1781` role-scan cache cleared per test, and the compose fixture reads the recorded
+  scanner; `9ab06911` the recording-login test checks its own temp root; `d3917044` `/live` tests wait for the route's
+  status read (by event), and the d57 planner budget counts CPU time; `3dc65077` **fix(chat)**: the steer's segment cut
+  happens at the engine's `steering_injected`; `1afea9d3` the xdist pins and addopts; `411a0096` the shared scan
+  workspace install and the scan recording write take an `flock`; `89d5fa9b` `-n auto` is capped at the container's
+  CPU quota (`genesis/testing/xdist_workers.py`, answered from `tests/conftest.py`); `a1883230` the recording is
+  replaced whole, and both scan locks have tests; `480a9270` **fix(kiro-agent-sdk)**: a write refused by kiro-cli's
+  exit raises the classified exit, not `process_died`; `1e118b23` the SDK retrieves the failed future and tests the
+  bound.
+- **Times (11-CPU dev host):** serial baseline 3533 passed, 5 skipped in **1396 s**. Parallel, `-n auto`, back to back:
+  worksteal 367, 388 and 377 s; load 433, 410 and 405 s; loadfile 416 and 418 s. Final head, three runs in a row: 3638
+  passed, 5 skipped in **440, 441 and 406 s**, on a host loaded by another session (load average about 30). CI image
+  (`python:3.13`, `--cpus=2`, aarch64 colima): 2 workers, 3486 passed and 155 skipped in 512 s.
+- **Proof that no test was lost (L-110):** the `--collect-only -n 0` ids at `9cd3c38d` equal the ids the parallel `-v`
+  run executed (3625 each). The base ids (3538) are a subset of the head's: one new chat test plus the 61-02 tests. No
+  skip or xfail was added. A mutation check fails each changed test and is undone from a copy.
+- **Fixed causes:** module state (the role-scan cache); a shared system temp dir; a shared `$TMPDIR` workspace (a cold
+  parallel run skipped `test_flow_index`'s real-scanner test); wall-clock timing (`_live_with`, the d57 budget); and
+  two product races that load showed. The steer race was 4 of 8 runs, and a 2 ms delay reproduces it. The SDK first
+  write was 15 of 40 loaded runs in the CI image, and 0 of 40 after the fix. No `xdist_group` was needed.
+- **Libraries:** not parallelised. Their suites are about a minute each (genesis-core 59 s, kiro-agent-sdk 30–61 s,
+  parser 47 s), and their CI jobs run beside the genesis job.
+- **Open:** (1) **Not proven in CI.** The speedup and the worker cap are unproven on the real runner until one
+  candidate-branch pipeline is green (push only with the user's yes). Record its `created: N/N workers`. A runner with
+  no CPU limit, or a quota on a parent cgroup, would bypass the cap. (2) `test_sail_cli`'s two host-binary tests fail
+  in an aarch64 image, serial or parallel. That is the host architecture; CI is presumably amd64. (3) The steer fix has
+  not been tried in a live chat. (4) The `/live` flakes in `phase-60-follow-ups.md` §6 are fixed by `d3917044`. The
+  docs agent can close that entry.
