@@ -17,7 +17,6 @@
 
 | Page (component) | Registry id | Describes |
 |---|---|---|
-| Home (`/`) | `home` | the "needs you" items (kind, id, label), recent applications, the hero's state |
 | Boards (`WorkbenchPage`, `workbench`, `workbench/:appUuid`) | `boards`, `boards.app` | the board, lanes with counts, visible cards (story id + title), filters |
 | Chat (`ChatPage`) | `chat`, `chat.session` | the session id, mode and title only (never the messages) |
 | Runs (`RunsPage`) | `runs` | filters, visible runs (id, workflow, status), the metrics strip's counts |
@@ -31,7 +30,12 @@
 | Memory (`MemoryWorkspace`) | `memory` | the scope and filters, visible memory ids and titles (never their text) |
 | Settings (`SettingsPage`, `settings`, `settings/:tab`, `settings/:tab/:id`) | `settings`, `settings.tab`, `settings.item` | the tab and item id, the item's name; for secrets only key names and "set / not set" |
 
-If the registry (61-16) split or merged an id differently, follow the registry and note it in the As built.
+If the registry (61-16) split or merged an id differently, follow the registry and note it in the As built. The index
+route `/` only redirects to `/applications` (61-02 As built), so it has no description; the Applications page is 61-19's.
+
+**Also per page (61-04, D23):** shape each builder so `pageLine()` (61-16 §2a) reads like the mockup's examples, and
+fill the page's registry `suggestions` (up to three short questions, e.g. Schedules: "Which schedules failed last
+night?", "Pause the nightly sync", "What runs next?").
 
 ## 3. Tests and gates
 

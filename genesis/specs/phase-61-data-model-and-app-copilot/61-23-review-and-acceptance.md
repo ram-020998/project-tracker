@@ -2,8 +2,9 @@
 
 > **Status:** SPEC-DRAFTED 2026-12-31. Repo: genesis. Parent: `specs/phase-61-data-model-and-app-copilot.md`. Run by
 > **genesis-review** (read-only on code; writes `specs/phase-61-data-model-and-app-copilot/reviews/61-23-review.md`)
-> after 61-02..61-22 are BUILT. Findings go to a fix sub-spec (61-25) if needed, then a scoped re-review. **Ask before
-> any Appian write, any deletion on a fleet instance, and any push.**
+> after 61-02..61-26 are BUILT. Findings go to a fix sub-spec (61-27) if needed, then a scoped re-review. **Ask before
+> any Appian write, any deletion on a fleet instance, and any push.** Visual references: 61-03 **revision 2** and 61-04
+> **revision 4 (Floating)**; their As builts hold every measure and string.
 
 ## 1. Code review
 
@@ -32,7 +33,10 @@
    - **Every consumer kept (L-094):** the Chat page copilot's launch dialog, gate card, terminal card and supervised-runs
      strip still work; stage chats and Resolve unchanged.
    - **Tokens, controls, page parts:** ADR-093 and ADR-097 guards green with no new allow-list entry; no opacity
-     modifier on a `var()` colour (L-123).
+     modifier on a `var()` colour (L-123); the Data model page omits its breadcrumb and description **only** through the
+     shared page header's option (D17), and no other page lost its breadcrumb.
+   - **Contract additions after 61-02** (umbrella §10 (6)): each has its model, type, fixture and both-sides test; old
+     payloads still parse; refusals are `{detail, code}` everywhere.
    - **Evidence:** fixtures, probe outputs and screenshots synthetic or redacted (L-129).
 
 ## 2. Live acceptance (on a separate acceptance instance; the user confirms the visual items)
@@ -55,7 +59,9 @@ A second instance from **userb**'s state on `:8771` / `:8871` for A4. The dev en
 | A2 | Data model tab on GSS → "Build data model" (a full refresh from Appian) | `ready`; counts match 61-07's As built within the app's changes since; the user spot-checks five tables in Appian Designer, one with all three representations |
 | A3 | Change one record type in dev, run an incremental sync | still `ready`; the change shows; nothing removed |
 | A4 | On the userb copy after a Hub pull | `not_built` or "KB changed since" with the Build button (D16) |
-| A5 | Every item of 61-03 §2 on GSS | the user confirms it matches the approved mockup |
+| A5 | Every item of 61-03's As built "What it shows" (rev 2) on GSS, including the four zoom levels, the drawer, details, focus, find path and the states | the user confirms it matches the approved mockup |
+| A5a | Lines between groups (D21): "Always" on, then hover, in each grouping × display, both data sizes | 61-25's checks: 0 lines through a box or label, 0 shared segments; the user confirms none crosses a box |
+| A5b | Tick four tables → Show only these; Export PDF of the overview (landscape, on screen), the whole view (portrait), a focus and the picked tables (D20) | each PDF is one page with the title line and end marks and no app chrome |
 | A6 | 61-08 §4 probe on GSS and the synthetic model, 1280 / 1440 / 1920, Light / Dark | p95 ≤ 33 ms at 1440; layout ≤ 3 s; numbers recorded |
 | A7 | Keyboard-only path through list, panel, focus, find path | complete without the canvas |
 | A8 | The user reads the catalog report's `confirm` and `never` lists | the user approves or names changes (D14 (1)) |
@@ -68,14 +74,15 @@ A second instance from **userb**'s state on `:8771` / `:8871` for A4. The dev en
 | A15 | The dedicated tools: start a run with the launch dialog, relay a gate answer, cancel | as before Phase 61 |
 | A16 | Kill-switch off | the drawer opens read-only with its banner; no cards |
 | A17 | 11 quick edits in one minute (scripted, on test items) | the 11th → `rate_limited`, explained |
-| A18 | A long turn, navigate across three pages, close the drawer | the turn finishes; dots; the reply is there on reopen |
-| A19 | Drawer widths 1024 / 1280 / 1440 / 1920 × Light / Dark | no overlap; the bell clear; follow holds while streaming |
+| A18 | A long turn, navigate across three pages, close the drawer | the turn finishes; the running then done mark; no toast or bell entry for the drawer's session; the reply is there on reopen |
+| A18a | A card waits; reload the page, then open the session on the Chat page in a second tab (D24) | the waiting card shows in both and can be answered from either; the other updates |
+| A19 | Drawer widths 1024 / 1280 / 1440 / 1920 × Light / Dark, and a frame just under and over 1200 px | overlay below 1200, docked from 1200; the page ≥ 480 px; the bell clear; follow holds while streaming; the user confirms the Floating look |
 | A20 | One turn each on the Chat page, a stage chat and Resolve | unchanged behaviour |
 
 ## 3. Verdict
 
 SHIP when every row passes or is recorded Not run with its reason and the user accepts that (L-111); otherwise
-NEEDS_CHANGES with numbered findings for 61-25.
+NEEDS_CHANGES with numbered findings for 61-27.
 
 ## As built
 
@@ -88,5 +95,5 @@ areas    = []
 adrs     = ["ADR-037", "ADR-068", "ADR-082"]
 lessons  = ["L-088", "L-089", "L-090", "L-094", "L-109", "L-110", "L-111", "L-112", "L-122", "L-123", "L-125", "L-128", "L-129", "L-131", "L-143"]
 docs     = ["tracker:specs/phase-61-data-model-and-app-copilot.md", "tracker:specs/phase-61-data-model-and-app-copilot/61-01-findings.md", "tracker:specs/phase-60-chat-reliability-and-experience/60-12-review-and-acceptance.md"]
-upstream = ["61-09", "61-13", "61-15", "61-17", "61-20", "61-22"]
+upstream = ["61-13", "61-15", "61-17", "61-20", "61-22", "61-25", "61-26"]
 ```

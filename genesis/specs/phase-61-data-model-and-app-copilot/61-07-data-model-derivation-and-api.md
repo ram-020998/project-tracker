@@ -3,6 +3,15 @@
 > **Status:** SPEC-DRAFTED 2026-12-31. Repo: genesis (`genesis/kb/data_model.py` new, `genesis/api/applications.py`).
 > Parent: `specs/phase-61-data-model-and-app-copilot.md`. Built by **genesis-dev** after 61-06 (S4). Implements D7, D10,
 > D14 (10)–(11), D16 and the 61-02 §2.1 route. Read 61-05's As built (the real XML markers) and 61-06's first.
+> **From 61-02's As built (decision 6, built validators the route's output must pass):** an `error` only on `failed`
+> (one line); `kb_changed_since == (kb_sync_id > built_sync_id)`, false when either is null; `not_built` has no
+> `built_sync_id`; a non-`ready` view has **no tables, relationships, other types or groups**; `Table.id` exactly
+> `<data_source or '-'>|<NAME UPPERCASE>`; ≥ 1 representation; `Column.source` names a key set in `field_names`;
+> `ColumnFieldNames` is a model with all three keys (null where absent); table ids unique; every relationship end and
+> group member is a table of the view; an unavailable business grouping has no groups and is not stale. The stub's
+> path, query model and `response_model` stay; `copilot.wire.ROUTES` names this sub-spec. Refusals are `{detail, code}`.
+> **From 61-03 (D19, D22):** `other_types` is still produced (the page does not show it); the palette has **8** colours
+> (`--tile-0..7-fg`), so `Group.color` is an index the web takes mod 8.
 
 ## 1. Pure derivation (`genesis/kb/data_model.py`)
 
@@ -51,7 +60,7 @@ type whose entity or CDT cannot be found.
 
 - **Connection:** connected components over the relationships; a component of more than 40 tables is split by a
   deterministic, dependency-free community step (label propagation with tie-breaks by table id; a fixed iteration cap);
-  tables with no relationship go to one "Unconnected" group. A group's label = its most connected table's name
+  tables with no relationship go to one "No relationships" group (the mockup's label). A group's label = its most connected table's name
   (inbound + outbound, ties by name); its id = a stable hash of its sorted table ids.
 - **Name prefix:** drop the longest `_`-token prefix shared by ≥ 80 % of table names (e.g. `AS_`), group by the next
   token (`GSS`, `GAM`, …) and, for groups over 40, by the token after; groups of one table go to "Other".
@@ -59,7 +68,7 @@ type whose entity or CDT cannot be found.
   `evidence.object_uuids` → the tables whose representations those objects are; a table cited by several entities goes
   to the first in the map's order; uncited tables → "Other". `available` when a map row exists; `stale` when its status
   is `stale`.
-- `color` = a stable index from the group id over the palette size the 61-03 As built fixes (default 10).
+- `color` = a stable index from the group id over the 8-colour palette (D22).
 
 ## 2. The route
 

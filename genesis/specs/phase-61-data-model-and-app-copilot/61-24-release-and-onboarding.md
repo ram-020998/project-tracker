@@ -23,12 +23,14 @@
    that nothing pins the parser or the app for these changes).
 7. Never read CI variables through the API (L-100).
 8. **Release notes** (plain words): a Data model tab under Summary — one box per database table however many CDTs and
-   record types point at it, grouped three ways, zoom to see keys and columns, search, hover, focus, find path; each
-   app needs one full refresh ("Build data model") before its first data model, and a machine whose KB comes from the
-   Hub builds its own (not shared yet). The copilot opens on every page (rail button or ⌘J), knows the page you are on,
+   record types point at it, grouped three ways, zoom to see keys and columns, search, hover, focus, find path, lines
+   between groups routed around the tables, picked tables as a view, and **Export PDF** of whatever view is on screen;
+   each app needs one full refresh ("Build data model") before its first data model, and a machine whose KB comes from
+   the Hub builds its own (not shared yet). The copilot opens on every page (rail button or ⌘J), knows the page you are on,
    and can do what you can in Genesis: reads freely, asks before edits (with "allow for this chat"), always asks before
    deletes, irreversible actions and Appian writes, and never sets secrets, signs in or out, updates Genesis or changes
-   its own settings; it can open pages and pre-fill forms for you to check. Name every 61-23 row not run (L-111).
+   its own settings; it can open pages and pre-fill forms for you to check; a waiting card survives a reload. Name any
+   dependency 61-25 added with the user's yes. Name every 61-23 row not run (L-111).
 
 ## 2. Deploy
 
@@ -40,7 +42,13 @@ instance check the drawer opens and a read action runs.
 
 - File **ADR-102** (amends ADR-031, ADR-033) and **ADR-103** from `adr-drafts.md` with `genesis-ctx add adr`,
   reconciled with the As builts; amendment links on ADR-031 and ADR-033.
-- Lessons from the As builts.
+- **ADR-097 note (D17):** record the one-page exception — the Data model page omits the breadcrumb and description
+  through the shared page header's option — as an amendment note on ADR-097 (3), reviewed with `genesis-ctx index
+  --reviewed ADR-097` if its one-liner changes.
+- Lessons from the As builts, including the candidates already recorded: 61-02's three (check a quoted "existing" shape
+  against its code; a frame-key change needs the bundle rebuilt in the same series; an in-app URL check refuses `\` and
+  control characters), 61-03's two (canvas cost can be hit testing; print keeps hidden layout and hides marker defs),
+  61-04's one (translucent surfaces: measure against every backdrop; extends L-123).
 - `context/areas.toml`: route `genesis/genesis/copilot/**` (chat, security), `genesis/genesis/kb/data_model*.py`
   (kb-sync), `genesis_appian_parser/data_model/**` (parser), `web/src/features/copilot/**` and
   `web/src/shared/page-description/**` (chat, web-shell), `web/src/features/applications/data-model/**` (web-shell).
@@ -48,7 +56,8 @@ instance check the drawer opens and a read action runs.
   (`catalog.py`, `catalog_rows/`, `pending.py`, `executor.py`, `confirmations.py`, `pages.py`), `api/copilot_routes.py`,
   the web `data-model/`, `copilot/` and `page-description/` folders, `page-registry.generated.ts`.
 - `progress/phase-61-data-model-and-app-copilot.md`; `specs/backlog/phase-61-follow-ups.md` with: Hub sharing of the
-  data model (D16, the 61-01 §2.5 options); saved named views and diagram export (D9, D14 (14)); revoking a chat grant;
+  data model (D16, the 61-01 §2.5 options); saved named views and the other export formats — PNG / SVG, DBML, Mermaid
+  (D9, D20); removing the breadcrumb from other pages (D17); revoking a chat grant;
   more Fill-in forms; anything the As builts deferred.
 - Architecture docs (genesis `docs/architecture`): the copilot's catalog and trust, the page description, the data-model
   store beside the KB.

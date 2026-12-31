@@ -5,6 +5,10 @@
 > `scripts/spikes/61-15/` new). Parent: `specs/phase-61-data-model-and-app-copilot.md`. Built by **genesis-dev** after
 > 61-14 (S12). Implements D2's tool half, D6, D14 (3), (8), (9) and umbrella §10 (3). Draft rule: ADR-102. Before
 > coding, load `genesis-ctx adr ADR-031 ADR-033 ADR-086 ADR-089` in one call (kept out of the pack's full text).
+> **From 61-02's As built:** `permission.request.action` is set for `run_action` only (null for every other tool);
+> replace the answer route's always-`400 scope_not_allowed` for `scope: "chat"` with the card's `allow_for_chat`;
+> refusals are `{detail, code}`. **D24 (spec decision):** the session snapshot has no pending-permission row today
+> (61-02 As built decision 2), so a reload hides a waiting card until it times out — §3a adds it.
 
 ## 1. Tools (`genesis-control`)
 
@@ -42,7 +46,20 @@ Read the tool identity from `_meta`, the arguments from `rawInput.arguments` (L-
 4. A confirmation is recorded **before** ACP is answered, so the executor always finds it (store before announce,
    L-093).
 
-Every other tool keeps today's path. The answer route accepts `scope` (61-02 §5.2).
+Every other tool keeps today's path. The answer route accepts `scope` (61-02 §5.2): `"chat"` only when the pending
+card's `allow_for_chat` is true, else `400 scope_not_allowed`.
+
+## 3a. A pending card survives a reload (D24)
+
+- The session snapshot (`GET /chat/sessions/{id}` and the socket's connect snapshot, ADR-100) gains
+  `pending_permissions: PendingPermission[]` — each the same fields the `permission.request` frame carries (its id, the
+  tool, the `action` card or null, when it was asked, when it times out), read from `chat_permissions` rows still
+  pending. An answered or timed-out request leaves the list in the same transaction that records the answer (store
+  before announce, L-093).
+- Contract addition (umbrella §10 (6)): the model in `chat/wire.py`, the TS type in `web/src/types/chat.ts`, a snapshot
+  fixture with one pending `run_action` card, and contract tests on both sides; old snapshots without the key still
+  parse.
+- The web reads it in 61-22 (a reload, a second tab and the Chat page all show the waiting card and can answer it).
 
 ## 4. Steering (`mode_profile.py` copilot steering)
 
@@ -65,7 +82,8 @@ the handler allows is refused by the executor and nothing changes; (e) negative 
 
 Profile tool-list tests (copilot, sub-agent target, each other mode unchanged); the permission path per tier with
 recorded v3 frames (grant, once, chat, deny, timeout, confirm with a chat scope refused); the store-before-answer order;
-the single `CONFIRM_TOOLS` home; the steering text test. Gates: chat-area gates (genesis + kiro-agent-sdk `pytest`,
+the single `CONFIRM_TOOLS` home; the steering text test; the snapshot's `pending_permissions` (present while pending,
+gone after an answer or a timeout, reloaded through the real route). Gates: chat-area gates (genesis + kiro-agent-sdk `pytest`,
 `ruff`).
 
 ## 7. Done when
@@ -85,5 +103,5 @@ adrs     = ["ADR-101"]
 lessons  = ["L-017", "L-093", "L-109", "L-113", "L-114", "L-116", "L-117", "L-129", "L-131"]
 code     = ["genesis/genesis/mcp/control_server.py", "genesis/genesis/chat/mcp.py", "genesis/genesis/chat/mode_profile.py", "genesis/genesis/chat/manager.py", "genesis/genesis/copilot/catalog.py", "genesis/scripts/spikes/61-15/**"]
 docs     = ["tracker:specs/phase-61-data-model-and-app-copilot/adr-drafts.md", "tracker:specs/phase-60-chat-reliability-and-experience/60-07-subagents.md"]
-upstream = ["61-14"]
+upstream = ["61-02", "61-14"]
 ```

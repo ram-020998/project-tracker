@@ -3,6 +3,8 @@
 > **Status:** SPEC-DRAFTED 2026-12-31. Repo: genesis (`packages/genesis-appian-parser/genesis_appian_parser/`). Parent:
 > `specs/phase-61-data-model-and-app-copilot.md`. Built by **genesis-dev** after 61-02 (S2). Implements D7 and D8 (1).
 > Draft rule: ADR-103 in `adr-drafts.md`. **The KB part of the parser's output must not change by one byte** (D7).
+> **From 61-02's As built:** the facts must let 61-07 meet the view validators (61-02 As built decision 6): a table id
+> is exactly `<data_source or '-'>|<NAME UPPERCASE>`, so record the data source wherever the XML gives it.
 
 ## 0. Probe the real XML first (L-117, L-078)
 

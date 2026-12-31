@@ -20,7 +20,8 @@
 | Object wiki page (`ObjectWikiPage`, `…/wiki/:objectUuid`) | object uuid, name, type, entry count |
 
 Then `PAGE_DESCRIPTION_PENDING` must be empty and the 61-16 coverage test gains the empty assertion (the list stays as
-an empty constant for later phases).
+an empty constant for later phases). Shape each builder for `pageLine()` (61-16 §2a; the mockup's run example reads "On:
+Run r-5133 · Story design analysis · done · Flow tab") and fill each page's registry `suggestions`, as 61-18 does.
 
 ## 2. Tests and gates
 

@@ -17,7 +17,7 @@
   GSS app (table names like `AS_GSS_RATING`, record names like `AS_GSS_Ref_Vendor_SYNCEDRECORD`), never secrets or
   chat text (L-083, L-129).
 - Error body: the existing chat error shape `{error: {code, message}}` (`api/chat.py` `_chat_error`); codes listed per
-  route.
+  route. **As built:** the real shape is `{detail, code}` (what `_chat_error` returns); every later sub-spec uses it.
 
 ## 2. Data model
 

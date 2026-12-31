@@ -6,6 +6,14 @@
 > **genesis-dev** after 61-13 (S11). Implements D1, D2's run half, D14 (3)–(6) and the 61-02 §3.3–§3.4 routes. Draft
 > rule: ADR-102. The permission handler that creates confirmations is 61-15; this sub-spec gives it the store and the
 > preview. Before coding, load `genesis-ctx adr ADR-031 ADR-033` in one call (kept out of the pack's full text).
+> **From 61-02's As built:** `ActionRunBody` path values are strings, query values str / int / bool / a list of those,
+> `body` any; `CopilotActionStore._row` returns the four audit keys as null constants today — m0036 adds the columns and
+> `_row` must read them; `GET /chat/actions` already declares `response_model=list[wire.CopilotActionRow]`; refusals are
+> `{detail, code}` with the codes and statuses in `copilot.wire.COPILOT_ERROR_STATUS`; the run / preview stubs keep
+> their path, header, body and `response_model`. **From 61-04 (D25, pending the user's answer):** `ActionCard` gains
+> `action_label: str` (the row's `label`), `body: str | null` (the row's `body`) and `links[].meta: str | null` — add them
+> to `chat/wire.py`, `web/src/types/chat.ts`, both card fixtures and the contract tests on both sides (umbrella §10 (6));
+> `preview` fills them.
 
 ## 1. Migration m0036 (DB v36)
 
