@@ -24,7 +24,7 @@ Every route of `features.py`, `change_requests.py`, `workbench.py` and `chat.py`
   confirm wording (umbrella §10 (2)); verification apply `confirm`. **From 61-04's approved card:** the row's `body` is
   the lane dialog's paragraph **verbatim** (61-04 As built, "Every user-facing string" → Cards), its warning "This writes
   to the live dev app.", and its link "Rollback document" with the meta "on the story page; written before the first
-  change" (D25, pending the user's answer; without D25 the paragraph goes in the confirm template).
+  change" (D25).
 - **Chat:** session list / read / search / actions `read`; create a session `edit`; rename / pin `edit`; delete
   `confirm`; **send, queue, steer, continue, edit-resend, regenerate, rewind, fork, stop, mode switch and permission
   answers `never`** (§3 never 3–4); export `read`.

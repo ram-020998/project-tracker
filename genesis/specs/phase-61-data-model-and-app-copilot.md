@@ -1,14 +1,14 @@
 # Phase 61 — The application data model, and a copilot that can do what you can, on every page
 
 > **Status:** SPEC-DRAFTED 2026-12-31 (genesis-spec); **61-02 BUILT**, **61-03 and 61-04 APPROVED** (their As builts
-> folded in 2026-12-31). Decisions D1–D24 (`phase-61-data-model-and-app-copilot/61-01-findings.md` §6). Sub-specs:
+> folded in 2026-12-31). Decisions D1–D25 (`phase-61-data-model-and-app-copilot/61-01-findings.md` §6). Sub-specs:
 > `phase-61-data-model-and-app-copilot/61-01..61-26`. ADR drafts: `phase-61-data-model-and-app-copilot/adr-drafts.md`
 > (ADR-102, ADR-103). Repos: **genesis** (parser package, backend, web) plus two mockups in project-tracker
 > `dev-mockups/`. genesis-workflows, playwright-appian and the Hub site are untouched (D13). One release at the end
 > (D13). Base: genesis `b58bf7a4` (v0.87.0 + 1 local commit; 61-02's As built).
 > **Mockup gate (D11) met:** 61-03 **revision 2** (2026-12-31) is the reference for 61-08, 61-09, 61-25, 61-26 and
 > 61-23; 61-04 **revision 4, Floating** (2026-12-31) for 61-17, 61-21, 61-22 and 61-23. The user's answers on them are
-> D17–D23; D24 is a spec decision from 61-02's As built.
+> D17–D23 and D25; D24 is a spec decision from 61-02's As built.
 
 ## 1. Why this phase exists
 
@@ -59,6 +59,7 @@ other 240 things a person can do (61-01 §3.3).
 | D22 | Last under Summary; ≤ 12 rows per box + "+N more"; defaults All columns + Connection; palette `--tile-0..7-fg`. |
 | D23 | The drawer = mockup F rev 4, Floating (sizes, 1200 px dock breakpoint, marks, Esc rules, no rerun actions in the drawer, done dot only). |
 | D24 | Spec decision: the session snapshot carries pending permission requests, so a waiting card survives a reload or another tab (61-15). |
+| D25 | `ActionCard` gains `action_label`, `body` and `links[].meta` (61-04's approved card); added in 61-14, catalog rows carry them (61-10, 61-12). |
 
 ## 4. Current state (code-grounded — detail in `61-01-findings.md` §2–§3)
 
@@ -132,7 +133,7 @@ working on the new tools.
 
 | Sub-phase | Repo | Content |
 |---|---|---|
-| 61-01 | project-tracker | Findings, research, decisions D1–D24 |
+| 61-01 | project-tracker | Findings, research, decisions D1–D25 |
 | 61-02 | genesis (`genesis/api/`, `genesis/chat/wire.py`, `genesis/copilot/wire.py`, `web/src/types/`, `web/src/lib/api/`, `web/src/test/fixtures/`) | API + chat-frame contract, types, golden fixtures, typed 501 stubs — **BUILT** 2026-12-31 (`d12fecb3`, `9cd3c38d`, `b7b126ad`, local; review SHIP round 2); errors are `{detail, code}` |
 | 61-03 | project-tracker (`dev-mockups/e-data-model.html`) | Data model mockup; user approval — **APPROVED rev 2, 2026-12-31** |
 | 61-04 | project-tracker (`dev-mockups/f-copilot-drawer.html`) | Copilot drawer + cards mockup; user approval — **APPROVED rev 4 (Floating), 2026-12-31** |
@@ -173,7 +174,7 @@ the steps.
 
 ## 9. Scope
 
-**In:** §2 and D1–D24, including Export PDF of the current view (D20). **Out:** Hub sharing of the data model (D16);
+**In:** §2 and D1–D25, including Export PDF of the current view (D20). **Out:** Hub sharing of the data model (D16);
 saved named views and the other export formats — PNG / SVG, DBML, Mermaid (D9, D20); the catalog in stage chats or
 Resolve (D6); the copilot moving the screen by itself (D12); any change to the KB's tables, `metadata_json`,
 `kb_dependencies` or format (D7); removing the breadcrumb from any page but the Data model (D17); multi-user anything
@@ -195,7 +196,8 @@ D14 in `61-01-findings.md` §6, plus these spec defaults (change at review if wr
    `read_only` and shows why.
 5. **Migrations:** m0035 (data model, 61-06) and m0036 (copilot grants and confirmations, 61-14) are separate.
 6. **Contract additions after 61-02 (built):** later sub-specs extend the 61-02 models, types and fixtures additively,
-   each with its contract tests on both sides: 61-14 (the `ActionCard` additions proposed by 61-04, if the user agrees),
+   each with its contract tests on both sides: 61-14 (the `ActionCard` additions `action_label`, `body`,
+   `links[].meta`, D25),
    61-15 (pending permissions in the session snapshot, D24), 61-16 (`PageEntry.suggestions`). Refusals keep 61-02's
    real `{detail, code}` body.
 

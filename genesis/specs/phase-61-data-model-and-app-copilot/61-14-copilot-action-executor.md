@@ -10,7 +10,7 @@
 > `body` any; `CopilotActionStore._row` returns the four audit keys as null constants today — m0036 adds the columns and
 > `_row` must read them; `GET /chat/actions` already declares `response_model=list[wire.CopilotActionRow]`; refusals are
 > `{detail, code}` with the codes and statuses in `copilot.wire.COPILOT_ERROR_STATUS`; the run / preview stubs keep
-> their path, header, body and `response_model`. **From 61-04 (D25, pending the user's answer):** `ActionCard` gains
+> their path, header, body and `response_model`. **From 61-04 (D25, accepted):** `ActionCard` gains
 > `action_label: str` (the row's `label`), `body: str | null` (the row's `body`) and `links[].meta: str | null` — add them
 > to `chat/wire.py`, `web/src/types/chat.ts`, both card fixtures and the contract tests on both sides (umbrella §10 (6));
 > `preview` fills them.

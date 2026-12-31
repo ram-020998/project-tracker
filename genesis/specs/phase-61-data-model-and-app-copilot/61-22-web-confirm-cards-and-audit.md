@@ -9,7 +9,7 @@
 ## 1. The action card
 
 A `run_action` call that asks is drawn **as its card**, never as a tool line plus a card (61-04). `PermissionCard`
-renders an `ActionCard` (61-02 §5.2, with 61-14's `action_label`, `body`, `links[].meta` if D25 is accepted) when the
+renders an `ActionCard` (61-02 §5.2, with 61-14's `action_label`, `body` and `links[].meta`, D25) when the
 pending permission has `action`; every other tool keeps today's card.
 
 - **Frame:** `section role="group"` labelled by the title, described by the kicker; `rounded-xl border border-l-4

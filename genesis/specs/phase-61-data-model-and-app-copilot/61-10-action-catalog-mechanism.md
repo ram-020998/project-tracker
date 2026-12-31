@@ -10,8 +10,7 @@
 > (`/schedules/{schedule_id}`, not `{schedule_id:int}`); an action id matches `<domain>.<verb>[.<object>]` in lower-case
 > words (`copilot.wire.ACTION_ID_PATTERN`); `tool` is set iff the tier is `dedicated`; `Param.json_schema` serializes as
 > `schema`; the two read routes replace stubs whose path, query model and `response_model` stay (`copilot.wire.ROUTES`);
-> refusals are `{detail, code}` (`copilot.wire.error_body`). **From 61-04's approved card (D25, pending the user's
-> answer):** each row also carries `label` (a short plain name, "Change a schedule", used by the card's "Allow for this
+> refusals are `{detail, code}` (`copilot.wire.error_body`). **From 61-04's approved card (D25, accepted):** each row also carries `label` (a short plain name, "Change a schedule", used by the card's "Allow for this
 > chat" note and the audit list), an optional `body` (one plain paragraph) and, per link, an optional `meta` note.
 
 ## 1. The row
@@ -25,12 +24,12 @@ ActionRow (frozen dataclass) {
   method: str, path: str     # the route as registered, without the "/api" prefix
   tier: Tier
   summary: str               # one plain sentence a person understands ("Change a schedule's time or target")
-  label: str                 # a short plain name ("Change a schedule") — D25, pending
-  body: str | None           # one plain paragraph for the card, e.g. the Implementation lane dialog's text — D25, pending
+  label: str                 # a short plain name ("Change a schedule") — D25
+  body: str | None           # one plain paragraph for the card, e.g. the Implementation lane dialog's text — D25
   confirm: str | None        # card wording template for edit / confirm, "{name}"-style placeholders
   reader: str | None         # a read action whose result gives "before" values for the card
   warnings: tuple[str, ...]  # e.g. ("This can't be undone.",) — required for irreversible rows
-  links: tuple[LinkSpec, ...]   # e.g. the rollback document for Implementation (61-12); LinkSpec has an optional meta note (D25, pending)
+  links: tuple[LinkSpec, ...]   # e.g. the rollback document for Implementation (61-12); LinkSpec has an optional meta note (D25)
   starts_run: bool           # counts against max_active_runs (61-14)
   tool: str | None           # dedicated only
   page_id: str | None        # the page that shows the target; filled in 61-16
