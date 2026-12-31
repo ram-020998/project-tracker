@@ -8,10 +8,12 @@
 > (D13). Base: genesis `v0.87.0` + its local commits at build start (record the base in 61-02's As built).
 > **Mockup gate (D11):** 61-04 (copilot drawer) **approved — revision 4, Floating look, 2026-12-31**; 61-21 and 61-22
 > (and 61-17's web cards) may start from it. 61-04's As built proposes three `ActionCard` additions for 61-02.
-> 61-03 (data model) **revision 2 built 2026-12-31, awaiting approval**; 61-08 and 61-09 wait for it. Rev 2 follows the
-> user's seven notes on rev 1 and needs decisions recorded in 61-03's As built: the breadcrumb (ADR-097), dropping
-> "Other data types" (D7, 61-02 `other_types`), dropping the representation badges and filter (D7, D9), Export PDF
-> (D14 (14) had deferred export).
+> 61-03 (data model) **approved — revision 2, 2026-12-31**; 61-08 and 61-09 may start from it. The user's answers
+> (61-03 As built, Decisions) change four things the spec set must fold in: the breadcrumb is left out on the Data model
+> page only (a one-page ADR-097 exception, recorded at 61-24); `other_types` stays in the API but is not shown (D7);
+> no representation badges or filter on the canvas or the list, only "Represented by" in the details (D7, D9);
+> **Export PDF of the current view is in scope** (reverses D14 (14) and §9's "Out: diagram export"; 61-09 adds it).
+> Lines between groups show on hover or on request and must be routed properly in 61-08 (61-03 D7).
 
 ## 1. Why this phase exists
 
@@ -126,7 +128,7 @@ working on the new tools.
 |---|---|---|
 | 61-01 | project-tracker | Findings, research, decisions D1–D16 |
 | 61-02 | genesis (`genesis/api/`, `genesis/chat/wire.py`, `genesis/copilot/wire.py`, `web/src/types/`, `web/src/lib/api/`, `web/src/test/fixtures/`) | API + chat-frame contract, types, golden fixtures, typed 501 stubs — **BUILT** 2026-12-31 (`d12fecb3`, `9cd3c38d`, `b7b126ad`, local; review SHIP round 2); errors are `{detail, code}` |
-| 61-03 | project-tracker (`dev-mockups/e-data-model.html`) | Data model mockup; user approval — **rev 2 built 2026-12-31, awaiting approval** |
+| 61-03 | project-tracker (`dev-mockups/e-data-model.html`) | Data model mockup; user approval — **APPROVED rev 2, 2026-12-31** |
 | 61-04 | project-tracker (`dev-mockups/f-copilot-drawer.html`) | Copilot drawer + cards mockup; user approval — **APPROVED rev 4 (Floating), 2026-12-31** |
 | 61-05 | genesis (`packages/genesis-appian-parser/`) | Data-model extractor |
 | 61-06 | genesis (`genesis/db/migrations/`, `genesis/kb/`) | m0035, data-model store, sync write, status |

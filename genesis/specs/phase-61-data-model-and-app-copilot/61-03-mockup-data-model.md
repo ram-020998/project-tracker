@@ -1,7 +1,8 @@
 # 61-03 — Mockup: the Data model tab (Genesis kit, user-approved)
 
-> **Status:** REVISION 2 BUILT 2026-12-31, **awaiting the user's approval** (no revision approved yet; 61-08 and 61-09
-> must not start). Repo: project-tracker (`genesis/dev-mockups/`). Parent:
+> **Status:** **APPROVED — revision 2, 2026-12-31** (the user: "I am okay with the mockup, i approve it"). 61-08 and
+> 61-09 may start from it; read the As built's "Approved revision" and "Decisions" first. Repo: project-tracker
+> (`genesis/dev-mockups/`). Parent:
 > `specs/phase-61-data-model-and-app-copilot.md`. Built by **genesis-dev** beside the backend work (S1b, D11).
 > **Gate:** the user approves a revision of the mockup before 61-08 or 61-09 starts; the approved revision number is
 > recorded in the As built and in the umbrella status. Shapes come from 61-02 §2.1.
@@ -56,8 +57,9 @@ design detail 61-08 / 61-09 must copy (sizes, zoom thresholds, colours by token 
 ## As built
 
 > **Status:** revision 1 built 2026-12-31 and reviewed by the user (seven notes); revision 2 built 2026-12-31 from those
-> notes, **for review, not approved**. genesis-dev, project-tracker only; no genesis code changed. No genesis-review:
-> the user reviews in a browser, as 60-03 (§4).
+> notes and **approved by the user on 2026-12-31** (rev 2 is the reference for 61-08, 61-09 and 61-23's visual checks).
+> genesis-dev, project-tracker only; no genesis code changed. No genesis-review: the user reviews in a browser, as
+> 60-03 (§4).
 
 ### How to open it
 
@@ -111,9 +113,11 @@ opens.
 | Rev | Date | What changed |
 |---|---|---|
 | 1 | 2026-12-31 | First build: all of §2 in the Phase 58 shell with a docked left list (search, Synced/Record/CDT and group filters, an "Other data types" tab), a docked or sheet detail panel, a toolbar row, the breadcrumb page header with a status line; curved lines; the kit refresh and every probe green. The user reviewed it and sent seven notes. |
-| 2 | 2026-12-31 | The seven notes (below): the canvas fills the page; one right drawer "Tables and view"; no Synced/Record/CDT filter or badges; no breadcrumb or description, the build facts behind an (i); no "Other data types"; Export PDF of the current view, with ticked tables as a view; lines routed around the boxes. Every probe re-run green. |
+| 2 | 2026-12-31 | The seven notes (below): the canvas fills the page; one right drawer "Tables and view"; no Synced/Record/CDT filter or badges; no breadcrumb or description, the build facts behind an (i); no "Other data types"; Export PDF of the current view, with ticked tables as a view; lines routed around the boxes. Every probe re-run green. **Approved by the user, 2026-12-31.** |
 
-**Approved revision:** none yet.
+**Approved revision:** **2**, approved by the user on 2026-12-31 ("I am okay with the mockup, i approve it"), with the
+answers to the decisions below. One condition goes with it (the user on D7): lines between groups, when shown, must
+be **properly routed** too (see D7).
 
 **The user's notes on rev 1 and what rev 2 does with each:**
 
@@ -213,7 +217,7 @@ opens.
 - **Tokens only** (ADR-097): no hex, `rgb()`, `hsl()` or palette class in the page (searched); the group colours are the
   shipped `--tile-0..7-fg` list.
 
-### Details 61-08 / 61-09 must copy (from rev 2; confirm against the approved revision)
+### Details 61-08 / 61-09 must copy (approved revision 2)
 
 | What | Value |
 |---|---|
@@ -223,7 +227,7 @@ opens.
 | Readable floors | A focus opens at ≥ 0.6 on its root; a found path is fitted whole, never below 0.15; a pick flies to ≥ 1.0. |
 | Groups | Containers padded 56 px top (the label), 22 px sides and bottom; radius 14 px; fill `color-mix(--g 6 %)`, border `color-mix(--g 32 %)`. Label: mono 600 14/20 px in `--g` on `color-mix(surface-1 94 %)` with a `color-mix(--g 38 %)` border, `shadow-e1`; it counter-scales `clamp(1, 0.95 / zoom, 14)` so it reads at any zoom, and is a node above the boxes; the count in 12 px `fg-muted`. |
 | Group palette | The shipped app-tile list `--tile-0..7-fg` (8 colours, light and dark values); a group's `color` index (61-02 `Group.color`) mod 8. |
-| Lines | `fg-subtle`, 1.25 px, non-scaling (screen px at any zoom); inferred dashed 6 4; between groups 1 px. Highlighted: `primary`, 2.25 px, with `primary` marks. Faded on hover: boxes 0.16, lines 0.10. Hover waits 60 ms, never during a pan. Hit paths 12 px, off while moving and below Keys. |
+| Lines | `fg-subtle`, 1.25 px, non-scaling (screen px at any zoom); inferred dashed 6 4; between groups 1 px, shown only on hover, on a selected table, or with "Always" — and **routed, not curved** in the app (D7). Highlighted: `primary`, 2.25 px, with `primary` marks. Faded on hover: boxes 0.16, lines 0.10. Hover waits 60 ms, never during a pan. Hit paths 12 px, off while moving and below Keys. |
 | End marks | SVG markers 14×16 in user space, `orient="auto-start-reverse"`, stroke 1.5 `fg-subtle`: a crow's foot on "many", one bar 6 px from the box on "one". A routed line starts on its "one" table's east side at the joining column's row and ends on the "many" table's west side. |
 | Layout | Per group: ELK `layered`, RIGHT, ORTHOGONAL; `nodeNodeBetweenLayers` 84, `nodeNode` 28, `edgeNode` 16, `edgeEdge` 9 (and the between-layers variants 16/9); NETWORK_SIMPLEX placement; COFFMAN_GRAHAM layering with `layerBound` 4; ports FIXED_POS on the joining rows (FIXED_SIDE for Names only); tables with no line in their group chained into rows of ⌈√(1.6 n)⌉ with layout-only edges. Groups packed with ELK `rectpacking`, spacing 48, aspect 1.7. All in a web worker. |
 | Canvas chrome | Zoom readout top left ("20 % · Group overview"); floating toolbar top right (Tables and view, Find path, Export PDF), `surface-1`, `shadow-e2`; legend bottom left (collapsed); zoom controls and a 200×136 minimap bottom right; React Flow's controls and minimap themed as `index.css` does. |
@@ -231,29 +235,35 @@ opens.
 | Page | One-line header, 52 px (no breadcrumb, no description); the (i) tooltip; the KB-changed note as an `info-subtle` pill in the header; Build data model at the right. Canvas page: the context panel starts hidden. The shell's overlay breakpoint stays 1100 px. |
 | Export | A4 landscape (1047×690 px usable) or portrait (718×1019); the canvas scaled with CSS `zoom` to fit; "whole view" refits the view into a canvas of the page's shape, then restores it. |
 
-### Decisions and deviations (please confirm)
+### Decisions and deviations (answered by the user, 2026-12-31)
 
-- **D1, Breadcrumb (ADR-097 (3)).** ADR-097 lists the breadcrumb as part of every page header, and the ADR-097 guard
-  test checks the shared page parts. Removing it here, and later on every page as you asked, needs an ADR-097 amendment;
-  this mockup only shows it on this page. Confirm, and say whether "remove it everywhere" should be a backlog item now.
-- **D2, "Other data types" (D7, 61-02 §2.1 `other_types`, 61-03 §2 item 8).** Removed from the screen. Should
-  `other_types` be dropped from the 61-02 contract and 61-07's derivation, or kept in the API for the copilot and later
-  use?
-- **D3, Synced/Record/CDT (D7 badges, D9 representation filters).** Removed from the canvas and the list; the details
-  keep "Represented by". 61-09's spec text changes with it.
-- **D4, Export (D14 (14) deferred it).** Export PDF is now in scope for this phase; it needs a line in the umbrella and in
-  61-09 (or a small sub-spec). The mockup's way is the browser's print to PDF with a print stylesheet: no new
-  dependency, the PDF keeps vector lines and real text. A generated file (no print dialog) would need a library such
-  as `html-to-image` + `jsPDF`, which D14 / the release plan would have to name.
-- **D5, ticked tables as a view.** The ticks and "Show only these" are client state only (no saved views, D9); nothing
-  changes in the 61-02 contract.
-- **D6, Data model as a canvas page.** The context panel starts hidden here (the Flow map's rule); 61-03 §2 asked for
-  the tree visible. The tree is one click (or ⌘\) away.
-- **D7, lines between groups.** Shown on hover or selection, or always by choice; never routed. The alternative is a
-  router that runs lines through the gaps between groups (e.g. a libavoid build), a new dependency and more work in
-  61-08.
-- **Smaller choices to confirm:** "Data model" is the last row under Summary; boxes cap at 12 rows plus "+N more"; the
-  default Display is All columns; the default Group by is Connection.
+- **D1, Breadcrumb (ADR-097 (3)).** *User: remove it only from this page for now.* 61-08 builds the Data model header
+  from the shared page header with its breadcrumb (and description) left out on this page only; every other page keeps
+  its breadcrumb. This is a one-page exception to ADR-097 (3); 61-24's write-back records it (an amendment or a note on
+  ADR-097), and the ADR-097 guard test must still pass (the page uses the shared header, not a hand-rolled `<h1>`).
+  Removing the breadcrumb elsewhere is not in this phase.
+- **D2, "Other data types" (D7, 61-02 §2.1 `other_types`, 61-03 §2 item 8).** *User: stays in the API, not on the
+  screen.* 61-02 and 61-07 keep `other_types` unchanged; 61-09 does not show it (no tab, no list, no count in the (i)).
+- **D3, Synced/Record/CDT (D7 badges, D9 representation filters).** *Agreed (item 5).* Not on the canvas, not in the
+  list, no filter; the details keep "Represented by" with Object Wiki links. Search still matches object names.
+- **D4, Export (D14 (14) had deferred it).** *User: yes, we need it.* Export PDF of the current view is in scope for
+  Phase 61: "What's on screen" or "The whole view", A4 landscape or portrait, a title line, through the browser's print
+  to PDF with a print stylesheet (no new dependency). 61-09 (or the spec agent's split) must add it, with a probe like
+  `dm-export.cjs` (one page, end marks kept, no chrome). The umbrella's D14 (14) and §9 "Out: diagram export" need the
+  spec agent's update; the umbrella status records the change.
+- **D5, ticked tables as a view.** *Agreed.* Client state only; no saved views (D9); no contract change.
+- **D6, Data model as a canvas page.** *Agreed.* The context panel starts hidden here; ⌘\ shows it.
+- **D7, lines between groups.** *User: on hover, or always on request, is fine, but these routes must be properly laid
+  as well.* So the mockup's curves over the groups are **not** the target for 61-08: when a line between two groups is
+  shown (hover, a selected table, or "Always"), it must be routed orthogonally through the gaps between groups and
+  boxes, never across a box, and kept apart from other lines, to the same standard the in-group lines meet. 61-08
+  chooses the means (for example: a second ELK pass that routes the between-group lines over the packed groups as
+  fixed obstacles, or ELK with all edges once the group layout is fixed, or a small channel router over the 48 px gaps
+  between groups) and proves it with `dm-widths.cjs`'s line checks extended to those lines: 0 lines through a box,
+  0 shared segments with an unrelated line, in every layout of both data sizes. A new dependency (e.g. a libavoid
+  build) needs the user's yes and a line in the release notes.
+- **Smaller choices:** *agreed (item 5):* "Data model" is the last row under Summary; boxes cap at 12 rows plus
+  "+N more"; the default Display is All columns; the default Group by is Connection.
 - The 61-02 shape was followed key for key (61-02 is not built yet; its As built may change a shape this page reads).
 
 ### Lesson candidates
