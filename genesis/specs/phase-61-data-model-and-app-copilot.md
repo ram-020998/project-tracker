@@ -119,7 +119,7 @@ working on the new tools.
 | Sub-phase | Repo | Content |
 |---|---|---|
 | 61-01 | project-tracker | Findings, research, decisions D1–D16 |
-| 61-02 | genesis (`genesis/api/`, `genesis/chat/wire.py`, `genesis/copilot/wire.py`, `web/src/types/`, `web/src/lib/api/`, `web/src/test/fixtures/`) | API + chat-frame contract, types, golden fixtures, typed 501 stubs |
+| 61-02 | genesis (`genesis/api/`, `genesis/chat/wire.py`, `genesis/copilot/wire.py`, `web/src/types/`, `web/src/lib/api/`, `web/src/test/fixtures/`) | API + chat-frame contract, types, golden fixtures, typed 501 stubs — **BUILT** 2026-12-31 (`d12fecb3`, `9cd3c38d`, `b7b126ad`, local; review SHIP round 2); errors are `{detail, code}` |
 | 61-03 | project-tracker (`dev-mockups/e-data-model.html`) | Data model mockup; user approval |
 | 61-04 | project-tracker (`dev-mockups/f-copilot-drawer.html`) | Copilot drawer + cards mockup; user approval |
 | 61-05 | genesis (`packages/genesis-appian-parser/`) | Data-model extractor |
