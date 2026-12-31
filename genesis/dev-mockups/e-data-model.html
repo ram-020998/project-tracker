@@ -1,0 +1,1770 @@
+<!doctype html>
+<!--
+  Genesis mockup E · Data model (Phase 61, sub-spec 61-03).
+  Revision 2 · 2026-12-31 · the user's seven notes on rev 1: the canvas takes the page (one-line header, no breadcrumb,
+  the build facts behind an (i)); one right drawer "Tables and view" (Group by, Display, lines between groups, search,
+  a group filter, tick tables → "Show only these"), which also holds a table's details and a found path; no
+  Synced/Record/CDT filter or badges (only "Represented by" in the details); no "Other data types"; Export PDF of the
+  current view; lines routed around the boxes by ELK inside each group, lines between groups shown on hover or on demand.
+  Revision 1 · 2026-12-31 · first build: grouped overview, three zoom levels, Group by, Display, minimap, list, hover,
+  detail panel with a mini diagram, focus, find path, Other data types, every state, the closed copilot launcher.
+  Light/Dark × the seven colour themes, reduced motion, GSS (~90 tables) and a large synthetic model (~300 tables).
+  Canvas: the app's own libraries from CDNs (@xyflow/react 12.3.5 via esm.sh, elkjs 0.9.3 in a web worker).
+  Not product code. Dummy content only: invented tables and columns in the GSS naming style, no real user text (L-129).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Genesis mockup E · Data model</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/@xyflow/react@12.3.5/dist/style.css" />
+  <link rel="stylesheet" href="shared/tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="shared/tw-config.js"></script>
+  <!-- React's production build (the app ships production; the development build's checks cost 3–5× per render and would
+       make the canvas feel slower than it will be). -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+  <script src="https://unpkg.com/elkjs@0.9.3/lib/elk-api.js"></script>
+  <script>window.GX_PALETTES = true;</script>
+  <script src="shared/kit.js"></script>
+  <script>
+    /* React Flow is an ES module that imports "react": map it onto the UMD React the rest of the page uses, so there is
+       one React (hooks work across both). ELK runs in a worker (61-08: "ELK off-thread"). */
+    (function () {
+      const keys = (o) => Object.keys(o).filter((k) => /^[A-Za-z_$][\w$]*$/.test(k));
+      const mod = (g, extra) => "data:text/javascript," + encodeURIComponent(`const M = window.${g}; export default M; ${keys(window[g]).map((k) => `export const ${k} = M.${k};`).join(" ")} ${extra || ""}`);
+      const jsx = "data:text/javascript," + encodeURIComponent("const R = window.React; export const Fragment = R.Fragment; export function jsx(t, p, k) { return R.createElement(t, k === undefined ? p : Object.assign({}, p, { key: k })); } export const jsxs = jsx; export const jsxDEV = jsx;");
+      const map = { imports: { react: mod("React"), "react/jsx-runtime": jsx, "react/jsx-dev-runtime": jsx, "react-dom": mod("ReactDOM"), "react-dom/client": mod("ReactDOM") } };
+      const s = document.createElement("script"); s.type = "importmap"; s.textContent = JSON.stringify(map); document.currentScript.after(s);
+      window.DM_READY = new Promise((ok, fail) => { window.__dmReady = ok; setTimeout(() => fail(new Error("timeout")), 30000); });
+      const worker = new Worker(URL.createObjectURL(new Blob(["importScripts('https://unpkg.com/elkjs@0.9.3/lib/elk-worker.min.js')"], { type: "text/javascript" })));
+      window.DM_ELK = new ELK({ workerFactory: () => worker });
+    })();
+  </script>
+  <script type="module">
+    import * as RF from "https://esm.sh/@xyflow/react@12.3.5?external=react,react-dom&target=es2022";
+    window.RF = RF; window.__dmReady(RF);
+  </script>
+  <style>
+    /* The rail, as in mockups B and D (tokens.css --rail-*). */
+    .rail { background: var(--rail-bg); }
+    .rail-ico { color: var(--rail-fg); transition: background-color .15s, color .15s; }
+    .rail-item:hover .rail-ico, .rail-item:focus-visible .rail-ico { background: var(--rail-hover); color: var(--rail-on); }
+    .rail-item[aria-current="page"] .rail-ico { background: var(--rail-active); color: var(--rail-on); box-shadow: var(--shadow-e1); }
+    .rail-label { color: var(--rail-label); }
+    .rail-item:hover .rail-label, .rail-item[aria-current="page"] .rail-label { color: var(--rail-on); }
+    .rail-line { border-color: var(--rail-line); }
+    .rail-avatar { background: var(--rail-hover); color: var(--rail-on); }
+    .rail :focus-visible { outline-color: var(--rail-on); }
+    .scroll-quiet { scrollbar-width: thin; overscroll-behavior: contain; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin { animation: spin .9s linear infinite; }
+    .pop-in { animation: pop-in var(--dur-pop) var(--spring-pop) both; }
+    @keyframes pop-in { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+    .sheet-in { animation: sheet-in var(--dur-panel) var(--spring-panel) both; }
+    @keyframes sheet-in { from { transform: translateX(calc(100% + 12px)); } to { transform: none; } }
+    .drawer-in { animation: drawer-in var(--dur-panel) var(--spring-panel) both; }
+    @keyframes drawer-in { from { transform: translateX(-100%); } to { transform: none; } }
+
+    /* React Flow: the app's own overrides (genesis web/src/styles/index.css v0.87.0, "theme the zoom controls + minimap
+       with design tokens"), copied so the canvas chrome is the app's. */
+    .react-flow__controls { box-shadow: none; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .react-flow__controls-button { background: var(--surface-2); border-bottom: 1px solid var(--border); color: var(--fg); width: 26px; height: 26px; }
+    .react-flow__controls-button:hover { background: var(--surface-3); }
+    .react-flow__controls-button svg { fill: currentColor; max-width: 14px; max-height: 14px; }
+    .react-flow__minimap { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; }
+    .react-flow__minimap-mask { fill: var(--bg); fill-opacity: 0.55; }
+    .react-flow__minimap-node { fill: var(--surface-3); stroke: var(--border); }
+    .react-flow__attribution { display: none; }
+    .react-flow__handle.dm-handle { opacity: 0; width: 1px; height: 1px; min-width: 0; min-height: 0; border: 0; pointer-events: none; }
+
+    /*
+     * The data-model canvas (61-03 → 61-08). Every colour is a token or a color-mix of tokens (ADR-097).
+     * --z is the live zoom, written on the canvas element on every move (no React render); labels that must stay
+     * readable at any zoom (group labels, the level-1 names) scale by it. --g is the box's group colour.
+     */
+    .dm-flow { --z: 1; --zq: 1; --dm-edge: var(--fg-subtle); }
+    .dm-flow .react-flow__node-dmGroup, .dm-flow .react-flow__node-dmLabel { pointer-events: none; }
+    .dm-group { position: relative; width: 100%; height: 100%; border-radius: 14px;
+      background: color-mix(in srgb, var(--g) 6%, transparent); border: 1px solid color-mix(in srgb, var(--g) 32%, transparent); }
+    .dm-glabel { position: absolute; left: 0; top: 0; pointer-events: auto; display: inline-flex; align-items: baseline; gap: 8px;
+      --gs: clamp(1, calc(0.95 / var(--z)), 14); transform-origin: top left; transform: scale(var(--gs)); max-width: calc(var(--gw) * 1px / var(--gs));
+      color: var(--g); white-space: nowrap; overflow: hidden; font: 600 14px/20px "JetBrains Mono", ui-monospace, monospace; border-radius: 7px; padding: 1px 7px;
+      background: color-mix(in srgb, var(--surface-1) 94%, transparent); border: 1px solid color-mix(in srgb, var(--g) 38%, transparent); box-shadow: var(--shadow-e1); }
+    .dm-glabel:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .dm-gcount { font: 500 12px/20px Poppins, sans-serif; color: var(--fg-muted); flex: none; }
+
+    .dm-box { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 8px; background: var(--surface-1);
+      border: 1px solid var(--border-strong); box-shadow: var(--shadow-e1); }
+    .dm-box::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--g); }
+    .dm-box.lod0 { background: color-mix(in srgb, var(--g) 26%, var(--surface-1)); border-color: color-mix(in srgb, var(--g) 50%, var(--border-strong)); box-shadow: none; }
+    .dm-head { height: 32px; padding: 8px 10px 0; border-bottom: 1px solid var(--border); }
+    .dm-name { font: 600 12.5px/16px "JetBrains Mono", ui-monospace, monospace; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dm-meta { margin-top: 5px; display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 15px; color: var(--fg-subtle); white-space: nowrap; }
+    .dm-rows { padding-top: 3px; }
+    .dm-row { height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 10px; }
+    .dm-row .k { width: 12px; height: 12px; flex: none; }
+    .dm-row .k.pk { color: var(--warning-on-subtle); }
+    .dm-row .k.fk { color: var(--fg-subtle); }
+    .dm-row .cn { flex: 0 1 auto; min-width: 0; font: 400 11.5px/16px "JetBrains Mono", ui-monospace, monospace; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dm-row .ct { flex: 1 1 0; min-width: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 10.5px/16px "JetBrains Mono", ui-monospace, monospace; color: var(--fg-subtle); }
+    .dm-row .bar { height: 6px; border-radius: 3px; background: var(--surface-3); }
+    .dm-row.hi { background: var(--primary-subtle); }
+    .dm-row.hi .cn { color: var(--primary-on-subtle); font-weight: 600; }
+    .dm-more { height: 22px; padding: 0 10px; display: flex; align-items: center; font-size: 11px; color: var(--fg-subtle); }
+    .dm-big { position: absolute; inset: 3px 0 0; display: flex; flex-direction: column; justify-content: center; gap: .3em; padding: 8px 12px; overflow: hidden;
+      font: 600 clamp(12.5px, calc(11.5px / var(--zq)), var(--fmax)) / 1.12 "JetBrains Mono", ui-monospace, monospace; color: var(--fg); }
+    .dm-big small { font: 500 .74em/1.2 Poppins, sans-serif; color: var(--fg-muted); }
+
+    .dm-e { fill: none; stroke: var(--dm-edge); stroke-width: 1.25px; vector-effect: non-scaling-stroke; }
+    .dm-edge.inferred .dm-e { stroke-dasharray: 6 4; }
+    .dm-ehit { fill: none; stroke: transparent; stroke-width: 12px; vector-effect: non-scaling-stroke; pointer-events: stroke; }
+    /* 61-03 perf finding: Chromium hit-tests every line's 12 px hit path on each pointer move, which made a drag over
+       the 300-table overview 28 fps; with no hit paths while moving and below the Keys level it is 90 fps. */
+    .dm-flow[data-moving] .dm-ehit, .dm-flow[data-lod="0"] .dm-ehit, .dm-flow[data-lod="1"] .dm-ehit { display: none; }
+    .dm-flow:not([data-cross="all"]) .dm-edge.cross { display: none; }
+    .dm-edge.cross .dm-e { stroke-width: 1px; }
+    .dm-e.ms-one { marker-start: url(#dm-one); } .dm-e.ms-many { marker-start: url(#dm-many); }
+    .dm-e.me-one { marker-end: url(#dm-one); } .dm-e.me-many { marker-end: url(#dm-many); }
+    .dm-mk { fill: none; stroke: var(--fg-subtle); stroke-width: 1.5; stroke-linecap: round; } /* the defs sit outside .dm-flow: tokens only, never --dm-edge */
+    .dm-mk.hi { stroke: var(--primary); }
+    .dm-flow .react-flow__node-dmTable, .dm-flow .react-flow__edge { transition: opacity .15s; }
+    html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+    /* Export PDF (rev 2): print only the canvas area with its title line, scaled to the page (printView sets the vars). */
+    @media print {
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; height: auto !important; }
+      /* the hidden app must not take up page height (it made landscape exports two pages); the area is position: fixed */
+      #root { height: 0 !important; overflow: hidden !important; }
+      body * { visibility: hidden; }
+      .dm-print-area, .dm-print-area * { visibility: visible; }
+      body > svg, body > svg * { visibility: visible !important; } /* the end-mark <marker> defs (0×0, paint nothing themselves) */
+      .dm-print-area { position: fixed !important; left: 0; top: 0; width: var(--print-w) !important; zoom: var(--print-zoom); border: 0 !important; overflow: visible !important; }
+      .dm-print-head { display: block !important; }
+      .dm-print-canvas { position: relative !important; inset: auto !important; width: var(--print-w); height: var(--print-h) !important; }
+      .dm-no-print, .dm-print-area .react-flow__minimap, .dm-print-area .react-flow__controls, .dm-print-area [data-cx=zoom-readout], .dm-print-area [data-cx=legend], .dm-print-area .react-flow__background { display: none !important; }
+    }
+  </style>
+  <!-- the generated hover / selection / path rules (written by the canvas, never by React renders) -->
+  <style id="dm-hi"></style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Edge end marks (61-03): a crow's foot on the "many" end, one bar on the "one" end. orient=auto-start-reverse
+         lets the same shape sit at either end; x = 12 is the box edge. -->
+    <marker id="dm-many" viewBox="0 0 14 16" refX="12" refY="8" markerWidth="14" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path class="dm-mk" d="M1 8 L12 2 M1 8 L12 8 M1 8 L12 14" /></marker>
+    <marker id="dm-one" viewBox="0 0 14 16" refX="12" refY="8" markerWidth="14" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path class="dm-mk" d="M6 2 L6 14" /></marker>
+    <marker id="dm-many-hi" viewBox="0 0 14 16" refX="12" refY="8" markerWidth="14" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path class="dm-mk hi" d="M1 8 L12 2 M1 8 L12 8 M1 8 L12 14" /></marker>
+    <marker id="dm-one-hi" viewBox="0 0 14 16" refX="12" refY="8" markerWidth="14" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path class="dm-mk hi" d="M6 2 L6 14" /></marker>
+  </defs>
+</svg>
+<div id="root"></div>
+<div id="live-region" class="sr-only" aria-live="polite"></div>
+<script type="text/babel" data-presets="react">
+/*
+ * Mockup E · Data model, revision 1 (2026-12-31). Once approved, the visual reference for 61-08 (canvas) and 61-09
+ * (exploration). The data below follows 61-02 §2.1 (DataModelView) key for key; the page reads only those keys.
+ */
+const { cn, Icon, ICONS, useMock, Kbd, GenesisMark, AppTile, USER, PALETTES, TONE_SUBTLE, HealthIcon } = GX;
+const ON_SUBTLE = { success: "text-success-on-subtle", warning: "text-warning-on-subtle", danger: "text-danger-on-subtle", info: "text-info-on-subtle", primary: "text-primary-on-subtle" };
+/** The shipped Badge (58-03): a tone's -on-subtle text on its -subtle tint. */
+function Badge({ tone = "info", children, className = "", cx }) {
+  return <span data-cx={cx} className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium", TONE_SUBTLE[tone], ON_SUBTLE[tone], className)}>{children}</span>;
+}
+
+// ── Icons: lucide 0.451.0 paths (genesis/web's pinned version) ────────────────────────────────────────────────────
+Object.assign(ICONS, {
+  database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/>',
+  key: '<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  table: '<path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/>',
+  focus: '<circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>',
+  route: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+  fit: '<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
+  minus: '<path d="M5 12h14"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  ext: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  braces: '<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/>',
+  loader: '<path d="M21 12a9 9 0 1 1-6.219-8.56"/>',
+  panelright: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/>',
+  listfilter: '<path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/>',
+  shapes: '<path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/>',
+  refreshcw: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  arrowright: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  arrowleft: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  printer: '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>',
+});
+
+// ── Dummy data, shaped exactly like 61-02 §2.1 DataModelView ───────────────────────────────────────────────────────────
+// Deterministic (a seeded PRNG), invented in the GSS naming style (AS_GSS_*, AS_GAM_R_*, *_SYNCEDRECORD, *_RECORD).
+function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const DS = "jdbc/Appian";
+const PREFIXES = ["AS_GSS_TMG_", "AS_GSS_R_", "AS_GSS_DOC_", "AS_GSS_AUD_", "AS_GAM_R_", "AS_GSS_INV_", "AS_GSS_CMP_", "AS_GSS_RPT_", "AS_GSS_INT_", "AS_GSS_KPI_", "AS_GSS_PRJ_", "AS_GSS_"];
+const prefixOf = (n) => PREFIXES.find((p) => n.startsWith(p)) || n.split("_").slice(0, 2).join("_") + "_";
+const camel = (s) => s.toLowerCase().replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase());
+const pascal = (s) => s.toLowerCase().replace(/(^|_)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
+/** AS_GSS_EVALUATION_FACTOR → AS_GSS_EvaluationFactor; AS_GSS_R_STATUS → AS_GSS_Ref_Status; AS_GAM_R_COUNTRY → AS_GAM_Ref_Country. */
+function objectBase(table) {
+  const p = prefixOf(table); const rest = table.slice(p.length);
+  if (p === "AS_GSS_R_") return "AS_GSS_Ref_" + pascal(rest);
+  if (p === "AS_GAM_R_") return "AS_GAM_Ref_" + pascal(rest);
+  return p.replace(/_$/, "").split("_").map((x, i) => (i < 2 ? x : pascal(x))).join("_") + "_" + pascal(rest);
+}
+/** The entity word a table's key is named after: AS_GSS_EVALUATION_FACTOR → EVALUATION_FACTOR_ID; AS_GAM_R_COUNTRY → COUNTRY_ID. */
+const pkOf = (table) => table.slice(prefixOf(table).length) + "_ID";
+
+const GSS_DOMAINS = [
+  { key: "eval", biz: "Evaluation", tables: [
+    ["AS_GSS_EVALUATION", ["AS_GSS_SOLICITATION", "AS_GSS_R_EVAL_TYPE", "AS_GSS_R_STATUS", "AS_GSS_TMG_TEAM"]],
+    ["AS_GSS_EVALUATION_FACTOR", ["AS_GSS_EVALUATION", "AS_GSS_FACTOR"]],
+    ["AS_GSS_RATING", ["AS_GSS_EVALUATION_FACTOR", "AS_GSS_RESPONSE", "AS_GSS_TMG_MEMBER", "AS_GSS_R_RATING_LEVEL"]],
+    ["AS_GSS_RATING_COMMENT", ["AS_GSS_RATING"]],
+    ["AS_GSS_RATING_HISTORY", ["AS_GSS_RATING", "AS_GSS_R_RATING_LEVEL"]],
+    ["AS_GSS_SCORE", ["AS_GSS_EVALUATION", "AS_GSS_RESPONSE"]],
+    ["AS_GSS_SCORE_ADJUSTMENT", ["AS_GSS_SCORE", "AS_GSS_TMG_MEMBER"]],
+    ["AS_GSS_CONSENSUS", ["AS_GSS_EVALUATION", "AS_GSS_RESPONSE"]],
+    ["AS_GSS_CONSENSUS_NOTE", ["AS_GSS_CONSENSUS", "AS_GSS_TMG_MEMBER"]],
+    ["AS_GSS_FACTOR", ["AS_GSS_R_FACTOR_TYPE"]],
+    ["AS_GSS_SUBFACTOR", ["AS_GSS_FACTOR"]],
+    ["AS_GSS_FACTOR_WEIGHT", ["AS_GSS_FACTOR", "AS_GSS_EVALUATION"]],
+    ["AS_GSS_EVALUATION_STATUS_HIST", ["AS_GSS_EVALUATION", "AS_GSS_R_STATUS"]],
+    ["AS_GSS_STRENGTH_WEAKNESS", ["AS_GSS_RATING"]],
+    ["AS_GSS_TECHNICAL_REVIEW", ["AS_GSS_RESPONSE", "AS_GSS_TMG_MEMBER"]],
+    ["AS_GSS_PAST_PERFORMANCE", ["AS_GSS_VENDOR", "AS_GSS_RESPONSE"]],
+  ] },
+  { key: "sol", biz: "Solicitation", tables: [
+    ["AS_GSS_SOLICITATION", ["AS_GSS_R_STATUS", "AS_GSS_R_SET_ASIDE", "AS_GAM_R_ORG_UNIT"]],
+    ["AS_GSS_SOLICITATION_AMENDMENT", ["AS_GSS_SOLICITATION"]],
+    ["AS_GSS_SOLICITATION_DOCUMENT", ["AS_GSS_SOLICITATION", "AS_GSS_R_DOC_TYPE", "AS_GSS_DOC_FOLDER"]],
+    ["AS_GSS_SOLICITATION_LOT", ["AS_GSS_SOLICITATION"]],
+    ["AS_GSS_SOLICITATION_NAICS", ["AS_GSS_SOLICITATION", "AS_GSS_R_NAICS"]],
+    ["AS_GSS_RESPONSE", ["AS_GSS_SOLICITATION", "AS_GSS_VENDOR", "AS_GSS_R_STATUS"]],
+    ["AS_GSS_RESPONSE_VOLUME", ["AS_GSS_RESPONSE"]],
+    ["AS_GSS_RESPONSE_DOCUMENT", ["AS_GSS_RESPONSE_VOLUME", "AS_GSS_R_DOC_TYPE"]],
+    ["AS_GSS_QUESTION", ["AS_GSS_SOLICITATION", "AS_GSS_VENDOR"]],
+    ["AS_GSS_ANSWER", ["AS_GSS_QUESTION", "AS_GSS_TMG_MEMBER"]],
+    ["AS_GSS_DEADLINE", ["AS_GSS_SOLICITATION"]],
+    ["AS_GSS_CLARIFICATION", ["AS_GSS_RESPONSE", "AS_GSS_TMG_MEMBER"]],
+    ["AS_GSS_PRICE_SCHEDULE", ["AS_GSS_RESPONSE"]],
+    ["AS_GSS_PRICE_LINE", ["AS_GSS_PRICE_SCHEDULE", "AS_GSS_SOLICITATION_LOT"]],
+  ] },
+  { key: "vendor", biz: "Vendor", tables: [
+    ["AS_GSS_VENDOR", ["AS_GSS_R_STATUS", "AS_GAM_R_COUNTRY"]],
+    ["AS_GSS_VENDOR_CONTACT", ["AS_GSS_VENDOR"]],
+    ["AS_GSS_VENDOR_ADDRESS", ["AS_GSS_VENDOR", "AS_GAM_R_COUNTRY", "AS_GAM_R_STATE"]],
+    ["AS_GSS_VENDOR_CERTIFICATION", ["AS_GSS_VENDOR", "AS_GSS_R_SET_ASIDE"]],
+    ["AS_GSS_VENDOR_SITE", ["AS_GSS_VENDOR", "AS_GAM_R_CITY"]],
+    ["AS_GSS_VENDOR_BANK", ["AS_GSS_VENDOR", "AS_GAM_R_CURRENCY"]],
+    ["AS_GSS_DEBRIEF", ["AS_GSS_RESPONSE", "AS_GSS_VENDOR"]],
+    ["AS_GSS_DEBRIEF_ATTENDEE", ["AS_GSS_DEBRIEF", "AS_GSS_VENDOR_CONTACT"]],
+    ["AS_GSS_PROTEST", ["AS_GSS_RESPONSE", "AS_GSS_VENDOR"]],
+    ["AS_GSS_PROTEST_ACTION", ["AS_GSS_PROTEST"]],
+  ] },
+  { key: "team", biz: "Evaluation team", tables: [
+    ["AS_GSS_TMG_TEAM", ["AS_GAM_R_ORG_UNIT"]],
+    ["AS_GSS_TMG_MEMBER", ["AS_GSS_TMG_TEAM", "AS_GSS_TMG_ROLE"]],
+    ["AS_GSS_TMG_ROLE", []],
+    ["AS_GSS_TMG_ASSIGNMENT", ["AS_GSS_TMG_MEMBER", "AS_GSS_EVALUATION"]],
+    ["AS_GSS_TMG_CONFLICT_DECL", ["AS_GSS_TMG_MEMBER", "AS_GSS_VENDOR"]],
+    ["AS_GSS_TMG_TRAINING", ["AS_GSS_TMG_MEMBER"]],
+    ["AS_GSS_TMG_AVAILABILITY", ["AS_GSS_TMG_MEMBER"]],
+    ["AS_GSS_TMG_DELEGATION", ["AS_GSS_TMG_MEMBER", "AS_GSS_TMG_MEMBER"]],
+  ] },
+  { key: "award", biz: "Contract award", tables: [
+    ["AS_GSS_AWARD", ["AS_GSS_SOLICITATION", "AS_GSS_VENDOR", "AS_GSS_R_STATUS"]],
+    ["AS_GSS_AWARD_LINE", ["AS_GSS_AWARD", "AS_GSS_SOLICITATION_LOT"]],
+    ["AS_GSS_AWARD_APPROVAL", ["AS_GSS_AWARD", "AS_GSS_TMG_MEMBER"]],
+    ["AS_GSS_AWARD_NOTICE", ["AS_GSS_AWARD", "AS_GSS_VENDOR"]],
+    ["AS_GSS_CONTRACT_REFERENCE", ["AS_GSS_AWARD"]],
+    ["AS_GSS_AWARD_JUSTIFICATION", ["AS_GSS_AWARD", "AS_GSS_EVALUATION"]],
+  ] },
+  { key: "ref", biz: null, tables: [
+    ["AS_GSS_R_STATUS", []], ["AS_GSS_R_EVAL_TYPE", []], ["AS_GSS_R_RATING_SCALE", []], ["AS_GSS_R_RATING_LEVEL", ["AS_GSS_R_RATING_SCALE"]],
+    ["AS_GSS_R_DOC_TYPE", []], ["AS_GSS_R_FACTOR_TYPE", []], ["AS_GSS_R_SET_ASIDE", []], ["AS_GSS_R_NAICS", []], ["AS_GSS_R_PRIORITY", []], ["AS_GSS_R_REASON_CODE", []],
+  ] },
+  { key: "gam", biz: null, tables: [
+    ["AS_GAM_R_COUNTRY", []], ["AS_GAM_R_STATE", ["AS_GAM_R_COUNTRY"]], ["AS_GAM_R_CITY", ["AS_GAM_R_STATE"]], ["AS_GAM_R_CURRENCY", ["AS_GAM_R_COUNTRY"]],
+    ["AS_GAM_R_TIMEZONE", []], ["AS_GAM_R_LANGUAGE", []], ["AS_GAM_R_ORG_UNIT", ["AS_GAM_R_ORG_UNIT"]], ["AS_GAM_R_FISCAL_YEAR", []],
+  ] },
+  { key: "doc", biz: "Documents", tables: [
+    ["AS_GSS_DOC_FOLDER", []], ["AS_GSS_DOC_VERSION", ["AS_GSS_DOC_FOLDER"]], ["AS_GSS_DOC_ACCESS", ["AS_GSS_DOC_FOLDER", "AS_GSS_TMG_MEMBER"]],
+    ["AS_GSS_DOC_CHECKLIST", ["AS_GSS_DOC_FOLDER"]], ["AS_GSS_DOC_CHECKLIST_ITEM", ["AS_GSS_DOC_CHECKLIST", "AS_GSS_R_DOC_TYPE"]],
+  ] },
+  { key: "aud", biz: null, tables: [
+    ["AS_GSS_AUD_EVENT", []], ["AS_GSS_AUD_FIELD_CHANGE", ["AS_GSS_AUD_EVENT"]], ["AS_GSS_AUD_LOGIN", []], ["AS_GSS_AUD_EXPORT", []], ["AS_GSS_AUD_NOTIFICATION", []],
+  ] },
+  { key: "misc", biz: null, tables: [
+    ["AS_GSS_APP_SETTING", []], ["AS_GSS_FEATURE_FLAG", []], ["AS_GSS_EMAIL_LOG", []], ["AS_GSS_JOB_RUN", []], ["AS_GSS_MIGRATION_LOG", []], ["AS_GSS_ERROR_LOG", []], ["AS_GSS_USER_PREFERENCE", []],
+  ] },
+];
+// Representation rules (61-01 §2.3: 59 synced, 7 classic, 89 CDTs with @Table): CDT only for the audit, document and
+// housekeeping tables; synced only for a few; all three for the seven classic record types.
+const CDT_ONLY = new Set(["doc", "aud", "misc"]);
+const SYNCED_ONLY = new Set(["AS_GSS_VENDOR_BANK", "AS_GSS_PROTEST_ACTION", "AS_GSS_TMG_AVAILABILITY", "AS_GSS_PRICE_LINE", "AS_GAM_R_FISCAL_YEAR"]);
+const THREE = new Set(["AS_GSS_EVALUATION", "AS_GSS_SOLICITATION", "AS_GSS_VENDOR", "AS_GSS_AWARD", "AS_GSS_TMG_TEAM", "AS_GSS_RESPONSE", "AS_GAM_R_COUNTRY"]);
+const ONE_TO_MANY = new Set(["AS_GSS_EVALUATION_FACTOR", "AS_GSS_RESPONSE_VOLUME", "AS_GSS_VENDOR_CONTACT", "AS_GSS_SOLICITATION_LOT", "AS_GSS_TMG_MEMBER", "AS_GSS_AWARD_LINE", "AS_GSS_RATING_COMMENT", "AS_GSS_SUBFACTOR", "AS_GSS_ANSWER", "AS_GSS_PRICE_LINE", "AS_GSS_CONSENSUS_NOTE", "AS_GSS_VENDOR_ADDRESS"]);
+const NO_JOIN = new Set(["AS_GSS_DOC_ACCESS", "AS_GSS_SOLICITATION_DOCUMENT"]);
+const POOL = {
+  any: [["TITLE", "VARCHAR(255)", "xsd:string"], ["DESCRIPTION", "VARCHAR(4000)", "xsd:string"], ["NAME", "VARCHAR(255)", "xsd:string"], ["REFERENCE_NUM", "VARCHAR(50)", "xsd:string", "uq"],
+    ["STATUS_DATE", "DATETIME", "xsd:dateTime"], ["DUE_DATE", "DATE", "xsd:date"], ["AMOUNT", "DECIMAL(15,2)", "xsd:decimal"], ["SEQUENCE_NUM", "INTEGER", "xsd:int"],
+    ["IS_ACTIVE", "BOOLEAN", "xsd:boolean"], ["COMMENTS", "TEXT", "xsd:string"], ["SCORE_VALUE", "DECIMAL(5,2)", "xsd:decimal"], ["WEIGHT_PCT", "DECIMAL(5,2)", "xsd:decimal"],
+    ["SUBMITTED_ON", "DATETIME", "xsd:dateTime"], ["SUBMITTED_BY", "VARCHAR(255)", "xsd:string"], ["IS_DELETED", "BOOLEAN", "xsd:boolean"], ["NOTES", "TEXT", "xsd:string"],
+    ["START_DATE", "DATE", "xsd:date"], ["END_DATE", "DATE", "xsd:date"], ["VERSION_NUM", "INTEGER", "xsd:int"], ["EXTERNAL_REF", "VARCHAR(100)", "xsd:string"],
+    ["APPROVED_ON", "DATETIME", "xsd:dateTime"], ["APPROVED_BY", "VARCHAR(255)", "xsd:string"], ["PRIORITY_RANK", "INTEGER", "xsd:int"], ["IS_LOCKED", "BOOLEAN", "xsd:boolean"]],
+  ref: [["CODE", "VARCHAR(50)", "xsd:string", "uq"], ["LABEL", "VARCHAR(255)", "xsd:string"], ["SORT_ORDER", "INTEGER", "xsd:int"], ["IS_ACTIVE", "BOOLEAN", "xsd:boolean"]],
+  audit: [["CREATED_BY", "VARCHAR(255)", "xsd:string"], ["CREATED_ON", "DATETIME", "xsd:dateTime"], ["MODIFIED_BY", "VARCHAR(255)", "xsd:string"], ["MODIFIED_ON", "DATETIME", "xsd:dateTime"]],
+};
+const uuidFrom = (r) => { const hx = () => Math.floor(r() * 16).toString(16); const s = (n) => Array.from({ length: n }, hx).join(""); return `${s(8)}-${s(4)}-4${s(3)}-a${s(3)}-${s(12)}`; };
+
+/** Build a DataModelView from domain specs. `opts.extraRels` adds cross links (large model). */
+function buildModel(domains, seed, opts = {}) {
+  const r = rng(seed);
+  const tables = []; const byName = {}; const domainOf = {};
+  for (const d of domains) for (const [name] of d.tables) domainOf[name] = d;
+  for (const d of domains) for (const [name, parents] of d.tables) {
+    const isRef = /_R_/.test(name);
+    const reps = CDT_ONLY.has(d.key) || (d.cdtOnly && d.cdtOnly.has(name)) ? ["cdt"] : SYNCED_ONLY.has(name) || (d.syncedOnly && d.syncedOnly.has(name)) ? ["synced_record"] : THREE.has(name) || (d.three && d.three.has(name)) ? ["synced_record", "record", "cdt"] : ["synced_record", "cdt"];
+    const base = objectBase(name);
+    const representations = reps.map((k) => ({ kind: k, object_uuid: uuidFrom(r), object_name: k === "cdt" ? base : k === "record" ? base + "_RECORD" : base + "_SYNCEDRECORD" }));
+    const dbTypes = reps[0] !== "cdt";
+    const col = (n, db, xsd, extra = {}) => {
+      const fields = {}; for (const k of reps) fields[k] = camel(n);
+      return Object.assign({ name: n, field_names: fields, type: dbTypes ? db : xsd, is_pk: false, is_unique: false, nullable: true, source: reps[0] }, extra);
+    };
+    const columns = [col(pkOf(name), "INTEGER", "xsd:int", { is_pk: true, is_unique: true, nullable: false })];
+    const seen = {};
+    const fks = [];
+    for (const p of parents) {
+      const twice = parents.filter((x) => x === p).length > 1;
+      let c = p === name ? "PARENT_" + pkOf(p) : pkOf(p);
+      if (twice) { c = (seen[p] ? "TO_" : "FROM_") + c; seen[p] = true; }
+      columns.push(col(c, "INTEGER", "xsd:int", { nullable: r() < 0.3 })); fks.push([c, p]);
+    }
+    const pool = isRef ? POOL.ref : POOL.any.slice().sort(() => r() - 0.5).slice(0, 2 + Math.floor(r() * (d.key === "misc" ? 4 : 9)));
+    for (const [n, db, xsd, uq] of pool) if (!columns.some((c) => c.name === n)) columns.push(col(n, db, xsd, { is_unique: uq === "uq", nullable: r() < 0.6 }));
+    if (!isRef || r() < 0.4) for (const [n, db, xsd] of POOL.audit) columns.push(col(n, db, xsd, { nullable: n.startsWith("MODIFIED") }));
+    const t = { id: `${DS}|${name}`, name, data_source: DS, representations, columns, _fks: fks };
+    tables.push(t); byName[name] = t;
+  }
+  // The same table name on a second data source (D14 (11)): two boxes.
+  if (opts.twoSources) {
+    const t = byName["AS_GSS_R_STATUS"];
+    tables.push({ id: `jdbc/GSS_Reporting|AS_GSS_R_STATUS`, name: "AS_GSS_R_STATUS", data_source: "jdbc/GSS_Reporting",
+      representations: [{ kind: "cdt", object_uuid: uuidFrom(r), object_name: "AS_GSS_Rpt_Status" }],
+      columns: t.columns.map((c) => Object.assign({}, c, { field_names: { cdt: c.field_names.cdt || camel(c.name) }, source: "cdt", type: c.is_pk || c.name.endsWith("_ID") ? "xsd:int" : "xsd:string" })), _fks: [] });
+  }
+  const relationships = []; let n = 0;
+  const pkName = (t) => t.columns.find((c) => c.is_pk).name;
+  const addRel = (from, fkCol, to, kindHint) => {
+    const ft = byName[from]; const tt = byName[to];
+    const record = ft.representations.some((x) => x.kind !== "cdt") && kindHint !== "inferred";
+    const o2m = ONE_TO_MANY.has(from) || (opts.o2m && r() < 0.25);
+    const join = !record && (NO_JOIN.has(from) || r() < 0.15) ? null : fkCol;
+    const rel = o2m && record
+      ? { id: `r${++n}`, kind: "record", name: camel(from.slice(prefixOf(from).length)) + "s", from_table: tt.id, from_columns: [pkName(tt)], to_table: ft.id, to_columns: [fkCol], cardinality: "one_to_many", source_object_uuid: tt.representations[0].object_uuid }
+      : { id: `r${++n}`, kind: record ? "record" : "inferred", name: record ? camel(to.slice(prefixOf(to).length)) : camel(fkCol.replace(/_ID$/, "")), from_table: ft.id, from_columns: join ? [join] : [], to_table: tt.id, to_columns: join ? [pkName(tt)] : [], cardinality: from === "AS_GSS_CONTRACT_REFERENCE" ? "one_to_one" : "many_to_one", source_object_uuid: ft.representations[0].object_uuid };
+    relationships.push(rel);
+  };
+  for (const t of tables) for (const [c, p] of t._fks) addRel(t.name, c, p);
+  if (opts.extraRels) opts.extraRels(byName, addRel, r);
+  tables.forEach((t) => delete t._fks);
+  return { tables, relationships, domainOf };
+}
+
+const OTHER_GSS = [
+  ["AS_GSS_SearchCriteria", "cdt", "no_table"], ["AS_GSS_ScoreSummaryRow", "cdt", "no_table"], ["AS_GSS_EmailContext", "cdt", "no_table"],
+  ["AS_GSS_ImportRow", "cdt", "no_table"], ["AS_GSS_PageInfo", "cdt", "no_table"], ["AS_GSS_DashboardTile", "cdt", "no_table"],
+  ["AS_GSS_ValidationMessage", "cdt", "no_table"], ["AS_GSS_WizardStep", "cdt", "no_table"], ["AS_GSS_KeyValue", "cdt", "no_table"],
+  ["AS_GSS_FileMetadata", "cdt", "no_table"], ["AS_GSS_ChartPoint", "cdt", "no_table"], ["AS_GSS_UserContext", "cdt", "no_table"],
+  ["AS_GSS_UserDirectory_RECORD", "record", "non_table_source"], ["AS_GSS_SamGovEntity_RECORD", "record", "non_table_source"], ["AS_GSS_ActiveTasks_RECORD", "record", "non_table_source"],
+  ["AS_GSS_LegacyVendor_RECORD", "record", "unresolved"], ["AS_GSS_ArchivedResponse_RECORD", "record", "unresolved"],
+];
+const OTHER_REASON = {
+  no_table: "A CDT with no @Table: it is never stored, so it has no box.",
+  non_table_source: "A record type whose source is a process, a web service or an expression, not a table.",
+  unresolved: "A record type whose data store entity or source table could not be found in the package.",
+};
+
+/** Groupings (61-02 §2.1 groupings): Connection, Name prefix, Business entity. color = the group's index, 0..N-1. */
+function groupings(model, domains, biz) {
+  const deg = {}; for (const r of model.relationships) { deg[r.from_table] = (deg[r.from_table] || 0) + 1; deg[r.to_table] = (deg[r.to_table] || 0) + 1; }
+  const short = (id) => id.split("|")[1];
+  const finish = (list) => list.filter((g) => g.table_ids.length).sort((a, b) => b.table_ids.length - a.table_ids.length || a.label.localeCompare(b.label)).map((g, i) => Object.assign(g, { color: i }));
+  // Connection: clusters over the relationships, each named after its most connected table; no relationships → one group.
+  const lonely = model.tables.filter((t) => !deg[t.id]).map((t) => t.id);
+  const conn = {};
+  for (const t of model.tables) { if (!deg[t.id]) continue; const d = model.domainOf[t.name] ? model.domainOf[t.name].key : "rpt2"; (conn[d] = conn[d] || []).push(t.id); }
+  const connection = finish(Object.values(conn).map((ids) => { const top = ids.slice().sort((a, b) => (deg[b] || 0) - (deg[a] || 0))[0]; return { id: "conn:" + top, label: short(top), table_ids: ids }; })
+    .concat(lonely.length ? [{ id: "conn:none", label: "No relationships", table_ids: lonely }] : []));
+  const pre = {}; for (const t of model.tables) (pre[prefixOf(t.name)] = pre[prefixOf(t.name)] || []).push(t.id);
+  const prefix = finish(Object.entries(pre).map(([p, ids]) => ({ id: "prefix:" + p, label: p + "*", table_ids: ids })));
+  let business = { available: false, stale: false, groups: [] };
+  if (biz !== "none") {
+    const ent = {}; const other = [];
+    for (const t of model.tables) { const d = model.domainOf[t.name]; const cited = d && d.biz && t.representations.some((x) => x.kind !== "cdt"); if (cited) (ent[d.biz] = ent[d.biz] || []).push(t.id); else other.push(t.id); }
+    const groups = finish(Object.entries(ent).map(([b, ids]) => ({ id: "biz:" + b, label: b, table_ids: ids })));
+    if (other.length) groups.push({ id: "biz:other", label: "Other", table_ids: other, color: groups.length });
+    business = { available: true, stale: biz === "stale", groups };
+  }
+  return { connection, prefix, business };
+}
+
+// The large synthetic model (D14 (13): ~300 tables, ~600 relationships): GSS plus six invented modules.
+const LARGE_MODULES = [
+  ["AS_GSS_INV_", "Invoicing", ["INVOICE", "PAYMENT", "CREDIT_MEMO", "PAYMENT_BATCH"]],
+  ["AS_GSS_CMP_", "Compliance", ["AUDIT_PLAN", "CONTROL", "REVIEW_CYCLE", "EXEMPTION"]],
+  ["AS_GSS_RPT_", "Reporting", ["REPORT", "DATASET", "EXTRACT", "SUBSCRIPTION"]],
+  ["AS_GSS_INT_", "Integration", ["INTERFACE", "MESSAGE", "ENDPOINT", "SYNC_JOB"]],
+  ["AS_GSS_KPI_", "Performance", ["KPI", "SCORECARD", "TARGET", "MEASUREMENT"]],
+  ["AS_GSS_PRJ_", "Projects", ["PROJECT", "MILESTONE", "DELIVERABLE", "RISK"]],
+];
+const WORDS = ["LINE", "NOTE", "HISTORY", "APPROVAL", "ATTACHMENT", "SCHEDULE", "ADJUSTMENT", "ALLOCATION", "HOLD", "EXCEPTION", "ALERT", "RULE", "MAPPING", "ERROR", "QUEUE", "TASK", "STEP", "CHECK", "ACTION", "EVIDENCE", "SIGNOFF", "PERIOD", "OWNER", "COMMENT", "STATUS_LOG"];
+function largeDomains() {
+  const r = rng(61);
+  const mods = LARGE_MODULES.map(([p, biz, bases]) => {
+    const tables = []; const names = [];
+    for (const b of bases) { const hub = p + b; const parents = names.length ? [names[Math.floor(r() * names.length)]] : []; tables.push([hub, parents]); names.push(hub); }
+    const words = WORDS.slice().sort(() => r() - 0.5);
+    for (let i = 0; tables.length < 35; i++) {
+      const b = bases[i % bases.length]; const w = words[i % words.length]; const nm = p + b + "_" + w;
+      if (names.includes(nm)) continue;
+      const parents = [p + b]; if (r() < 0.45) parents.push(names[Math.floor(r() * names.length)]);
+      if (r() < 0.35) parents.push(["AS_GSS_R_STATUS", "AS_GSS_R_PRIORITY", "AS_GSS_R_REASON_CODE", "AS_GAM_R_CURRENCY", "AS_GAM_R_FISCAL_YEAR"][Math.floor(r() * 5)]);
+      tables.push([nm, [...new Set(parents)].filter((x) => x !== nm)]); names.push(nm);
+    }
+    return { key: p, biz, tables, cdtOnly: new Set(names.filter(() => r() < 0.12)), three: new Set([p + bases[0]]) };
+  });
+  return GSS_DOMAINS.concat(mods);
+}
+function makeData(size, biz) {
+  const domains = size === "large" ? largeDomains() : GSS_DOMAINS;
+  const model = buildModel(domains, size === "large" ? 300 : 90, size === "large" ? {
+    twoSources: true, o2m: true,
+    extraRels: (byName, add, r) => {
+      const names = Object.keys(byName).filter((x) => !/AUD_|_LOG$|SETTING|FLAG|PREFERENCE/.test(x));
+      let guard = 0;
+      while (guard++ < 4000) {
+        const a = names[Math.floor(r() * names.length)]; const b = names[Math.floor(r() * names.length)];
+        if (a === b) continue;
+        add(a, pkOf(b).replace(/^/, "REL_"), b, r() < 0.2 ? "inferred" : undefined);
+        if (byName.__count === undefined) byName.__count = 0;
+        if (++byName.__count >= 135) break;
+      }
+      delete byName.__count;
+    },
+  } : { twoSources: true, extraRels: (byName, add, r) => {
+    // GSS: most work tables carry a status, many a priority or a reason code; the audit CDTs point at their event.
+    for (const n of Object.keys(byName)) {
+      const d = byName[n].representations;
+      if (!/^AS_GSS_(?!R_|AUD_|DOC_|APP_|FEATURE|EMAIL|JOB|MIGRATION|ERROR|USER_)/.test(n) || n === "AS_GSS_R_STATUS") continue;
+      const has = (p) => byName[n].columns.some((c) => c.name === pkOf(p));
+      if (!has("AS_GSS_R_STATUS") && r() < 0.45) add(n, "STATUS_ID", "AS_GSS_R_STATUS");
+      else if (r() < 0.18) add(n, "PRIORITY_ID", "AS_GSS_R_PRIORITY");
+      if (r() < 0.12) add(n, "REASON_CODE_ID", "AS_GSS_R_REASON_CODE");
+      if (d.length && r() < 0.08) add(n, "TIMEZONE_ID", "AS_GAM_R_TIMEZONE");
+    }
+    for (const n of ["AS_GSS_AUD_LOGIN", "AS_GSS_AUD_EXPORT", "AS_GSS_AUD_NOTIFICATION"]) add(n, "EVENT_ID", "AS_GSS_AUD_EVENT", "inferred");
+  } });
+  // The extra cross links reference columns that must exist on the "from" table.
+  for (const rel of model.relationships) for (const [tid, cols] of [[rel.from_table, rel.from_columns], [rel.to_table, rel.to_columns]]) {
+    const t = model.tables.find((x) => x.id === tid);
+    for (const c of cols) if (!t.columns.some((x) => x.name === c)) { const reps = t.representations.map((x) => x.kind); const f = {}; for (const k of reps) f[k] = camel(c); t.columns.splice(1, 0, { name: c, field_names: f, type: reps[0] === "cdt" ? "xsd:int" : "INTEGER", is_pk: false, is_unique: false, nullable: true, source: reps[0] }); }
+  }
+  const r = rng(7);
+  const other_types = OTHER_GSS.concat(size === "large" ? [["AS_GSS_INV_RemittanceRow", "cdt", "no_table"], ["AS_GSS_KPI_TrendPoint", "cdt", "no_table"], ["AS_GSS_INT_InboundQueue_RECORD", "record", "non_table_source"]] : [])
+    .map(([name, kind, reason]) => ({ object_uuid: uuidFrom(r), name, kind, reason }));
+  const view = { app_uuid: "0005e7a1-6c55-4a11-a000-6ab1e5c0ffee", tables: model.tables, relationships: model.relationships, other_types, groupings: null };
+  view.groupings = groupings(model, domains, biz);
+  return view;
+}
+
+// ── Box geometry (61-08 copies these numbers) ─────────────────────────────────────────────────────────────────────────
+const NODE_W = 248;      // every table box is this wide
+const HEAD_H = 32;       // header: the table name only (rev 2: no representation chips on the canvas)
+const ROW_H = 22;        // one column row
+const ROW_CAP = 12;      // at most this many column rows in a box; the rest is one "+N more columns" row
+const BOX_PAD = 6;       // below the last row
+const LOD = { overview: 0.3, names: 0.55, keys: 0.9 }; // zoom < 0.3 → 0 (blocks), < 0.55 → 1 (names + count), < 0.9 → 2 (keys), else 3 (all columns)
+const lodOf = (z) => (z < LOD.overview ? 0 : z < LOD.names ? 1 : z < LOD.keys ? 2 : 3);
+const FOCUS_MIN_ZOOM = 0.6;  // a focus opens at least at the Keys level (L-034's readable floor)
+const PATH_MIN_ZOOM = 0.15;  // a found path is fitted whole (the Path panel names every hop), never below 15 %
+const FLY_ZOOM = 1;          // picking a table flies to it at ≥ 100 % (All columns)
+const isKey = (t, c, fkCols) => c.is_pk || c.is_unique || fkCols.has(c.name);
+
+/** The rows a box shows for a Display mode: PK first, then keys, then the rest; capped at ROW_CAP. */
+function boxRows(t, display, fkCols) {
+  if (display === "names") return { rows: [], more: 0 };
+  const sorted = t.columns.slice().sort((a, b) => (b.is_pk - a.is_pk) || (fkCols.has(b.name) - fkCols.has(a.name)));
+  const pool = display === "keys" ? sorted.filter((c) => isKey(t, c, fkCols)) : sorted;
+  const rows = pool.slice(0, ROW_CAP);
+  return { rows, more: t.columns.length - rows.length };
+}
+const boxH = (b) => HEAD_H + (b.rows.length ? 3 + b.rows.length * ROW_H : 0) + (b.more > 0 && b.rows.length ? ROW_H : 0) + (b.rows.length ? BOX_PAD : 0);
+
+/** The FK columns of each table (columns that join to another table). */
+function fkIndex(view) {
+  const m = {}; for (const t of view.tables) m[t.id] = new Set();
+  for (const r of view.relationships) { const many = r.cardinality === "one_to_many" ? [r.to_table, r.to_columns] : [r.from_table, r.from_columns]; for (const c of many[1]) m[many[0]].add(c); }
+  return m;
+}
+const oneSide = (r) => (r.cardinality === "one_to_many" ? r.from_table : r.to_table);
+const manySide = (r) => (r.cardinality === "one_to_many" ? r.to_table : r.from_table);
+
+const GROUP_PAD = { top: 56, side: 22, bottom: 22 };
+async function elkLayout(view, groups, display, only) {
+  const fk = fkIndex(view);
+  const keep = only ? new Set(only) : null;
+  const tables = view.tables.filter((t) => !keep || keep.has(t.id));
+  const boxes = {}; for (const t of tables) { const b = boxRows(t, display, fk[t.id]); boxes[t.id] = Object.assign(b, { h: boxH(b) }); }
+  const rels = view.relationships.filter((r) => boxes[r.from_table] && boxes[r.to_table]);
+  const gOf = {}; for (const g of groups) for (const id of g.table_ids) if (boxes[id]) gOf[id] = g.id;
+  const inner = (ids, edges, top) => ({
+    layoutOptions: edges.length ? {
+      "elk.algorithm": "layered", "elk.direction": "RIGHT", "elk.padding": `[top=${top},left=${GROUP_PAD.side},bottom=${GROUP_PAD.bottom},right=${GROUP_PAD.side}]`,
+      "elk.spacing.nodeNode": "26", "elk.layered.spacing.nodeNodeBetweenLayers": "64", "elk.separateConnectedComponents": "true",
+      "elk.spacing.componentComponent": "34", "elk.aspectRatio": "1.5", "elk.layered.nodePlacement.strategy": "NETWORK_SIMPLEX",
+      "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+    } : { "elk.algorithm": "rectpacking", "elk.padding": `[top=${top},left=${GROUP_PAD.side},bottom=${GROUP_PAD.bottom},right=${GROUP_PAD.side}]`, "elk.spacing.nodeNode": "26", "elk.aspectRatio": "1.6" },
+    children: ids.map((id) => ({ id, width: NODE_W, height: boxes[id].h })),
+    edges: edges.map((r) => ({ id: r.id, sources: [oneSide(r)], targets: [manySide(r)] })),
+  });
+  const t0 = performance.now();
+  let pos = {}; let groupBoxes = [];
+  const intra = (ids) => { const s = new Set(ids); return rels.filter((r) => r.from_table !== r.to_table && s.has(r.from_table) && s.has(r.to_table)); };
+  /** One group: ELK layered when it comes out near the target shape; a hub with many children makes ELK put them all in
+   *  one tall layer, so above TALL the group is packed instead: breadth-first from its most connected table (neighbours
+   *  stay close), each box into the shortest of N columns (N from the area at aspect 1.5). Positions are local. */
+  const TALL = 1.9;
+  const layoutGroup = async (ids, top, rootId) => {
+    const edges = intra(ids);
+    const g = rootId ? null : await window.DM_ELK.layout(Object.assign({ id: "grp" }, inner(ids, edges, top)));
+    if (g && (g.height / g.width <= TALL || ids.length < 6)) return { w: g.width, h: g.height, at: Object.fromEntries(g.children.map((c) => [c.id, { x: c.x, y: c.y }])) };
+    const adjL = {}; for (const id of ids) adjL[id] = []; for (const r of edges) { adjL[r.from_table].push(r.to_table); adjL[r.to_table].push(r.from_table); }
+    const order = []; const seen = new Set();
+    for (const start of (rootId ? [rootId] : []).concat(ids.slice().sort((a, b) => adjL[b].length - adjL[a].length))) {
+      if (seen.has(start)) continue; const q = [start]; seen.add(start);
+      while (q.length) { const x = q.shift(); order.push(x); for (const y of adjL[x].slice().sort((a, b) => adjL[b].length - adjL[a].length)) if (!seen.has(y)) { seen.add(y); q.push(y); } }
+    }
+    const GX = rootId ? 110 : 64, GY = 26; const area = ids.reduce((s, id) => s + (NODE_W + GX) * (boxes[id].h + GY), 0);
+    let cols = Math.max(2, Math.round(Math.sqrt(area * 1.5) / (NODE_W + GX)));
+    if (rootId && cols % 2 === 0) cols += 1; // a focus root sits in the middle column
+    const colH = Array(cols).fill(0); const at = {};
+    for (const id of order) { const c = id === rootId ? (cols - 1) / 2 : colH.indexOf(Math.min(...colH)); at[id] = { x: GROUP_PAD.side + c * (NODE_W + GX), y: top + colH[c] }; colH[c] += boxes[id].h + GY; }
+    return { w: GROUP_PAD.side * 2 + cols * (NODE_W + GX) - GX, h: top + Math.max(...colH) - GY + GROUP_PAD.bottom, at };
+  };
+  if (only) {
+    const g = await layoutGroup(tables.map((t) => t.id), 24, only[0]);
+    pos = g.at;
+  } else {
+    const gs = groups.filter((g) => g.table_ids.some((id) => boxes[id]));
+    const laid = [];
+    for (const g of gs) laid.push(await layoutGroup(g.table_ids.filter((id) => boxes[id]), GROUP_PAD.top));
+    const root = { id: "root", layoutOptions: { "elk.algorithm": "rectpacking", "elk.spacing.nodeNode": "44", "elk.aspectRatio": "1.7", "elk.padding": "[top=0,left=0,bottom=0,right=0]" },
+      children: gs.map((g, i) => ({ id: "g:" + g.id, width: laid[i].w, height: laid[i].h })) };
+    const res = await window.DM_ELK.layout(root);
+    res.children.forEach((gn) => {
+      const i = gs.findIndex((x) => "g:" + x.id === gn.id); const g = gs[i];
+      groupBoxes.push({ g, x: gn.x, y: gn.y, w: gn.width, h: gn.height });
+      for (const [id, p] of Object.entries(laid[i].at)) pos[id] = { x: gn.x + p.x, y: gn.y + p.y };
+    });
+  }
+  return { pos, boxes, groupBoxes, rels, ms: Math.round(performance.now() - t0), fk };
+}
+
+/** The y of a column's row inside its box (the row's middle), or the header's middle when the row is not shown. */
+function anchorY(b, col) {
+  const i = col ? b.rows.findIndex((c) => c.name === col) : -1;
+  if (i >= 0) return HEAD_H + 3 + i * ROW_H + ROW_H / 2;
+  if (col && b.more > 0 && b.rows.length) return HEAD_H + 3 + b.rows.length * ROW_H + ROW_H / 2;
+  return HEAD_H / 2;
+}
+/** One relationship's path: from the joining column's row on one box to the other's, leaving the facing sides;
+ *  a self-relationship loops out on the right. Cubic curve with horizontal ends (the end marks sit flat on the edge). */
+function edgePath(r, L) {
+  const a = L.pos[r.from_table], b = L.pos[r.to_table]; const ba = L.boxes[r.from_table], bb = L.boxes[r.to_table];
+  const y1 = a.y + anchorY(ba, r.from_columns[0]); const y2 = b.y + anchorY(bb, r.to_columns[0]);
+  if (r.from_table === r.to_table) { const x = a.x + NODE_W; const y2s = y1 === y2 ? y1 + ROW_H : y2; return `M ${x} ${y1} C ${x + 70} ${y1}, ${x + 70} ${y2s}, ${x} ${y2s}`; }
+  const acx = a.x + NODE_W / 2, bcx = b.x + NODE_W / 2;
+  let x1, x2, s1, s2;
+  if (bcx > a.x + NODE_W + 8) { x1 = a.x + NODE_W; x2 = b.x; s1 = 1; s2 = -1; }
+  else if (acx > b.x + NODE_W + 8) { x1 = a.x; x2 = b.x + NODE_W; s1 = -1; s2 = 1; }
+  else { x1 = a.x + NODE_W; x2 = b.x + NODE_W; s1 = 1; s2 = 1; }
+  const dx = Math.max(48, Math.abs(x2 - x1) / 2);
+  return `M ${x1} ${y1} C ${x1 + s1 * dx} ${y1}, ${x2 + s2 * dx} ${y2}, ${x2} ${y2}`;
+}
+const endMark = (r, end) => { const c = r.cardinality; if (end === "from") return c === "many_to_one" || c === "many_to_many" ? "many" : "one"; return c === "one_to_many" || c === "many_to_many" ? "many" : "one"; };
+
+/**
+ * Rev 2 (user, 7): lines that do not run over boxes or each other. Two stages:
+ * 1. Each group (or the focus / picked set) is ONE ELK layered layout with orthogonal routing: ELK places the boxes AND
+ *    routes every line inside the group around them, keeping parallel segments apart (edgeEdge spacing). A line starts
+ *    and ends on a port fixed at its joining column's row: the "one" end leaves the east side, the "many" end enters the
+ *    west side, so boxes flow one → many, left to right. At most 4 boxes per layer (Coffman–Graham); tables with no
+ *    line in the group are chained into a grid with layout-only edges.
+ * 2. The laid-out groups are packed (ELK rectpacking). A line between two groups cannot be routed without crossing
+ *    other groups, so it is drawn only when one of its tables is hovered or selected, or when the view's "Lines between
+ *    groups: Always" is on (then as a curve over the groups, in the fainter `--border-strong`).
+ * Tried first and rejected: one INCLUDE_CHILDREN pass over every group (the Flow map's set-up): every group became a
+ * tall single column and the cross-group lines detoured around the whole model (7 s for the large model).
+ */
+async function elkRouted(view, groups, display, only) {
+  const fk = fkIndex(view);
+  const keep = only ? new Set(only) : null;
+  const tables = view.tables.filter((t) => !keep || keep.has(t.id));
+  const boxes = {}; for (const t of tables) { const b = boxRows(t, display, fk[t.id]); boxes[t.id] = Object.assign(b, { h: boxH(b) }); }
+  const rels = view.relationships.filter((r) => boxes[r.from_table] && boxes[r.to_table]);
+  const gs = only ? [] : groups.filter((g) => g.table_ids.some((id) => boxes[id]));
+  const units = only ? [{ id: "only", ids: tables.map((t) => t.id) }] : gs.map((g) => ({ id: "g:" + g.id, g, ids: g.table_ids.filter((id) => boxes[id]) }));
+  const unitOf = {}; for (const u of units) for (const id of u.ids) unitOf[id] = u.id;
+  const cross = new Set(rels.filter((r) => unitOf[r.from_table] !== unitOf[r.to_table]).map((r) => r.id));
+  const colOf = (r, tid) => (tid === r.from_table ? r.from_columns[0] : r.to_columns[0]);
+  const labelW = (g) => Math.min(520, 40 + g.label.length * 9.2 + 40);
+  const t0 = performance.now();
+  const laid = await Promise.all(units.map(async (u) => {
+    const inside = new Set(u.ids); const ports = {}; for (const id of u.ids) ports[id] = [];
+    const mine = rels.filter((r) => inside.has(r.from_table) && inside.has(r.to_table));
+    const edges = mine.map((r) => {
+      const s = oneSide(r), tg = manySide(r);
+      const sp = { id: `${r.id}:s`, width: 0, height: 0, x: NODE_W, y: anchorY(boxes[s], colOf(r, s)), layoutOptions: { "elk.port.side": "EAST" } };
+      const tp = { id: `${r.id}:t`, width: 0, height: 0, x: 0, y: anchorY(boxes[tg], s === tg ? r.to_columns[0] : colOf(r, tg)), layoutOptions: { "elk.port.side": "WEST" } };
+      ports[s].push(sp); ports[tg].push(tp);
+      return { id: r.id, sources: [sp.id], targets: [tp.id] };
+    });
+    // tables with no line here would all sit in the first layer (one tall column): chain them into rows of ~√n
+    const linked = new Set(); for (const r of mine) if (r.from_table !== r.to_table) { linked.add(r.from_table); linked.add(r.to_table); }
+    const lone = u.ids.filter((id) => !linked.has(id)); const per = Math.max(2, Math.ceil(Math.sqrt(lone.length * 1.6)));
+    if (lone.length >= 4) for (let i = 0; i + 1 < lone.length; i++) if ((i + 1) % per !== 0) edges.push({ id: `ghost:${lone[i]}`, sources: [lone[i]], targets: [lone[i + 1]] });
+    const top = only ? 24 : GROUP_PAD.top, side = only ? 24 : GROUP_PAD.side, bottom = only ? 24 : GROUP_PAD.bottom;
+    const res = await window.DM_ELK.layout({
+      id: u.id,
+      layoutOptions: {
+        "elk.algorithm": "layered", "elk.direction": "RIGHT", "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "84", "elk.spacing.nodeNode": "28", "elk.spacing.edgeNode": "16", "elk.spacing.edgeEdge": "9",
+        "elk.layered.spacing.edgeNodeBetweenLayers": "16", "elk.layered.spacing.edgeEdgeBetweenLayers": "9",
+        "elk.layered.nodePlacement.strategy": "NETWORK_SIMPLEX", "elk.layered.crossingMinimization.strategy": "LAYER_SWEEP",
+        "elk.layered.layering.strategy": "COFFMAN_GRAHAM", "elk.layered.layering.coffmanGraham.layerBound": "4",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES", "elk.separateConnectedComponents": "true", "elk.spacing.componentComponent": "48",
+        "elk.aspectRatio": "1.6", "elk.padding": `[top=${top},left=${side},bottom=${bottom},right=${side}]`,
+        ...(u.g ? { "elk.nodeSize.constraints": "MINIMUM_SIZE", "elk.nodeSize.minimum": `(${labelW(u.g)}, 80)` } : {}),
+      },
+      // Names only: every port would sit on the header's middle and the lines would merge into one; let ELK space the
+      // ports along the side instead (FIXED_SIDE)
+      children: u.ids.map((id) => ({ id, width: NODE_W, height: boxes[id].h, ports: ports[id], layoutOptions: display === "names" ? { "elk.portConstraints": "FIXED_SIDE", "elk.spacing.portPort": "3" } : { "elk.portConstraints": "FIXED_POS" } })),
+      edges,
+    });
+    const at = {}; for (const c of res.children) at[c.id] = { x: c.x, y: c.y };
+    const lp = {}; for (const e of res.edges || []) { if (e.id.startsWith("ghost:")) continue; const sec = (e.sections || [])[0]; if (sec) lp[e.id] = [sec.startPoint, ...(sec.bendPoints || []), sec.endPoint]; }
+    return { u, w: Math.max(res.width, u.g ? labelW(u.g) : 0), h: res.height, at, lp };
+  }));
+  const pos = {}; const groupBoxes = []; const paths = {};
+  const place = (l, ox, oy) => { for (const [id, p] of Object.entries(l.at)) pos[id] = { x: ox + p.x, y: oy + p.y }; for (const [id, pts] of Object.entries(l.lp)) paths[id] = pts.map((p) => ({ x: ox + p.x, y: oy + p.y })); };
+  if (only) place(laid[0], 0, 0);
+  else {
+    const packed = await window.DM_ELK.layout({ id: "root", layoutOptions: { "elk.algorithm": "rectpacking", "elk.spacing.nodeNode": "48", "elk.aspectRatio": "1.7", "elk.padding": "[top=0,left=0,bottom=0,right=0]" },
+      children: laid.map((l) => ({ id: l.u.id, width: l.w, height: l.h })) });
+    for (const c of packed.children) { const l = laid.find((x) => x.u.id === c.id); groupBoxes.push({ g: l.u.g, x: c.x, y: c.y, w: l.w, h: l.h }); place(l, c.x, c.y); }
+  }
+  return { pos, boxes, groupBoxes, rels, paths, cross, ms: Math.round(performance.now() - t0), fk };
+}
+/** An orthogonal polyline with 6 px rounded corners. */
+function roundedPath(pts, rad = 6) {
+  if (!pts || pts.length < 2) return "";
+  let d = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const a = pts[i - 1], b = pts[i], c = pts[i + 1];
+    const r1 = Math.min(rad, Math.hypot(b.x - a.x, b.y - a.y) / 2, Math.hypot(c.x - b.x, c.y - b.y) / 2);
+    const ux = Math.sign(b.x - a.x), uy = Math.sign(b.y - a.y), vx = Math.sign(c.x - b.x), vy = Math.sign(c.y - b.y);
+    d += ` L ${b.x - ux * r1} ${b.y - uy * r1} Q ${b.x} ${b.y} ${b.x + vx * r1} ${b.y + vy * r1}`;
+  }
+  const z = pts[pts.length - 1]; return d + ` L ${z.x} ${z.y}`;
+}
+
+// ── Graph helpers: neighbours, hops, the shortest path ────────────────────────────────────────────────────────────────
+function adjacency(view) {
+  const adj = {}; for (const t of view.tables) adj[t.id] = [];
+  for (const r of view.relationships) { adj[r.from_table].push([r.to_table, r]); if (r.to_table !== r.from_table) adj[r.to_table].push([r.from_table, r]); }
+  return adj;
+}
+function within(adj, id, hops) { const seen = new Set([id]); let frontier = [id]; for (let h = 0; h < hops; h++) { const next = []; for (const x of frontier) for (const [y] of adj[x]) if (!seen.has(y)) { seen.add(y); next.push(y); } frontier = next; } return seen; }
+function shortestPath(adj, from, to) {
+  if (from === to) return [{ table: from, rel: null }];
+  const prev = { [from]: null }; const q = [from];
+  while (q.length) { const x = q.shift(); for (const [y, r] of adj[x]) if (!(y in prev)) { prev[y] = [x, r]; if (y === to) { const out = [{ table: to, rel: r }]; let cur = x; while (cur !== from) { out.unshift({ table: cur, rel: prev[cur][1] }); cur = prev[cur][0]; } out.unshift({ table: from, rel: null }); return out; } q.push(y); } }
+  return null;
+}
+const shortName = (id) => id.split("|")[1];
+const wbr = (s) => s.split(/(?<=_)/).flatMap((p, i) => (i ? [<wbr key={i} />, p] : [p]));
+const cssStr = (s) => '"' + String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
+function announce(text) { const r = document.getElementById("live-region"); if (r) { r.textContent = ""; setTimeout(() => { r.textContent = text; }, 50); } }
+
+// ── Mockup state (Data size, State, Business map, Motion), apart from the kit's theme/colour state ────────────────────
+const EKEY = "gx-mock-e-dm-v1";
+const E_DEFAULT = { state: "ready", size: "gss", biz: "stale", motion: null };
+let estate = Object.assign({}, E_DEFAULT, JSON.parse(localStorage.getItem(EKEY) || "{}"));
+if (!estate.motion) estate.motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "on";
+const esubs = new Set();
+function applyMotion() { document.documentElement.dataset.motion = estate.motion; }
+applyMotion();
+function setE(patch) { estate = Object.assign({}, estate, patch); localStorage.setItem(EKEY, JSON.stringify(estate)); applyMotion(); esubs.forEach((f) => f()); }
+function useE() { return [React.useSyncExternalStore((f) => { esubs.add(f); return () => esubs.delete(f); }, () => estate), setE]; }
+const reduced = () => estate.motion === "reduced" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function usePersist(key, initial) {
+  const [v, setV] = React.useState(() => { const s = localStorage.getItem(key); return s == null ? initial : JSON.parse(s); });
+  React.useEffect(() => localStorage.setItem(key, JSON.stringify(v)), [key, v]);
+  return [v, setV];
+}
+function useEscape(active, fn) {
+  React.useEffect(() => { if (!active) return undefined; const k = (e) => { if (e.key === "Escape") fn(e); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [active, fn]);
+}
+function useWidth(ref) {
+  const [w, setW] = React.useState(() => window.innerWidth);
+  React.useEffect(() => { const el = ref ? ref.current : null; const on = () => setW(el ? el.offsetWidth : window.innerWidth); on();
+    if (el) { const ro = new ResizeObserver(on); ro.observe(el); return () => ro.disconnect(); } window.addEventListener("resize", on); return () => window.removeEventListener("resize", on); }, [ref]);
+  return w;
+}
+
+// ── The canvas: React Flow nodes ──────────────────────────────────────────────────────────────────────────────────────
+const LodCtx = React.createContext(3);
+const REP_LABEL = { synced_record: "Synced", record: "Record", cdt: "CDT" };
+
+const TableNode = React.memo(function TableNode({ data }) {
+  const { Handle, Position } = window.RF;
+  const lod = React.useContext(LodCtx);
+  const { t, b, g, fk, fmax } = data;
+  const handles = <><Handle type="target" position={Position.Left} className="dm-handle" isConnectable={false} /><Handle type="source" position={Position.Right} className="dm-handle" isConnectable={false} /></>;
+  if (lod === 0) return <div className="dm-box lod0" style={{ "--g": `var(--tile-${g % 8}-fg)` }} title={t.name}>{handles}</div>;
+  const nonDefault = t.data_source !== DS;
+  return (
+    <div className="dm-box" style={{ "--g": `var(--tile-${g % 8}-fg)`, "--fmax": fmax + "px" }} data-cx="box">
+      {handles}
+      {lod === 1 ? (
+        <div className="dm-big"><span>{wbr(t.name)}</span><small>{t.columns.length} columns{nonDefault ? " · " + t.data_source : ""}</small></div>
+      ) : (<>
+        <div className="dm-head">
+          <div className="dm-name" title={`${t.name} · ${t.columns.length} columns${nonDefault ? " · " + t.data_source : ""}`} data-cx="box-name">{t.name}</div>
+        </div>
+        {b.rows.length > 0 && <div className="dm-rows">
+          {b.rows.map((c) => {
+            const key = c.is_pk ? "pk" : fk.has(c.name) ? "fk" : c.is_unique ? "uq" : null;
+            const show = lod === 3 || key;
+            return (
+              <div key={c.name} className="dm-row" data-col={t.id + "|" + c.name} title={`${c.name} · ${c.type || "type unknown"}`}>
+                <span className={cn("k", key)}>{key === "pk" ? <Icon name="key" className="h-3 w-3" strokeWidth={2.2} /> : key === "fk" ? <Icon name="link" className="h-3 w-3" /> : key === "uq" ? <span className="mono text-[8.5px] font-bold text-fg-subtle">U</span> : null}</span>
+                {show ? <><span className="cn" data-cx="row-name">{c.name}</span><span className="ct" data-cx="row-type">{(c.type || "").replace(/^xsd:/, "")}</span></>
+                  : <span className="bar" style={{ width: Math.min(150, 30 + c.name.length * 5) }} />}
+              </div>);
+          })}
+          {b.more > 0 && <div className="dm-more" data-cx="row-more">+{b.more} more column{b.more > 1 ? "s" : ""}</div>}
+        </div>}
+      </>)}
+    </div>);
+});
+
+const GroupNode = React.memo(function GroupNode({ data }) {
+  return <div className="dm-group" style={{ "--g": `var(--tile-${data.color % 8}-fg)` }} data-cx="group" />;
+});
+/** A group's label is a node of its own above the tables (z 3), so a zoomed-out label is never painted under them. */
+const GroupLabelNode = React.memo(function GroupLabelNode({ data }) {
+  return (
+    <div style={{ "--g": `var(--tile-${data.color % 8}-fg)`, "--gw": data.w, width: data.w }} className="relative">
+      <button type="button" className="dm-glabel" onClick={() => data.onFit(data.id)} title={`${data.label} · ${data.count} tables: fit the canvas to this group`} data-cx="group-label">
+        <span className="truncate">{data.label}</span><span className="dm-gcount">{data.count}</span>
+      </button>
+    </div>);
+});
+
+function DmEdge({ data }) {
+  return (
+    <g className={cn("dm-edge", data.kind, data.cross && "cross")}>
+      <path d={data.d} className="dm-ehit" />
+      <path d={data.d} className={cn("dm-e", "ms-" + data.ms, "me-" + data.me)} />
+    </g>);
+}
+const NODE_TYPES = { dmTable: TableNode, dmGroup: GroupNode, dmLabel: GroupLabelNode };
+const EDGE_TYPES = { dm: DmEdge };
+
+/** The highlight rules for hover, selection, a focus root and a found path: one generated <style>, so a hover costs
+ *  no React render of the 300 boxes. Faded = 0.16 (boxes) / 0.10 (lines). */
+function hiCss({ hover, selected, path, view, adj }) {
+  const out = [];
+  const node = (id) => `.dm-flow .react-flow__node[data-id=${cssStr(id)}]`;
+  const edge = (id) => `.dm-flow .react-flow__edge[data-id=${cssStr(id)}]`;
+  const emph = (tableIds, relIds, cols) => {
+    out.push(`.dm-flow .react-flow__node-dmTable{opacity:.16}.dm-flow .react-flow__edge{opacity:.1}`);
+    if (tableIds.length) out.push(tableIds.map(node).join(",") + "{opacity:1}");
+    if (relIds.length) {
+      out.push(relIds.map(edge).join(",") + "{opacity:1}");
+      out.push(relIds.map((id) => edge(id) + " .dm-edge.cross").join(",") + "{display:inline}");
+      out.push(relIds.map((id) => edge(id) + " .dm-e").join(",") + "{stroke:var(--primary);stroke-width:2.25px}");
+      for (const [cls, prop, mk] of [["ms-one", "marker-start", "dm-one-hi"], ["ms-many", "marker-start", "dm-many-hi"], ["me-one", "marker-end", "dm-one-hi"], ["me-many", "marker-end", "dm-many-hi"]])
+        out.push(relIds.map((id) => edge(id) + " .dm-e." + cls).join(",") + `{${prop}:url(#${mk})}`);
+    }
+    if (cols.length) out.push(cols.map((c) => `.dm-flow [data-col=${cssStr(c)}]`).join(",") + "{background:var(--primary-subtle)}" + cols.map((c) => `.dm-flow [data-col=${cssStr(c)}] .cn`).join(",") + "{color:var(--primary-on-subtle);font-weight:600}"
+      + cols.map((c) => `.dm-flow [data-col=${cssStr(c)}] .ct`).join(",") + "{color:var(--fg-muted)}");
+  };
+  const around = (id) => {
+    const rels = (adj[id] || []).map(([, r]) => r);
+    const tables = [id, ...(adj[id] || []).map(([x]) => x)];
+    const cols = rels.flatMap((r) => [...r.from_columns.map((c) => r.from_table + "|" + c), ...r.to_columns.map((c) => r.to_table + "|" + c)]);
+    return [tables, rels.map((r) => r.id), cols];
+  };
+  if (hover && hover.table) emph(...around(hover.table));
+  else if (hover && hover.rel) { const r = view.relationships.find((x) => x.id === hover.rel); if (r) emph([r.from_table, r.to_table], [r.id], [...r.from_columns.map((c) => r.from_table + "|" + c), ...r.to_columns.map((c) => r.to_table + "|" + c)]); }
+  else if (path) { const rels = path.filter((h) => h.rel).map((h) => h.rel); emph(path.map((h) => h.table), rels.map((r) => r.id), rels.flatMap((r) => [...r.from_columns.map((c) => r.from_table + "|" + c), ...r.to_columns.map((c) => r.to_table + "|" + c)])); }
+  if (selected) {
+    out.push(`${node(selected)} .dm-box{box-shadow:0 0 0 2px var(--primary),var(--shadow-e2)}`);
+    const own = (adj[selected] || []).map(([, r]) => r.id);
+    if (own.length) out.push(own.map((id) => edge(id) + " .dm-edge.cross").join(",") + "{display:inline}");
+  }
+  if (path) out.push(path.map((h) => node(h.table) + " .dm-box").join(",") + "{box-shadow:0 0 0 2px var(--primary)}");
+  return out.join("\n");
+}
+
+/** The largest level-1 name size (px, in canvas units) that fits the box: the name wraps after its underscores. */
+function fmaxOf(t, b) {
+  const segs = t.name.split(/(?<=_)/); const inner = NODE_W - 24;
+  for (let f = 44; f > 12; f -= 1) {
+    const per = Math.floor(inner / (f * 0.61)); if (Math.max(...segs.map((s) => s.length)) > per) continue;
+    let lines = 1, cur = 0; for (const s of segs) { if (cur + s.length > per) { lines++; cur = s.length; } else cur += s.length; }
+    if (lines * f * 1.12 + f * 0.62 * 1.2 + f * 0.3 + 18 <= b.h) return f;
+  }
+  return 12.5;
+}
+
+const LOD_LABEL = ["Group overview", "Names and column counts", "Keys", "All columns"];
+function ZoomReadout({ display }) {
+  const z = window.RF.useStore((s) => s.transform[2]);
+  const l = lodOf(z);
+  const capped = display === "names" ? Math.min(l, 1) : display === "keys" ? Math.min(l, 2) : l;
+  return (
+    <div className="flex items-center gap-2 rounded-lg border border-border bg-surface-1 px-2.5 py-1 text-[11.5px] text-fg-muted shadow-e1" data-cx="zoom-readout" aria-live="off">
+      <span className="tabular font-medium text-fg">{Math.round(z * 100)}%</span><span aria-hidden>·</span><span>{LOD_LABEL[capped]}</span>
+    </div>);
+}
+
+function Legend() {
+  const [open, setOpen] = usePersist("e-legend-open", false);
+  const Line = ({ dash }) => <svg width="34" height="10" aria-hidden className="shrink-0"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--fg-subtle)" strokeWidth="1.5" strokeDasharray={dash ? "6 4" : undefined} /></svg>;
+  const End = ({ many }) => <svg width="34" height="16" aria-hidden className="shrink-0"><line x1="1" y1="8" x2="30" y2="8" stroke="var(--fg-subtle)" strokeWidth="1.5" />{many ? <path d="M19 8 L30 2 M19 8 L30 8 M19 8 L30 14" stroke="var(--fg-subtle)" strokeWidth="1.5" fill="none" strokeLinecap="round" /> : <path d="M24 2 L24 14" stroke="var(--fg-subtle)" strokeWidth="1.5" strokeLinecap="round" />}<line x1="32" y1="0" x2="32" y2="16" stroke="var(--border-strong)" strokeWidth="2" /></svg>;
+  return (
+    <div className="rounded-lg border border-border bg-surface-1 text-[11px] text-fg-muted shadow-e1" data-cx="legend">
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center gap-1.5 px-2.5 py-1.5 font-semibold text-fg-muted hover:text-fg">
+        <Icon name="info" className="h-3.5 w-3.5" />Legend<Icon name="down" className={cn("ml-auto h-3 w-3", !open && "-rotate-90")} /></button>
+      {open && <div className="grid grid-cols-[auto_1fr] items-center gap-x-2 gap-y-1 px-2.5 pb-2">
+        <Line /><span>Record relationship</span>
+        <Line dash /><span>Inferred: a CDT field of another table's CDT</span>
+        <End many /><span>Many</span>
+        <End /><span>One</span>
+        <span className="grid w-[34px] place-items-center text-warning-on-subtle"><Icon name="key" className="h-3 w-3" /></span><span>Primary key</span>
+        <span className="grid w-[34px] place-items-center text-fg-subtle"><Icon name="link" className="h-3 w-3" /></span><span>Joins another table</span>
+        <span className="w-[34px] text-center text-fg-subtle">⋯</span><span>Lines between groups show on hover or when a table is selected</span>
+      </div>}
+    </div>);
+}
+
+function Canvas({ view, groups, display, scope, crossLines, selected, path, extHover, onSelect, apiRef, theme, onLayout }) {
+  const focus = scope && scope.kind === "focus" ? scope : null;
+  const { ReactFlow, MiniMap, Controls, Background, BackgroundVariant, Panel, useReactFlow } = window.RF;
+  const rf = useReactFlow();
+  const wrap = React.useRef(null);
+  const [L, setL] = React.useState(null);
+  const [lod, setLod] = React.useState(3);
+  const lodRef = React.useRef(3);
+  const [hover, setHover] = React.useState(null);
+  const [tip, setTip] = React.useState(null);
+  const adj = React.useMemo(() => adjacency(view), [view]);
+  const scopeKey = scope ? (scope.kind === "focus" ? `f:${scope.id}:${scope.hops}` : `p:${scope.ids.join(",")}`) : "";
+  const focusIds = React.useMemo(() => (!scope ? null : scope.kind === "focus" ? [...within(adj, scope.id, scope.hops)] : scope.ids), [adj, scopeKey]);
+  React.useEffect(() => {
+    let live = true; setL(null);
+    elkRouted(view, groups, display, focusIds).then((x) => { if (live) { setL(x); onLayout && onLayout(x); } });
+    return () => { live = false; };
+  }, [view, groups, display, focusIds]);
+  const fitGroup = React.useCallback((gid) => rf.fitView({ nodes: [{ id: "g:" + gid }], padding: 0.06, duration: reduced() ? 0 : 450, maxZoom: 1.1 }), [rf]);
+  const nodes = React.useMemo(() => {
+    if (!L) return [];
+    const gIdx = {}; for (const g of groups) for (const id of g.table_ids) gIdx[id] = g.color;
+    const out = [];
+    if (!scope) for (const gb of L.groupBoxes) {
+      const data = { id: gb.g.id, label: gb.g.label, color: gb.g.color, count: gb.g.table_ids.filter((id) => L.pos[id]).length, w: gb.w, onFit: fitGroup };
+      out.push({ id: "g:" + gb.g.id, type: "dmGroup", position: { x: gb.x, y: gb.y }, width: gb.w, height: gb.h, style: { width: gb.w, height: gb.h }, data, selectable: false, draggable: false, focusable: false, zIndex: 0 });
+      out.push({ id: "gl:" + gb.g.id, type: "dmLabel", position: { x: gb.x + 14, y: gb.y + 12 }, width: gb.w - 28, height: 24, style: { width: gb.w - 28, height: 24 }, data: Object.assign({}, data, { w: gb.w - 28 }), selectable: false, draggable: false, focusable: false, zIndex: 3 });
+    }
+    for (const t of view.tables) if (L.pos[t.id]) out.push({ id: t.id, type: "dmTable", position: L.pos[t.id], width: NODE_W, height: L.boxes[t.id].h, style: { width: NODE_W, height: L.boxes[t.id].h },
+      data: { t, b: L.boxes[t.id], g: gIdx[t.id] || 0, fk: L.fk[t.id], fmax: fmaxOf(t, L.boxes[t.id]) }, draggable: false, connectable: false, focusable: false, zIndex: 2 });
+    return out;
+  }, [L, groups, scope, view, fitGroup]);
+  // an in-group line is ELK's routed polyline from its "one" table to its "many" table; a line between two groups is a
+  // curve, drawn only when highlighted or when "Lines between groups" is on (elkRouted, stage 2)
+  const edges = React.useMemo(() => (L ? L.rels.map((r) => { const cross = L.cross.has(r.id) || !L.paths[r.id]; return { id: r.id, source: oneSide(r), target: manySide(r), type: "dm", zIndex: 1, selectable: false, focusable: false,
+    data: cross ? { d: edgePath(r, L), kind: r.kind, cross: true, ms: endMark(r, "from"), me: endMark(r, "to") }
+      : { d: roundedPath(L.paths[r.id]), kind: r.kind, ms: r.cardinality === "many_to_many" ? "many" : "one", me: r.cardinality === "one_to_one" ? "one" : "many" } }; }) : []), [L]);
+  const lastZ = React.useRef({ z: 0, zq: 0 });
+  const moving = React.useRef(false); const hoverT = React.useRef(null);
+  /** The zoom's CSS vars: --z (2-decimal steps, for the transform-only group labels) and --zq (the level-1 name size,
+   *  in 6 steps, so text re-wraps only when a step changes, never on every zoom frame). */
+  const setZ = React.useCallback((z) => {
+    const zr = Math.round(z * 100) / 100; const zq = z < 0.35 ? 0.3 : z < 0.4 ? 0.35 : z < 0.45 ? 0.4 : z < 0.5 ? 0.45 : z < 0.55 ? 0.5 : 1;
+    if (wrap.current && zr !== lastZ.current.z) { wrap.current.style.setProperty("--z", String(zr)); lastZ.current.z = zr; }
+    if (wrap.current && zq !== lastZ.current.zq) { wrap.current.style.setProperty("--zq", String(zq)); lastZ.current.zq = zq; }
+    const l = lodOf(z); if (l !== lodRef.current) { lodRef.current = l; setLod(l); if (wrap.current) wrap.current.dataset.lod = String(l); }
+  }, []);
+  /** Hover waits 60 ms and never fires while the canvas moves (a drag across boxes would restyle the page per box). */
+  const hoverSoon = (h) => { clearTimeout(hoverT.current); if (moving.current) return; hoverT.current = setTimeout(() => setHover(h), h ? 60 : 0); };
+  React.useEffect(() => {
+    if (!L) return undefined;
+    const t = setTimeout(() => {
+      if (focus) {
+        rf.fitView({ padding: 0.12, duration: 0, maxZoom: 1 });
+        // L-034: a readable floor. A focus opens at least at the Keys level, on its root.
+        if (rf.getZoom() < FOCUS_MIN_ZOOM) { const p = L.pos[focus.id]; rf.setCenter(p.x + NODE_W / 2, p.y + Math.min(L.boxes[focus.id].h, 320) / 2 + 120, { zoom: FOCUS_MIN_ZOOM, duration: 0 }); }
+      } else if (scope) rf.fitView({ padding: 0.1, duration: 0, maxZoom: 1 });
+      else rf.fitView({ padding: 0.04, duration: 0, maxZoom: 1 });
+      setZ(rf.getZoom());
+    }, 30);
+    return () => clearTimeout(t);
+  }, [L]);
+  React.useEffect(() => { document.getElementById("dm-hi").textContent = hiCss({ hover: hover || extHover, selected, path, view, adj }); }, [hover, extHover, selected, path, view, adj, L]);
+  React.useEffect(() => () => { document.getElementById("dm-hi").textContent = ""; }, []);
+  const center = (id, zoom, sheetPx = 0) => { const p = L && L.pos[id]; if (!p) return; const b = L.boxes[id]; const z = zoom || Math.max(rf.getZoom(), FLY_ZOOM);
+    // with the detail as a sheet over the canvas, centre the table in the part the sheet leaves free
+    rf.setCenter(p.x + NODE_W / 2 + sheetPx / 2 / z, p.y + Math.min(b.h, 320) / 2, { zoom: z, duration: reduced() ? 0 : 550 }); setTimeout(() => setZ(rf.getZoom()), reduced() ? 20 : 600); };
+  if (apiRef) apiRef.current = {
+    flyTo: (id, sheetPx) => center(id, null, sheetPx), fitGroup, ready: !!L, layout: L, rf, setZ,
+    fitAll: () => { rf.fitView({ padding: 0.04, duration: reduced() ? 0 : 450, maxZoom: 1 }); setTimeout(() => setZ(rf.getZoom()), reduced() ? 20 : 500); },
+    fitIds: (ids, off = 0) => { rf.fitView({ nodes: ids.map((id) => ({ id })), padding: 0.18, duration: 0, maxZoom: 1.1, minZoom: PATH_MIN_ZOOM }); const v = rf.getViewport(); rf.setViewport({ x: v.x - off / 2, y: v.y, zoom: v.zoom }, { duration: 0 }); setZ(rf.getZoom()); },
+  };
+  if (apiRef) window.__dmApi = apiRef.current; // for the evidence/61-03 probes
+  const onKey = (e) => {
+    if (e.target !== wrap.current) return;
+    const v = rf.getViewport(); const step = 90;
+    const pan = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[e.key];
+    if (pan) { e.preventDefault(); rf.setViewport({ x: v.x + pan[0], y: v.y + pan[1], zoom: v.zoom }); }
+    else if (e.key === "+" || e.key === "=") { e.preventDefault(); rf.zoomIn({ duration: reduced() ? 0 : 200 }); setTimeout(() => setZ(rf.getZoom()), 220); }
+    else if (e.key === "-") { e.preventDefault(); rf.zoomOut({ duration: reduced() ? 0 : 200 }); setTimeout(() => setZ(rf.getZoom()), 220); }
+    else if (e.key === "0") { e.preventDefault(); apiRef.current.fitAll(); }
+  };
+  const tipRel = tip && view.relationships.find((r) => r.id === tip.id);
+  const nodeColor = (n) => (n.type === "dmGroup" ? `color-mix(in srgb, var(--tile-${n.data.color % 8}-fg) 16%, transparent)` : n.id === selected ? "var(--primary)" : `color-mix(in srgb, var(--tile-${n.data.g % 8}-fg) 62%, var(--surface-1))`);
+  return (
+    <div ref={wrap} role="region" aria-label="Data model canvas" aria-describedby="dm-canvas-keys" tabIndex={0} onKeyDown={onKey} data-probe="dm-canvas" data-lod="3" data-cross={crossLines}
+      className="dm-flow relative h-full w-full outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus">
+      <p id="dm-canvas-keys" className="sr-only">Arrow keys pan, plus and minus zoom, 0 fits everything. The table list and the detail panel reach every table without the canvas.</p>
+      {!L && <div className="absolute inset-0 z-10 grid place-items-center"><span className="flex items-center gap-2 text-sm text-fg-muted"><Icon name="loader" className="spin h-4 w-4 text-primary" />Laying out {focusIds ? focusIds.length : view.tables.length} tables…</span></div>}
+      <LodCtx.Provider value={display === "names" ? Math.min(lod, 1) : display === "keys" ? Math.min(lod, 2) : lod}>
+        <ReactFlow nodes={nodes} edges={edges} nodeTypes={NODE_TYPES} edgeTypes={EDGE_TYPES} colorMode={theme}
+          onMove={(_e, vp) => setZ(vp.zoom)} onInit={(inst) => setZ(inst.getZoom())}
+          onMoveStart={() => { moving.current = true; clearTimeout(hoverT.current); if (wrap.current) wrap.current.dataset.moving = ""; }}
+          onMoveEnd={(_e, vp) => { moving.current = false; if (wrap.current) delete wrap.current.dataset.moving; setZ(vp.zoom); }}
+          onNodeClick={(_e, n) => n.type === "dmTable" && onSelect(n.id)} onPaneClick={() => onSelect(null)}
+          onNodeMouseEnter={(_e, n) => n.type === "dmTable" && hoverSoon({ table: n.id })} onNodeMouseLeave={() => hoverSoon(null)}
+          onEdgeMouseEnter={(e, ed) => { if (moving.current) return; hoverSoon({ rel: ed.id }); setTip({ id: ed.id, x: e.clientX, y: e.clientY }); }} onEdgeMouseMove={(e, ed) => !moving.current && setTip({ id: ed.id, x: e.clientX, y: e.clientY })}
+          onEdgeMouseLeave={() => { hoverSoon(null); setTip(null); }}
+          nodesDraggable={false} nodesConnectable={false} nodesFocusable={false} edgesFocusable={false} elementsSelectable={false}
+          minZoom={0.05} maxZoom={1.6} onlyRenderVisibleElements zoomOnDoubleClick={false} proOptions={{ hideAttribution: true }} className="bg-bg">
+          <Background variant={BackgroundVariant.Dots} gap={22} size={1.5} color="var(--border-strong)" />
+          <Panel position="top-left"><ZoomReadout display={display} /></Panel>
+          <Panel position="bottom-left" style={{ marginBottom: 52 }}><Legend /></Panel>
+          <MiniMap pannable zoomable position="bottom-right" ariaLabel="Data model overview" bgColor="var(--surface-1)" maskColor="color-mix(in srgb, var(--bg) 55%, transparent)"
+            maskStrokeColor="var(--primary)" maskStrokeWidth={2} nodeColor={nodeColor} nodeStrokeColor="transparent" nodeBorderRadius={4} className="!rounded-lg !border !border-border" style={{ width: 200, height: 136 }} />
+          <Controls showInteractive={false} position="bottom-right" style={{ marginRight: 222 }} />
+        </ReactFlow>
+      </LodCtx.Provider>
+      {tipRel && (
+        <div className="pointer-events-none fixed z-50 max-w-[360px] rounded-lg border border-border bg-surface-1 px-3 py-2 text-[12px] shadow-e3" style={{ left: tip.x + 14, top: tip.y + 14 }} data-cx="edge-tip">
+          <div className="flex items-center gap-1.5"><span className="font-semibold text-fg">{tipRel.name}</span><Badge tone={tipRel.kind === "record" ? "primary" : "info"} cx="tip-badge">{tipRel.kind === "record" ? "Record relationship" : "Inferred"}</Badge></div>
+          <div className="mono mt-1 text-[11px] text-fg-muted">{shortName(tipRel.from_table)}{tipRel.from_columns.length ? "." + tipRel.from_columns.join(", ") : ""} → {shortName(tipRel.to_table)}{tipRel.to_columns.length ? "." + tipRel.to_columns.join(", ") : ""}</div>
+          <div className="mt-0.5 text-[11px] text-fg-subtle">{tipRel.cardinality.replace(/_/g, " ")}{!tipRel.from_columns.length ? " · join column not known" : ""}</div>
+        </div>)}
+    </div>);
+}
+
+// ── Shared controls: the look of genesis web/src/shared/ui (SegmentedControl, Button, Input) ──────────────────────────
+/** shared/ui/segmented.tsx (v0.87.0), plus a per-option `disabled` + reason (61-08 must add that prop). */
+function Segmented({ options, value, onChange, label, size = "md" }) {
+  return (
+    <div className="inline-flex max-w-full overflow-x-auto">
+      <div role="tablist" aria-label={label} className="inline-flex w-max shrink-0 items-center gap-1 rounded-lg bg-surface-2 p-0.5">
+        {options.map((o) => {
+          const on = o.value === value;
+          return (
+            <button key={o.value} type="button" role="tab" aria-selected={on} aria-disabled={o.disabled || undefined} title={o.title} onClick={() => !o.disabled && onChange(o.value)}
+              className={cn("shrink-0 whitespace-nowrap rounded-md font-medium transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus",
+                size === "sm" ? "h-6 px-2 text-xs" : "h-7 px-2.5 text-xs", on ? "bg-surface-1 text-fg shadow-e1" : o.disabled ? "cursor-not-allowed text-fg-subtle line-through decoration-1" : "text-fg-subtle hover:text-fg")}>
+              {o.label}
+            </button>);
+        })}
+      </div>
+    </div>);
+}
+const Btn = React.forwardRef(function Btn({ primary, icon, children, onClick, size = "md", title, disabled, className, ...rest }, ref) {
+  return (
+    <button ref={ref} type="button" onClick={onClick} title={title} disabled={disabled} {...rest}
+      className={cn("inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-60",
+        size === "sm" ? "h-7 px-2.5 text-xs" : "h-9 px-3.5 text-sm", primary ? "bg-primary text-primary-fg hover:opacity-90" : "border border-border bg-surface-1 text-fg hover:bg-surface-2", className)}>
+      {icon && <Icon name={icon} className={size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4"} />}{children}
+    </button>);
+});
+const IconBtn = React.forwardRef(function IconBtn({ icon, label, onClick, className, active, ...rest }, ref) {
+  return <button ref={ref} type="button" onClick={onClick} aria-label={label} title={label} aria-pressed={active} {...rest}
+    className={cn("grid h-7 w-7 shrink-0 place-items-center rounded-md text-fg-subtle hover:bg-surface-2 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus", active && "bg-surface-2 text-fg", className)}><Icon name={icon} className="h-4 w-4" /></button>;
+});
+function SearchInput({ value, onChange, placeholder, label, inputRef, onKeyDown }) {
+  return (
+    <label className="flex h-9 items-center gap-2 rounded-lg border border-border bg-surface-1 px-2.5 text-[13px] focus-within:border-primary focus-within:ring-2 focus-within:ring-focus/0">
+      <Icon name="search" className="h-4 w-4 text-fg-subtle" />
+      <input ref={inputRef} value={value} onChange={(e) => onChange(e.target.value)} onKeyDown={onKeyDown} placeholder={placeholder} aria-label={label} className="min-w-0 flex-1 bg-transparent text-fg outline-none placeholder:text-fg-subtle" data-cx="search" />
+      {value ? <IconBtn icon="x" label="Clear search" onClick={() => onChange("")} className="h-5 w-5" /> : <Kbd>/</Kbd>}
+    </label>);
+}
+/** A swatch for a group colour (the tile token list, ADR-097). */
+const Swatch = ({ color, className }) => <span aria-hidden className={cn("inline-block h-2.5 w-2.5 shrink-0 rounded-[3px]", className)} style={{ background: `var(--tile-${color % 8}-fg)` }} />;
+
+/** A popover list (shared/ui Select's searchable Popover variant look), never a native <select> (ADR-093). */
+function PickList({ label, value, options, onChange, buttonLabel, width = 260 }) {
+  const [open, setOpen] = React.useState(false);
+  const [q, setQ] = React.useState("");
+  const ref = React.useRef(null); const btn = React.useRef(null);
+  useEscape(open, () => { setOpen(false); btn.current && btn.current.focus(); });
+  React.useEffect(() => { if (!open) return undefined; const on = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); }; document.addEventListener("mousedown", on); return () => document.removeEventListener("mousedown", on); }, [open]);
+  const shown = options.filter((o) => o.label.toLowerCase().includes(q.toLowerCase()));
+  return (
+    <div ref={ref} className="relative">
+      <button ref={btn} type="button" onClick={() => setOpen(!open)} aria-haspopup="listbox" aria-expanded={open} aria-label={label}
+        className="flex h-7 max-w-[180px] items-center gap-1.5 rounded-md border border-border bg-surface-1 px-2 text-xs font-medium text-fg-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+        <span className="truncate">{buttonLabel}</span><Icon name="down" className="h-3 w-3 shrink-0" />
+      </button>
+      {open && (
+        <div className="pop-in absolute left-0 top-8 z-40 rounded-xl border border-border bg-surface-1 p-1.5 shadow-e3" style={{ width }}>
+          {options.length > 8 && <div className="p-1"><input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter" aria-label={label + " filter"} className="h-8 w-full rounded-md border border-border bg-surface-1 px-2 text-xs text-fg outline-none focus:border-primary" /></div>}
+          <ul role="listbox" aria-label={label} className="scroll-quiet max-h-72 overflow-y-auto">
+            {shown.map((o) => (
+              <li key={o.value} role="option" aria-selected={o.value === value} tabIndex={0} onClick={() => { onChange(o.value); setOpen(false); }}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onChange(o.value); setOpen(false); btn.current.focus(); } if (e.key === "ArrowDown") { e.preventDefault(); e.currentTarget.nextElementSibling && e.currentTarget.nextElementSibling.focus(); } if (e.key === "ArrowUp") { e.preventDefault(); e.currentTarget.previousElementSibling && e.currentTarget.previousElementSibling.focus(); } }}
+                className={cn("flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] outline-none focus-visible:ring-2 focus-visible:ring-focus", o.value === value ? "bg-primary-subtle text-primary-on-subtle" : "text-fg-muted hover:bg-surface-2 hover:text-fg")}>
+                {o.color != null && <Swatch color={o.color} />}<span className="min-w-0 flex-1 truncate">{o.label}</span>{o.meta != null && <span className="tabular text-[11px] text-fg-subtle">{o.meta}</span>}
+                {o.value === value && <Icon name="tick" className="h-3.5 w-3.5" />}
+              </li>))}
+          </ul>
+        </div>)}
+    </div>);
+}
+
+// ── The table list (in the right drawer): search over tables, columns and types; a group filter; pick tables ─────────
+function matchTable(t, q) {
+  if (!q) return { hit: true, cols: [] };
+  const s = q.toLowerCase();
+  const name = t.name.toLowerCase().includes(s) || t.representations.some((r) => r.object_name.toLowerCase().includes(s));
+  const cols = t.columns.filter((c) => c.name.toLowerCase().includes(s) || (c.type || "").toLowerCase().includes(s) || Object.values(c.field_names).some((f) => f && f.toLowerCase().includes(s)));
+  return { hit: name || cols.length > 0, name, cols };
+}
+/** A Genesis checkbox look (shared/ui has no native one exposed here): a button with role=checkbox. */
+function Check({ on, onToggle, label }) {
+  return (
+    <button type="button" role="checkbox" aria-checked={on} aria-label={label} tabIndex={-1} onClick={(e) => { e.stopPropagation(); onToggle(); }}
+      className={cn("grid h-4 w-4 shrink-0 place-items-center rounded-[4px] border", on ? "border-primary bg-primary text-primary-fg" : "border-fg-subtle bg-surface-1 hover:border-primary")} data-cx="check">
+      {on && <Icon name="tick" className="h-3 w-3" strokeWidth={3} />}
+    </button>);
+}
+/** Enter opens a table's details; Space (or its box) adds it to the picked tables; the picked tables can become the
+ *  view ("Show only these") and so the printed page. */
+function TableList({ view, groups, selected, picked, setPicked, onOpen, onHover, searchRef, onFitGroup, onShowPicked }) {
+  const [q, setQ] = React.useState("");
+  const [gf, setGf] = React.useState("all");
+  React.useEffect(() => setGf("all"), [groups]);
+  const rels = React.useMemo(() => { const n = {}; for (const r of view.relationships) { n[r.from_table] = (n[r.from_table] || 0) + 1; n[r.to_table] = (n[r.to_table] || 0) + 1; } return n; }, [view]);
+  const rows = []; let shown = 0;
+  for (const g of groups) {
+    if (gf !== "all" && gf !== g.id) continue;
+    const items = [];
+    for (const id of g.table_ids) { const t = view.tables.find((x) => x.id === id); const m = matchTable(t, q.trim()); if (m.hit) items.push({ t, m }); }
+    if (!items.length) continue;
+    items.sort((a, b) => (q ? (b.m.name - a.m.name) : 0) || a.t.name.localeCompare(b.t.name));
+    rows.push({ g, items }); shown += items.length;
+  }
+  const listRef = React.useRef(null);
+  React.useEffect(() => { if (!selected || !listRef.current) return; const el = listRef.current.querySelector(`[data-list-item][data-id=${cssStr(selected)}]`); if (el && !el.contains(document.activeElement)) el.scrollIntoView({ block: "nearest" }); }, [selected]);
+  const toggle = (id) => setPicked((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
+  const move = (e) => {
+    const all = [...listRef.current.querySelectorAll("[data-list-item]")]; const i = all.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); (all[i + 1] || all[i]).focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); if (i <= 0) searchRef.current.focus(); else all[i - 1].focus(); }
+    else if (e.key === "Home") { e.preventDefault(); all[0] && all[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); all[all.length - 1] && all[all.length - 1].focus(); }
+  };
+  const visibleIds = rows.flatMap((r) => r.items.map((x) => x.t.id));
+  const firstTab = selected && visibleIds.includes(selected) ? selected : visibleIds[0];
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="space-y-2 px-4 pb-2 pt-1">
+        <SearchInput inputRef={searchRef} value={q} onChange={setQ} placeholder="Search tables, columns, types" label="Search tables, columns and types"
+          onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); const f = listRef.current && listRef.current.querySelector("[data-list-item]"); f && f.focus(); } }} />
+        <div className="flex items-center gap-2">
+          <PickList label="Group" value={gf} onChange={setGf} buttonLabel={gf === "all" ? "All groups" : (groups.find((g) => g.id === gf) || {}).label}
+            options={[{ value: "all", label: "All groups", meta: view.tables.length }].concat(groups.map((g) => ({ value: g.id, label: g.label, color: g.color, meta: g.table_ids.length })))} />
+          <p className="ml-auto text-[11px] text-fg-subtle" aria-live="polite">{shown === view.tables.length ? `${shown} tables` : `${shown} of ${view.tables.length}`}{q ? ` match “${q.trim()}”` : ""}</p>
+        </div>
+      </div>
+      <div ref={listRef} role="listbox" aria-label="Tables" aria-multiselectable="true" onKeyDown={move} className="scroll-quiet min-h-0 flex-1 overflow-y-auto px-2 pb-4">
+        {rows.map(({ g, items }) => (
+          <div key={g.id} role="group" aria-label={g.label}>
+            <div className="sticky top-0 z-[1] flex items-center gap-2 bg-surface-1 px-2 pb-1 pt-3">
+              <Swatch color={g.color} /><span className="mono min-w-0 flex-1 truncate text-[11px] font-semibold text-fg-muted" title={g.label}>{g.label}</span>
+              <span className="tabular text-[11px] text-fg-subtle">{items.length}</span>
+              <button type="button" onClick={() => onFitGroup(g.id)} className="rounded px-1 text-[11px] font-medium text-primary-on-subtle hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" title={`Fit the canvas to ${g.label}`}>Fit</button>
+            </div>
+            {items.map(({ t, m }) => {
+              const on = selected === t.id; const pk = picked.has(t.id);
+              return (
+                <div key={t.id} role="option" aria-selected={pk} aria-current={on ? "true" : undefined} tabIndex={t.id === firstTab ? 0 : -1} data-list-item data-id={t.id}
+                  onClick={() => onOpen(t.id)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); onOpen(t.id); } if (e.key === " ") { e.preventDefault(); toggle(t.id); } }}
+                  onMouseEnter={() => onHover({ table: t.id })} onMouseLeave={() => onHover(null)} onFocus={() => onHover({ table: t.id })} onBlur={() => onHover(null)}
+                  className={cn("flex cursor-pointer items-start gap-2.5 rounded-lg px-2 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-focus", on ? "bg-primary-subtle" : "hover:bg-surface-2")} data-cx={on ? "list-item-on" : "list-item"}>
+                  <span className="pt-0.5"><Check on={pk} onToggle={() => toggle(t.id)} label={`Pick ${t.name}`} /></span>
+                  <span className="min-w-0 flex-1">
+                    <span className={cn("mono block truncate text-[12px] font-medium", on ? "text-primary-on-subtle" : "text-fg")} title={t.name}>{t.name}</span>
+                    <span className={cn("block truncate text-[10.5px]", on ? "text-fg-muted" : "text-fg-subtle")} data-cx="list-meta">{t.columns.length} columns · {rels[t.id] || 0} relationships{t.data_source !== DS ? " · " + t.data_source : ""}</span>
+                    {m.cols.slice(0, 2).map((c) => <span key={c.name} className="mono mt-0.5 block truncate text-[11px] text-fg-muted">↳ {c.name} <span className="text-fg-subtle">{(c.type || "").replace(/^xsd:/, "")}</span></span>)}
+                    {m.cols.length > 2 && <span className="mt-0.5 block text-[11px] text-fg-subtle">+{m.cols.length - 2} more columns match</span>}
+                  </span>
+                </div>);
+            })}
+          </div>))}
+        {!rows.length && <p className="px-3 pt-6 text-center text-sm text-fg-muted">No table, column or type matches “{q.trim()}”.</p>}
+      </div>
+      <div className="flex flex-wrap items-center gap-2 border-t border-border px-4 py-2.5" data-cx="picked-bar">
+        {picked.size ? (<>
+          <span className="text-[12px] font-medium text-fg">{picked.size} picked</span>
+          <button type="button" onClick={() => setPicked(new Set())} className="text-[12px] font-medium text-primary-on-subtle hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">Clear</button>
+          <Btn size="sm" primary icon="focus" className="ml-auto" onClick={onShowPicked}>Show only these</Btn>
+        </>) : <span className="text-[11.5px] text-fg-subtle">Tick tables (Space) to show only those, then print or export that view.</span>}
+        {!!q && visibleIds.length > 0 && <button type="button" onClick={() => setPicked((s) => new Set([...s, ...visibleIds]))} className="text-[12px] font-medium text-primary-on-subtle hover:underline">Pick all {visibleIds.length} shown</button>}
+      </div>
+    </div>);
+}
+
+// ── The detail panel: mini diagram, actions, represented by (Object Wiki links), columns, related tables ──────────────
+function MiniDiagram({ view, id, adj, groupOf, onPick }) {
+  // A tree, not a hairball: the table on top, its neighbours in two columns beside one trunk; each stub is solid
+  // (record relationship) or dashed (inferred). At most 10 shown; the list below names them all.
+  const seen = new Map(); for (const [y, r] of adj[id]) if (y !== id && !seen.has(y)) seen.set(y, r);
+  const ns = [...seen.entries()].slice(0, 10); const extra = seen.size - ns.length;
+  const W = 340, BW = 156, BH = 24, TOP = 36, ROW = 32, rows = Math.ceil(ns.length / 2), H = ns.length ? TOP + 18 + rows * ROW : TOP + 8;
+  const label = (s, n) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+  const t0 = view.tables.find((x) => x.id === id);
+  return (
+    <figure className="rounded-xl border border-border bg-bg p-2" aria-label={`${shortName(id)} and its ${seen.size} neighbouring tables`}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" aria-hidden="true">
+        {ns.length > 0 && <line x1={W / 2} y1={TOP - 4} x2={W / 2} y2={TOP + 18 + (rows - 1) * ROW + BH / 2} stroke="var(--fg-subtle)" strokeWidth="1.25" />}
+        {ns.map(([y, r], i) => { const left = i % 2 === 0; const row = Math.floor(i / 2); const bx = left ? W / 2 - 8 - BW : W / 2 + 8; const by = TOP + 18 + row * ROW; const t = view.tables.find((x) => x.id === y); return (
+          <g key={y} className="cursor-pointer" onClick={() => onPick(y)}>
+            <line x1={W / 2} y1={by + BH / 2} x2={left ? bx + BW : bx} y2={by + BH / 2} stroke="var(--fg-subtle)" strokeWidth="1.25" strokeDasharray={r.kind === "inferred" ? "3 2" : undefined} />
+            <rect x={bx} y={by} width={BW} height={BH} rx="6" fill="var(--surface-1)" stroke="var(--border-strong)" />
+            <rect x={bx} y={by} width="3" height={BH} rx="1.5" fill={`var(--tile-${(groupOf[y] || 0) % 8}-fg)`} />
+            <text x={bx + 10} y={by + 16} fontSize="9.5" fontFamily="JetBrains Mono, monospace" fill="var(--fg)">{label(t.name.replace(/^AS_(GSS|GAM)_/, ""), 24)}</text>
+            <title>{t.name}</title>
+          </g>); })}
+        <rect x={W / 2 - 150} y="4" width="300" height={TOP - 8} rx="8" fill="var(--surface-1)" />
+        <rect x={W / 2 - 150} y="4" width="300" height={TOP - 8} rx="8" fill="var(--primary-subtle)" stroke="var(--primary)" strokeWidth="1.5" />
+        <text x={W / 2} y={TOP / 2 + 4} textAnchor="middle" fontSize="10.5" fontWeight="600" fontFamily="JetBrains Mono, monospace" fill="var(--primary-on-subtle)">{label(t0.name, 44)}</text>
+      </svg>
+      <figcaption className="px-1 pt-1 text-[11px] text-fg-subtle">{seen.size ? `${seen.size} neighbouring table${seen.size > 1 ? "s" : ""}${extra > 0 ? ", 10 shown" : ""}; AS_GSS_ and AS_GAM_ left off the names. Click one to open it.` : "No relationships: this table stands alone."}</figcaption>
+    </figure>);
+}
+const KIND_ICON = { synced_record: "refreshcw", record: "table", cdt: "braces" };
+const KIND_LABEL = { synced_record: "Synced record type", record: "Record type", cdt: "CDT" };
+function Section({ title, count, children, action }) {
+  return (
+    <section aria-label={title} className="border-t border-border px-4 py-3">
+      <h3 className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-fg-subtle"><span className="flex-1">{title}{count != null ? ` · ${count}` : ""}</span>{action}</h3>
+      {children}
+    </section>);
+}
+function DetailPanel({ view, id, adj, groupOf, groups, onPick, onBack, onClose, onFocus, focus, onFindFrom, onCenter }) {
+  const t = view.tables.find((x) => x.id === id);
+  const [fields, setFields] = usePersist("e-show-fields", false);
+  if (!t) return null;
+  const fk = new Set(view.relationships.flatMap((r) => (r.cardinality === "one_to_many" ? (r.to_table === id ? r.to_columns : []) : (r.from_table === id ? r.from_columns : []))));
+  const rels = adj[id];
+  const g = groups.find((x) => x.table_ids.includes(id));
+  const cols = t.columns.slice().sort((a, b) => (b.is_pk - a.is_pk) || (fk.has(b.name) - fk.has(a.name)));
+  return (
+    <div className="flex h-full min-h-0 flex-col" data-cx="detail">
+      <div className="flex items-center gap-1 px-2 pt-2">
+        <button type="button" autoFocus onClick={onBack} aria-label="Back to all tables (Esc)" title="Back to all tables (Esc)" className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-xs font-medium text-fg-muted hover:bg-surface-2 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><Icon name="arrowleft" className="h-3.5 w-3.5" />All tables</button>
+        <span className="flex-1" /><IconBtn icon="x" label="Close the panel" onClick={onClose} />
+      </div>
+      <div className="px-4 pb-3 pt-1">
+        <div className="flex items-center gap-1.5 text-[11px] text-fg-subtle">{g && <><Swatch color={g.color} /><span className="mono truncate">{g.label}</span><span aria-hidden>·</span></>}<span className="mono truncate">{t.data_source || "data source unknown"}</span><span aria-hidden>·</span><span>{t.columns.length} columns</span></div>
+        <h2 className="mono mt-1 break-words text-[15px] font-semibold leading-snug text-fg" data-cx="detail-title">{wbr(t.name)}</h2>
+      </div>
+      <div className="flex flex-wrap items-center gap-1.5 px-4 pb-3">
+        <div role="group" aria-label="Focus" className="inline-flex overflow-hidden rounded-lg border border-border">
+          <button type="button" onClick={() => onFocus(1)} aria-pressed={!!focus && focus.id === id && focus.hops === 1} className={cn("inline-flex h-7 items-center gap-1.5 px-2.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus", focus && focus.id === id && focus.hops === 1 ? "bg-primary-subtle text-primary-on-subtle" : "bg-surface-1 text-fg hover:bg-surface-2")}><Icon name="focus" className="h-3.5 w-3.5" />Focus · 1 hop</button>
+          <button type="button" onClick={() => onFocus(2)} aria-pressed={!!focus && focus.id === id && focus.hops === 2} className={cn("h-7 border-l border-border px-2.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus", focus && focus.id === id && focus.hops === 2 ? "bg-primary-subtle text-primary-on-subtle" : "bg-surface-1 text-fg hover:bg-surface-2")}>2 hops</button>
+        </div>
+        <Btn size="sm" icon="route" onClick={() => onFindFrom(id)}>Find path from here</Btn>
+        <IconBtn icon="crosshair" label="Center on the canvas" onClick={() => onCenter(id)} />
+      </div>
+      <div className="scroll-quiet min-h-0 flex-1 overflow-y-auto pb-16">
+        <div className="px-4 pb-3"><MiniDiagram view={view} id={id} adj={adj} groupOf={groupOf} onPick={onPick} /></div>
+        <Section title="Represented by" count={t.representations.length}>
+          <ul className="space-y-1">
+            {t.representations.map((r) => (
+              <li key={r.object_uuid} className="flex items-center gap-2 rounded-lg border border-border px-2.5 py-1.5">
+                <Icon name={KIND_ICON[r.kind]} className="h-3.5 w-3.5 text-fg-subtle" />
+                <span className="min-w-0 flex-1"><span className="mono block truncate text-[12px] text-fg" title={r.object_name}>{r.object_name}</span><span className="block text-[11px] text-fg-subtle">{KIND_LABEL[r.kind]}</span></span>
+                <a href={"#object/" + r.object_uuid} onClick={(e) => e.preventDefault()} title={`Open ${r.object_name} in the Object Wiki`} data-cx="wiki-link"
+                  className="inline-flex items-center gap-1 rounded px-1 text-[11.5px] font-medium text-primary-on-subtle hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">Object Wiki<Icon name="ext" className="h-3 w-3" /></a>
+              </li>))}
+          </ul>
+          {t.representations.length > 1 && <p className="mt-1.5 text-[11px] leading-relaxed text-fg-subtle">Columns are merged: a synced record type's types and keys win, then a record type's, then the CDT's.</p>}
+        </Section>
+        <Section title="Columns" count={t.columns.length} action={<button type="button" onClick={() => setFields(!fields)} aria-pressed={fields} className="normal-case tracking-normal text-[11px] font-medium text-primary-on-subtle hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">{fields ? "Hide field names" : "Show field names"}</button>}>
+          <table className="w-full table-fixed text-[12px]" data-cx="cols">
+            <thead><tr className="border-b border-border text-left text-[10.5px] font-semibold uppercase tracking-wider text-fg-subtle"><th className="w-6 pb-1"><span className="sr-only">Key</span></th><th className="pb-1">Column</th><th className="w-[104px] pb-1">Type</th><th className="w-10 pb-1 text-right">Null</th></tr></thead>
+            <tbody>
+              {cols.map((c) => { const key = c.is_pk ? "pk" : fk.has(c.name) ? "fk" : c.is_unique ? "uq" : null; return (
+                <tr key={c.name} className="border-b border-border last:border-0 align-top">
+                  <td className="py-1"><span className={cn("grid h-4 w-4 place-items-center", key === "pk" ? "text-warning-on-subtle" : "text-fg-subtle")} title={key === "pk" ? "Primary key" : key === "fk" ? "Joins another table" : key === "uq" ? "Unique" : undefined}>
+                    {key === "pk" ? <Icon name="key" className="h-3 w-3" /> : key === "fk" ? <Icon name="link" className="h-3 w-3" /> : key === "uq" ? <span className="mono text-[9px] font-bold">U</span> : null}</span></td>
+                  <td className="py-1 pr-2"><span className="mono block truncate text-fg" title={c.name}>{c.name}</span>
+                    {fields && <span className="mono block truncate text-[10.5px] text-fg-subtle">{Object.entries(c.field_names).map(([k, f]) => `${f} (${REP_LABEL[k]})`).join(" · ")}</span>}</td>
+                  <td className="mono truncate py-1 text-[11px] text-fg-muted" title={c.type}>{(c.type || "unknown").replace(/^xsd:/, "")}</td>
+                  <td className="py-1 text-right text-[11px] text-fg-subtle">{c.nullable == null ? "?" : c.nullable ? "yes" : "no"}</td>
+                </tr>); })}
+            </tbody>
+          </table>
+        </Section>
+        <Section title="Related tables" count={rels.length}>
+          {!rels.length && <p className="text-[12px] text-fg-muted">No record type relationship or CDT field joins this table to another.</p>}
+          <ul className="space-y-1">
+            {rels.map(([y, r]) => { const out = r.from_table === id; const self = r.from_table === r.to_table; const mine = out ? r.from_columns : r.to_columns; const theirs = out ? r.to_columns : r.from_columns;
+              const card = out ? r.cardinality : { many_to_one: "one_to_many", one_to_many: "many_to_one" }[r.cardinality] || r.cardinality; return (
+              <li key={r.id + (out ? "o" : "i")}>
+                <button type="button" onClick={() => onPick(y)} className="w-full rounded-lg border border-border px-2.5 py-1.5 text-left hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                  <span className="flex items-center gap-2"><svg width="22" height="8" aria-hidden className="shrink-0"><line x1="1" y1="4" x2="21" y2="4" stroke="var(--fg-subtle)" strokeWidth="1.5" strokeDasharray={r.kind === "inferred" ? "4 3" : undefined} /></svg>
+                    <span className="mono min-w-0 flex-1 truncate text-[12px] font-medium text-fg" title={shortName(y)}>{self ? "itself" : shortName(y)}</span>
+                    <span className="shrink-0 text-[10.5px] text-fg-subtle">{card.replace(/_/g, " ")}</span></span>
+                  <span className="mono mt-0.5 block truncate pl-[30px] text-[11px] text-fg-muted">{r.name} · {mine.length ? mine.join(", ") : "?"} → {theirs.length ? theirs.join(", ") : "?"}</span>
+                  {r.kind === "inferred" && <span className="block pl-[30px] text-[10.5px] text-fg-subtle">Inferred from a CDT field{!r.from_columns.length ? "; the join column is not declared" : ""}</span>}
+                </button>
+              </li>); })}
+          </ul>
+        </Section>
+      </div>
+    </div>);
+}
+
+// ── Find path: two tables → the shortest chain of relationships, highlighted, with its hops ──────────────────────────
+function TablePicker({ view, value, onChange, label, autoFocus, onSubmit }) {
+  const [q, setQ] = React.useState(value ? shortName(value) : "");
+  const [open, setOpen] = React.useState(false);
+  const [i, setI] = React.useState(0);
+  React.useEffect(() => setQ(value ? shortName(value) : ""), [value]);
+  const s = q.trim().toLowerCase();
+  const list = view.tables.filter((t) => !s || t.name.toLowerCase().includes(s) || t.id.toLowerCase().includes(s)).slice(0, 8);
+  const pick = (t) => { onChange(t.id); setQ(t.name); setOpen(false); };
+  const lid = "tp-" + label.replace(/\W/g, "");
+  return (
+    <div className="relative">
+      <label className="mb-1 block text-[11px] font-semibold text-fg-subtle" htmlFor={lid + "-in"}>{label}</label>
+      <input id={lid + "-in"} autoFocus={autoFocus} value={q} role="combobox" aria-expanded={open} aria-controls={lid} aria-autocomplete="list" aria-activedescendant={open && list[i] ? lid + "-" + i : undefined}
+        onChange={(e) => { setQ(e.target.value); setOpen(true); setI(0); }} onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 120)}
+        onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); setI((x) => Math.min(list.length - 1, x + 1)); } if (e.key === "ArrowUp") { e.preventDefault(); setI((x) => Math.max(0, x - 1)); } if (e.key === "Enter" && open && list[i]) { e.preventDefault(); pick(list[i]); } else if (e.key === "Enter" && !open && onSubmit) { e.preventDefault(); onSubmit(); } if (e.key === "Escape" && open) { e.stopPropagation(); setOpen(false); } }}
+        placeholder="Type a table name" className="mono h-9 w-full rounded-lg border border-border bg-surface-1 px-2.5 text-[12.5px] text-fg outline-none placeholder:font-sans placeholder:text-fg-subtle focus:border-primary" />
+      {open && list.length > 0 && (
+        <ul id={lid} role="listbox" aria-label={label} className="absolute left-0 right-0 top-[62px] z-50 max-h-64 overflow-y-auto rounded-xl border border-border bg-surface-1 p-1 shadow-e3">
+          {list.map((t, k) => <li key={t.id} id={lid + "-" + k} role="option" aria-selected={k === i} onMouseDown={(e) => { e.preventDefault(); pick(t); }}
+            className={cn("mono cursor-pointer truncate rounded-lg px-2 py-1.5 text-[12px]", k === i ? "bg-primary-subtle text-primary-on-subtle" : "text-fg-muted hover:bg-surface-2")}>{t.name}{t.data_source !== DS ? <span className="text-fg-subtle"> · {t.data_source}</span> : ""}</li>)}
+        </ul>)}
+    </div>);
+}
+function FindPathDialog({ view, from0, onFind, onClose }) {
+  const [from, setFrom] = React.useState(from0 || null);
+  const [to, setTo] = React.useState(null);
+  const ref = React.useRef(null); const opener = React.useRef(document.activeElement);
+  useEscape(true, onClose);
+  React.useEffect(() => () => { const o = opener.current; if (o && o.isConnected) setTimeout(() => o.focus(), 0); }, []);
+  /** A modal keeps Tab inside itself (the shared ConfirmDialog's Radix focus trap, done by hand here). */
+  const trap = (e) => {
+    if (e.key !== "Tab") return;
+    const f = [...ref.current.querySelectorAll("button:not([disabled]), input")]; const i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  };
+  const submit = () => from && to && onFind(from, to);
+  return (
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-scrim pt-[16vh]" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div ref={ref} onKeyDown={trap} role="dialog" aria-modal="true" aria-labelledby="fp-title" className="pop-in w-[440px] max-w-[92vw] rounded-2xl border border-border bg-surface-1 p-5 shadow-e3">
+        <div className="flex items-center gap-2"><Icon name="route" className="h-4 w-4 text-primary" /><h2 id="fp-title" className="flex-1 text-[15px] font-semibold text-fg">Find path</h2><IconBtn icon="x" label="Close" onClick={onClose} /></div>
+        <p className="mt-1 text-[12.5px] text-fg-muted">The shortest chain of relationships between two tables, through either kind of line.</p>
+        <div className="mt-4 space-y-3">
+          <TablePicker view={view} value={from} onChange={setFrom} label="From" autoFocus={!from0} onSubmit={submit} />
+          <TablePicker view={view} value={to} onChange={setTo} label="To" autoFocus={!!from0} onSubmit={submit} />
+        </div>
+        <div className="mt-5 flex justify-end gap-2"><Btn onClick={onClose}>Cancel</Btn><Btn primary icon="route" disabled={!from || !to} onClick={submit}>Find path</Btn></div>
+      </div>
+    </div>);
+}
+function PathPanel({ path, from, to, onPick, onClear }) {
+  return (
+    <div className="flex h-full min-h-0 flex-col" data-cx="path-panel">
+      <div className="flex items-start gap-2 px-4 pb-3 pt-3.5">
+        <div className="min-w-0 flex-1"><div className="text-[11px] font-semibold uppercase tracking-wider text-fg-subtle">Path</div>
+          <h2 className="mt-1 text-[15px] font-semibold text-fg">{path ? (path.length === 1 ? "The same table" : `${path.length - 1} hop${path.length > 2 ? "s" : ""}`) : "No path"}</h2>
+          <p className="mono mt-0.5 break-words text-[11.5px] text-fg-muted">{wbr(shortName(from))} → {wbr(shortName(to))}</p></div>
+        <IconBtn icon="x" label="Clear the path (Esc)" onClick={onClear} autoFocus />
+      </div>
+      <div className="scroll-quiet min-h-0 flex-1 overflow-y-auto px-4 pb-16">
+        {!path && <div className="rounded-xl border border-dashed border-border-strong p-4 text-[12.5px] text-fg-muted">These tables are not connected: no chain of record relationships or CDT fields joins them. Each sits in a part of the model of its own.</div>}
+        {path && <ol className="relative">
+          {path.map((h, i) => (
+            <li key={h.table + i} className="relative pb-1 pl-6">
+              {i < path.length - 1 && <span className="absolute bottom-0 left-[7px] top-4 border-l-2 border-primary" aria-hidden />}
+              <span className="absolute left-0 top-1 grid h-4 w-4 place-items-center rounded-full border-2 border-primary bg-surface-1" aria-hidden />
+              <button type="button" onClick={() => onPick(h.table)} className="mono w-full truncate rounded-md px-1.5 py-0.5 text-left text-[12.5px] font-semibold text-fg hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" title={h.table}>{shortName(h.table)}</button>
+              {path[i + 1] && (() => { const r = path[i + 1].rel; return (
+                <div className="my-1 rounded-lg bg-surface-2 px-2 py-1 text-[11px] text-fg-muted">
+                  <span className="font-medium text-fg">{r.name}</span> · {r.kind === "record" ? "record relationship" : "inferred"} · {r.cardinality.replace(/_/g, " ")}
+                  <span className="mono block truncate text-[10.5px]">{shortName(r.from_table)}.{r.from_columns.join(", ") || "?"} → {shortName(r.to_table)}.{r.to_columns.join(", ") || "?"}</span>
+                </div>); })()}
+            </li>))}
+        </ol>}
+      </div>
+    </div>);
+}
+
+// ── The explorer (rev 2): the canvas takes the whole page body; one right drawer holds the view settings, the table
+// list, a table's details and a found path; a floating toolbar opens it, finds a path and exports the view ───────────
+const DRAWER_W = 380;     // px, the right drawer (overlays the canvas; the canvas flies a picked table clear of it)
+function Explorer({ view, theme }) {
+  const [groupBy0, setGroupBy] = usePersist("e-group-by", "connection");
+  const [display, setDisplay] = usePersist("e-display", "all");
+  const [crossLines, setCrossLines] = usePersist("e-cross", "hover");
+  const biz = view.groupings.business;
+  const groupBy = groupBy0 === "business" && !biz.available ? "connection" : groupBy0;
+  const groups = groupBy === "business" ? biz.groups : view.groupings[groupBy];
+  const groupOf = React.useMemo(() => { const m = {}; for (const g of groups) for (const id of g.table_ids) m[id] = g.color; return m; }, [groups]);
+  const adj = React.useMemo(() => adjacency(view), [view]);
+  const [selected, setSelected] = React.useState(null);
+  const [extHover, setExtHover] = React.useState(null);
+  const [scope, setScope] = React.useState(null);          // null | { kind: "focus", id, hops } | { kind: "picked", ids }
+  const [picked, setPicked] = React.useState(() => new Set());
+  const [path, setPath] = React.useState(null);
+  const [find, setFind] = React.useState(null);
+  const [drawer, setDrawer] = React.useState(null);        // null | "list" | "detail"
+  const [exportOpen, setExportOpen] = React.useState(false);
+  const box = React.useRef(null); const mw = useWidth(box);
+  const api = React.useRef(null); const pendingFly = React.useRef(null);
+  const searchRef = React.useRef(null); const lastPick = React.useRef(null); const drawerBtn = React.useRef(null);
+  React.useEffect(() => { setSelected(null); setScope(null); setPath(null); setPicked(new Set()); }, [view]);
+  const drawerW = Math.min(DRAWER_W, mw - 24);
+  const sheetPx = drawer || path ? drawerW + 8 : 0;
+  const inScope = (id) => !scope || (scope.kind === "focus" ? within(adj, scope.id, scope.hops).has(id) : scope.ids.includes(id));
+  const pick = (id, opts = {}) => {
+    if (!opts.keepPath) lastPick.current = document.activeElement;
+    setExtHover(null); setSelected(id); setDrawer("detail"); if (!opts.keepPath) setPath(null);
+    const off = drawerW + 8;
+    if (!inScope(id)) { setScope(null); pendingFly.current = id; } else if (api.current) api.current.flyTo(id, off);
+    announce(`${shortName(id)} selected. Its details are open.`);
+  };
+  const backToList = () => { setSelected(null); setDrawer("list"); const b = lastPick.current; setTimeout(() => { if (b && b.isConnected) b.focus(); else searchRef.current && searchRef.current.focus(); }, 0); };
+  const closeDrawer = () => { setDrawer(null); setSelected(null); setPath(null); setTimeout(() => drawerBtn.current && drawerBtn.current.focus(), 0); };
+  const openList = (focusSearch) => { setDrawer("list"); setSelected(null); setPath(null); if (focusSearch) setTimeout(() => searchRef.current && searchRef.current.focus(), 40); };
+  const doFind = (from, to) => {
+    const p = shortestPath(adj, from, to); setFind(null); setScope(null); setSelected(null); setExtHover(null); setDrawer("detail");
+    setPath({ from, to, hops: p });
+    if (p) { setTimeout(() => api.current && api.current.fitIds(p.map((h) => h.table), drawerW + 8), 60); announce(`Path found: ${p.length - 1} hops.`); } else announce("No path between these tables.");
+  };
+  React.useEffect(() => {
+    const k = (e) => {
+      const typing = /INPUT|TEXTAREA/.test(document.activeElement && document.activeElement.tagName);
+      if (e.key === "/" && !typing) { e.preventDefault(); openList(true); }
+      if (e.key === "Escape" && !find && !exportOpen && !(typing && document.activeElement.getAttribute("role") === "combobox")) {
+        if (path) { setPath(null); setDrawer(selected ? "detail" : "list"); if (!selected) setTimeout(() => searchRef.current && searchRef.current.focus(), 40); }
+        else if (drawer === "detail") backToList();
+        else if (drawer) closeDrawer();
+        else if (scope) setScope(null);
+      }
+    };
+    window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
+  });
+  const scopeCount = scope ? (scope.kind === "focus" ? within(adj, scope.id, scope.hops).size : scope.ids.length) : view.tables.length;
+  const describe = scope ? (scope.kind === "focus" ? `Focus on ${shortName(scope.id)} + ${scope.hops} hop${scope.hops > 1 ? "s" : ""} (${scopeCount} tables)` : `${scopeCount} picked tables`)
+    : `All ${view.tables.length} tables, grouped by ${{ connection: "connection", prefix: "name prefix", business: "business entity" }[groupBy]}`;
+  const fitGroup = (gid) => { setScope(null); setTimeout(() => api.current && api.current.fitGroup(gid), scope ? 450 : 0); };
+  const panel = path ? <PathPanel path={path.hops} from={path.from} to={path.to} onPick={(id) => pick(id, { keepPath: true })} onClear={() => { setPath(null); setDrawer(selected ? "detail" : "list"); if (!selected) setTimeout(() => searchRef.current && searchRef.current.focus(), 40); }} />
+    : drawer === "detail" && selected ? <DetailPanel view={view} id={selected} adj={adj} groupOf={groupOf} groups={groups} onPick={(id) => pick(id)} onBack={backToList} onClose={closeDrawer}
+        focus={scope && scope.kind === "focus" ? scope : null} onFocus={(hops) => { setPath(null); setScope(scope && scope.kind === "focus" && scope.id === selected && scope.hops === hops ? null : { kind: "focus", id: selected, hops }); }}
+        onFindFrom={(id) => setFind({ from: id })} onCenter={(id) => api.current && api.current.flyTo(id, drawerW + 8)} />
+    : drawer === "list" ? (
+      <div className="flex h-full min-h-0 flex-col" data-cx="drawer-list">
+        <div className="flex items-center gap-2 px-4 pb-2 pt-3"><h2 className="flex-1 text-[14px] font-semibold text-fg">Tables and view</h2><IconBtn icon="x" label="Close the panel (Esc)" onClick={closeDrawer} /></div>
+        <div className="space-y-2 border-b border-border px-4 pb-3" role="group" aria-label="View">
+          <div className="flex flex-col items-start gap-1"><span className="text-[11px] font-medium text-fg-subtle">Group by</span>
+            <Segmented size="sm" label="Group by" value={groupBy} onChange={(v) => { setGroupBy(v); setScope(null); }} options={[{ value: "connection", label: "Connection" }, { value: "prefix", label: "Name prefix" },
+              { value: "business", label: "Business entity", disabled: !biz.available, title: biz.available ? "Groups from the Business map's entities" : "No Business map for this application yet: build one on the Business Map page" }]} /></div>
+          <div className="flex flex-col items-start gap-1"><span className="text-[11px] font-medium text-fg-subtle">Display</span>
+            <Segmented size="sm" label="Display" value={display} onChange={setDisplay} options={[{ value: "all", label: "All columns" }, { value: "keys", label: "Keys only" }, { value: "names", label: "Names only" }]} /></div>
+          <div className="flex flex-col items-start gap-1"><span className="text-[11px] font-medium text-fg-subtle" title="A line between two groups would cross other groups, so it is shown only when you need it">Lines between groups</span>
+            <Segmented size="sm" label="Lines between groups" value={crossLines} onChange={setCrossLines} options={[{ value: "hover", label: "On hover" }, { value: "all", label: "Always" }]} /></div>
+        </div>
+        <div className="min-h-0 flex-1 pt-2"><TableList view={view} groups={groups} selected={selected} picked={picked} setPicked={setPicked} onOpen={(id) => pick(id)} onHover={setExtHover} searchRef={searchRef}
+          onFitGroup={fitGroup} onShowPicked={() => { setScope({ kind: "picked", ids: [...picked] }); announce(`Showing ${picked.size} picked tables.`); }} /></div>
+      </div>) : null;
+  return (
+    <div ref={box} className="dm-print-area relative min-h-0 flex-1 overflow-hidden border-t border-border" data-print-describe={describe}>
+      <div className="dm-print-head hidden px-1 pb-2 text-[12px] text-fg" aria-hidden="true">
+        <b>{APP.name} · Data model</b> — {describe} — display: {{ all: "all columns", keys: "keys only", names: "names only" }[display]} — exported {new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
+        <span className="block text-[11px] text-fg-muted">Solid line: record relationship · dashed: inferred from a CDT field · crow's foot: many · bar: one · key: primary key</span>
+      </div>
+      <div className="dm-print-canvas absolute inset-0">
+        {window.RF.ReactFlowProvider && <window.RF.ReactFlowProvider>
+          <Canvas view={view} groups={groups} display={display} scope={scope} crossLines={crossLines} selected={selected} path={path && path.hops} extHover={extHover} theme={theme} apiRef={api}
+            onSelect={(id) => (id ? pick(id) : setSelected(null))} onLayout={() => { const id = pendingFly.current; if (id) { pendingFly.current = null; setTimeout(() => api.current && api.current.flyTo(id, drawerW + 8), 80); } }} />
+        </window.RF.ReactFlowProvider>}
+      </div>
+      {/* the floating toolbar, top right (it steps left of the open drawer) */}
+      <div className="dm-no-print absolute top-3 z-20 flex items-center gap-1.5 rounded-xl border border-border bg-surface-1 p-1 shadow-e2" style={{ right: (drawer || path ? drawerW : 0) + 12 }} role="toolbar" aria-label="Data model tools" data-cx="float-toolbar">
+        <Btn size="sm" icon="list" ref={drawerBtn} onClick={() => (drawer ? closeDrawer() : openList(false))} aria-expanded={!!drawer} id="dm-tables-btn" title="Tables, search and view settings (/)">Tables and view</Btn>
+        <Btn size="sm" icon="route" onClick={() => setFind({ from: selected })}>Find path</Btn>
+        <div className="relative"><Btn size="sm" icon="printer" onClick={() => setExportOpen(!exportOpen)} aria-expanded={exportOpen} aria-haspopup="dialog">Export PDF</Btn>
+          {exportOpen && <ExportPopover describe={describe} api={api} onClose={() => setExportOpen(false)} />}</div>
+      </div>
+      <div className="dm-no-print pointer-events-none absolute top-14 z-10 flex flex-col items-center gap-2" style={{ left: 12, right: (drawer || path ? drawerW : 0) + 12 }}>
+        {scope && (
+          <div className="pointer-events-auto flex items-center gap-2 whitespace-nowrap rounded-full border border-primary bg-surface-1 py-1 pl-3 pr-1 text-[12px] shadow-e2" data-cx="focus-banner">
+            <Icon name="focus" className="h-3.5 w-3.5 text-primary" />
+            {scope.kind === "focus" ? (<>
+              <span className="text-fg-muted">Focus</span><span className="mono max-w-[260px] truncate font-semibold text-fg">{shortName(scope.id)}</span>
+              <span className="text-fg-muted">+ {scope.hops} hop{scope.hops > 1 ? "s" : ""} · {scopeCount} tables</span>
+              <Segmented size="sm" label="Hops" value={String(scope.hops)} onChange={(v) => setScope({ kind: "focus", id: scope.id, hops: Number(v) })} options={[{ value: "1", label: "1 hop" }, { value: "2", label: "2 hops" }]} />
+            </>) : (<>
+              <span className="font-semibold text-fg">{scopeCount} picked tables</span>
+              <button type="button" onClick={() => openList(false)} className="font-medium text-primary-on-subtle hover:underline">Edit</button>
+            </>)}
+            <Btn size="sm" icon="x" onClick={() => setScope(null)} className="!h-6 !rounded-full">Show all</Btn>
+          </div>)}
+        {groupBy === "business" && biz.stale && !scope && (
+          <div className="pointer-events-auto flex max-w-[560px] items-center gap-2 rounded-lg border border-border bg-warning-subtle px-3 py-1.5 text-[12px] shadow-e1" data-cx="stale-note">
+            <HealthIcon tone="warning" className="h-3.5 w-3.5" /><span className="text-fg">The Business map is out of date (built before the last 4 syncs), so these groups may not match today's tables. Tables it does not cite are in “Other”.</span>
+            <a href="#business-map" onClick={(e) => e.preventDefault()} className="shrink-0 font-medium text-warning-on-subtle underline">Business Map</a>
+          </div>)}
+      </div>
+      {(drawer || path) && (
+        <aside aria-label={path ? "Path" : drawer === "detail" ? "Table details" : "Tables and view"} className="dm-no-print sheet-in absolute bottom-0 right-0 top-0 z-30 flex flex-col border-l border-border bg-surface-1 shadow-e3" style={{ width: drawerW }}>{panel}</aside>)}
+      {find && <FindPathDialog view={view} from0={find.from} onFind={doFind} onClose={() => setFind(null)} />}
+    </div>);
+}
+
+/** Export PDF: the browser's own print to PDF of the current view: what is on screen, or the whole view fitted to the
+ *  page; landscape or portrait. The page carries a title line (application, what the view shows, display, date). No
+ *  new dependency: a print stylesheet keeps only the canvas and scales it to the page. */
+function ExportPopover({ describe, api, onClose }) {
+  const [area, setArea] = usePersist("e-export-area", "screen");
+  const [orient, setOrient] = usePersist("e-export-orient", "landscape");
+  const ref = React.useRef(null);
+  useEscape(true, onClose);
+  React.useEffect(() => { const on = (e) => { if (ref.current && !ref.current.contains(e.target) && !e.target.closest("[aria-haspopup=dialog]")) onClose(); }; document.addEventListener("mousedown", on); return () => document.removeEventListener("mousedown", on); }, []);
+  const go = () => { onClose(); printView({ area, orient, api: api.current }); };
+  return (
+    <div ref={ref} role="dialog" aria-label="Export PDF" className="pop-in absolute right-0 top-9 z-40 w-[320px] space-y-3 rounded-xl border border-border bg-surface-1 p-3.5 shadow-e3" data-cx="export">
+      <div><p className="text-[13px] font-semibold text-fg">Export the current view as a PDF</p><p className="mt-0.5 text-[12px] text-fg-muted">{describe}.</p></div>
+      <div className="flex items-center justify-between gap-2"><span className="text-[11px] font-medium text-fg-subtle">Area</span>
+        <Segmented size="sm" label="Area" value={area} onChange={setArea} options={[{ value: "screen", label: "What's on screen" }, { value: "whole", label: "The whole view" }]} /></div>
+      <div className="flex items-center justify-between gap-2"><span className="text-[11px] font-medium text-fg-subtle">Page</span>
+        <Segmented size="sm" label="Page" value={orient} onChange={setOrient} options={[{ value: "landscape", label: "Landscape" }, { value: "portrait", label: "Portrait" }]} /></div>
+      <p className="text-[11.5px] leading-relaxed text-fg-subtle">Opens your browser's print dialog: choose “Save as PDF”. To export only some tables, tick them in Tables and view, then “Show only these”.</p>
+      <div className="flex justify-end gap-2"><Btn size="sm" onClick={onClose}>Cancel</Btn><Btn size="sm" primary icon="printer" onClick={go} autoFocus>Export PDF</Btn></div>
+    </div>);
+}
+// A4 at 96 px/in with 10 mm margins, less the title line
+const PAGE = { landscape: { w: 1047, h: 718 - 28, size: "A4 landscape" }, portrait: { w: 718, h: 1047 - 28, size: "A4 portrait" } };
+function printView({ area, orient, api }) {
+  const el = document.querySelector(".dm-print-canvas"); const r = el.getBoundingClientRect(); const pg = PAGE[orient];
+  const saved = api.rf.getViewport();
+  let w = r.width, h = r.height;
+  if (area === "whole") { // re-fit the whole current view into a canvas of the page's shape
+    h = Math.round(r.width * (pg.h / pg.w)); el.style.height = h + "px"; el.style.bottom = "auto";
+    api.rf.fitView({ padding: 0.03, duration: 0 }); api.setZ(api.rf.getZoom());
+  }
+  const z = Math.min(pg.w / w, pg.h / h);
+  document.documentElement.style.setProperty("--print-w", w + "px"); document.documentElement.style.setProperty("--print-h", h + "px"); document.documentElement.style.setProperty("--print-zoom", String(z));
+  let s = document.getElementById("dm-page"); if (!s) { s = document.createElement("style"); s.id = "dm-page"; document.head.append(s); }
+  s.textContent = `@page { size: ${pg.size}; margin: 10mm; }`;
+  const restore = () => { el.style.height = ""; el.style.bottom = ""; if (area === "whole") { api.rf.setViewport(saved); api.setZ(saved.zoom); } window.removeEventListener("afterprint", restore); };
+  window.addEventListener("afterprint", restore);
+  requestAnimationFrame(() => requestAnimationFrame(() => { window.__dmPrinted = { area, orient, w, h, z }; if (window.__dmNoPrintDialog === "keep") return; if (!window.__dmNoPrintDialog) window.print(); else restore(); }));
+}
+// ── Status (61-02 §2.1 DataModelStatus) per Mockup state ──────────────────────────────────────────────────────────────
+const STATUS = {
+  ready: { state: "ready", built_sync_id: 412, built_at: "2026-12-31T09:12:00Z", extractor_version: "1", kb_sync_id: 412, kb_changed_since: false, error: null, sync_running: false },
+  kb_changed: { state: "ready", built_sync_id: 412, built_at: "2026-12-31T09:12:00Z", extractor_version: "1", kb_sync_id: 418, kb_changed_since: true, error: null, sync_running: false },
+  not_built: { state: "not_built", built_sync_id: null, built_at: null, extractor_version: null, kb_sync_id: 418, kb_changed_since: false, error: null, sync_running: false },
+  partial: { state: "partial", built_sync_id: 405, built_at: "2026-12-29T16:40:00Z", extractor_version: "1", kb_sync_id: 418, kb_changed_since: true, error: null, sync_running: false },
+  building: { state: "not_built", built_sync_id: null, built_at: null, extractor_version: null, kb_sync_id: 418, kb_changed_since: false, error: null, sync_running: true },
+  failed: { state: "failed", built_sync_id: 418, built_at: null, extractor_version: "1", kb_sync_id: 418, kb_changed_since: false, error: "The record type AS_GSS_Rating_SYNCEDRECORD has a source the extractor could not read (unexpected element <a:sourceConfiguration>).", sync_running: false },
+};
+STATUS.one = STATUS.ready; STATUS.none = STATUS.ready;
+const fmtWhen = (iso) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
+const APP = { name: "AS GSS Full Application", objects: 2782 };
+
+function Banner({ tone, icon, children, actions, cx }) {
+  return (
+    <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl px-4 py-2.5 text-[13px]", TONE_SUBTLE[tone])} data-cx={cx} role={tone === "danger" ? "alert" : "status"}>
+      {icon ? <Icon name={icon} className={cn("h-4 w-4 shrink-0", ON_SUBTLE[tone])} /> : <HealthIcon tone={tone} className="h-4 w-4" />}
+      <div className="min-w-0 flex-1 text-fg">{children}</div>{actions}
+    </div>);
+}
+function EmptyState({ icon, title, children, actions, busy, cx }) {
+  return (
+    <div className="mx-auto mt-10 max-w-xl rounded-xl border border-dashed border-border-strong bg-surface-1 px-8 py-12 text-center" data-cx={cx}>
+      <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-surface-2 text-fg-muted">{busy ? <Icon name="loader" className="spin h-5 w-5 text-primary" /> : <Icon name={icon} className="h-5 w-5" />}</span>
+      <h2 className="mt-3 text-[15px] font-semibold text-fg">{title}</h2>
+      <div className="mx-auto mt-1.5 max-w-md text-[13px] leading-relaxed text-fg-muted">{children}</div>
+      {actions && <div className="mt-5 flex flex-wrap justify-center gap-2">{actions}</div>}
+    </div>);
+}
+const BUILD_LINE = "A full refresh from Appian: Genesis exports the application's package again and reads its tables from it (about 3 minutes for this app). Every later sync keeps the data model current.";
+
+/** An (i) button that shows a short note on hover or keyboard focus (the shared Tooltip look). */
+function InfoTip({ label, children, cx }) {
+  const [open, setOpen] = React.useState(false);
+  const id = "tip-" + (cx || "x");
+  useEscape(open, () => setOpen(false));
+  return (
+    <span className="relative inline-flex" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+      <button type="button" aria-label={label} aria-describedby={open ? id : undefined} onFocus={() => setOpen(true)} onBlur={() => setOpen(false)} onClick={() => setOpen(!open)}
+        className="grid h-7 w-7 place-items-center rounded-full text-fg-subtle hover:bg-surface-2 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" data-cx={cx}><Icon name="info" className="h-4 w-4" /></button>
+      {open && <span role="tooltip" id={id} className="pop-in absolute left-0 top-9 z-50 w-max max-w-[420px] rounded-lg border border-border bg-surface-1 px-3 py-2 text-[12px] leading-relaxed text-fg shadow-e3" data-cx={cx + "-body"}>{children}</span>}
+    </span>);
+}
+
+function DataModelPage({ view, status, onBuild, panelButton }) {
+  const ready = status.state === "ready";
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      {/* rev 2: one line — no breadcrumb and no description; the build facts sit behind the (i) */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-6 py-3">
+        {panelButton}
+        <h1 className="text-xl font-semibold tracking-tight text-fg">Data model</h1>
+        {ready && <InfoTip label="About this data model" cx="info">
+          <span className="block">Built from sync {status.built_sync_id} · {fmtWhen(status.built_at)}</span>
+          <span className="block">{view.tables.length} table{view.tables.length === 1 ? "" : "s"} · {view.relationships.length} relationships</span>
+          <span className="mt-1 block text-fg-muted">One box per database table, however many CDTs and record types use it.</span>
+        </InfoTip>}
+        {ready && status.kb_changed_since && (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-info-subtle px-2.5 py-1 text-[12px] text-fg" data-cx="banner-kb-changed" role="status">
+            <Icon name="info" className="h-3.5 w-3.5 text-info-on-subtle" />The knowledge base has changed since sync {status.built_sync_id} (now {status.kb_sync_id}, a Hub pull): some tables may be out of date.
+          </span>)}
+        {ready && <div className="ml-auto flex items-center gap-2"><Btn size="sm" icon="refreshcw" onClick={onBuild} title={BUILD_LINE}>Build data model</Btn></div>}
+      </div>
+      {ready && view.tables.length > 0 && <Explorer view={view} theme={document.documentElement.classList.contains("theme-dark") ? "dark" : "light"} />}
+      {ready && view.tables.length === 0 && (
+        <div className="scroll-quiet flex-1 overflow-y-auto px-8 pb-10">
+          <EmptyState icon="database" title="This application has no database tables" cx="empty-none">None of its CDTs maps to a table, and none of its record types reads one, so there is nothing to draw.</EmptyState>
+        </div>)}
+      {!ready && (
+        <div className="scroll-quiet flex-1 overflow-y-auto px-8 pb-10">
+          {status.sync_running ? (
+            <EmptyState busy title="Building the data model…" cx="empty-building" actions={<Btn icon="activity">Open Syncs</Btn>}>A full refresh from Appian is running (started a few seconds ago). The tables appear here when it finishes; you can leave this page.</EmptyState>
+          ) : status.state === "not_built" ? (
+            <EmptyState icon="database" title="No data model yet" cx="empty-not-built" actions={<Btn primary icon="database" onClick={onBuild}>Build data model</Btn>}>{BUILD_LINE}</EmptyState>
+          ) : status.state === "partial" ? (
+            <EmptyState icon="database" title="The data model needs one full refresh" cx="empty-partial" actions={<Btn primary icon="refreshcw" onClick={onBuild}>Build data model</Btn>}>
+              Recent syncs stored some of the tables, but not a complete picture at this extractor version (last full build: sync {status.built_sync_id}). {BUILD_LINE}</EmptyState>
+          ) : (
+            <div className="mx-auto mt-10 max-w-2xl"><Banner tone="danger" cx="banner-failed" actions={<><Btn size="sm" icon="refreshcw" onClick={onBuild}>Try again</Btn><Btn size="sm" icon="activity">Open Syncs</Btn></>}>
+              <span className="font-semibold">Couldn't build the data model at sync {status.built_sync_id}.</span> The knowledge base sync itself succeeded.
+              <span className="mono mt-1 block text-[12px] text-danger-on-subtle">{status.error}</span>
+            </Banner></div>
+          )}
+        </div>)}
+    </div>);
+}
+
+// ── The Phase 58 shell: rail (with the closed copilot launcher, D5) + the application's section tree ──────────────────
+const SECTIONS = [
+  { id: "home", label: "Home", icon: "home" }, { id: "work", label: "Boards", icon: "kanban" }, { id: "chat", label: "Chat", icon: "chat" },
+  { id: "runs", label: "Runs", icon: "rocket" }, { id: "schedules", label: "Schedules", icon: "calendar" }, { id: "knowledge", label: "Knowledge", icon: "layers" }, { id: "catalog", label: "Catalog", icon: "workflow" },
+];
+const RAIL_W = 72, PANEL_W = 248, OVERLAY_BELOW = 1100; // shared/layout/panel-state.ts v0.87.0
+function RailButton({ s, active, onClick, badge, title }) {
+  return (
+    <button type="button" onClick={onClick} aria-current={active ? "page" : undefined} title={title} className="rail-item flex w-full flex-col items-center gap-1 py-1.5">
+      <span className="rail-ico relative grid h-8 w-11 place-items-center rounded-lg"><Icon name={s.icon} className="h-[19px] w-[19px]" />{badge}</span>
+      <span className={cn("rail-label text-[10.5px] leading-none", active ? "font-semibold" : "font-medium")}>{s.label}</span>
+    </button>);
+}
+function Rail({ onPanel }) {
+  const [mock, setMock] = useMock();
+  const [note, setNote] = React.useState(false);
+  React.useEffect(() => { const k = (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "j") { e.preventDefault(); setNote((n) => !n); } }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
+  useEscape(note, () => setNote(false));
+  return (
+    <nav aria-label="Sections" className="rail relative z-30 flex h-full shrink-0 flex-col items-center py-3" style={{ width: RAIL_W }}>
+      <span className="relative mb-4"><GenesisMark size={34} /><span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[var(--rail-bg)] bg-success" /></span>
+      <div className="rail-line mb-2 w-full border-b pb-2"><RailButton s={{ label: "Search", icon: "search" }} /></div>
+      <div className="w-full space-y-0.5">{SECTIONS.map((s) => <RailButton key={s.id} s={s} active={s.id === "home"} onClick={s.id === "home" ? onPanel : undefined} />)}</div>
+      <div className="mt-auto w-full space-y-1">
+        <div className="relative">
+          <RailButton s={{ label: "Copilot", icon: "sparkles" }} onClick={() => setNote(!note)} title="Copilot (⌘J)" />
+          {note && <div role="status" className="pop-in absolute bottom-1 left-[78px] z-50 w-64 rounded-xl border border-border bg-surface-1 p-3 text-[12px] text-fg-muted shadow-e3" data-cx="copilot-note">
+            <p className="font-semibold text-fg">The copilot drawer opens here</p><p className="mt-1">It is mockup F (61-04). Closed on this page, as the launcher a person sees by default; ⌘J toggles it.</p></div>}
+        </div>
+        <RailButton s={{ label: "Settings", icon: "settings" }} />
+        <button type="button" onClick={() => setMock({ theme: mock.theme === "dark" ? "light" : "dark" })} aria-label="Toggle theme" className="rail-item mx-auto grid w-full place-items-center">
+          <span className="rail-ico grid h-8 w-8 place-items-center rounded-lg"><Icon name={mock.theme === "dark" ? "sun" : "moon"} className="h-4 w-4" /></span>
+        </button>
+        <span className="rail-avatar relative mx-auto grid h-8 w-8 place-items-center rounded-full text-[11px] font-semibold">{USER.initials}</span>
+      </div>
+    </nav>);
+}
+/** shared/layout AppPanel's tree (app-tree.ts v0.87.0) with "Data model" added under Summary (61-03 proposal: last). */
+const APP_TREE = [
+  { id: "summary", label: "Summary", icon: "dashboard", children: [{ id: "overview", label: "Overview" }, { id: "business-map", label: "Business Map" }, { id: "object-wiki", label: "Object Wiki" }, { id: "data-model", label: "Data model" }] },
+  { id: "features", label: "Features", icon: "bulb" },
+  { id: "quality", label: "Quality", icon: "flask", children: ["Library", "Regression", "Executions", "Flow map", "Test Impact", "Setup"].map((l) => ({ id: l.toLowerCase().replace(/ /g, "-"), label: l })) },
+  { id: "operate", label: "Operate", icon: "activity", children: [{ id: "syncs", label: "Syncs" }, { id: "releases", label: "Releases" }] },
+  { id: "business-artifacts", label: "Business Artifacts", icon: "file" },
+];
+function Tree({ page, setPage, badge }) {
+  const [open, setOpen] = usePersist("e-app-tree", {});
+  return (
+    <nav aria-label="Application sections" className="scroll-quiet mt-2 flex-1 overflow-y-auto px-2 pb-4">
+      {APP_TREE.map((node) => {
+        if (!node.children) { const on = page === node.id; return (
+          <button key={node.id} type="button" onClick={() => setPage(node.id)} aria-current={on ? "page" : undefined}
+            className={cn("mt-0.5 flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-sm", on ? "bg-primary-subtle font-semibold text-primary-on-subtle" : "font-medium text-fg-muted hover:bg-surface-2 hover:text-fg")}>
+            <Icon name={node.icon} className="h-4 w-4" /><span className="flex-1 truncate text-left">{node.label}</span>
+          </button>); }
+        const isOpen = open[node.id] !== false; const holds = node.children.some((c) => c.id === page);
+        return (
+          <div key={node.id} className="mt-0.5">
+            <button type="button" onClick={() => setOpen({ ...open, [node.id]: !isOpen })} aria-expanded={isOpen}
+              className={cn("flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-sm hover:bg-surface-2", holds ? "font-semibold text-fg" : "font-medium text-fg-muted hover:text-fg")}>
+              <Icon name={node.icon} className={cn("h-4 w-4", holds && "text-primary")} /><span className="flex-1 truncate text-left">{node.label}</span>
+              <Icon name="down" className={cn("h-3.5 w-3.5 text-fg-subtle transition", !isOpen && "-rotate-90")} />
+            </button>
+            {isOpen && <ul className="ml-[17px]">
+              {node.children.map((c, i) => { const on = page === c.id; const last = i === node.children.length - 1; return (
+                <li key={c.id} className="relative pl-4">
+                  {!last && <span className="absolute bottom-0 left-0 top-0 border-l border-border-strong" aria-hidden />}
+                  <span className="absolute left-0 top-0 h-1/2 w-3 rounded-bl-md border-b border-l border-border-strong" aria-hidden />
+                  <button type="button" onClick={() => setPage(c.id)} aria-current={on ? "page" : undefined}
+                    className={cn("my-px flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-[13px]", on ? "bg-primary-subtle font-semibold text-primary-on-subtle" : "text-fg-muted hover:bg-surface-2 hover:text-fg")}>
+                    <span className="flex-1 truncate text-left">{c.label}</span>{badge(c.id)}
+                  </button>
+                </li>); })}
+            </ul>}
+          </div>);
+      })}
+    </nav>);
+}
+function AppPanel({ page, setPage, onHide, status }) {
+  const badge = (id) => (id !== "data-model" ? null : status.sync_running ? <span className="h-1.5 w-1.5 rounded-full bg-primary" title="Building" />
+    : status.state === "failed" ? <HealthIcon tone="danger" className="h-3.5 w-3.5" /> : status.state !== "ready" || status.kb_changed_since ? <HealthIcon tone="warning" className="h-3.5 w-3.5" /> : null);
+  return (
+    <aside aria-label={`${APP.name} sections`} className="relative z-20 flex h-full shrink-0 flex-col border-r border-border bg-surface-1" style={{ width: PANEL_W }}>
+      <div className="px-3 pt-3">
+        <div className="flex items-center justify-between">
+          <button type="button" className="flex h-7 items-center gap-1 rounded-md px-1.5 text-xs font-medium text-fg-subtle hover:bg-surface-2 hover:text-fg"><Icon name="left" className="h-3.5 w-3.5" />Home</button>
+          <IconBtn icon="panel" label="Hide panel (⌘\)" onClick={onHide} />
+        </div>
+        <div className="mt-1 flex items-center gap-2.5 rounded-xl p-1.5">
+          <AppTile name={APP.name} size={34} />
+          <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-fg">{APP.name}</span><span className="flex items-center gap-1 text-[11px] text-fg-muted"><HealthIcon tone="success" className="h-3 w-3" />Synced 1 h ago</span></span>
+          <Icon name="updown" className="h-3.5 w-3.5 text-fg-subtle" />
+        </div>
+      </div>
+      <Tree page={page} setPage={setPage} badge={badge} />
+    </aside>);
+}
+
+// ── Mockup controls (not part of the design) ──────────────────────────────────────────────────────────────────────────
+function Ctl({ label, children }) { return <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"><span className="text-[11px] font-medium text-fg-subtle">{label}</span>{children}</div>; }
+function Controls({ left, info }) {
+  const [m, setM] = useMock(); const [e, se] = useE();
+  const [open, setOpen] = React.useState(() => localStorage.getItem("gx-mock-e-controls") === "open");
+  React.useEffect(() => localStorage.setItem("gx-mock-e-controls", open ? "open" : "closed"), [open]);
+  const seg = (k, opts, label) => <Segmented size="sm" label={label} value={e[k]} onChange={(v) => se({ [k]: v })} options={opts.map(([value, l]) => ({ value, label: l }))} />;
+  return (
+    <div className="fixed z-[60]" style={{ left: left + 12, bottom: 12 }}>
+      {open && (
+        <div className="pop-in mb-2 w-[360px] space-y-2.5 rounded-xl border border-border bg-surface-1 p-3 shadow-e3" data-cx="mock-controls">
+          <div className="flex items-center justify-between"><span className="text-xs font-semibold text-fg">Mockup controls · E rev 2</span><a href="index.html" className="text-[11px] font-medium text-primary-on-subtle hover:underline">All mockups</a></div>
+          <Ctl label="Theme"><Segmented size="sm" label="Theme" value={m.theme} onChange={(v) => setM({ theme: v })} options={[{ value: "light", label: "Light" }, { value: "dark", label: "Dark" }]} /></Ctl>
+          <Ctl label="Colours"><div role="group" aria-label="Colour theme" className="flex gap-1">
+            {PALETTES.map((p) => <button key={p.id} type="button" title={p.name} aria-label={p.name} aria-pressed={m.palette === p.id} onClick={() => setM({ palette: p.id })}
+              className={cn("h-6 w-6 rounded-full", m.palette === p.id && "ring-2 ring-[var(--focus)] ring-offset-1 ring-offset-[var(--surface-1)]")} style={{ background: `linear-gradient(135deg, ${p.rail} 50%, ${p.brand} 50%)` }} />)}</div></Ctl>
+          <Ctl label="Motion">{seg("motion", [["on", "On"], ["reduced", "Reduced"]], "Motion")}</Ctl>
+          <Ctl label="Data">{seg("size", [["gss", "GSS · ~90 tables"], ["large", "Large · ~300"]], "Data size")}</Ctl>
+          <Ctl label="State"><div className="flex flex-wrap justify-end gap-1">{seg("state", [["ready", "Ready"], ["kb_changed", "KB changed"], ["one", "One table"], ["none", "No tables"]], "State")}{seg("state", [["not_built", "Not built"], ["partial", "Partial"], ["building", "Building"], ["failed", "Failed"]], "State, more")}</div></Ctl>
+          <Ctl label="Business map">{seg("biz", [["fresh", "Current"], ["stale", "Stale"], ["none", "None"]], "Business map")}</Ctl>
+          <div className="flex flex-wrap gap-1.5 border-t border-border pt-2">
+            <Btn size="sm" icon="refresh" onClick={() => { for (const k of Object.keys(localStorage)) if (k.startsWith("e-")) localStorage.removeItem(k); location.reload(); }}>Reset view choices</Btn>
+          </div>
+          <p className="text-[11px] leading-relaxed text-fg-subtle">{info} Hover a table or a line; click a table for its details. “/” opens Tables and view; Esc closes the newest panel; ⌘\ shows the application's sections.</p>
+        </div>)}
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex items-center gap-1.5 rounded-full border border-border bg-surface-1 px-3 py-1.5 text-xs font-medium text-fg-muted shadow-e2 hover:text-fg"><Icon name="settings" className="h-3.5 w-3.5" />Mockup</button>
+    </div>);
+}
+
+// ── App ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+function App() {
+  const [m] = useMock(); const [e, se] = useE();
+  const vw = useWidth(null);
+  const narrow = vw < OVERLAY_BELOW;
+  // rev 2: Data model is a canvas page (as the Flow map, 58-04 RouteHandle canvas): the panel starts hidden for the
+  // page view, whatever the stored preference; ⌘\ or the panel button shows it for this view only
+  const [panelPref, setPanelPref] = React.useState(false);
+  const [overlay, setOverlay] = React.useState(false);
+  const [page, setPage] = React.useState("data-model");
+  const status = STATUS[e.state] || STATUS.ready;
+  const view = React.useMemo(() => {
+    const v = makeData(e.size, e.biz);
+    if (e.state === "one") { const t = v.tables.find((x) => x.name === "AS_GSS_APP_SETTING"); const one = { ...v, tables: [t], relationships: [], other_types: v.other_types.slice(0, 3) }; one.groupings = { connection: [{ id: "conn:none", label: "No relationships", table_ids: [t.id], color: 0 }], prefix: [{ id: "prefix:AS_GSS_", label: "AS_GSS_*", table_ids: [t.id], color: 0 }], business: { available: false, stale: false, groups: [] } }; return one; }
+    if (e.state === "none") return { ...v, tables: [], relationships: [], groupings: { connection: [], prefix: [], business: { available: false, stale: false, groups: [] } } };
+    return v;
+  }, [e.size, e.biz, e.state]);
+  window.__dm = { view, status };
+  const timer = React.useRef(null);
+  const build = () => { clearTimeout(timer.current); se({ state: "building" }); timer.current = setTimeout(() => se({ state: "ready" }), 4500); announce("Building the data model: a full refresh from Appian started."); };
+  React.useEffect(() => { const k = (ev) => { if ((ev.metaKey || ev.ctrlKey) && ev.key === "\\") { ev.preventDefault(); narrow ? setOverlay((o) => !o) : setPanelPref((o) => !o); } }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [narrow]);
+  useEscape(narrow && overlay, () => setOverlay(false));
+  const shown = narrow ? false : panelPref;
+  const panel = <AppPanel page={page} setPage={(p) => { setPage(p); if (narrow) setOverlay(false); }} onHide={() => (narrow ? setOverlay(false) : setPanelPref(false))} status={status} />;
+  const panelButton = !shown && <IconBtn icon="panel" label="Show the application's sections (⌘\)" onClick={() => (narrow ? setOverlay(true) : setPanelPref(true))} className="-ml-1" />;
+  const info = e.size === "large" ? `Large: ${view.tables.length} tables, ${view.relationships.length} relationships (synthetic, D14 (13)).` : `GSS: ${view.tables.length} tables, ${view.relationships.length} relationships.`;
+  return (
+    <>
+      <div className="flex h-full">
+        <Rail onPanel={() => (narrow ? setOverlay(true) : setPanelPref(true))} />
+        {shown && panel}
+        {narrow && overlay && (<><div className="fixed inset-0 z-40 bg-scrim" onClick={() => setOverlay(false)} aria-hidden /><div className="drawer-in fixed bottom-0 top-0 z-50 shadow-e3" style={{ left: RAIL_W }}>{panel}</div></>)}
+        <main className="flex min-w-0 flex-1 flex-col bg-bg">
+          {page === "data-model"
+            ? <DataModelPage key={e.size + e.state + e.biz} view={view} status={status} onBuild={build} panelButton={panelButton} />
+            : <div className="p-10"><EmptyState icon="info" title={APP_TREE.flatMap((n) => n.children || [n]).find((x) => x.id === page).label}>Not part of this mockup. <button type="button" className="font-medium text-primary-on-subtle underline" onClick={() => setPage("data-model")}>Back to Data model</button></EmptyState></div>}
+        </main>
+      </div>
+      <Controls left={RAIL_W + (shown ? PANEL_W : 0)} info={info} />
+    </>);
+}
+
+window.DM_READY.then(() => ReactDOM.createRoot(document.getElementById("root")).render(<App />))
+  .catch(() => { document.getElementById("root").innerHTML = '<p style="padding:40px;font-family:sans-serif">The canvas libraries (React Flow, ELK) could not load from their CDNs. This mockup needs internet access.</p>'; });
+</script>
+</body>
+</html>

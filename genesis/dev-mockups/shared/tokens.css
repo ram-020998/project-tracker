@@ -1,7 +1,9 @@
 /*
  * Genesis design tokens, copied from genesis/web/src/styles/tokens.css (v0.86.1, Phase 58: the colour themes of
- * styles/themes.ts) so the mockups use the real palette. Refreshed for 60-03 (2026-12-27). Additions for the mockups
- * only are marked "mockup"; everything else is the shipped value. Keep in step with the app's tokens.css.
+ * styles/themes.ts) so the mockups use the real palette. Refreshed for 60-03 (2026-12-27); checked against v0.87.0 for
+ * 61-03 (2026-12-31: tokens.css and themes.ts unchanged; the springs below added from index.css). Additions for the
+ * mockups only are marked "mockup"; everything else is the shipped value. Keep in step with the app's tokens.css.
+ * Not copied: the Memory graph's --mem-* tokens (no mockup draws it) and --instance-banner-h.
  */
 :root {
   /* ── THE knobs: the default colour theme (Indigo; themes.ts DEFAULT_PALETTE) ── */
@@ -165,6 +167,22 @@ html[data-brand="appian"]:not([data-palette]) { --brand: #2322f0; }
   --nav: #08090d;
   --nav-active: #1c2230;
   color-scheme: dark;
+}
+
+/* The chat's three damped springs as CSS linear() stops (genesis web/src/styles/index.css v0.87.0, 60-10 §4; the
+   approved 60-03 values). Tailwind: ease-spring-* and duration-spring-* (tw-config.js). Added in 61-03. */
+:root {
+  --spring-disclose: linear(0, 0.031, 0.106, 0.206, 0.317, 0.428, 0.533, 0.628, 0.712, 0.782, 0.841, 0.888, 0.925,
+    0.954, 0.975, 0.99, 1.001, 1.007, 1.011, 1.013, 1.014, 1.013, 1.012, 1.011, 1.009, 1.008, 1.006, 1.005, 1.004,
+    1.003, 1.002, 1.002, 1);
+  --dur-disclose: 528ms;
+  --spring-panel: linear(0, 0.057, 0.18, 0.32, 0.454, 0.572, 0.67, 0.749, 0.812, 0.86, 0.896, 0.924, 0.944, 0.959,
+    0.971, 0.979, 0.985, 0.989, 0.992, 0.994, 0.996, 0.997, 0.998, 0.999, 1);
+  --dur-panel: 461ms;
+  --spring-pop: linear(0, 0.029, 0.1, 0.196, 0.304, 0.415, 0.521, 0.618, 0.705, 0.779, 0.841, 0.891, 0.931, 0.962,
+    0.985, 1.001, 1.012, 1.019, 1.022, 1.023, 1.023, 1.021, 1.019, 1.017, 1.014, 1.012, 1.009, 1.007, 1.005, 1.004,
+    1.003, 1.002, 1);
+  --dur-pop: 626ms;
 }
 
 * { border-color: var(--border); }

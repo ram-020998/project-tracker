@@ -1,5 +1,6 @@
-/* The Tailwind theme of genesis/web/tailwind.config.ts (v0.86.1), for the Play CDN, so mockup classes port 1:1.
-   Refreshed for 60-03. `nav` is mockup-only (mockups A and C). */
+/* The Tailwind theme of genesis/web/tailwind.config.ts (v0.87.0), for the Play CDN, so mockup classes port 1:1.
+   Refreshed for 60-03 (v0.86.1) and 61-03 (v0.87.0: the spring easings and durations). `nav` is mockup-only
+   (mockups A and C). Not copied: `spacing.banner` (--instance-banner-h; no mockup shows the instance banner). */
 tailwind.config = {
   darkMode: ["class", ".theme-dark"],
   theme: {
@@ -47,8 +48,15 @@ tailwind.config = {
         sans: ["Poppins", "Inter", "ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
-      transitionTimingFunction: { standard: "cubic-bezier(.2,0,0,1)" },
-      transitionDuration: { fast: "120ms", base: "200ms", slow: "320ms" },
+      // 61-03: the chat's three springs (v0.87.0, 60-10 §4); the values live in tokens.css as in the app's index.css.
+      transitionTimingFunction: {
+        standard: "cubic-bezier(.2,0,0,1)",
+        "spring-disclose": "var(--spring-disclose)", "spring-panel": "var(--spring-panel)", "spring-pop": "var(--spring-pop)",
+      },
+      transitionDuration: {
+        fast: "120ms", base: "200ms", slow: "320ms",
+        "spring-disclose": "var(--dur-disclose)", "spring-panel": "var(--dur-panel)", "spring-pop": "var(--dur-pop)",
+      },
     },
   },
 };

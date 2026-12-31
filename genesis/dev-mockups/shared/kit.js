@@ -181,7 +181,7 @@
         }, l))));
   }
 
-  /** The colour themes: a copy of genesis/web/src/styles/themes.ts THEMES (v0.86.1; tokens.css `[data-palette]`). */
+  /** The colour themes: a copy of genesis/web/src/styles/themes.ts THEMES (v0.86.1, unchanged in v0.87.0; tokens.css `[data-palette]`). */
   const PALETTES = [
     { id: "indigo", name: "Indigo", brand: "#4f46e5", rail: "#181b34", note: "Today's brand, with a deep indigo rail." },
     { id: "appian", name: "Appian", brand: "#2322f0", rail: "#0e1638", note: "Appian blue on an Appian navy rail.", darkPrimaryMix: 52 },
