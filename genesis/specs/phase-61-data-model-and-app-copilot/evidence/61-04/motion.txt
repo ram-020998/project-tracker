@@ -1,0 +1,4 @@
+INFO Motion on: running during the reply 5, closing 13, opening 13
+PASS Reduced control: running during the reply 0, closing 0, opening 0
+PASS OS reduced, control on: running during the reply 0, closing 0, opening 0
+ALL PASS

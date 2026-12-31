@@ -1,0 +1,2026 @@
+{
+ "launcher-icon": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 7.92,
+   "indigo/dark": 8.35,
+   "appian/light": 8.12,
+   "appian/dark": 8.43,
+   "ocean/light": 7.58,
+   "ocean/dark": 8.13,
+   "forest/light": 7.74,
+   "forest/dark": 8.23,
+   "plum/light": 8.08,
+   "plum/dark": 8.42,
+   "ember/light": 8.15,
+   "ember/dark": 8.46,
+   "graphite/light": 8.16,
+   "graphite/dark": 8.45
+  }
+ },
+ "launcher-label": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.15,
+   "indigo/dark": 7.5,
+   "appian/light": 7.31,
+   "appian/dark": 7.56,
+   "ocean/light": 6.87,
+   "ocean/dark": 7.32,
+   "forest/light": 7,
+   "forest/dark": 7.41,
+   "plum/light": 7.28,
+   "plum/dark": 7.55,
+   "ember/light": 7.35,
+   "ember/dark": 7.59,
+   "graphite/light": 7.35,
+   "graphite/dark": 7.59
+  }
+ },
+ "launch-tip": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 17.88,
+   "indigo/dark": 16.14,
+   "appian/light": 17.88,
+   "appian/dark": 16.14,
+   "ocean/light": 17.88,
+   "ocean/dark": 16.14,
+   "forest/light": 17.88,
+   "forest/dark": 16.14,
+   "plum/light": 17.88,
+   "plum/dark": 16.14,
+   "ember/light": 17.88,
+   "ember/dark": 16.14,
+   "graphite/light": 17.88,
+   "graphite/dark": 16.14
+  }
+ },
+ "hdr-tile": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 6.79,
+   "indigo/dark": 5.77,
+   "appian/light": 8.28,
+   "appian/dark": 5.72,
+   "ocean/light": 5.92,
+   "ocean/dark": 6.13,
+   "forest/light": 6.04,
+   "forest/dark": 6.02,
+   "plum/light": 6.27,
+   "plum/dark": 5.83,
+   "ember/light": 6.07,
+   "ember/dark": 5.9,
+   "graphite/light": 6.08,
+   "graphite/dark": 6.01
+  }
+ },
+ "hdr-title": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 17.88,
+   "indigo/dark": 16.14,
+   "appian/light": 17.88,
+   "appian/dark": 16.14,
+   "ocean/light": 17.88,
+   "ocean/dark": 16.14,
+   "forest/light": 17.88,
+   "forest/dark": 16.14,
+   "plum/light": 17.88,
+   "plum/dark": 16.14,
+   "ember/light": 17.88,
+   "ember/dark": 16.14,
+   "graphite/light": 17.88,
+   "graphite/dark": 16.14
+  }
+ },
+ "hdr-sub": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "user-bubble": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.29,
+   "indigo/dark": 6.68,
+   "appian/light": 8.21,
+   "appian/dark": 6.69,
+   "ocean/light": 5.36,
+   "ocean/dark": 7.4,
+   "forest/light": 5.48,
+   "forest/dark": 7.22,
+   "plum/light": 5.7,
+   "plum/dark": 6.9,
+   "ember/light": 5.55,
+   "ember/dark": 6.91,
+   "graphite/light": 5.51,
+   "graphite/dark": 7.18
+  }
+ },
+ "page-line": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "sees-toggle": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "sees-dt": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "sees-dd": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 17.88,
+   "indigo/dark": 16.14,
+   "appian/light": 17.88,
+   "appian/dark": 16.14,
+   "ocean/light": 17.88,
+   "ocean/dark": 16.14,
+   "forest/light": 17.88,
+   "forest/dark": 16.14,
+   "plum/light": 17.88,
+   "plum/dark": 16.14,
+   "ember/light": 17.88,
+   "ember/dark": 16.14,
+   "graphite/light": 17.88,
+   "graphite/dark": 16.14
+  }
+ },
+ "tool-icon-done": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 4.43,
+   "indigo/dark": 6.65,
+   "appian/light": 4.43,
+   "appian/dark": 6.65,
+   "ocean/light": 4.43,
+   "ocean/dark": 6.65,
+   "forest/light": 4.43,
+   "forest/dark": 6.65,
+   "plum/light": 4.43,
+   "plum/dark": 6.65,
+   "ember/light": 4.43,
+   "ember/dark": 6.65,
+   "graphite/light": 4.43,
+   "graphite/dark": 6.65
+  }
+ },
+ "acard-edit-pending": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 4.92,
+   "indigo/dark": 7.24,
+   "appian/light": 4.92,
+   "appian/dark": 7.24,
+   "ocean/light": 4.92,
+   "ocean/dark": 7.24,
+   "forest/light": 4.92,
+   "forest/dark": 7.24,
+   "plum/light": 4.92,
+   "plum/dark": 7.24,
+   "ember/light": 4.92,
+   "ember/dark": 7.24,
+   "graphite/light": 4.92,
+   "graphite/dark": 7.24
+  }
+ },
+ "acard-kicker": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.36,
+   "indigo/dark": 6.36,
+   "appian/light": 6.36,
+   "appian/dark": 6.36,
+   "ocean/light": 6.36,
+   "ocean/dark": 6.36,
+   "forest/light": 6.36,
+   "forest/dark": 6.36,
+   "plum/light": 6.36,
+   "plum/dark": 6.36,
+   "ember/light": 6.36,
+   "ember/dark": 6.36,
+   "graphite/light": 6.36,
+   "graphite/dark": 6.36
+  }
+ },
+ "acard-kicker-icon": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 4.92,
+   "indigo/dark": 4.99,
+   "appian/light": 4.92,
+   "appian/dark": 4.99,
+   "ocean/light": 4.92,
+   "ocean/dark": 4.99,
+   "forest/light": 4.92,
+   "forest/dark": 4.99,
+   "plum/light": 4.92,
+   "plum/dark": 4.99,
+   "ember/light": 4.92,
+   "ember/dark": 4.99,
+   "graphite/light": 4.92,
+   "graphite/dark": 4.99
+  }
+ },
+ "acard-wait": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "acard-title": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 17.88,
+   "indigo/dark": 16.14,
+   "appian/light": 17.88,
+   "appian/dark": 16.14,
+   "ocean/light": 17.88,
+   "ocean/dark": 16.14,
+   "forest/light": 17.88,
+   "forest/dark": 16.14,
+   "plum/light": 17.88,
+   "plum/dark": 16.14,
+   "ember/light": 17.88,
+   "ember/dark": 16.14,
+   "graphite/light": 17.88,
+   "graphite/dark": 16.14
+  }
+ },
+ "acard-dt": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.05,
+   "indigo/dark": 7.38,
+   "appian/light": 7.05,
+   "appian/dark": 7.38,
+   "ocean/light": 7.05,
+   "ocean/dark": 7.38,
+   "forest/light": 7.05,
+   "forest/dark": 7.38,
+   "plum/light": 7.05,
+   "plum/dark": 7.38,
+   "ember/light": 7.05,
+   "ember/dark": 7.38,
+   "graphite/light": 7.05,
+   "graphite/dark": 7.38
+  }
+ },
+ "acard-dd": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 15.79,
+   "indigo/dark": 14.92,
+   "appian/light": 15.79,
+   "appian/dark": 14.92,
+   "ocean/light": 15.79,
+   "ocean/dark": 14.92,
+   "forest/light": 15.79,
+   "forest/dark": 14.92,
+   "plum/light": 15.79,
+   "plum/dark": 14.92,
+   "ember/light": 15.79,
+   "ember/dark": 14.92,
+   "graphite/light": 15.79,
+   "graphite/dark": 14.92
+  }
+ },
+ "acard-label": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "acard-before": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "acard-after": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 5.48,
+   "indigo/dark": 6.44,
+   "appian/light": 5.48,
+   "appian/dark": 6.44,
+   "ocean/light": 5.48,
+   "ocean/dark": 6.44,
+   "forest/light": 5.48,
+   "forest/dark": 6.44,
+   "plum/light": 5.48,
+   "plum/dark": 6.44,
+   "ember/light": 5.48,
+   "ember/dark": 6.44,
+   "graphite/light": 5.48,
+   "graphite/dark": 6.44
+  }
+ },
+ "acard-note": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "working-wait-icon": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 4.92,
+   "indigo/dark": 7.24,
+   "appian/light": 4.92,
+   "appian/dark": 7.24,
+   "ocean/light": 4.92,
+   "ocean/dark": 7.24,
+   "forest/light": 4.92,
+   "forest/dark": 7.24,
+   "plum/light": 4.92,
+   "plum/dark": 7.24,
+   "ember/light": 4.92,
+   "ember/dark": 7.24,
+   "graphite/light": 4.92,
+   "graphite/dark": 7.24
+  }
+ },
+ "button · New chat": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.87,
+   "indigo/dark": 4.99,
+   "appian/light": 5.87,
+   "appian/dark": 4.99,
+   "ocean/light": 5.87,
+   "ocean/dark": 4.99,
+   "forest/light": 5.87,
+   "forest/dark": 4.99,
+   "plum/light": 5.87,
+   "plum/dark": 4.99,
+   "ember/light": 5.87,
+   "ember/dark": 4.99,
+   "graphite/light": 5.87,
+   "graphite/dark": 4.99
+  }
+ },
+ "button · Open in Chat page": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.87,
+   "indigo/dark": 4.99,
+   "appian/light": 5.87,
+   "appian/dark": 4.99,
+   "ocean/light": 5.87,
+   "ocean/dark": 4.99,
+   "forest/light": 5.87,
+   "forest/dark": 4.99,
+   "plum/light": 5.87,
+   "plum/dark": 4.99,
+   "ember/light": 5.87,
+   "ember/dark": 4.99,
+   "graphite/light": 5.87,
+   "graphite/dark": 4.99
+  }
+ },
+ "button · More": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.87,
+   "indigo/dark": 4.99,
+   "appian/light": 5.87,
+   "appian/dark": 4.99,
+   "ocean/light": 5.87,
+   "ocean/dark": 4.99,
+   "forest/light": 5.87,
+   "forest/dark": 4.99,
+   "plum/light": 5.87,
+   "plum/dark": 4.99,
+   "ember/light": 5.87,
+   "ember/dark": 4.99,
+   "graphite/light": 5.87,
+   "graphite/dark": 4.99
+  }
+ },
+ "button · Close copilot (⌘J)": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.87,
+   "indigo/dark": 4.99,
+   "appian/light": 5.87,
+   "appian/dark": 4.99,
+   "ocean/light": 5.87,
+   "ocean/dark": 4.99,
+   "forest/light": 5.87,
+   "forest/dark": 4.99,
+   "plum/light": 5.87,
+   "plum/dark": 4.99,
+   "ember/light": 5.87,
+   "ember/dark": 4.99,
+   "graphite/light": 5.87,
+   "graphite/dark": 4.99
+  }
+ },
+ "button · What the copilot sees": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "button · Summary": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 17.88,
+   "indigo/dark": 16.14,
+   "appian/light": 17.88,
+   "appian/dark": 16.14,
+   "ocean/light": 17.88,
+   "ocean/dark": 16.14,
+   "forest/light": 17.88,
+   "forest/dark": 16.14,
+   "plum/light": 17.88,
+   "plum/dark": 16.14,
+   "ember/light": 17.88,
+   "ember/dark": 16.14,
+   "graphite/light": 17.88,
+   "graphite/dark": 16.14
+  }
+ },
+ "button · JSON": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.05,
+   "indigo/dark": 7.38,
+   "appian/light": 7.05,
+   "appian/dark": 7.38,
+   "ocean/light": 7.05,
+   "ocean/dark": 7.38,
+   "forest/light": 7.05,
+   "forest/dark": 7.38,
+   "plum/light": 7.05,
+   "plum/dark": 7.38,
+   "ember/light": 7.05,
+   "ember/dark": 7.38,
+   "graphite/light": 7.05,
+   "graphite/dark": 7.38
+  }
+ },
+ "button · Thought for 4 s": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 17.88,
+   "indigo/dark": 16.14,
+   "appian/light": 17.88,
+   "appian/dark": 16.14,
+   "ocean/light": 17.88,
+   "ocean/dark": 16.14,
+   "forest/light": 17.88,
+   "forest/dark": 16.14,
+   "plum/light": 17.88,
+   "plum/dark": 16.14,
+   "ember/light": 17.88,
+   "ember/dark": 16.14,
+   "graphite/light": 17.88,
+   "graphite/dark": 16.14
+  }
+ },
+ "button · 4 tool calls": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 15.79,
+   "indigo/dark": 14.92,
+   "appian/light": 15.79,
+   "appian/dark": 14.92,
+   "ocean/light": 15.79,
+   "ocean/dark": 14.92,
+   "forest/light": 15.79,
+   "forest/dark": 14.92,
+   "plum/light": 15.79,
+   "plum/dark": 14.92,
+   "ember/light": 15.79,
+   "ember/dark": 14.92,
+   "graphite/light": 15.79,
+   "graphite/dark": 14.92
+  }
+ },
+ "button · Done:": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 17.88,
+   "indigo/dark": 16.14,
+   "appian/light": 17.88,
+   "appian/dark": 16.14,
+   "ocean/light": 17.88,
+   "ocean/dark": 16.14,
+   "forest/light": 17.88,
+   "forest/dark": 16.14,
+   "plum/light": 17.88,
+   "plum/dark": 16.14,
+   "ember/light": 17.88,
+   "ember/dark": 16.14,
+   "graphite/light": 17.88,
+   "graphite/dark": 16.14
+  }
+ },
+ "button · Allow once": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.29,
+   "indigo/dark": 6.68,
+   "appian/light": 8.21,
+   "appian/dark": 6.69,
+   "ocean/light": 5.36,
+   "ocean/dark": 7.4,
+   "forest/light": 5.48,
+   "forest/dark": 7.22,
+   "plum/light": 5.7,
+   "plum/dark": 6.9,
+   "ember/light": 5.55,
+   "ember/dark": 6.91,
+   "graphite/light": 5.51,
+   "graphite/dark": 7.18
+  }
+ },
+ "button · Allow for this chat": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 17.88,
+   "indigo/dark": 16.14,
+   "appian/light": 17.88,
+   "appian/dark": 16.14,
+   "ocean/light": 17.88,
+   "ocean/dark": 16.14,
+   "forest/light": 17.88,
+   "forest/dark": 16.14,
+   "plum/light": 17.88,
+   "plum/dark": 16.14,
+   "ember/light": 17.88,
+   "ember/dark": 16.14,
+   "graphite/light": 17.88,
+   "graphite/dark": 16.14
+  }
+ },
+ "button · Deny": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 17.88,
+   "indigo/dark": 16.14,
+   "appian/light": 17.88,
+   "appian/dark": 16.14,
+   "ocean/light": 17.88,
+   "ocean/dark": 16.14,
+   "forest/light": 17.88,
+   "forest/dark": 16.14,
+   "plum/light": 17.88,
+   "plum/dark": 16.14,
+   "ember/light": 17.88,
+   "ember/dark": 16.14,
+   "graphite/light": 17.88,
+   "graphite/dark": 16.14
+  }
+ },
+ "button · Attach files (or drop or paste them)": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.87,
+   "indigo/dark": 4.99,
+   "appian/light": 5.87,
+   "appian/dark": 4.99,
+   "ocean/light": 5.87,
+   "ocean/dark": 4.99,
+   "forest/light": 5.87,
+   "forest/dark": 4.99,
+   "plum/light": 5.87,
+   "plum/dark": 4.99,
+   "ember/light": 5.87,
+   "ember/dark": 4.99,
+   "graphite/light": 5.87,
+   "graphite/dark": 4.99
+  }
+ },
+ "button · Mention a file (@)": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.87,
+   "indigo/dark": 4.99,
+   "appian/light": 5.87,
+   "appian/dark": 4.99,
+   "ocean/light": 5.87,
+   "ocean/dark": 4.99,
+   "forest/light": 5.87,
+   "forest/dark": 4.99,
+   "plum/light": 5.87,
+   "plum/dark": 4.99,
+   "ember/light": 5.87,
+   "ember/dark": 4.99,
+   "graphite/light": 5.87,
+   "graphite/dark": 4.99
+  }
+ },
+ "button · claude-sonnet-4.5": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "button · Send": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 6.29,
+   "indigo/dark": 6.68,
+   "appian/light": 8.21,
+   "appian/dark": 6.69,
+   "ocean/light": 5.36,
+   "ocean/dark": 7.4,
+   "forest/light": 5.48,
+   "forest/dark": 7.22,
+   "plum/light": 5.7,
+   "plum/dark": 6.9,
+   "ember/light": 5.55,
+   "ember/dark": 6.91,
+   "graphite/light": 5.51,
+   "graphite/dark": 7.18
+  }
+ },
+ "badge-primary": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.04,
+   "indigo/dark": 5.26,
+   "appian/light": 7.35,
+   "appian/dark": 5.22,
+   "ocean/light": 5.27,
+   "ocean/dark": 5.59,
+   "forest/light": 5.37,
+   "forest/dark": 5.48,
+   "plum/light": 5.57,
+   "plum/dark": 5.32,
+   "ember/light": 5.39,
+   "ember/dark": 5.4,
+   "graphite/light": 5.41,
+   "graphite/dark": 5.47
+  }
+ },
+ "badge-neutral": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.05,
+   "indigo/dark": 7.38,
+   "appian/light": 7.05,
+   "appian/dark": 7.38,
+   "ocean/light": 7.05,
+   "ocean/dark": 7.38,
+   "forest/light": 7.05,
+   "forest/dark": 7.38,
+   "plum/light": 7.05,
+   "plum/dark": 7.38,
+   "ember/light": 7.05,
+   "ember/dark": 7.38,
+   "graphite/light": 7.05,
+   "graphite/dark": 7.38
+  }
+ },
+ "acard-confirm-pending": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 6.47,
+   "indigo/dark": 5.45,
+   "appian/light": 6.47,
+   "appian/dark": 5.45,
+   "ocean/light": 6.47,
+   "ocean/dark": 5.45,
+   "forest/light": 6.47,
+   "forest/dark": 5.45,
+   "plum/light": 6.47,
+   "plum/dark": 5.45,
+   "ember/light": 6.47,
+   "ember/dark": 5.45,
+   "graphite/light": 6.47,
+   "graphite/dark": 5.45
+  }
+ },
+ "acard-warn": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.86,
+   "indigo/dark": 5.3,
+   "appian/light": 6.86,
+   "appian/dark": 5.3,
+   "ocean/light": 6.86,
+   "ocean/dark": 5.3,
+   "forest/light": 6.86,
+   "forest/dark": 5.3,
+   "plum/light": 6.86,
+   "plum/dark": 5.3,
+   "ember/light": 6.86,
+   "ember/dark": 5.3,
+   "graphite/light": 6.86,
+   "graphite/dark": 5.3
+  }
+ },
+ "button · 3 tool calls": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 15.79,
+   "indigo/dark": 14.92,
+   "appian/light": 15.79,
+   "appian/dark": 14.92,
+   "ocean/light": 15.79,
+   "ocean/dark": 14.92,
+   "forest/light": 15.79,
+   "forest/dark": 14.92,
+   "plum/light": 15.79,
+   "plum/dark": 14.92,
+   "ember/light": 15.79,
+   "ember/dark": 14.92,
+   "graphite/light": 15.79,
+   "graphite/dark": 14.92
+  }
+ },
+ "button · Allow": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.47,
+   "indigo/dark": 5.8,
+   "appian/light": 6.47,
+   "appian/dark": 5.8,
+   "ocean/light": 6.47,
+   "ocean/dark": 5.8,
+   "forest/light": 6.47,
+   "forest/dark": 5.8,
+   "plum/light": 6.47,
+   "plum/dark": 5.8,
+   "ember/light": 6.47,
+   "ember/dark": 5.8,
+   "graphite/light": 6.47,
+   "graphite/dark": 5.8
+  }
+ },
+ "badge-success": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 5.1,
+   "indigo/dark": 7.02,
+   "appian/light": 5.1,
+   "appian/dark": 7.02,
+   "ocean/light": 5.1,
+   "ocean/dark": 7.02,
+   "forest/light": 5.1,
+   "forest/dark": 7.02,
+   "plum/light": 5.1,
+   "plum/dark": 7.02,
+   "ember/light": 5.1,
+   "ember/dark": 7.02,
+   "graphite/light": 5.1,
+   "graphite/dark": 7.02
+  }
+ },
+ "acard-body": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "acard-link": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.92,
+   "indigo/dark": 7.56,
+   "appian/light": 9.99,
+   "appian/dark": 7.51,
+   "ocean/light": 6.82,
+   "ocean/dark": 8.19,
+   "forest/light": 6.99,
+   "forest/dark": 8.04,
+   "plum/light": 7.28,
+   "plum/dark": 7.69,
+   "ember/light": 7.08,
+   "ember/dark": 7.72,
+   "graphite/light": 7.01,
+   "graphite/dark": 8
+  }
+ },
+ "acard-edit-allowed_once": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.02,
+   "indigo/dark": 7.19,
+   "appian/light": 5.02,
+   "appian/dark": 7.19,
+   "ocean/light": 5.02,
+   "ocean/dark": 7.19,
+   "forest/light": 5.02,
+   "forest/dark": 7.19,
+   "plum/light": 5.02,
+   "plum/dark": 7.19,
+   "ember/light": 5.02,
+   "ember/dark": 7.19,
+   "graphite/light": 5.02,
+   "graphite/dark": 7.19
+  }
+ },
+ "acard-status": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "acard-status-icon-allowed_once": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.02,
+   "indigo/dark": 7.19,
+   "appian/light": 5.02,
+   "appian/dark": 7.19,
+   "ocean/light": 5.02,
+   "ocean/dark": 7.19,
+   "forest/light": 5.02,
+   "forest/dark": 7.19,
+   "plum/light": 5.02,
+   "plum/dark": 7.19,
+   "ember/light": 5.02,
+   "ember/dark": 7.19,
+   "graphite/light": 5.02,
+   "graphite/dark": 7.19
+  }
+ },
+ "acard-outcome": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "acard-outcome-icon-ok": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.02,
+   "indigo/dark": 7.19,
+   "appian/light": 5.02,
+   "appian/dark": 7.19,
+   "ocean/light": 5.02,
+   "ocean/dark": 7.19,
+   "forest/light": 5.02,
+   "forest/dark": 7.19,
+   "plum/light": 5.02,
+   "plum/dark": 7.19,
+   "ember/light": 5.02,
+   "ember/dark": 7.19,
+   "graphite/light": 5.02,
+   "graphite/dark": 7.19
+  }
+ },
+ "footer": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "acard-edit-allowed_chat": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.02,
+   "indigo/dark": 7.19,
+   "appian/light": 5.02,
+   "appian/dark": 7.19,
+   "ocean/light": 5.02,
+   "ocean/dark": 7.19,
+   "forest/light": 5.02,
+   "forest/dark": 7.19,
+   "plum/light": 5.02,
+   "plum/dark": 7.19,
+   "ember/light": 5.02,
+   "ember/dark": 7.19,
+   "graphite/light": 5.02,
+   "graphite/dark": 7.19
+  }
+ },
+ "acard-status-icon-allowed_chat": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.02,
+   "indigo/dark": 7.19,
+   "appian/light": 5.02,
+   "appian/dark": 7.19,
+   "ocean/light": 5.02,
+   "ocean/dark": 7.19,
+   "forest/light": 5.02,
+   "forest/dark": 7.19,
+   "plum/light": 5.02,
+   "plum/dark": 7.19,
+   "ember/light": 5.02,
+   "ember/dark": 7.19,
+   "graphite/light": 5.02,
+   "graphite/dark": 7.19
+  }
+ },
+ "acard-edit-granted": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.02,
+   "indigo/dark": 7.19,
+   "appian/light": 5.02,
+   "appian/dark": 7.19,
+   "ocean/light": 5.02,
+   "ocean/dark": 7.19,
+   "forest/light": 5.02,
+   "forest/dark": 7.19,
+   "plum/light": 5.02,
+   "plum/dark": 7.19,
+   "ember/light": 5.02,
+   "ember/dark": 7.19,
+   "graphite/light": 5.02,
+   "graphite/dark": 7.19
+  }
+ },
+ "acard-status-icon-granted": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.02,
+   "indigo/dark": 7.19,
+   "appian/light": 5.02,
+   "appian/dark": 7.19,
+   "ocean/light": 5.02,
+   "ocean/dark": 7.19,
+   "forest/light": 5.02,
+   "forest/dark": 7.19,
+   "plum/light": 5.02,
+   "plum/dark": 7.19,
+   "ember/light": 5.02,
+   "ember/dark": 7.19,
+   "graphite/light": 5.02,
+   "graphite/dark": 7.19
+  }
+ },
+ "acard-outcome-icon-failed": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 6.47,
+   "indigo/dark": 5.45,
+   "appian/light": 6.47,
+   "appian/dark": 5.45,
+   "ocean/light": 6.47,
+   "ocean/dark": 5.45,
+   "forest/light": 6.47,
+   "forest/dark": 5.45,
+   "plum/light": 6.47,
+   "plum/dark": 5.45,
+   "ember/light": 6.47,
+   "ember/dark": 5.45,
+   "graphite/light": 6.47,
+   "graphite/dark": 5.45
+  }
+ },
+ "acard-outcome-failed": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 8.15,
+   "indigo/dark": 6.36,
+   "appian/light": 8.15,
+   "appian/dark": 6.36,
+   "ocean/light": 8.15,
+   "ocean/dark": 6.36,
+   "forest/light": 8.15,
+   "forest/dark": 6.36,
+   "plum/light": 8.15,
+   "plum/dark": 6.36,
+   "ember/light": 8.15,
+   "ember/dark": 6.36,
+   "graphite/light": 8.15,
+   "graphite/dark": 6.36
+  }
+ },
+ "acard-confirm-denied": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.87,
+   "indigo/dark": 4.99,
+   "appian/light": 5.87,
+   "appian/dark": 4.99,
+   "ocean/light": 5.87,
+   "ocean/dark": 4.99,
+   "forest/light": 5.87,
+   "forest/dark": 4.99,
+   "plum/light": 5.87,
+   "plum/dark": 4.99,
+   "ember/light": 5.87,
+   "ember/dark": 4.99,
+   "graphite/light": 5.87,
+   "graphite/dark": 4.99
+  }
+ },
+ "acard-status-icon-denied": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 4.92,
+   "indigo/dark": 7.24,
+   "appian/light": 4.92,
+   "appian/dark": 7.24,
+   "ocean/light": 4.92,
+   "ocean/dark": 7.24,
+   "forest/light": 4.92,
+   "forest/dark": 7.24,
+   "plum/light": 4.92,
+   "plum/dark": 7.24,
+   "ember/light": 4.92,
+   "ember/dark": 7.24,
+   "graphite/light": 4.92,
+   "graphite/dark": 7.24
+  }
+ },
+ "acard-edit-timeout": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.87,
+   "indigo/dark": 4.99,
+   "appian/light": 5.87,
+   "appian/dark": 4.99,
+   "ocean/light": 5.87,
+   "ocean/dark": 4.99,
+   "forest/light": 5.87,
+   "forest/dark": 4.99,
+   "plum/light": 5.87,
+   "plum/dark": 4.99,
+   "ember/light": 5.87,
+   "ember/dark": 4.99,
+   "graphite/light": 5.87,
+   "graphite/dark": 4.99
+  }
+ },
+ "acard-status-icon-timeout": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.87,
+   "indigo/dark": 4.99,
+   "appian/light": 5.87,
+   "appian/dark": 4.99,
+   "ocean/light": 5.87,
+   "ocean/dark": 4.99,
+   "forest/light": 5.87,
+   "forest/dark": 4.99,
+   "plum/light": 5.87,
+   "plum/dark": 4.99,
+   "ember/light": 5.87,
+   "ember/dark": 4.99,
+   "graphite/light": 5.87,
+   "graphite/dark": 4.99
+  }
+ },
+ "audit-row": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 17.88,
+   "indigo/dark": 16.14,
+   "appian/light": 17.88,
+   "appian/dark": 16.14,
+   "ocean/light": 17.88,
+   "ocean/dark": 16.14,
+   "forest/light": 17.88,
+   "forest/dark": 16.14,
+   "plum/light": 17.88,
+   "plum/dark": 16.14,
+   "ember/light": 17.88,
+   "ember/dark": 16.14,
+   "graphite/light": 17.88,
+   "graphite/dark": 16.14
+  }
+ },
+ "audit-icon-allowed_once": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.02,
+   "indigo/dark": 7.19,
+   "appian/light": 5.02,
+   "appian/dark": 7.19,
+   "ocean/light": 5.02,
+   "ocean/dark": 7.19,
+   "forest/light": 5.02,
+   "forest/dark": 7.19,
+   "plum/light": 5.02,
+   "plum/dark": 7.19,
+   "ember/light": 5.02,
+   "ember/dark": 7.19,
+   "graphite/light": 5.02,
+   "graphite/dark": 7.19
+  }
+ },
+ "audit-summary": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 17.88,
+   "indigo/dark": 16.14,
+   "appian/light": 17.88,
+   "appian/dark": 16.14,
+   "ocean/light": 17.88,
+   "ocean/dark": 16.14,
+   "forest/light": 17.88,
+   "forest/dark": 16.14,
+   "plum/light": 17.88,
+   "plum/dark": 16.14,
+   "ember/light": 17.88,
+   "ember/dark": 16.14,
+   "graphite/light": 17.88,
+   "graphite/dark": 16.14
+  }
+ },
+ "audit-meta": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "audit-icon-allowed_chat": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.02,
+   "indigo/dark": 7.19,
+   "appian/light": 5.02,
+   "appian/dark": 7.19,
+   "ocean/light": 5.02,
+   "ocean/dark": 7.19,
+   "forest/light": 5.02,
+   "forest/dark": 7.19,
+   "plum/light": 5.02,
+   "plum/dark": 7.19,
+   "ember/light": 5.02,
+   "ember/dark": 7.19,
+   "graphite/light": 5.02,
+   "graphite/dark": 7.19
+  }
+ },
+ "audit-icon-granted": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.02,
+   "indigo/dark": 7.19,
+   "appian/light": 5.02,
+   "appian/dark": 7.19,
+   "ocean/light": 5.02,
+   "ocean/dark": 7.19,
+   "forest/light": 5.02,
+   "forest/dark": 7.19,
+   "plum/light": 5.02,
+   "plum/dark": 7.19,
+   "ember/light": 5.02,
+   "ember/dark": 7.19,
+   "graphite/light": 5.02,
+   "graphite/dark": 7.19
+  }
+ },
+ "audit-icon-denied": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 4.92,
+   "indigo/dark": 7.24,
+   "appian/light": 4.92,
+   "appian/dark": 7.24,
+   "ocean/light": 4.92,
+   "ocean/dark": 7.24,
+   "forest/light": 4.92,
+   "forest/dark": 7.24,
+   "plum/light": 4.92,
+   "plum/dark": 7.24,
+   "ember/light": 4.92,
+   "ember/dark": 7.24,
+   "graphite/light": 4.92,
+   "graphite/dark": 7.24
+  }
+ },
+ "badge-danger": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.86,
+   "indigo/dark": 5.3,
+   "appian/light": 6.86,
+   "appian/dark": 5.3,
+   "ocean/light": 6.86,
+   "ocean/dark": 5.3,
+   "forest/light": 6.86,
+   "forest/dark": 5.3,
+   "plum/light": 6.86,
+   "plum/dark": 5.3,
+   "ember/light": 6.86,
+   "ember/dark": 5.3,
+   "graphite/light": 6.86,
+   "graphite/dark": 5.3
+  }
+ },
+ "audit-icon-timeout": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.87,
+   "indigo/dark": 4.99,
+   "appian/light": 5.87,
+   "appian/dark": 4.99,
+   "ocean/light": 5.87,
+   "ocean/dark": 4.99,
+   "forest/light": 5.87,
+   "forest/dark": 4.99,
+   "plum/light": 5.87,
+   "plum/dark": 4.99,
+   "ember/light": 5.87,
+   "ember/dark": 4.99,
+   "graphite/light": 5.87,
+   "graphite/dark": 4.99
+  }
+ },
+ "audit-foot": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "button · Details": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "button · Copy": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "button · Back to the chat (Esc)": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.87,
+   "indigo/dark": 4.99,
+   "appian/light": 5.87,
+   "appian/dark": 4.99,
+   "ocean/light": 5.87,
+   "ocean/dark": 4.99,
+   "forest/light": 5.87,
+   "forest/dark": 4.99,
+   "plum/light": 5.87,
+   "plum/dark": 4.99,
+   "ember/light": 5.87,
+   "ember/dark": 4.99,
+   "graphite/light": 5.87,
+   "graphite/dark": 4.99
+  }
+ },
+ "ocard-tile": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 6.79,
+   "indigo/dark": 5.77,
+   "appian/light": 8.28,
+   "appian/dark": 5.72,
+   "ocean/light": 5.92,
+   "ocean/dark": 6.13,
+   "forest/light": 6.04,
+   "forest/dark": 6.02,
+   "plum/light": 6.27,
+   "plum/dark": 5.83,
+   "ember/light": 6.07,
+   "ember/dark": 5.9,
+   "graphite/light": 6.08,
+   "graphite/dark": 6.01
+  }
+ },
+ "ocard-kicker": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "ocard-label": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 17.88,
+   "indigo/dark": 16.14,
+   "appian/light": 17.88,
+   "appian/dark": 16.14,
+   "ocean/light": 17.88,
+   "ocean/dark": 16.14,
+   "forest/light": 17.88,
+   "forest/dark": 16.14,
+   "plum/light": 17.88,
+   "plum/dark": 16.14,
+   "ember/light": 17.88,
+   "ember/dark": 16.14,
+   "graphite/light": 17.88,
+   "graphite/dark": 16.14
+  }
+ },
+ "ocard-href": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "fcard-tile": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 6.79,
+   "indigo/dark": 5.77,
+   "appian/light": 8.28,
+   "appian/dark": 5.72,
+   "ocean/light": 5.92,
+   "ocean/dark": 6.13,
+   "forest/light": 6.04,
+   "forest/dark": 6.02,
+   "plum/light": 6.27,
+   "plum/dark": 5.83,
+   "ember/light": 6.07,
+   "ember/dark": 5.9,
+   "graphite/light": 6.08,
+   "graphite/dark": 6.01
+  }
+ },
+ "fcard-kicker": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "fcard-label": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 17.88,
+   "indigo/dark": 16.14,
+   "appian/light": 17.88,
+   "appian/dark": 16.14,
+   "ocean/light": 17.88,
+   "ocean/dark": 16.14,
+   "forest/light": 17.88,
+   "forest/dark": 16.14,
+   "plum/light": 17.88,
+   "plum/dark": 16.14,
+   "ember/light": 17.88,
+   "ember/dark": 16.14,
+   "graphite/light": 17.88,
+   "graphite/dark": 16.14
+  }
+ },
+ "fcard-dt": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.05,
+   "indigo/dark": 7.38,
+   "appian/light": 7.05,
+   "appian/dark": 7.38,
+   "ocean/light": 7.05,
+   "ocean/dark": 7.38,
+   "forest/light": 7.05,
+   "forest/dark": 7.38,
+   "plum/light": 7.05,
+   "plum/dark": 7.38,
+   "ember/light": 7.05,
+   "ember/dark": 7.38,
+   "graphite/light": 7.05,
+   "graphite/dark": 7.38
+  }
+ },
+ "fcard-dd": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 15.79,
+   "indigo/dark": 14.92,
+   "appian/light": 15.79,
+   "appian/dark": 14.92,
+   "ocean/light": 15.79,
+   "ocean/dark": 14.92,
+   "forest/light": 15.79,
+   "forest/dark": 14.92,
+   "plum/light": 15.79,
+   "plum/dark": 14.92,
+   "ember/light": 15.79,
+   "ember/dark": 14.92,
+   "graphite/light": 15.79,
+   "graphite/dark": 14.92
+  }
+ },
+ "fcard-you": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.05,
+   "indigo/dark": 7.38,
+   "appian/light": 7.05,
+   "appian/dark": 7.38,
+   "ocean/light": 7.05,
+   "ocean/dark": 7.38,
+   "forest/light": 7.05,
+   "forest/dark": 7.38,
+   "plum/light": 7.05,
+   "plum/dark": 7.38,
+   "ember/light": 7.05,
+   "ember/dark": 7.38,
+   "graphite/light": 7.05,
+   "graphite/dark": 7.38
+  }
+ },
+ "fcard-note": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.98,
+   "indigo/dark": 7.99,
+   "appian/light": 7.98,
+   "appian/dark": 7.99,
+   "ocean/light": 7.98,
+   "ocean/dark": 7.99,
+   "forest/light": 7.98,
+   "forest/dark": 7.99,
+   "plum/light": 7.98,
+   "plum/dark": 7.99,
+   "ember/light": 7.98,
+   "ember/dark": 7.99,
+   "graphite/light": 7.98,
+   "graphite/dark": 7.99
+  }
+ },
+ "button · 2 tool calls": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 15.79,
+   "indigo/dark": 14.92,
+   "appian/light": 15.79,
+   "appian/dark": 14.92,
+   "ocean/light": 15.79,
+   "ocean/dark": 14.92,
+   "forest/light": 15.79,
+   "forest/dark": 14.92,
+   "plum/light": 15.79,
+   "plum/dark": 14.92,
+   "ember/light": 15.79,
+   "ember/dark": 14.92,
+   "graphite/light": 15.79,
+   "graphite/dark": 14.92
+  }
+ },
+ "button · Open": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 17.88,
+   "indigo/dark": 16.14,
+   "appian/light": 17.88,
+   "appian/dark": 16.14,
+   "ocean/light": 17.88,
+   "ocean/dark": 16.14,
+   "forest/light": 17.88,
+   "forest/dark": 16.14,
+   "plum/light": 17.88,
+   "plum/dark": 16.14,
+   "ember/light": 17.88,
+   "ember/dark": 16.14,
+   "graphite/light": 17.88,
+   "graphite/dark": 16.14
+  }
+ },
+ "button · Open the form": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.29,
+   "indigo/dark": 6.68,
+   "appian/light": 8.21,
+   "appian/dark": 6.69,
+   "ocean/light": 5.36,
+   "ocean/dark": 7.4,
+   "forest/light": 5.48,
+   "forest/dark": 7.22,
+   "plum/light": 5.7,
+   "plum/dark": 6.9,
+   "ember/light": 5.55,
+   "ember/dark": 6.91,
+   "graphite/light": 5.51,
+   "graphite/dark": 7.18
+  }
+ },
+ "ro-banner": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 7.58,
+   "indigo/dark": 7.02,
+   "appian/light": 7.58,
+   "appian/dark": 7.02,
+   "ocean/light": 7.58,
+   "ocean/dark": 7.02,
+   "forest/light": 7.58,
+   "forest/dark": 7.02,
+   "plum/light": 7.58,
+   "plum/dark": 7.02,
+   "ember/light": 7.58,
+   "ember/dark": 7.02,
+   "graphite/light": 7.58,
+   "graphite/dark": 7.02
+  }
+ },
+ "ro-icon": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 6.3,
+   "indigo/dark": 5.4,
+   "appian/light": 6.3,
+   "appian/dark": 5.4,
+   "ocean/light": 6.3,
+   "ocean/dark": 5.4,
+   "forest/light": 6.3,
+   "forest/dark": 5.4,
+   "plum/light": 6.3,
+   "plum/dark": 5.4,
+   "ember/light": 6.3,
+   "ember/dark": 5.4,
+   "graphite/light": 6.3,
+   "graphite/dark": 5.4
+  }
+ },
+ "ro-text": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 14.86,
+   "indigo/dark": 12.42,
+   "appian/light": 14.86,
+   "appian/dark": 12.42,
+   "ocean/light": 14.86,
+   "ocean/dark": 12.42,
+   "forest/light": 14.86,
+   "forest/dark": 12.42,
+   "plum/light": 14.86,
+   "plum/dark": 12.42,
+   "ember/light": 14.86,
+   "ember/dark": 12.42,
+   "graphite/light": 14.86,
+   "graphite/dark": 12.42
+  }
+ },
+ "ro-link": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.71,
+   "indigo/dark": 6.42,
+   "appian/light": 7.71,
+   "appian/dark": 6.42,
+   "ocean/light": 7.71,
+   "ocean/dark": 6.42,
+   "forest/light": 7.71,
+   "forest/dark": 6.42,
+   "plum/light": 7.71,
+   "plum/dark": 6.42,
+   "ember/light": 7.71,
+   "ember/dark": 6.42,
+   "graphite/light": 7.71,
+   "graphite/dark": 6.42
+  }
+ },
+ "resize line (focused)": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 5.81,
+   "indigo/dark": 6.68,
+   "appian/light": 7.59,
+   "appian/dark": 6.69,
+   "ocean/light": 4.95,
+   "ocean/dark": 7.4,
+   "forest/light": 5.07,
+   "forest/dark": 7.22,
+   "plum/light": 5.27,
+   "plum/dark": 6.9,
+   "ember/light": 5.13,
+   "ember/dark": 6.91,
+   "graphite/light": 5.09,
+   "graphite/dark": 7.18
+  }
+ },
+ "dot-wait": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 3.43,
+   "indigo/dark": 7.27,
+   "appian/light": 3.58,
+   "appian/dark": 7.44,
+   "ocean/light": 3.22,
+   "ocean/dark": 6.98,
+   "forest/light": 3.31,
+   "forest/dark": 7.11,
+   "plum/light": 3.55,
+   "plum/dark": 7.4,
+   "ember/light": 3.59,
+   "ember/dark": 7.45,
+   "graphite/light": 3.57,
+   "graphite/dark": 7.42
+  }
+ },
+ "button · Thinking": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 17.88,
+   "indigo/dark": 16.14,
+   "appian/light": 17.88,
+   "appian/dark": 16.14,
+   "ocean/light": 17.88,
+   "ocean/dark": 16.14,
+   "forest/light": 17.88,
+   "forest/dark": 16.14,
+   "plum/light": 17.88,
+   "plum/dark": 16.14,
+   "graphite/dark": 16.14
+  }
+ },
+ "button · Steer": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 7.05,
+   "indigo/dark": 7.38,
+   "appian/light": 7.05,
+   "appian/dark": 7.38,
+   "ocean/light": 7.05,
+   "ocean/dark": 7.38,
+   "forest/light": 7.05,
+   "forest/dark": 7.38,
+   "plum/light": 7.05,
+   "plum/dark": 7.38,
+   "ember/light": 7.05,
+   "ember/dark": 7.38,
+   "graphite/light": 7.05,
+   "graphite/dark": 7.38
+  }
+ },
+ "button · Queue": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 6.29,
+   "indigo/dark": 6.68,
+   "appian/light": 8.21,
+   "appian/dark": 6.69,
+   "ocean/light": 5.36,
+   "ocean/dark": 7.4,
+   "forest/light": 5.48,
+   "forest/dark": 7.22,
+   "plum/light": 5.7,
+   "plum/dark": 6.9,
+   "ember/light": 5.55,
+   "ember/dark": 6.91,
+   "graphite/light": 5.51,
+   "graphite/dark": 7.18
+  }
+ },
+ "button · Stop": {
+  "kind": "text",
+  "v": {
+   "indigo/light": 17.88,
+   "indigo/dark": 16.14,
+   "appian/light": 17.88,
+   "appian/dark": 16.14,
+   "ocean/light": 17.88,
+   "ocean/dark": 16.14,
+   "forest/light": 17.88,
+   "forest/dark": 16.14,
+   "plum/light": 17.88,
+   "plum/dark": 16.14,
+   "ember/light": 17.88,
+   "ember/dark": 16.14,
+   "graphite/light": 17.88,
+   "graphite/dark": 16.14
+  }
+ },
+ "dot-running": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 16.86,
+   "indigo/dark": 18.36,
+   "appian/light": 17.64,
+   "appian/dark": 18.79,
+   "ocean/light": 15.87,
+   "ocean/dark": 17.61,
+   "forest/light": 16.31,
+   "forest/dark": 17.95,
+   "plum/light": 17.46,
+   "plum/dark": 18.69,
+   "ember/light": 17.66,
+   "ember/dark": 18.8,
+   "graphite/light": 17.58,
+   "graphite/dark": 18.72
+  }
+ },
+ "dot-done": {
+  "kind": "icon",
+  "v": {
+   "indigo/light": 8.06,
+   "indigo/dark": 8.78,
+   "appian/light": 7.16,
+   "appian/dark": 7.63,
+   "ocean/light": 8.06,
+   "ocean/dark": 8.94,
+   "forest/light": 8.17,
+   "forest/dark": 8.99,
+   "plum/light": 8.43,
+   "plum/dark": 9.03,
+   "ember/light": 8.57,
+   "ember/dark": 9.12,
+   "graphite/light": 8.77,
+   "graphite/dark": 9.33
+  }
+ },
+ "tool-icon-running": {
+  "kind": "icon",
+  "v": {
+   "ember/light": 5.55,
+   "ember/dark": 6.49,
+   "graphite/light": 5.51
+  }
+ },
+ "button · Thought for 5 s": {
+  "kind": "text",
+  "v": {
+   "ember/light": 17.88,
+   "ember/dark": 16.14,
+   "graphite/light": 17.88
+  }
+ },
+ "button · Working · 0 of 1": {
+  "kind": "text",
+  "v": {
+   "ember/light": 15.79,
+   "ember/dark": 14.92,
+   "graphite/light": 15.79
+  }
+ },
+ "button · Running:": {
+  "kind": "text",
+  "v": {
+   "ember/light": 17.88,
+   "ember/dark": 16.14,
+   "graphite/light": 17.88
+  }
+ }
+}

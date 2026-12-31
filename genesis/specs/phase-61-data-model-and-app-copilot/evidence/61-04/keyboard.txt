@@ -1,0 +1,87 @@
+PASS launcher name and ⌘J tooltip · {"n":"Copilot, waiting for your answer"}
+PASS launcher says the drawer is closed
+PASS Enter opens the docked drawer; focus in the composer · {"tag":"TEXTAREA","name":"Message the copilot","launcher":false,"inDrawer":true,"cx":null}
+PASS drawer region is named Copilot
+PASS Tab reaches the card's Allow once · ["Open in Chat page","More","Close copilot (⌘J)","What the copilot sees","Thought for 4 s","4 tool calls\n4\ndone\nNightly sync, r-5101","Done:\nRead schedule\nNightly sync\nschedul","Done:\nRead run\nr-5101\nfailed","Done:\nFind actions for\nchange a schedule","Done:\nDescribe action\nschedules.update\ne","Allow once"]
+PASS button order: Allow once → Allow for this chat → Deny · ["Allow for this chat","Deny"]
+PASS card buttons are described by the card's summary · "Change the schedule “Nightly sync” to run at 02:00"
+PASS Enter on Allow once answers; focus moves to the decision line · {"st":"allowed_once","d":{"tag":"P","name":"Allowed once by you · 21:50","launcher":false,"inDrawer":true,"cx":"acard-status"}}
+PASS the outcome appears
+PASS ⌘J closes; focus returns to the launcher · {"tag":"BUTTON","name":"Copilot","launcher":true,"inDrawer":false,"cx":null}
+PASS closed drawer is inert
+PASS Esc does nothing on a closed docked drawer
+PASS overlay opens with ⌘J as a modal dialog named Copilot
+PASS on open, focus is in the composer, not on the always-confirm Allow · {"tag":"TEXTAREA","name":"Message the copilot","launcher":false,"inDrawer":true,"cx":null}
+PASS scrim shows
+PASS Tab stays inside the overlay (40 presses) · {"out":0}
+PASS Esc closes the overlay; focus on the launcher · {"tag":"BUTTON","name":"Copilot, waiting for your answer","launcher":true,"inDrawer":false,"cx":null}
+PASS a scrim click closes the overlay
+PASS Esc closes the ⋯ menu first, not the drawer
+PASS always-confirm buttons are exactly Allow, Deny · ["Allow","Deny"]
+PASS always-confirm says This can't be undone.
+PASS nothing in the card is focused on arrival · {"tag":"TEXTAREA","name":"Message the copilot","launcher":false,"inDrawer":true,"cx":null}
+PASS a never action shows no card
+PASS read-only (follow): banner, no confirm/Open/Fill cards
+PASS read-only (confirm): banner, no confirm/Open/Fill cards
+PASS read-only (impl): banner, no confirm/Open/Fill cards
+PASS read-only (openfill): banner, no confirm/Open/Fill cards
+PASS the page line above the composer follows to the Data model · "The copilot sees: On: AS GSS Full Application · Data model · 92 tables · AS_GSS_RATING selected"
+PASS each sent message keeps its own page · ["The copilot sees: On: Schedules · 14 schedules · filter: failing","The copilot sees: On: Schedules · 14 schedules · filter: failing","The copilot sees: On: AS GSS Full Application · Data model · 92 tables · AS_GSS_RATING selected"]
+PASS What the copilot sees shows the stored description · "Sent with this messageSummaryJSONPageAS GSS Full Application · Data model app.data-modelAddress/applications/_a-0000demo"
+PASS the JSON is a PageDescription v1 · {"bytes":3688}
+PASS Open card button names its target
+PASS the page has not moved before a click
+PASS Open moves to the Data model with AS_GSS_RATING selected
+PASS Fill in opens the form: key filled, value empty and focused · {"key":"DEV_API_KEY","val":"","focus":"fill-val"}
+PASS Esc closes the form; focus back on Open the form; the drawer stays open · {"tag":"BUTTON","name":"Open the form: add a secret for appian-dev","launcher":false,"inDrawer":true,"cx":null}
+PASS closed while running: the launcher says a reply is running
+PASS when it ends: the done dot and name
+PASS opening clears the dot
+PASS closed with a card waiting: the launcher says so
+PASS ⋯ → Actions in this chat opens the audit sheet with the pending row
+PASS Esc closes the sheet, not the drawer
+PASS New chat empties the drawer and titles it New chat
+PASS Open in Chat page: on the Chat page, no launcher
+PASS ⌘J does nothing on the Chat page
+PASS axe light 1440 follow: no violations
+PASS axe light 1024 follow: no violations
+PASS axe light 1440 edit: no violations
+PASS axe light 1024 edit: no violations
+PASS axe light 1440 confirm: no violations
+PASS axe light 1024 confirm: no violations
+PASS axe light 1440 impl: no violations
+PASS axe light 1024 impl: no violations
+PASS axe light 1440 timeout: no violations
+PASS axe light 1024 timeout: no violations
+PASS axe light 1440 never: no violations
+PASS axe light 1024 never: no violations
+PASS axe light 1440 openfill: no violations
+PASS axe light 1024 openfill: no violations
+PASS axe light 1440 background: no violations
+PASS axe light 1024 background: no violations
+PASS axe light 1440 audit: no violations
+PASS axe light 1024 audit: no violations
+PASS axe light 1440 empty: no violations
+PASS axe light 1024 empty: no violations
+PASS axe dark 1440 follow: no violations
+PASS axe dark 1024 follow: no violations
+PASS axe dark 1440 edit: no violations
+PASS axe dark 1024 edit: no violations
+PASS axe dark 1440 confirm: no violations
+PASS axe dark 1024 confirm: no violations
+PASS axe dark 1440 impl: no violations
+PASS axe dark 1024 impl: no violations
+PASS axe dark 1440 timeout: no violations
+PASS axe dark 1024 timeout: no violations
+PASS axe dark 1440 never: no violations
+PASS axe dark 1024 never: no violations
+PASS axe dark 1440 openfill: no violations
+PASS axe dark 1024 openfill: no violations
+PASS axe dark 1440 background: no violations
+PASS axe dark 1024 background: no violations
+PASS axe dark 1440 audit: no violations
+PASS axe dark 1024 audit: no violations
+PASS axe dark 1440 empty: no violations
+PASS axe dark 1024 empty: no violations
+
+ALL PASS (85 checks)

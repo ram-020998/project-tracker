@@ -1,0 +1,1598 @@
+<!doctype html>
+<!--
+  Genesis mockup F · Copilot drawer (Phase 61, sub-spec 61-04).
+  Revision 4 · 2026-12-31 · APPROVED by the user 2026-12-31 ("everything looks good and i select the floating option").
+  Floating is the default look; nothing else changed from revision 3. The other looks stay under Mockup → Drawer look
+  for reference only. This is the reference for 61-17, 61-21 and 61-22 (61-04 As built lists what they copy).
+  Revision 3 · 2026-12-31 · a Glass look (user: "transparent … more modern … a little tinted"): a frosted, brand-tinted
+  panel after Fluent's Acrylic and Apple's Liquid Glass, inset and rounded; the default under Mockup → Drawer look.
+  Revision 2 · 2026-12-31 · the drawer now stands apart from the page (user: rev 1's page-coloured drawer was hard to
+  tell from the page). Mockup → Drawer look compares four looks: Page (rev 1), Raised (default), Tinted, Floating.
+  Revision 1 · 2026-12-31 · first build, for the user's review. Revision notes for later rounds go above this line and
+  in the 61-04 As built.
+  Not product code. Dummy content only (no real conversations, memories, secrets or page data; L-129).
+  The transcript, tool lines and composer are mockup D's (d-chat.html, revision 1, approved 2026-12-27), copied as they
+  are; only the drawer frame, the page line, "What the copilot sees" and the new cards are new design.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Genesis mockup F · Copilot drawer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/tokens.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="shared/tw-config.js"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+  <script>window.GX_PALETTES = true;</script>
+  <script src="shared/kit.js"></script>
+  <style>
+    /* The rail, as in mockups B and D (tokens.css --rail-*). */
+    .rail { background: var(--rail-bg); }
+    .rail-ico { color: var(--rail-fg); transition: background-color .15s, color .15s; }
+    .rail-item:hover .rail-ico, .rail-item:focus-visible .rail-ico { background: var(--rail-hover); color: var(--rail-on); }
+    .rail-item[aria-current="page"] .rail-ico, .rail-item[aria-expanded="true"] .rail-ico { background: var(--rail-active); color: var(--rail-on); box-shadow: var(--shadow-e1); }
+    .rail-label { color: var(--rail-label); }
+    .rail-item:hover .rail-label, .rail-item[aria-current="page"] .rail-label, .rail-item[aria-expanded="true"] .rail-label { color: var(--rail-on); }
+    .rail-line { border-color: var(--rail-line); }
+    .rail-avatar { background: var(--rail-hover); color: var(--rail-on); }
+    .rail :focus-visible { outline: 2px solid var(--rail-on); outline-offset: 1px; border-radius: 10px; }
+    .float-light { background: var(--float-bg); border: 1px solid var(--float-border); backdrop-filter: blur(12px) saturate(1.4); color: var(--fg-subtle); opacity: .78; transition: opacity .2s, box-shadow .2s; }
+    .float-light:hover, .float-light:focus-visible { opacity: 1; box-shadow: var(--shadow-e2); }
+  </style>
+  <style>
+    /* Mockup D's motion, copied as it is (the three damped springs as linear() stops; 60-03 As built "Motion"). Kept
+       local so this page does not depend on the kit refresh 61-03 is making to shared/tokens.css (same values). */
+    :root {
+      --spring-disclose: linear(0, 0.031, 0.106, 0.206, 0.317, 0.428, 0.533, 0.628, 0.712, 0.782, 0.841, 0.888, 0.925, 0.954, 0.975, 0.99, 1.001, 1.007, 1.011, 1.013, 1.014, 1.013, 1.012, 1.011, 1.009, 1.008, 1.006, 1.005, 1.004, 1.003, 1.002, 1.002, 1);
+      --dur-disclose: 528ms;
+      --spring-panel: linear(0, 0.057, 0.18, 0.32, 0.454, 0.572, 0.67, 0.749, 0.812, 0.86, 0.896, 0.924, 0.944, 0.959, 0.971, 0.979, 0.985, 0.989, 0.992, 0.994, 0.996, 0.997, 0.998, 0.999, 1);
+      --dur-panel: 461ms;
+      --spring-pop: linear(0, 0.029, 0.1, 0.196, 0.304, 0.415, 0.521, 0.618, 0.705, 0.779, 0.841, 0.891, 0.931, 0.962, 0.985, 1.001, 1.012, 1.019, 1.022, 1.023, 1.023, 1.021, 1.019, 1.017, 1.014, 1.012, 1.009, 1.007, 1.005, 1.004, 1.003, 1.002, 1);
+      --dur-pop: 626ms;
+    }
+    .disclose { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-disclose) var(--spring-disclose); }
+    .disclose[data-open="true"] { grid-template-rows: 1fr; }
+    .disclose > * { min-height: 0; overflow: hidden; }
+    .chev { transition: transform var(--dur-disclose) var(--spring-disclose); }
+    [aria-expanded="true"] > .chev, [aria-expanded="true"] .chev { transform: rotate(90deg); }
+    @keyframes line-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    .line-in { animation: line-in var(--dur-pop) var(--spring-pop) both; }
+    @keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+    .pop-in { animation: pop-in var(--dur-pop) var(--spring-pop) both; }
+    @keyframes toast-in { from { opacity: 0; transform: translateX(calc(100% + 24px)); } to { opacity: 1; transform: none; } }
+    .toast-in { animation: toast-in var(--dur-panel) var(--spring-panel) both; }
+    @keyframes ft-in { from { opacity: 0; filter: blur(2px); } to { opacity: 1; filter: none; } }
+    .ft { animation: ft-in 360ms cubic-bezier(.2, 0, 0, 1) both; }
+    @keyframes caret-blink { 50% { opacity: 0; } }
+    .caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.18em; border-radius: 1px; background: var(--primary); animation: caret-blink 1.05s steps(1) infinite; }
+    .tail-mask { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 2.75rem); mask-image: linear-gradient(to right, transparent 0, #000 2.75rem); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin { animation: spin .9s linear infinite; }
+    @keyframes breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+    .breathe { animation: breathe 1.8s ease-in-out infinite; }
+    @keyframes sheen { from { background-position: -200px 0; } to { background-position: calc(100% + 200px) 0; } }
+    .sheen { background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--primary) 35%, transparent), transparent); background-size: 200px 100%; background-repeat: no-repeat; animation: sheen 2.2s ease-in-out infinite; }
+    .scroll-quiet { scrollbar-width: thin; overscroll-behavior: contain; }
+    .tk-fn { color: var(--primary); } .tk-var { color: var(--info-on-subtle); } .tk-str { color: var(--success-on-subtle); }
+    .tk-num { color: var(--warning-on-subtle); } .tk-kw { color: var(--fg); font-weight: 600; } .tk-com { color: var(--fg-subtle); font-style: italic; } .tk-key { color: var(--primary-on-subtle); }
+  </style>
+  <style>
+    /*
+     * New in F: the drawer frame. Docked: a flex column at the right whose width springs open (the page narrows beside
+     * it); no animation while the person drags the resize handle. Overlay (below the dock breakpoint): a sheet that
+     * slides in from the right over a scrim. Both use the panel spring of mockup D.
+     */
+    .drawer-dock { transition: width var(--dur-panel) var(--spring-panel), visibility 0s linear var(--dur-panel); }
+    .drawer-dock[data-open="true"] { transition: width var(--dur-panel) var(--spring-panel); }
+    .drawer-dock[data-open="false"] { visibility: hidden; }
+    .drawer-dock[data-dragging="true"] { transition: none; }
+    .drawer-over { transform: translateX(calc(100% + 8px)); visibility: hidden; transition: transform var(--dur-panel) var(--spring-panel), visibility 0s linear var(--dur-panel); }
+    .drawer-over[data-open="true"] { transform: none; visibility: visible; transition: transform var(--dur-panel) var(--spring-panel); }
+    @keyframes scrim-in { from { opacity: 0; } to { opacity: 1; } }
+    .scrim-in { animation: scrim-in 200ms cubic-bezier(.2, 0, 0, 1) both; }
+    /* The resize handle: an 8 px hit area on the drawer's left edge; a 2 px line and a grip show on hover, focus or drag. */
+    .rz { cursor: col-resize; touch-action: none; }
+    .rz .rz-line { background: transparent; transition: background-color .15s; }
+    .rz:hover .rz-line, .rz:focus-visible .rz-line, .rz[data-dragging="true"] .rz-line { background: var(--primary); }
+    .rz .rz-grip { opacity: 0; transition: opacity .15s; }
+    .rz:hover .rz-grip, .rz:focus-visible .rz-grip, .rz[data-dragging="true"] .rz-grip { opacity: 1; }
+    .rz:focus-visible { outline: none; }
+    /* The bell and toasts step left of a docked or overlaid drawer (never under it). */
+    .slide-right { transition: right var(--dur-panel) var(--spring-panel); }
+    /* The launcher's tooltip (the shipped Tooltip look: surface-1, border, e2). */
+    .tip { opacity: 0; transform: translateX(-4px); pointer-events: none; transition: opacity .12s, transform .12s; }
+    .rail-item:hover + .tip, .rail-item:focus-visible + .tip { opacity: 1; transform: none; }
+    /* Reduced motion: the Mockup control or the OS setting. Nothing moves. */
+    html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+    body { overflow: auto; }
+    /*
+     * Revision 2: how the drawer separates from the page (the user found rev 1's page-coloured drawer hard to tell
+     * apart). Four looks to compare under Mockup → Drawer look; tokens and color-mix of tokens only (ADR-097).
+     *   page     rev 1: the page colour, a hairline border, the header on surface-1
+     *   raised   surface-1 (the context panel's colour), a stronger edge and a soft shadow cast onto the page
+     *   tinted   Raised, with the header on the brand's soft gradient (grad-brand-soft) so it reads as the copilot
+     *   floating a surface-1 card inset 8 px from the page, rounded, with the e3 shadow
+     */
+    [data-look] { --drawer-bg: var(--surface-1); --drawer-head: transparent; --drawer-outer: var(--surface-1); }
+    [data-look="page"] { --drawer-bg: var(--bg); --drawer-head: var(--surface-1); --drawer-outer: var(--bg); }
+    [data-look="tinted"] { --drawer-head: var(--grad-brand-soft); }
+    [data-look="floating"] { --drawer-outer: var(--bg); }
+    [data-drawer="over"][data-look="floating"] { --drawer-outer: transparent; }
+    /*
+     * Revision 3: Glass (the user asked for a transparent, more modern, slightly tinted drawer). Modelled on Fluent's
+     * in-app Acrylic (blur + saturation + a tint + a lit edge; Microsoft Learn, "Acrylic material") and Apple's 2025
+     * Liquid Glass, with the readability rules both teams settled on: one glass layer only, content on it stays opaque
+     * (cards, the composer, tool rows), the tint carries the contrast because blur does not change the average
+     * brightness, and a solid fallback for reduced transparency or more contrast. It reuses the corner bell's glass
+     * tokens (--float-border) and adds only color-mix()es of existing tokens.
+     *   panel: surface-1 tinted 10 % (dark 16 %) with the brand, at 76 % (dark 72 %) opacity, blur 24 px, saturate 1.6
+     *   edge:  a 1 px float-border, a lit top inner line, the e3 shadow; inset 8 px and rounded, like Floating
+     *   docked: nothing scrolls under a docked drawer, so a soft brand/info glow sits behind it for the glass to blur
+     */
+    [data-look="glass"] { --drawer-bg: transparent; --drawer-head: transparent; --drawer-outer: transparent;
+      --glass-fill: color-mix(in srgb, color-mix(in srgb, var(--primary) 10%, var(--surface-1)) 76%, transparent);
+      --glass-lit: color-mix(in srgb, var(--surface-1) 80%, transparent); }
+    .theme-dark [data-look="glass"] { --glass-fill: color-mix(in srgb, color-mix(in srgb, var(--primary) 16%, var(--surface-1)) 72%, transparent);
+      --glass-lit: color-mix(in srgb, var(--fg) 14%, transparent); }
+    [data-look="glass"][data-drawer="dock"] { background:
+      radial-gradient(70% 45% at 85% 12%, color-mix(in srgb, var(--primary) 26%, transparent), transparent 72%),
+      radial-gradient(60% 40% at 10% 88%, color-mix(in srgb, var(--info) 20%, transparent), transparent 72%), var(--bg); }
+    .glass-panel { background-color: var(--glass-fill); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+      border: 1px solid var(--float-border); box-shadow: inset 0 1px 0 var(--glass-lit), var(--shadow-e3); }
+    .glass-panel > header { border-color: var(--float-border); }
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+      .glass-panel { background-color: var(--surface-1); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    }
+    /* Raised and Tinted cast a soft shadow onto the page on their left edge only (the scrim token as its colour). */
+    [data-look="raised"][data-open="true"], [data-look="tinted"][data-open="true"] { box-shadow: -14px 0 32px -10px var(--scrim); }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+<div id="live-region" class="sr-only" aria-live="polite"></div>
+<script type="text/babel" data-presets="react">
+/*
+ * Mockup F · Copilot drawer, revision 1 (2026-12-31). Once approved it is the visual reference for 61-17 (Open and
+ * Fill-in cards), 61-21 (the drawer) and 61-22 (confirm cards and the audit view). Shapes follow 61-02 §4–§5
+ * (PageDescription, ActionCard, CopilotCard, FormEntry, the audit rows). Everything here is invented: the schedules,
+ * the GSS tables, the run, the story, the secret's key name.
+ */
+const { cn, Icon, ICONS, useMock, Kbd, GenesisMark, AppTile, USER, PALETTES, TONE_TEXT, TONE_SUBTLE } = GX;
+/** The shipped Badge (58-03): a tone's -on-subtle text on its -subtle tint (mockup D's local copy). */
+const ON_SUBTLE = { success: "text-success-on-subtle", warning: "text-warning-on-subtle", danger: "text-danger-on-subtle", info: "text-info-on-subtle", primary: "text-primary-on-subtle" };
+function Badge({ tone = "info", children, className = "" }) {
+  return <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium", tone === "neutral" ? "bg-surface-2 text-fg-muted" : cn(TONE_SUBTLE[tone], ON_SUBTLE[tone]), className)} data-cx={"badge-" + tone}>{children}</span>;
+}
+
+// ── Icons: lucide-react 0.451.0 (genesis/web's pinned version), path for path. Mockup D's set, plus the new ones. ──
+Object.assign(ICONS, {
+  loader: '<path d="M21 12a9 9 0 1 1-6.219-8.56"/>',
+  failed: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+  denied: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m14.5 9.5-5 5"/><path d="m9.5 9.5 5 5"/>',
+  await: '<circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/>',
+  brain: '<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  filetext: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  stop: '<rect width="18" height="18" x="3" y="3" rx="2"/>',
+  down2: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+  listchecks: '<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
+  timer: '<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
+  at: '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
+  steer: '<polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/>',
+  queue: '<path d="M11 12H3"/><path d="M16 6H3"/><path d="M16 18H3"/><path d="M18 9v6"/><path d="M21 12h-6"/>',
+  table: '<path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/>',
+  code: '<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>',
+  send: '<path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"/><path d="M6 12h16"/>',
+  database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/>',
+  chevdown: '<path d="m6 9 6 6 6-6"/>',
+  chevright: '<path d="m9 18 6-6-6-6"/>',
+  circle: '<circle cx="12" cy="12" r="10"/>',
+  circledashed: '<path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/>',
+  check2: '<path d="M20 6 9 17l-5-5"/>',
+  gauge: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+  octagon: '<path d="m15 9-6 6"/><path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z"/><path d="m9 9 6 6"/>',
+  sparkles: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>',
+  keyround: '<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>',
+  arrowupright: '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  msgplus: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v6"/><path d="M9 10h6"/>',
+  mappin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  textcursor: '<path d="M5 4h1a3 3 0 0 1 3 3 3 3 0 0 1 3-3h1"/><path d="M13 20h-1a3 3 0 0 1-3-3 3 3 0 0 1-3 3H5"/><path d="M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1"/><path d="M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7"/><path d="M9 7v10"/>',
+  gripv: '<circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/>',
+  history: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+  scaneye: '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/>',
+  shieldalert: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+  openchat: '<path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/><path d="m21 3-9 9"/><path d="M15 3h6v6"/>',
+  trash2: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+  cliplist: '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+  timeroff: '<path d="M10 2h4"/><path d="M4.6 11a8 8 0 0 0 1.7 8.7 8 8 0 0 0 8.7 1.7"/><path d="M7.4 7.4a8 8 0 0 1 10.3 1 8 8 0 0 1 .9 10.2"/><path d="m2 2 20 20"/><path d="M12 12v-2"/>',
+  arrowright: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+});
+
+// ── Mockup state (host page, width, kill-switch, state, motion), persisted apart from the kit's theme/palette ────────
+const FKEY = "gx-mock-f-copilot-v1";
+const F_DEFAULT = { host: "schedules", width: "window", actions: "on", state: "follow", motion: null, look: "floating" };
+let fstate = Object.assign({}, F_DEFAULT, JSON.parse(localStorage.getItem(FKEY) || "{}"));
+if (fstate.motion == null) fstate.motion = matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "on";
+const fsubs = new Set();
+function applyMotion() { document.documentElement.dataset.motion = fstate.motion; }
+applyMotion();
+function setF(patch) { fstate = Object.assign({}, fstate, patch); localStorage.setItem(FKEY, JSON.stringify(fstate)); applyMotion(); fsubs.forEach((f) => f()); }
+function useF() { return [React.useSyncExternalStore((f) => { fsubs.add(f); return () => fsubs.delete(f); }, () => fstate), setF]; }
+const reduced = () => fstate.motion === "reduced";
+
+/** The drawer's remembered width and open state (the app keeps both in localStorage: D5). */
+const WKEY = "gx-mock-f-copilot-width"; const OKEY = "gx-mock-f-copilot-open";
+const RAIL_W = 72; const PANEL_W = 248;
+/** The shell's context panel overlays below 1100 px (panel-state.ts OVERLAY_BELOW); the drawer docks from 1200 px. */
+const PANEL_INLINE_FROM = 1100;
+const DRAWER = { min: 360, def: 420, max: 640, dockFrom: 1200, mainMin: 480, overlayMax: 480, step: 16, bigStep: 64 };
+
+function useEscape(active, fn) {
+  React.useEffect(() => {
+    if (!active) return undefined;
+    const k = (e) => { if (e.key === "Escape") fn(e); };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [active, fn]);
+}
+function useClickAway(ref, active, fn) {
+  React.useEffect(() => {
+    if (!active) return undefined;
+    const c = (e) => { if (ref.current && !ref.current.contains(e.target)) fn(); };
+    const t = setTimeout(() => window.addEventListener("mousedown", c));
+    return () => { clearTimeout(t); window.removeEventListener("mousedown", c); };
+  }, [ref, active, fn]);
+}
+/** One polite live region (mockup D): a settled reply, a card that asks, an answer. Never per chunk. */
+function announce(text) { const r = document.getElementById("live-region"); if (r) { r.textContent = ""; setTimeout(() => { r.textContent = text; }, 50); } }
+/** An open menu, sheet or dialog marks itself with data-esc-layer; the drawer's own Esc then does nothing. */
+const escLayerOpen = () => !!document.querySelector("[data-esc-layer]");
+const nowHM = () => { const d = new Date(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+
+// ── Mockup D's transcript pieces, copied as they are (inline markdown, streamed text, tool lines, thinking) ──────────
+function Inline({ text }) {
+  const out = []; const re = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g; let last = 0; let m; let k = 0;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    const s = m[0];
+    if (s[0] === "`") out.push(<code key={k++} className="rounded bg-surface-2 px-1 py-px font-mono text-[0.86em] text-fg">{s.slice(1, -1)}</code>);
+    else if (s.startsWith("**")) out.push(<strong key={k++} className="font-semibold text-fg">{s.slice(2, -2)}</strong>);
+    else out.push(<em key={k++}>{s.slice(1, -1)}</em>);
+    last = m.index + s.length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return <>{out}</>;
+}
+function Blocks({ blocks }) {
+  return blocks.map((b, i) => b.ul
+    ? <ul key={i} className="my-2 list-disc space-y-1 pl-5">{b.ul.map((x, j) => <li key={j}><Inline text={x} /></li>)}</ul>
+    : <p key={i} className="my-2 first:mt-0 last:mb-0"><Inline text={b.p} /></p>);
+}
+const blocksText = (blocks) => blocks.map((b) => (b.ul ? b.ul.map((x) => "- " + x).join("\n") : b.p)).join("\n\n");
+const tidy = (s) => { let x = s; if ((x.match(/\*\*/g) || []).length % 2) x = x.replace(/\*\*(?!.*\*\*)/, ""); if ((x.match(/`/g) || []).length % 2) x = x.replace(/`(?!.*`)/, ""); if ((x.replace(/\*\*/g, "").match(/\*/g) || []).length % 2) x = x.replace(/\*(?!.*\*)/, ""); return x; };
+function StreamText({ blocks, shown, live }) {
+  const full = blocksText(blocks);
+  if (!live) return <div className="text-[14.5px] leading-relaxed text-fg"><Blocks blocks={blocks} /></div>;
+  const text = full.slice(0, shown);
+  const paras = text.split("\n\n");
+  const lastPara = paras.pop();
+  const words = lastPara.split(/(\s+)/);
+  const fadeFrom = Math.max(0, words.length - 10);
+  const head = words.slice(0, fadeFrom).join("");
+  const tail = words.slice(fadeFrom).map((w) => w.replace(/[`*]/g, ""));
+  const settled = paras.map((p) => (p.startsWith("- ") ? { ul: p.split("\n").map((l) => l.replace(/^- /, "")) } : { p }));
+  return (
+    <div className="text-[14.5px] leading-relaxed text-fg">
+      <Blocks blocks={settled} />
+      <p className="my-2 first:mt-0"><Inline text={tidy(head)} />{tail.map((w, i) => <span key={fadeFrom + i} className="ft">{w}</span>)}<span className="caret" aria-hidden /></p>
+    </div>);
+}
+function useSmooth(target, live) {
+  const [shown, setShown] = React.useState(target);
+  const ref = React.useRef(target);
+  React.useEffect(() => {
+    if (!live || reduced()) { ref.current = target; setShown(target); return undefined; }
+    const id = setInterval(() => { const lag = target - ref.current; if (lag <= 0) return; ref.current += Math.max(1, Math.ceil(lag / 8)); setShown(ref.current); }, 33);
+    return () => clearInterval(id);
+  }, [target, live]);
+  return shown;
+}
+function SimText({ p, sim }) {
+  const full = blocksText(p.blocks).length;
+  const shown = useSmooth(sim ? p.shown : full, sim && p.live);
+  return <StreamText blocks={p.blocks} shown={shown} live={sim && (p.live || shown < Math.min(full, p.shown))} />;
+}
+const STATUS = {
+  running: { icon: "loader", tone: "text-primary", label: "Running", spin: true },
+  done: { icon: "check", tone: "text-success", label: "Done" },
+  failed: { icon: "failed", tone: "text-danger", label: "Failed", show: true },
+  denied: { icon: "denied", tone: "text-warning", text: "text-warning-on-subtle", label: "Denied", show: true },
+  cancelled: { icon: "circledashed", tone: "text-fg-subtle", label: "Cancelled", show: true },
+  awaiting: { icon: "await", tone: "text-warning", text: "text-warning-on-subtle", label: "Waiting for you", show: true },
+};
+function StatusIcon({ status, className = "h-3.5 w-3.5" }) {
+  const s = STATUS[status];
+  return <span className={cn("inline-grid shrink-0 place-items-center", s.tone)} data-cx={"tool-icon-" + status} data-kind="icon"><Icon name={s.icon} className={cn(className, s.spin && "spin")} /></span>;
+}
+function Segs({ value, options, onChange, label, size = "sm" }) {
+  return (
+    <div role="group" aria-label={label} className="inline-flex rounded-md bg-surface-2 p-0.5">
+      {options.map(([v, l]) => (
+        <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}
+          className={cn("rounded px-2 font-medium", size === "sm" ? "py-0.5 text-[11px]" : "py-1 text-xs", value === v ? "bg-surface-1 text-fg shadow-e1" : "text-fg-muted hover:text-fg")}>{l}</button>))}
+    </div>);
+}
+function ToolDetails({ t }) {
+  const [tab, setTab] = React.useState("input");
+  return (
+    <div className="mb-1 ml-6 mr-1 mt-1 rounded-lg border border-border bg-surface-1 p-2.5">
+      <div className="flex items-center gap-2">
+        <Segs label="Show" value={tab} onChange={setTab} options={[["input", "Input"], ["output", "Output"]]} />
+        <span className="ml-auto truncate font-mono text-[11px] text-fg-subtle">{t.server}{t.dur && " · " + t.dur}</span>
+        <CopyButton text={tab === "input" ? JSON.stringify(t.input, null, 2) : t.output} />
+      </div>
+      {tab === "input"
+        ? <pre className="mt-2 overflow-x-auto rounded-md bg-surface-2 p-2.5 font-mono text-[12px] leading-relaxed"><Highlight code={JSON.stringify(t.input || {}, null, 2)} /></pre>
+        : <p className={cn("mt-2 rounded-md bg-surface-2 p-2.5 font-mono text-[12px] leading-relaxed", t.status === "failed" ? "text-danger" : t.status === "denied" ? "text-warning-on-subtle" : "text-fg-muted")}>{t.output || "Still running…"}</p>}
+    </div>);
+}
+/** Mockup D's tool line. In the drawer (narrow) the server · duration column moves into the details; nothing else changes. */
+function ToolLine({ t, animate, narrow }) {
+  const [open, setOpen] = React.useState(false);
+  const s = STATUS[t.status];
+  return (
+    <li className={cn(animate && "line-in")}>
+      <div className="group flex items-center gap-2 rounded-md px-1.5 py-[3px] hover:bg-surface-2">
+        <StatusIcon status={t.status} />
+        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} title={`${t.verb} ${t.obj}${t.type ? " · " + t.type : ""}`}
+          className="flex min-w-0 flex-1 items-center gap-1.5 text-left text-[13px]">
+          <span className="sr-only">{s.label}: </span>
+          <span className="shrink-0 text-fg-muted">{t.verb}</span>
+          <span className="min-w-0 truncate rounded bg-surface-2 px-1.5 py-px font-mono text-[12px] text-fg group-hover:bg-surface-3">{t.obj}</span>
+          {t.type && <span className="hidden min-w-0 truncate text-[12px] text-fg-subtle sm:inline">{t.type}</span>}
+          {s.show && <span className={cn("shrink-0 text-[12px] font-medium", s.text || s.tone)} data-cx={"tool-label-" + t.status}>{s.label}</span>}
+          {!narrow && <span className="ml-auto shrink-0 font-mono text-[11px] text-fg-subtle">{t.server}{t.dur && " · " + t.dur}</span>}
+          <Icon name="chevright" className={cn("chev h-3.5 w-3.5 shrink-0 text-fg-subtle", narrow && "ml-auto")} />
+        </button>
+      </div>
+      <div className="disclose" data-open={open}><div>{open && <ToolDetails t={t} />}</div></div>
+    </li>);
+}
+function ToolGroup({ items, total, folded: foldedProp, live, narrow }) {
+  const [userOpen, setUserOpen] = React.useState(null);
+  const folded = userOpen == null ? foldedProp : !userOpen;
+  if (!items.length) return null;
+  if ((total || items.length) === 1) return <ul className="my-1"><ToolLine t={items[0]} animate={live} narrow={narrow} /></ul>;
+  const count = (st) => items.filter((x) => x.status === st).length;
+  const running = count("running");
+  const names = [...new Set(items.map((x) => x.obj))];
+  return (
+    <div className="my-1.5">
+      <button type="button" aria-expanded={!folded} onClick={() => setUserOpen(folded)}
+        className="flex w-full items-center gap-2 rounded-lg bg-surface-2 px-2.5 py-1.5 text-left text-[13px] hover:bg-surface-3">
+        {running ? <Icon name="loader" className="spin h-3.5 w-3.5 text-primary" /> : <Icon name="wrench" className="h-3.5 w-3.5 text-fg-subtle" />}
+        <span className="shrink-0 font-medium text-fg">{running ? `Working · ${items.length - running} of ${items.length}` : `${items.length} tool calls`}</span>
+        <span className="flex items-center gap-2 text-[12px]">
+          {["done", "failed", "denied", "cancelled"].map((st) => count(st) > 0 && (
+            <span key={st} className="inline-flex items-center gap-0.5" title={`${count(st)} ${STATUS[st].label.toLowerCase()}`}>
+              <StatusIcon status={st} className="h-3 w-3" /><span className="tabular text-fg-muted">{count(st)}</span><span className="sr-only"> {STATUS[st].label.toLowerCase()}</span>
+            </span>))}
+        </span>
+        <span className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-fg-subtle">{names.slice(0, 2).join(", ")}{names.length > 2 && ` +${names.length - 2}`}</span>
+        <Icon name="chevright" className="chev h-3.5 w-3.5 text-fg-subtle" />
+      </button>
+      <div className="disclose" data-open={!folded}>
+        <div><ul className="ml-[17px] mt-1 border-l border-border-strong pl-2">{items.map((t) => <ToolLine key={t.id} t={t} animate={live} narrow={narrow} />)}</ul></div>
+      </div>
+    </div>);
+}
+function Thinking({ text, live, secs }) {
+  const [open, setOpen] = React.useState(false);
+  const tail = text.slice(-200);
+  return (
+    <div className="my-1.5">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="group flex w-full max-w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left text-[13px] hover:bg-surface-2">
+        <Icon name="brain" className={cn("h-4 w-4 shrink-0", live ? "breathe text-primary" : "text-fg-subtle")} />
+        <span className="shrink-0 font-medium text-fg-muted">{live ? "Thinking" : `Thought for ${secs} s`}</span>
+        {live && !open && <span className="tail-mask flex min-w-0 flex-1 justify-end overflow-hidden whitespace-nowrap text-fg-subtle" aria-hidden><span>{tail}</span></span>}
+        {!live && <span className="flex-1" />}
+        <Icon name="chevright" className="chev h-3.5 w-3.5 shrink-0 text-fg-subtle" />
+      </button>
+      <div className="disclose" data-open={open}><div><div className="scroll-quiet ml-7 mt-1 max-h-[300px] overflow-y-auto rounded-lg bg-surface-2 px-3 py-2.5 text-[13px] leading-relaxed text-fg-muted">{text}{live && <span className="caret" aria-hidden />}</div></div></div>
+    </div>);
+}
+function useCopied() { const [c, setC] = React.useState(null); React.useEffect(() => { if (!c) return undefined; const t = setTimeout(() => setC(null), 1600); return () => clearTimeout(t); }, [c]); return [c, setC]; }
+function CopyButton({ text, label = "Copy" }) {
+  const [c, setC] = useCopied();
+  return (
+    <button type="button" onClick={() => { navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {}); setC(true); }}
+      className="inline-flex h-6 shrink-0 items-center gap-1 rounded px-1.5 text-[11px] font-medium text-fg-muted hover:bg-surface-3 hover:text-fg">
+      <Icon name={c ? "check2" : "copy"} className="h-3.5 w-3.5" />{c ? "Copied" : label}
+    </button>);
+}
+/** JSON colouring (mockup D's Highlight, JSON branch). */
+function Highlight({ code }) {
+  const re = /("(?:[^"\\]|\\.)*")(?=\s*:)|("(?:[^"\\]|\\.)*")|\b(-?\d+(?:\.\d+)?)\b|\b(true|false|null)\b/g;
+  const out = []; let last = 0; let m; let k = 0;
+  while ((m = re.exec(code))) {
+    if (m.index > last) out.push(code.slice(last, m.index));
+    out.push(<span key={k++} className={["tk-key", "tk-str", "tk-num", "tk-kw"][m.slice(1).findIndex((x) => x != null)]}>{m[0]}</span>);
+    last = m.index + m[0].length;
+  }
+  out.push(code.slice(last));
+  return <code>{out}</code>;
+}
+/** Mockup D's menu (the Popover look), marked as an Esc layer so Esc closes it before anything else. */
+function Menu({ items, align = "left", button, label }) {
+  const [open, setOpen] = React.useState(false);
+  const ref = React.useRef(null);
+  useClickAway(ref, open, () => setOpen(false));
+  useEscape(open, () => setOpen(false));
+  return (
+    <span ref={ref} className="relative inline-flex">
+      {button({ open, setOpen })}
+      {open && (
+        <div role="menu" aria-label={label} data-esc-layer="" className={cn("pop-in absolute top-full z-50 mt-1 min-w-[210px] rounded-lg border border-border bg-surface-1 p-1 shadow-e3", align === "right" ? "right-0" : "left-0")}>
+          {items.map((it, i) => it.sep ? <div key={i} className="my-1 border-t border-border" /> : (
+            <button key={i} role="menuitem" type="button" disabled={it.disabled} onClick={() => { setOpen(false); it.run && setTimeout(it.run); }}
+              className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] text-fg-muted hover:bg-surface-2 hover:text-fg focus-visible:bg-surface-2 focus-visible:text-fg focus-visible:outline-none disabled:opacity-50">
+              {it.icon && <Icon name={it.icon} className="h-3.5 w-3.5" />}<span className="flex-1">{it.label}</span>{it.hint && <span className="text-[11px] text-fg-subtle">{it.hint}</span>}
+            </button>))}
+        </div>)}
+    </span>);
+}
+function IconBtn({ icon, label, onClick, active, className, disabled, btnRef, ...rest }) {
+  return (
+    <button ref={btnRef} type="button" onClick={onClick} aria-label={label} title={label} disabled={disabled} aria-pressed={active}
+      className={cn("grid h-7 w-7 shrink-0 place-items-center rounded-md text-fg-subtle hover:bg-surface-2 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] disabled:opacity-40", active && "bg-surface-2 text-fg", className)} {...rest}>
+      <Icon name={icon} className="h-3.5 w-3.5" />
+    </button>);
+}
+/** Mockup D's button, with a focus ring (the shipped Button's). `tone="danger"` is the destructive fill. */
+const Btn = React.forwardRef(function Btn({ primary, danger, ghost, icon, children, onClick, disabled, size = "sm", title, cx, ...rest }, ref) {
+  return (
+    <button ref={ref} type="button" onClick={onClick} disabled={disabled} title={title} data-cx={cx}
+      className={cn("inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--surface-1)] disabled:cursor-not-allowed disabled:opacity-50",
+        size === "sm" ? "h-8 px-3 text-[13px]" : size === "card" ? "h-8 px-2.5 text-[12.5px]" : "h-7 px-2.5 text-[12px]",
+        primary ? "bg-primary text-primary-fg hover:opacity-90" : danger ? "bg-danger text-primary-fg hover:opacity-90" : ghost ? "text-fg-muted hover:bg-surface-2 hover:text-fg" : "border border-border bg-surface-1 text-fg hover:bg-surface-2")} {...rest}>
+      {icon && <Icon name={icon} className={cn("h-3.5 w-3.5", icon === "loader" && "spin")} />}{children}
+    </button>);
+});
+
+// ── Dummy host-page data (invented) ─────────────────────────────────────────────────────────────────────────────────
+const APP = { name: "AS GSS Full Application", uuid: "_a-0000demo-61f4-4e00-8000-000000000001" };
+const S = (id, name, what, when, last, lastText, next, extra) => Object.assign({ id, name, what, when, last, lastText, next, on: last !== "paused" }, extra);
+const SCHEDULES = [
+  S("12", "Nightly sync", "Sync application · AS GSS Full Application", "Every day at 01:00", "failed", "Failed 3 nights in a row", "Tonight 01:00"),
+  S("7", "Weekly regression", "Regression pack · GSS core flows", "Mondays at 05:00", "failed", "Failed · 3 of 41 cases", "Mon 05:00"),
+  S("19", "Monthly KB report", "Agent prompt · KB change summary", "1st of the month at 07:00", "failed", "Failed · Kiro timed out", "1 Feb 07:00"),
+  S("1", "KB sync (all applications)", "System job", "Every 6 hours", "ok", "OK · 2 h ago", "In 4 h", { system: true }),
+  S("2", "Memory distill", "System job", "Every day at 03:00", "ok", "OK · 21 h ago", "Tonight 03:00", { system: true }),
+  S("21", "Contract Lifecycle sync", "Sync application · Contract Lifecycle", "Every day at 01:30", "ok", "OK · 13 h ago", "Tonight 01:30"),
+  S("22", "Case Management sync", "Sync application · Case Management", "Every day at 02:30", "ok", "OK · 12 h ago", "Tonight 02:30"),
+  S("23", "Claims Intake sync", "Sync application · Claims Intake", "Every 12 hours", "ok", "OK · 3 h ago", "In 9 h"),
+  S("24", "Vendor Onboarding sync", "Sync application · Vendor Onboarding", "Every day at 04:00", "paused", "Paused by you", "—"),
+  S("30", "Weekly story digest", "Agent prompt · stories that moved", "Fridays at 16:00", "ok", "OK · 5 d ago", "Fri 16:00"),
+  S("31", "GSS smoke pack", "Regression pack · GSS smoke", "Every day at 06:00", "ok", "OK · 8 h ago", "Tomorrow 06:00"),
+  S("32", "Case Management regression", "Regression pack · CM core", "Wednesdays at 05:00", "ok", "OK · 2 d ago", "Wed 05:00"),
+  S("33", "Release notes draft", "Agent prompt · release notes", "Thursdays at 10:00", "ok", "OK · 6 d ago", "Thu 10:00"),
+  S("34", "Quarterly cleanup", "Agent prompt · stale branches", "1 Jan, Apr, Jul, Oct at 09:00", "ok", "OK · 3 months ago", "1 Apr 09:00"),
+];
+const SCHED_FILTERS = { all: (s) => true, failing: (s) => s.last === "failed", paused: (s) => !s.on, system: (s) => s.system };
+const DM_GROUPS = [
+  { name: "Evaluation", hue: 0, tables: ["AS_GSS_EVALUATION", "AS_GSS_RATING", "AS_GSS_FACTOR", "AS_GSS_FACTOR_WEIGHT", "AS_GSS_EVAL_COMMENT", "AS_GSS_EVAL_PANEL", "AS_GSS_PANEL_MEMBER", "AS_GSS_SCORE_HISTORY"] },
+  { name: "Vendor", hue: 3, tables: ["AS_GSS_VENDOR", "AS_GSS_VENDOR_CONTACT", "AS_GSS_VENDOR_RESPONSE", "AS_GSS_RESPONSE_DOC", "AS_GSS_VENDOR_CERT", "AS_GSS_DEBRIEF"] },
+  { name: "Solicitation", hue: 5, tables: ["AS_GSS_SOLICITATION", "AS_GSS_SOL_LINE", "AS_GSS_SOL_AMENDMENT", "AS_GSS_QUESTION", "AS_GSS_ANSWER", "AS_GSS_AWARD"] },
+  { name: "Reference", hue: 6, tables: ["AS_GSS_R_STATUS", "AS_GSS_R_FACTOR_TYPE", "AS_GSS_R_REGION", "AS_GSS_R_NAICS"] },
+];
+const COLS = (n) => 4 + (n.length * 7) % 11;
+const RATING_COLS = [["rating_id", "int", "PK"], ["evaluation_id", "int", "FK → AS_GSS_EVALUATION"], ["vendor_id", "int", "FK → AS_GSS_VENDOR"], ["factor_id", "int", "FK → AS_GSS_FACTOR"], ["score", "decimal(4,2)", ""], ["is_not_applicable", "boolean", ""], ["comment", "varchar(4000)", ""], ["created_on", "timestamp", ""]];
+const RUN = { id: "r-5133", workflow: "Story design analysis", story: "GNS_000142 · Vendor scoring rules", status: "Done", nodes: ["Read the story and its clauses", "Gather the objects in scope", "Draft the design", "Validate the design", "Check against the Technical Design", "Write the design document", "Finish"] };
+
+/** The page registry the copilot may name (61-02 §4.1 PageEntry; the backend list is the home). */
+const PAGES = {
+  schedules: { id: "schedules", path: "/schedules", title: "Schedules", group: "Shell" },
+  "app.data-model": { id: "app.data-model", path: "/applications/:app_uuid", query: { tab: "data-model" }, title: "Data model", group: "Application" },
+  "run.detail": { id: "run.detail", path: "/runs/:run_id", title: "Run", group: "Runs" },
+  "story.detail": { id: "story.detail", path: "/applications/:app_uuid/stories/:story_id", title: "Story", group: "Application" },
+  "settings.mcp": { id: "settings.mcp", path: "/settings/integrations/mcp/:server", title: "MCP server", group: "Settings" },
+};
+/** A form the copilot may pre-fill (61-02 §4.1 FormEntry). A secret field is never pre-filled. */
+const FORM_SECRET = { id: "config.secret", page_id: "settings.mcp", title: "Add a secret", fields: [
+  { name: "server", label: "Server", prefill: true, secret: false }, { name: "key", label: "Key", prefill: true, secret: false }, { name: "value", label: "Value", prefill: false, secret: true }] };
+
+// ── Page descriptions (61-02 §4.2, D4, D14 (7)): what each page publishes; built from the page's own state ─────────
+const ref = (type, id, label) => ({ type, id, label });
+function describe(host, hs) {
+  if (host === "schedules") {
+    const shown = SCHEDULES.filter(SCHED_FILTERS[hs.filter]);
+    return { v: 1, page_id: "schedules", path: "/schedules" + (hs.filter === "all" ? "" : "?status=" + hs.filter), title: "Schedules", ids: {}, tab: null,
+      filters: { status: hs.filter }, selection: [], rows: { label: "Schedules shown", total: shown.length, items: shown.slice(0, 50).map((s) => ref("schedule", s.id, s.name)) },
+      notes: [`${SCHEDULES.length} schedules in all`, `${SCHEDULES.filter(SCHED_FILTERS.failing).length} are failing`, "2 are system jobs (editable, not deletable)"], truncated: false };
+  }
+  if (host === "datamodel") {
+    const all = DM_GROUPS.flatMap((g) => g.tables);
+    return { v: 1, page_id: "app.data-model", path: `/applications/${APP.uuid}?tab=data-model` + (hs.table ? "&table=" + hs.table : ""), title: `${APP.name} · Data model`,
+      ids: { app_uuid: APP.uuid }, tab: "data-model", filters: { group_by: "connection", display: "keys" }, selection: hs.table ? [ref("table", "jdbc/GSS_DS:" + hs.table, hs.table)] : [],
+      rows: { label: "Tables on screen", total: 92, items: all.map((t) => ref("table", "jdbc/GSS_DS:" + t, t)) },
+      notes: ["92 tables in 11 groups", "Built at sync 41"], truncated: false };
+  }
+  if (host === "run") {
+    return { v: 1, page_id: "run.detail", path: `/runs/${RUN.id}?tab=flow`, title: `Run ${RUN.id} · ${RUN.workflow}`, ids: { run_id: RUN.id, story_id: "GNS_000142" }, tab: "flow",
+      filters: {}, selection: [], rows: { label: "Steps", total: RUN.nodes.length, items: RUN.nodes.map((n, i) => ref("node", "n" + (i + 1), n)) }, notes: ["Status: done", "7 of 7 steps done"], truncated: false };
+  }
+  return null;
+}
+/** The quiet line above the composer, and on each sent message (D14 (7)): page · what is on it · the one filter or selection. */
+function pageLine(d) {
+  if (!d) return "";
+  if (d.page_id === "schedules") return `On: Schedules · ${SCHEDULES.length} schedules` + (d.filters.status !== "all" ? ` · filter: ${d.filters.status}` : "");
+  if (d.page_id === "app.data-model") return `On: ${APP.name} · Data model · ${d.rows.total} tables` + (d.selection.length ? ` · ${d.selection[0].label} selected` : " · group by: Connection");
+  if (d.page_id === "run.detail") return `On: Run ${RUN.id} · ${RUN.workflow} · ${RUN.status.toLowerCase()} · Flow tab`;
+  return `On: ${d.title}`;
+}
+const hrefOf = (page_id, params) => {
+  if (page_id === "app.data-model") return `/applications/${APP.uuid}?tab=data-model${params.table ? "&table=" + params.table : ""}`;
+  if (page_id === "story.detail") return `/applications/${APP.uuid}/stories/${params.story_id}${params.tab ? "?tab=" + params.tab : ""}`;
+  if (page_id === "settings.mcp") return `/settings/integrations/mcp/${params.server}`;
+  if (page_id === "schedules") return "/schedules";
+  return "/";
+};
+
+// ── Cards (61-02 §5.2 ActionCard, §5.3 CopilotCard). `action_label` and `body` are PROPOSED additions (see As built). ──
+const CARD_EDIT = { action_id: "schedules.update", action_label: "Change a schedule", tier: "edit",
+  summary: "Change the schedule “Nightly sync” to run at 02:00",
+  fields: [{ label: "Schedule", value: "Nightly sync (12)" }, { label: "Runs", value: "Sync application · AS GSS Full Application" }, { label: "Time", value: "02:00, every day" }],
+  changes: [{ label: "Runs at", before: "01:00", after: "02:00" }, { label: "Next run", before: "Tonight 01:00", after: "Tonight 02:00" }],
+  warnings: [], links: [], allow_for_chat: true };
+const CARD_DELETE = { action_id: "features.delete", action_label: "Delete a feature", tier: "confirm",
+  summary: "Delete the feature “Vendor debriefs” from AS GSS Full Application",
+  fields: [{ label: "Feature", value: "Vendor debriefs" }, { label: "Application", value: "AS GSS Full Application" }, { label: "Deleted with it", value: "Spec (draft), UX design (draft), 2 stage chats" }],
+  changes: [], warnings: ["This can't be undone."], links: [], allow_for_chat: false };
+const CARD_IMPL = { action_id: "workbench.implementation.start", action_label: "Start an implementation", tier: "confirm",
+  summary: "Start the automated implementation of GNS_000142 “Vendor scoring rules”",
+  body: "Moving this ticket into Implementation runs the unattended workflow that applies every object change in the design to the dev environment — it reverifies the design against the Technical Design, snapshots a rollback document, implements each object, then verifies and heals. When it finishes, the card advances to Code Review.",
+  fields: [{ label: "Story", value: "GNS_000142 · Vendor scoring rules" }, { label: "Board", value: "AS GSS Full Application" }, { label: "Writes to", value: "Dev environment · MergeAssist Dev" }, { label: "Objects in the design", value: "6 (4 changed, 2 new)" }],
+  changes: [{ label: "Lane", before: "Design Review", after: "Implementation" }],
+  warnings: ["This writes to the live dev app."],
+  links: [{ label: "Rollback document", page_id: "story.detail", params: { story_id: "GNS_000142", tab: "rollback" }, meta: "on the story page; written before the first change" }],
+  allow_for_chat: false };
+const CARD_WEEKLY = { action_id: "schedules.update", action_label: "Change a schedule", tier: "edit",
+  summary: "Change the schedule “Weekly regression” to run on Mondays at 06:00",
+  fields: [{ label: "Schedule", value: "Weekly regression (7)" }, { label: "Time", value: "06:00, Mondays" }],
+  changes: [{ label: "Runs at", before: "Mondays 05:00", after: "Mondays 06:00" }], warnings: [], links: [], allow_for_chat: true };
+const CARD_PAUSE = (name, id) => ({ action_id: "schedules.pause", action_label: "Pause or resume a schedule", tier: "edit", summary: `Pause the schedule “${name}”`,
+  fields: [{ label: "Schedule", value: `${name} (${id})` }], changes: [{ label: "State", before: "On", after: "Paused" }], warnings: [], links: [], allow_for_chat: true });
+const OPEN_RATING = { kind: "open", label: "Open Data model · AS_GSS_RATING selected", page_id: "app.data-model", params: { app_uuid: APP.uuid, table: "AS_GSS_RATING" }, href: hrefOf("app.data-model", { table: "AS_GSS_RATING" }), form_id: null, prefill: {} };
+const OPEN_FOCUS = { kind: "open", label: "Open Data model · AS_GSS_RATING and its neighbours", page_id: "app.data-model", params: { app_uuid: APP.uuid, table: "AS_GSS_RATING", focus: "1" }, href: hrefOf("app.data-model", { table: "AS_GSS_RATING" }) + "&focus=1", form_id: null, prefill: {} };
+const FILL_SECRET = { kind: "fill", label: "Fill in: add a secret for appian-dev", page_id: "settings.mcp", params: { server: "appian-dev" }, href: hrefOf("settings.mcp", { server: "appian-dev" }) + "?form=secret", form_id: "config.secret", prefill: { server: "appian-dev", key: "DEV_API_KEY" } };
+
+// Tool lines: the title comes from the call's arguments (mockup D): a verb, the object, its type.
+const T = (id, status, verb, obj, extra) => Object.assign({ id, status, verb, obj, server: "genesis-control" }, extra);
+const tFind = (id, what, n) => T(id, "done", "Find actions for", what, { type: `${n} matches`, dur: "0.2 s", input: { query: what }, output: `${n} catalog rows` });
+const tDescribe = (id, action, tier) => T(id, "done", "Describe action", action, { type: tier, dur: "0.1 s", input: { action_id: action }, output: `tier ${tier}; inputs from the route` });
+const tRead = (id, verb, obj, type, out) => T(id, "done", verb, obj, { type, dur: "0.3 s", input: { target: obj }, output: out });
+// A run_action call that asks is drawn as its confirm card (the card replaces the tool line), never as both.
+
+// ── Scenes per state (the State picker). Each user message stores the page it was sent from (MessageMeta.page). ─────
+const SCHED_PAGE = (f = "failing") => describe("schedules", { filter: f });
+const DM_PAGE = (t = "AS_GSS_RATING") => describe("datamodel", { table: t });
+const RUN_PAGE = () => describe("run", {});
+const U = (id, time, text, page) => ({ kind: "user", id, time, text, page });
+const A = (id, time, parts, footer, extra) => Object.assign({ kind: "assistant", id, time, parts, footer }, extra);
+const Ft = (dur, credits) => ({ dur, model: "claude-sonnet-4.5", credits });
+const P = (p) => ({ p });
+const NIGHTLY_TOOLS = [
+  tRead("r1", "Read schedule", "Nightly sync", "schedule 12", "Every day at 01:00 · last 3 runs failed"),
+  tRead("r2", "Read run", "r-5101", "failed", "Dev MCP export timed out after 120 s at 01:04"),
+  tFind("f1", "change a schedule", 2), tDescribe("d1", "schedules.update", "edit")];
+const NIGHTLY_TEXT = [P("**Nightly sync** failed the last 3 nights: each time the Appian export timed out at about 01:04, while the environment's own backup was running. Moving it to 02:00 runs it after the backup.")];
+const NIGHTLY_AFTER = { allowed: [P("Done. Nightly sync now runs at 02:00; the next run is tonight.")], denied: [P("OK, I left it at 01:00.")] };
+const SCENES = {
+  follow: { host: "schedules", hs: { filter: "failing" }, title: "Nightly sync timing", items: [
+    U("u1", "14:20", "Why does Nightly sync keep failing? Move it to 02:00 if that helps.", SCHED_PAGE()),
+    A("a1", "14:20", [{ t: "thinking", text: "The person is on Schedules with the failing filter. Read Nightly sync and its last run, then find the action that changes a schedule's time.", secs: 4 }, { t: "tools", items: NIGHTLY_TOOLS }, { t: "text", blocks: NIGHTLY_TEXT }, { t: "action", cid: "c1", card: CARD_EDIT, after: NIGHTLY_AFTER }], Ft("21 s", "0.8")),
+  ] },
+  confirm: { host: "datamodel", hs: { table: null }, title: "Remove Vendor debriefs", items: [
+    U("u1", "15:02", "We dropped the vendor debriefs work. Delete that feature.", DM_PAGE(null)),
+    A("a1", "15:02", [{ t: "tools", items: [tFind("f1", "delete a feature", 1), tRead("r1", "Read feature", "Vendor debriefs", "2 stages with work", "Spec: draft · UX design: draft · 2 stage chats"), tDescribe("d1", "features.delete", "always asks")] },
+      { t: "text", blocks: [P("Deleting a feature removes its spec, its UX analysis and its stage chats, and it can't be undone, so it asks you every time:")] },
+      { t: "action", cid: "c1", card: CARD_DELETE, after: { allowed: [P("Deleted. Vendor debriefs is no longer in AS GSS Full Application.")], denied: [P("OK, I kept Vendor debriefs.")] } }], Ft("14 s", "0.5")),
+  ] },
+  impl: { host: "run", hs: {}, title: "Implement GNS_000142", items: [
+    U("u1", "15:30", "The design for GNS_000142 looks right. Start implementing it.", RUN_PAGE()),
+    A("a1", "15:30", [{ t: "tools", items: [tRead("r1", "Read story", "GNS_000142", "Design Review", "Lane: Design Review · design complete · 6 objects"), tFind("f1", "start an implementation", 1), tDescribe("d1", "workbench.implementation.start", "always asks")] },
+      { t: "text", blocks: [P("This starts the Implementation lane for GNS_000142. It writes to the dev environment, so it always asks:")] },
+      { t: "action", cid: "c1", card: CARD_IMPL, after: { allowed: [P("Started. GNS_000142 is in Implementation and the run is **r-5140**. Ask me here how it is going.")], denied: [P("OK, nothing started. GNS_000142 stays in Design Review.")] } }], Ft("17 s", "0.6")),
+  ] },
+  timeout: { host: "schedules", hs: { filter: "all" }, title: "Weekly regression time", items: [
+    U("u1", "14:31", "Move Weekly regression to Mondays at 06:00.", SCHED_PAGE("all")),
+    A("a1", "14:31", [{ t: "tools", items: [tFind("f1", "change a schedule", 2), tDescribe("d1", "schedules.update", "edit")] },
+      { t: "action", cid: "c1", card: CARD_WEEKLY, initial: "timeout", at: "14:41" },
+      { t: "text", blocks: [P("Nothing changed: the card had no answer for 10 minutes, so Genesis denied it. Say “try again” when you're back.")] }], Ft("10 min 4 s", "0.4")),
+  ] },
+  never: { host: "schedules", hs: { filter: "failing" }, title: "Sign-out and update", items: [
+    U("u1", "16:05", "Sign me out of Kiro, then update Genesis to the latest version.", SCHED_PAGE()),
+    A("a1", "16:05", [{ t: "tools", items: [T("f1", "done", "Find actions for", "sign out of Kiro", { type: "never offered", dur: "0.2 s", input: { query: "sign out of Kiro" }, output: "1 row · tier never" }), T("f2", "done", "Find actions for", "update Genesis", { type: "never offered", dur: "0.2 s", input: { query: "update Genesis" }, output: "1 row · tier never" })] },
+      { t: "text", blocks: [P("I can't do either of these, even with your OK. Signing in or out of Kiro and updating Genesis change who Genesis runs as and which code it runs, so Genesis never lets the copilot start them."), P("To do them yourself:"), { ul: ["Sign out: **Settings → General → Kiro → Sign out**", "Update: **Settings → General → Updates → Update now**"] }] }], Ft("9 s", "0.3")),
+  ] },
+  openfill: { host: "schedules", hs: { filter: "failing" }, title: "Rating table and an API key", items: [
+    U("u1", "16:20", "Where's the vendor rating table? Also add the API key for appian-dev, it expired.", SCHED_PAGE()),
+    A("a1", "16:20", [{ t: "tools", items: [tRead("r1", "Search the data model for", "rating", "1 table", "AS_GSS_RATING in AS GSS Full Application (jdbc/GSS_DS)"), T("f1", "done", "Find actions for", "add a secret", { type: "never offered", dur: "0.2 s", input: { query: "add a secret" }, output: "1 row · tier never; form config.secret can be filled in" })] },
+      { t: "text", blocks: [P("The vendor ratings are in **AS_GSS_RATING**, in AS GSS Full Application's data model:")] },
+      { t: "open", card: OPEN_RATING },
+      { t: "text", blocks: [P("I can't add the key's value myself: Genesis never lets the copilot read or write a secret, so a secret never sits in this chat. I've filled in the form; you type the value:")] },
+      { t: "fill", card: FILL_SECRET }], Ft("12 s", "0.5")),
+  ] },
+  background: { host: "run", hs: {}, title: "GNS_000142 design summary", items: [
+    U("u1", "15:12", "Summarise the design for GNS_000142 and list every object it changes.", RUN_PAGE()),
+    A("a1", "15:12", [
+      { t: "thinking", text: "The person is on the story design analysis run for GNS_000142. Read the design document from the run, then each object it names, and give a short list grouped by change.", secs: 5 },
+      { t: "tools", items: [tRead("b1", "Read run", "r-5133", "design document", "design.html · 6 objects · 3 clauses"), tRead("b2", "Read story", "GNS_000142", "Design Review", "Vendor scoring rules · 3 clauses"),
+        tRead("b3", "Get object", "GSS_calculateWeightedScore", "expression rule", "3 rule inputs"), tRead("b4", "Get object", "GSS_EvaluationFactor", "record type", "9 fields"),
+        tRead("b5", "Get object", "GSS_EvaluationSummary", "interface", "1 rule input"), tRead("b6", "Find what uses", "GSS_calculateWeightedScore", "4 objects", "2 reports, 1 interface, 1 process model")] },
+      { t: "text", blocks: [P("The design for **GNS_000142** changes how a vendor's score treats a factor marked *Not applicable*: it leaves the factor out of both sums instead of counting it as zero."), P("It changes four objects and adds two:"),
+        { ul: ["`GSS_calculateWeightedScore` (expression rule): skip N/A factors", "`GSS_EvaluationFactor` (record type): new field `isNotApplicable`", "`GSS_EvaluationSummary` (interface): show “N/A” instead of 0", "`GSS_rpt_VendorRanking` (report): sort ties by technical score", "New: `GSS_isFactorApplicable` (expression rule)", "New: `GSS_NA_LABEL` (constant)"] }] }], Ft("38 s", "1.4"), { live: true }),
+  ] },
+  audit: { host: "schedules", hs: { filter: "all" }, title: "Schedule tidy-up", audit: true, items: [
+    U("u1", "14:20", "Move Nightly sync to 02:00.", SCHED_PAGE("all")),
+    A("a1", "14:20", [{ t: "action", cid: "c1", card: CARD_EDIT, initial: "allowed_once", at: "14:21", outcome: { ok: true, status: 200, text: "Updated" }, after: NIGHTLY_AFTER }], Ft("19 s", "0.7")),
+    U("u2", "14:23", "Pause Weekly regression and Monthly KB report until Monday.", SCHED_PAGE("all")),
+    A("a2", "14:23", [{ t: "action", cid: "c2", card: CARD_PAUSE("Weekly regression", "7"), initial: "allowed_chat", at: "14:24", outcome: { ok: true, status: 200, text: "Paused" } },
+      { t: "action", cid: "c3", card: CARD_PAUSE("Monthly KB report", "19"), initial: "granted", at: "14:25", outcome: { ok: false, status: 409, text: "Monthly KB report is running now; try again when it ends" } },
+      { t: "text", blocks: [P("Weekly regression is paused. Monthly KB report is running right now, so Genesis refused to pause it; I'll try again when you ask.")] }], Ft("16 s", "0.6")),
+    U("u3", "14:30", "Delete the Vendor debriefs feature.", SCHED_PAGE("all")),
+    A("a3", "14:30", [{ t: "action", cid: "c4", card: CARD_DELETE, initial: "denied", at: "14:31" }, { t: "text", blocks: [P("OK, I kept Vendor debriefs.")] }], Ft("11 s", "0.4")),
+    U("u4", "14:31", "Move Weekly regression to Mondays at 06:00.", SCHED_PAGE("all")),
+    A("a4", "14:31", [{ t: "action", cid: "c5", card: CARD_WEEKLY, initial: "timeout", at: "14:41" }, { t: "text", blocks: [P("Nothing changed: no answer for 10 minutes.")] }], Ft("10 min 2 s", "0.4")),
+  ] },
+  empty: { host: "schedules", hs: { filter: "failing" }, title: null, items: [] },
+};
+SCENES.edit = Object.assign({}, SCENES.follow);
+/** Kill-switch off (D6, §10 (4)): the same questions answered in words, with no cards. */
+const READ_ONLY_ANSWERS = {
+  follow: [P("Copilot actions are off, so I can't change the schedule. What I found: **Nightly sync** failed the last 3 nights because the Appian export timed out while the environment's backup ran."), P("To move it yourself: open **Nightly sync** on this page → **Edit** → set the time to 02:00 → **Save**.")],
+  confirm: [P("Copilot actions are off, so I can't delete it. To do it yourself: **Features → Vendor debriefs → ⋯ → Delete feature**. It can't be undone.")],
+  impl: [P("Copilot actions are off, so I can't start it. To do it yourself: on the board, drag **GNS_000142** from Design Review to Implementation and choose **Start implementation**.")],
+  timeout: [P("Copilot actions are off, so I can't change it. To do it yourself: **Weekly regression → Edit** → Mondays at 06:00 → **Save**.")],
+  openfill: [P("The vendor ratings are in **AS_GSS_RATING** (AS GSS Full Application → Data model)."), P("To add the key yourself: **Settings → Integrations → MCP servers → appian-dev → Secrets → Add**.")],
+};
+READ_ONLY_ANSWERS.edit = READ_ONLY_ANSWERS.follow;
+function sceneItems(state, actionsOn) {
+  const sc = SCENES[state];
+  if (actionsOn || !READ_ONLY_ANSWERS[state]) return sc.items;
+  const [u] = sc.items;
+  return [u, A("a1", u.time, [{ t: "text", blocks: READ_ONLY_ANSWERS[state] }], Ft("8 s", "0.3"))];
+}
+/** A reply to a message the person types: scripted per page, so the conversation can follow them (D3). */
+function scriptedReply(host, actionsOn, id) {
+  const time = nowHM();
+  if (host === "datamodel") return A(id, time, [
+    { t: "tools", items: [tRead(id + "t1", "Read the data model of", "AS_GSS_RATING", "table · 8 columns", "jdbc/GSS_DS · 1 synced record type, 1 CDT"), tRead(id + "t2", "Find what joins", "AS_GSS_RATING", "3 tables", "2 record relationships, 1 inferred")] },
+    { t: "text", blocks: [P("**AS_GSS_RATING** joins three tables:"), { ul: ["`AS_GSS_EVALUATION` on `evaluation_id` (record relationship)", "`AS_GSS_VENDOR` on `vendor_id` (record relationship)", "`AS_GSS_FACTOR` on `factor_id` (inferred from the CDT's join column)"] }] },
+    ...(actionsOn ? [{ t: "open", card: OPEN_FOCUS }] : [])], Ft("11 s", "0.4"), { live: true });
+  if (host === "run") return A(id, time, [{ t: "tools", items: [tRead(id + "t1", "Read run", RUN.id, "7 steps", "done · design.html written")] },
+    { t: "text", blocks: [P(`Run **${RUN.id}** finished all 7 steps. The design document is on the story page for GNS_000142.`)] }], Ft("6 s", "0.2"), { live: true });
+  return A(id, time, [{ t: "tools", items: [tRead(id + "t1", "Read the list on", "Schedules", "3 shown", "filter failing · 14 in all")] },
+    { t: "text", blocks: [P("On this page I see 3 failing schedules: **Nightly sync**, **Weekly regression** and **Monthly KB report**. Ask about any of them.")] }], Ft("7 s", "0.2"), { live: true });
+}
+
+// ── A live reply, replayed on a clock (a pure function of the elapsed time, as mockup D's simAt) ─────────────────────
+const TOOL_MS = 650;
+function timeline(parts) {
+  let at = 300;
+  return parts.map((p) => {
+    const d = p.t === "thinking" ? 1800 : p.t === "tools" ? p.items.length * TOOL_MS + 250 : p.t === "text" ? Math.ceil(blocksText(p.blocks).length / 70) * 100 + 300 : 400;
+    const s = at; at += d; return { s, d };
+  });
+}
+function liveAt(parts, t) {
+  const tl = timeline(parts);
+  const end = tl.length ? tl[tl.length - 1].s + tl[tl.length - 1].d : 0;
+  let tools = 0;
+  const out = parts.map((p, i) => {
+    const { s, d } = tl[i];
+    if (t < s) return Object.assign({}, p, { visible: false });
+    const f = Math.min(1, (t - s) / d);
+    if (p.t === "thinking") return Object.assign({}, p, { visible: true, live: f < 1, shown: Math.round(p.text.length * f) });
+    if (p.t === "tools") {
+      const k = (t - s) / TOOL_MS;
+      const items = p.items.map((x, j) => (k < j ? Object.assign({}, x, { status: "hidden" }) : k < j + 0.7 ? Object.assign({}, x, { status: "running", dur: "" }) : x));
+      tools += items.filter((x) => x.status !== "hidden").length;
+      return Object.assign({}, p, { visible: true, items, folded: f >= 1 && i + 1 < parts.length && t >= tl[i + 1].s });
+    }
+    if (p.t === "text") return Object.assign({}, p, { visible: true, live: f < 1, shown: Math.round(blocksText(p.blocks).length * f) });
+    return Object.assign({}, p, { visible: true });
+  });
+  return { parts: out, done: t >= end, t, tools };
+}
+function useLive(active, epoch) {
+  const [t, setT] = React.useState(0);
+  React.useEffect(() => {
+    if (!active) return undefined;
+    setT(0);
+    const start = performance.now();
+    const id = setInterval(() => setT(performance.now() - start), 100);
+    return () => clearInterval(id);
+  }, [active, epoch]);
+  return t;
+}
+const fmt = (ms) => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+
+// ── The confirm card (61-02 §5.2; D1, D14 (3), (5), (6), (9)). New design. ──────────────────────────────────────────
+// Anatomy, top to bottom: kicker (tier + wait) · summary (the plain-words title) · body (proposed; the lane dialog's
+// paragraph) · fields · what changes (before → after) · warnings · links · the answer row, then the decision line.
+const TIER = {
+  edit: { kicker: "Asks you first", icon: "await", kickerCls: "text-warning-on-subtle", iconCls: "text-warning", edge: "border-l-warning" },
+  confirm: { kicker: "Always asks", icon: "shieldalert", kickerCls: "text-danger-on-subtle", iconCls: "text-danger", edge: "border-l-danger" },
+};
+const DECISION = {
+  allowed_once: { icon: "shield", cls: "text-success", text: (a) => `Allowed once by you · ${a.at}`, edge: "border-l-success" },
+  allowed_chat: { icon: "shield", cls: "text-success", text: (a, c) => `Allowed for this chat by you · ${a.at} · “${c.action_label}” won't ask again until New chat`, edge: "border-l-success" },
+  granted: { icon: "shield", cls: "text-success", text: (a) => `Allowed by your “Allow for this chat” · ${a.at}`, edge: "border-l-success" },
+  denied: { icon: "denied", cls: "text-warning", text: (a) => `Denied by you · ${a.at} · nothing changed`, edge: "border-l-fg-subtle" },
+  timeout: { icon: "timeroff", cls: "text-fg-subtle", text: (a) => `No answer in 10 minutes, so it was denied · ${a.at} · nothing changed`, edge: "border-l-fg-subtle" },
+};
+function CardDetails({ card }) {
+  return (<>
+    {card.fields.length > 0 && (
+      <dl className="mx-3.5 mt-2.5 grid grid-cols-[max-content_minmax(0,1fr)] gap-x-3 gap-y-1 rounded-lg bg-surface-2 px-3 py-2 text-[12.5px]">
+        {card.fields.map((f) => <React.Fragment key={f.label}><dt className="text-fg-muted" data-cx="acard-dt">{f.label}</dt><dd className="break-words text-fg" data-cx="acard-dd">{f.value}</dd></React.Fragment>)}
+      </dl>)}
+    {card.changes.length > 0 && (
+      <div className="mx-3.5 mt-2.5">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-fg-muted" data-cx="acard-label">What changes</p>
+        <ul className="mt-1 space-y-1">
+          {card.changes.map((c) => (
+            <li key={c.label} className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px]">
+              <span className="text-fg-muted">{c.label}</span>
+              {c.before != null && <><span className="sr-only">from</span><span className="text-fg-muted line-through decoration-danger" data-cx="acard-before">{c.before}</span><Icon name="arrowright" className="h-3 w-3 text-fg-subtle" /></>}
+              <span className="sr-only">to</span><span className="rounded bg-success-subtle px-1.5 py-px font-medium text-success-on-subtle" data-cx="acard-after">{c.after}</span>
+            </li>))}
+        </ul>
+      </div>)}
+    {card.warnings.map((w) => (
+      <p key={w} className="mx-3.5 mt-2.5 flex items-start gap-1.5 rounded-lg bg-danger-subtle px-2.5 py-1.5 text-[12.5px] font-medium text-danger-on-subtle" data-cx="acard-warn">
+        <Icon name="alert" className="mt-0.5 h-3.5 w-3.5 shrink-0" />{w}</p>))}
+    {card.links.length > 0 && (
+      <ul className="mx-3.5 mt-2.5 space-y-0.5 text-[12.5px]">
+        {card.links.map((l) => (
+          <li key={l.label}><a href="#" onClick={(e) => e.preventDefault()} className="inline-flex items-center gap-1 rounded font-medium text-primary-on-subtle underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]" data-cx="acard-link">
+            <Icon name="filetext" className="h-3.5 w-3.5" />{l.label}</a>{l.meta && <span className="text-fg-muted"> · {l.meta}</span>}</li>))}
+      </ul>)}
+  </>);
+}
+function ActionCard({ part, answer, onAnswer }) {
+  const card = part.card;
+  const tier = TIER[card.tier];
+  const state = answer ? answer.state : part.initial || "pending";
+  const pending = state === "pending";
+  const dec = DECISION[state];
+  const a = answer || { at: part.at, outcome: part.outcome };
+  const outcome = a.outcome;
+  const [open, setOpen] = React.useState(false);
+  const statusRef = React.useRef(null);
+  const id = "card-" + part.cid;
+  const answerWith = (kind) => { onAnswer(part.cid, kind); setTimeout(() => statusRef.current && statusRef.current.focus(), 30); };
+  return (
+    <section role="group" aria-labelledby={id + "-t"} aria-describedby={id + "-k"} data-card-state={state}
+      className={cn("pop-in my-2.5 overflow-hidden rounded-xl border border-l-4 border-border bg-surface-1 shadow-e1", pending ? tier.edge : dec.edge)}
+      data-cx={"acard-" + card.tier + "-" + state} data-kind="edge">
+      <div className="px-3.5 pt-3">
+        <p id={id + "-k"} className={cn("flex items-center gap-1.5 text-[11.5px] font-semibold", pending ? tier.kickerCls : "text-fg-muted")} data-cx="acard-kicker">
+          <span className={pending ? tier.iconCls : "text-fg-subtle"} data-cx="acard-kicker-icon" data-kind="icon"><Icon name={pending ? tier.icon : card.tier === "confirm" ? "shieldalert" : "await"} className="h-3.5 w-3.5" /></span>
+          <span className="min-w-0 truncate">{pending ? tier.kicker : card.tier === "confirm" ? "Always asks" : "Asked you first"}</span>
+          {pending && <span className="ml-auto shrink-0 font-normal text-fg-muted" data-cx="acard-wait">waits up to 10 min</span>}
+        </p>
+        <h3 id={id + "-t"} className="mt-1 text-[14px] font-semibold leading-snug text-fg" data-cx="acard-title">{card.summary}</h3>
+        {card.body && (pending || open) && <p className="mt-1 text-[13px] leading-relaxed text-fg-muted" data-cx="acard-body">{card.body}</p>}
+      </div>
+      {pending ? <CardDetails card={card} /> : <div className="disclose" data-open={open}><div>{open && <CardDetails card={card} />}</div></div>}
+      {pending ? (
+        <div className="mt-3 border-t border-border px-3.5 py-2.5">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Your answer">
+            {card.tier === "edit" ? <>
+              <Btn size="card" primary icon="check2" aria-describedby={id + "-t"} onClick={() => answerWith("allowed_once")}>Allow once</Btn>
+              <Btn size="card" aria-describedby={id + "-t"} onClick={() => answerWith("allowed_chat")}>Allow for this chat</Btn>
+              <Btn size="card" aria-describedby={id + "-t"} onClick={() => answerWith("denied")}>Deny</Btn>
+            </> : <>
+              <Btn size="card" danger icon="check2" aria-describedby={id + "-t"} onClick={() => answerWith("allowed_once")}>Allow</Btn>
+              <Btn size="card" aria-describedby={id + "-t"} onClick={() => answerWith("denied")}>Deny</Btn>
+            </>}
+          </div>
+          <p className="mt-1.5 text-[11.5px] leading-relaxed text-fg-muted" data-cx="acard-note">
+            {card.allow_for_chat ? <>“Allow for this chat” lets the copilot <b className="font-medium text-fg">{card.action_label.toLowerCase()}</b> again without asking, until you start a new chat. Nothing changes until you answer.</>
+              : <>This one asks every time and can't be allowed for the chat. Nothing changes until you answer; no answer in 10 minutes counts as Deny.</>}
+          </p>
+        </div>
+      ) : (
+        <div className="mt-2.5 border-t border-border px-3.5 py-2">
+          <p ref={statusRef} tabIndex={-1} role="status" className="flex items-start gap-1.5 text-[12.5px] text-fg-muted outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]" data-cx="acard-status">
+            <span className={cn("mt-0.5", dec.cls)} data-cx={"acard-status-icon-" + state} data-kind="icon"><Icon name={dec.icon} className="h-3.5 w-3.5" /></span>
+            <span className="min-w-0 flex-1">{dec.text(a, card)}</span>
+          </p>
+          {outcome && (
+            <p className="mt-1 flex items-start gap-1.5 text-[12.5px] text-fg-muted" data-cx="acard-outcome">
+              {outcome.running ? <span className="mt-0.5 text-primary"><Icon name="loader" className="spin h-3.5 w-3.5" /></span> : <span className={cn("mt-0.5", outcome.ok ? "text-success" : "text-danger")} data-cx={"acard-outcome-icon-" + (outcome.ok ? "ok" : "failed")} data-kind="icon"><Icon name={outcome.ok ? "check" : "failed"} className="h-3.5 w-3.5" /></span>}
+              <span className="min-w-0 flex-1">{outcome.running ? "Running…" : outcome.ok ? `Done · ${outcome.text}` : <><span className="font-medium text-danger-on-subtle" data-cx="acard-outcome-failed">Failed · {outcome.status}</span> · {outcome.text}</>}</span>
+            </p>)}
+          <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="mt-1 inline-flex items-center gap-1 rounded text-[12px] font-medium text-fg-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]">
+            Details<Icon name="chevright" className="chev h-3 w-3" /></button>
+        </div>)}
+    </section>);
+}
+
+// ── "Open" and "Fill in" cards (61-02 §5.3; D12): nothing moves until the person clicks. New design. ─────────────────
+function OpenCard({ card, onOpen }) {
+  return (
+    <div className="pop-in my-2.5 flex items-center gap-3 rounded-xl border border-border bg-surface-1 p-3 shadow-e1" data-cx="ocard">
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-subtle text-primary-on-subtle" data-cx="ocard-tile" data-kind="icon"><Icon name="arrowupright" className="h-4 w-4" /></span>
+      <div className="min-w-0 flex-1">
+        <p className="text-[11px] font-semibold text-fg-muted" data-cx="ocard-kicker">Open a page</p>
+        <p className="text-[13.5px] font-medium leading-snug text-fg" data-cx="ocard-label">{card.label.replace(/^Open /, "")}</p>
+        <p className="truncate font-mono text-[11px] text-fg-muted" title={card.href} data-cx="ocard-href">{card.href}</p>
+      </div>
+      <Btn aria-label={card.label} icon="arrowright" onClick={() => onOpen(card)}>Open</Btn>
+    </div>);
+}
+function FillCard({ card, onFill }) {
+  const btn = React.useRef(null);
+  const form = FORM_SECRET;
+  return (
+    <div className="pop-in my-2.5 rounded-xl border border-border bg-surface-1 p-3 shadow-e1" data-cx="fcard">
+      <div className="flex items-start gap-3">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary-subtle text-primary-on-subtle" data-cx="fcard-tile" data-kind="icon"><Icon name="textcursor" className="h-4 w-4" /></span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[11px] font-semibold text-fg-muted" data-cx="fcard-kicker">Fill in a form</p>
+          <p className="text-[13.5px] font-medium leading-snug text-fg" data-cx="fcard-label">{card.label.replace(/^Fill in: /, "").replace(/^./, (c) => c.toUpperCase())}</p>
+        </div>
+      </div>
+      <dl className="mt-2.5 grid grid-cols-[max-content_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 rounded-lg bg-surface-2 px-3 py-2 text-[12.5px]">
+        {form.fields.map((f) => (
+          <React.Fragment key={f.name}>
+            <dt className="text-fg-muted" data-cx="fcard-dt">{f.label}</dt>
+            <dd className="min-w-0">{f.secret
+              ? <span className="inline-flex items-center gap-1.5 rounded-md border border-dashed border-border-strong px-2 py-0.5 text-fg-muted" data-cx="fcard-you"><Icon name="keyround" className="h-3.5 w-3.5 text-fg-subtle" />Empty · you type this; the copilot never sees it</span>
+              : <span className="inline-flex items-center gap-1.5 font-mono text-fg" data-cx="fcard-dd">{card.prefill[f.name]}<span className="font-sans text-[11px] text-fg-muted">filled in</span></span>}</dd>
+          </React.Fragment>))}
+      </dl>
+      <div className="mt-2.5 flex flex-wrap items-center gap-2">
+        <Btn ref={btn} primary icon="textcursor" aria-label={`Open the form: ${card.label.replace(/^Fill in: /, "")}`} onClick={() => onFill(card, btn.current)}>Open the form</Btn>
+        <span className="text-[11.5px] text-fg-muted" data-cx="fcard-note">Nothing is saved until you press Save in the form.</span>
+      </div>
+    </div>);
+}
+/** The form a Fill-in card opens: today's "Add a secret" dialog, with the copilot's values in and the value empty. */
+function FillDialog({ open, card, close }) {
+  const val = React.useRef(null);
+  const [v, setV] = React.useState("");
+  React.useEffect(() => { if (open) { setV(""); setTimeout(() => val.current && val.current.focus(), 30); } }, [open]);
+  useEscape(open, close);
+  if (!open) return null;
+  const Tag = () => <span className="ml-1.5 inline-flex items-center gap-1 rounded bg-primary-subtle px-1.5 py-px text-[10.5px] font-medium text-primary-on-subtle"><Icon name="sparkles" className="h-3 w-3" />filled in by the copilot</span>;
+  return (
+    <div className="fixed inset-0 z-[55] grid place-items-center bg-scrim" onMouseDown={close} data-esc-layer="">
+      <div role="dialog" aria-modal="true" aria-labelledby="fill-t" onMouseDown={(e) => e.stopPropagation()} className="pop-in w-[460px] max-w-[92%] rounded-2xl border border-border bg-surface-1 p-5 shadow-e3">
+        <h2 id="fill-t" className="text-base font-semibold text-fg">Add a secret · appian-dev</h2>
+        <p className="mt-1 text-[13px] text-fg-muted">Stored in Genesis's secret store. Only its key name is ever shown again.</p>
+        <label className="mt-4 block text-[12.5px] font-medium text-fg">Server<Tag /></label>
+        <div className="mt-1 flex h-9 items-center rounded-lg border border-border bg-surface-2 px-3 font-mono text-[13px] text-fg">{card.prefill.server}</div>
+        <label htmlFor="fill-key" className="mt-3 block text-[12.5px] font-medium text-fg">Key<Tag /></label>
+        <input id="fill-key" defaultValue={card.prefill.key} className="mt-1 h-9 w-full rounded-lg border border-border bg-surface-1 px-3 font-mono text-[13px] text-fg outline-none focus:border-primary focus:ring-2 focus:ring-[var(--focus)]" />
+        <label htmlFor="fill-val" className="mt-3 block text-[12.5px] font-medium text-fg">Value <span className="font-normal text-fg-muted">· you type this</span></label>
+        <input id="fill-val" ref={val} type="password" value={v} onChange={(e) => setV(e.target.value)} placeholder="Paste the API key" autoComplete="off" className="mt-1 h-9 w-full rounded-lg border border-border bg-surface-1 px-3 font-mono text-[13px] text-fg outline-none placeholder:text-fg-subtle focus:border-primary focus:ring-2 focus:ring-[var(--focus)]" />
+        <p className="mt-1.5 text-[11.5px] text-fg-muted">The copilot filled in the server and the key name. It never sees what you type here.</p>
+        <div className="mt-4 flex justify-end gap-2"><Btn onClick={close}>Cancel</Btn><Btn primary disabled={!v} onClick={close}>Save secret</Btn></div>
+      </div>
+    </div>);
+}
+
+// ── Page awareness (D4, D14 (7)): the page line, and "What the copilot sees" on each sent message. New design. ──────
+function PageLine({ desc, className = "" }) {
+  if (!desc) return null;
+  return (
+    <p className={cn("flex min-w-0 items-center gap-1.5 text-[11.5px] text-fg-muted", className)} data-cx="page-line" title="Sent with your next message, so the copilot knows the page you are on">
+      <Icon name="mappin" className="h-3.5 w-3.5 shrink-0 text-fg-subtle" /><span className="sr-only">The copilot sees: </span><span className="min-w-0 truncate">{pageLine(desc)}</span>
+    </p>);
+}
+function SeesBody({ d }) {
+  const [view, setView] = React.useState("summary");
+  const filters = Object.entries(d.filters);
+  const Row = ({ k, children }) => <><dt className="text-fg-muted" data-cx="sees-dt">{k}</dt><dd className="min-w-0 break-words text-fg" data-cx="sees-dd">{children}</dd></>;
+  return (
+    <div className="mt-1.5 w-full rounded-xl border border-border bg-surface-1 p-3 text-left shadow-e1" data-cx="sees">
+      <div className="flex items-center gap-2">
+        <p className="flex-1 text-[12px] font-semibold text-fg">Sent with this message</p>
+        <Segs label="Show as" value={view} onChange={setView} options={[["summary", "Summary"], ["json", "JSON"]]} />
+      </div>
+      {view === "summary" ? (
+        <dl className="mt-2 grid grid-cols-[max-content_minmax(0,1fr)] gap-x-3 gap-y-1 text-[12.5px]">
+          <Row k="Page">{d.title} <span className="font-mono text-[11.5px] text-fg-muted">{d.page_id}</span></Row>
+          <Row k="Address"><span className="font-mono text-[11.5px]">{d.path}</span></Row>
+          {d.tab && <Row k="Tab">{d.tab}</Row>}
+          {filters.length > 0 && <Row k="Filters">{filters.map(([k, v]) => `${k}: ${v}`).join(" · ")}</Row>}
+          <Row k="Selected">{d.selection.length ? d.selection.map((s) => s.label).join(", ") : "nothing"}</Row>
+          {d.rows && <Row k={d.rows.label}>{d.rows.total} · listed: {d.rows.items.slice(0, 4).map((r) => r.label).join(", ")}{d.rows.items.length > 4 && ` +${d.rows.items.length - 4} more`}</Row>}
+          {d.notes.length > 0 && <Row k="Notes">{d.notes.join(" · ")}</Row>}
+          <Row k="Trimmed to fit">{d.truncated ? "yes (over 4 KB; the rest is fetched on request)" : "no"}</Row>
+        </dl>
+      ) : (
+        <pre className="scroll-quiet mt-2 max-h-56 overflow-auto rounded-md bg-surface-2 p-2.5 font-mono text-[11.5px] leading-relaxed text-fg"><Highlight code={JSON.stringify(d, null, 2)} /></pre>)}
+      <p className="mt-2 text-[11.5px] text-fg-muted">Ids, names and filters only: no page text, no screenshot, no secret values. The copilot reads anything else through its read actions.</p>
+    </div>);
+}
+function UserMessage({ turn }) {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <div className="group flex flex-col items-end gap-1" data-turn="user">
+      <div className="max-w-[88%] whitespace-pre-wrap break-words rounded-2xl rounded-br-sm bg-primary px-4 py-2 text-sm text-primary-fg" data-cx="user-bubble">{turn.text}</div>
+      {turn.page && (
+        <div className="flex w-full max-w-[88%] flex-col items-end">
+          <PageLine desc={turn.page} className="max-w-full justify-end" />
+          <div className="flex items-center gap-1">
+            <span className="px-1 text-[11px] text-fg-muted">{turn.time}</span>
+            <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="inline-flex h-6 shrink-0 items-center gap-1 rounded-md px-1.5 text-[11.5px] font-medium text-fg-muted hover:bg-surface-2 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]" data-cx="sees-toggle">
+              <Icon name="scaneye" className="h-3.5 w-3.5" />What the copilot sees<Icon name="chevright" className="chev h-3 w-3" /></button>
+          </div>
+          <div className="disclose w-full" data-open={open}><div>{open && <SeesBody d={turn.page} />}</div></div>
+        </div>)}
+    </div>);
+}
+function AssistantHead({ turn, live }) {
+  return (
+    <div className="mb-1 flex items-center gap-2 text-[12px]">
+      <GenesisMark size={20} /><span className="font-semibold text-fg">Genesis</span><span className="text-fg-muted">{turn.time}</span>
+      {live && <span className="inline-flex items-center gap-1 text-primary-on-subtle"><span className="live-dot h-1.5 w-1.5 rounded-full bg-primary" />live</span>}
+    </div>);
+}
+/** Mockup D's footer, without the Chat page's rerun actions (the drawer has none; "Open in Chat page" for those).
+ *  Rev 3: fg-muted instead of D's fg-subtle, because text that sits straight on the glass needs it for AA. */
+function Footer({ f }) {
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-x-1 gap-y-1 text-[12px] text-fg-muted" data-cx="footer">
+      <span className="inline-flex items-center gap-1"><Icon name="clock" className="h-3.5 w-3.5" />{f.dur}</span>
+      <span aria-hidden>·</span><span>{f.model}</span><span aria-hidden>·</span><span>{f.credits} credits</span>
+      <span className="rounded bg-surface-2 px-1 text-[11px] text-fg-muted">metered</span>
+      <span className="ml-1"><CopyButton text="(reply)" /></span>
+    </div>);
+}
+
+// ── A reply in the drawer: mockup D's parts, plus the new cards ─────────────────────────────────────────────────────
+const DCtx = React.createContext(null);
+const useDrawer = () => React.useContext(DCtx);
+function AssistantTurn({ turn, sim }) {
+  const dc = useDrawer();
+  const parts = sim ? sim.parts : turn.parts;
+  const live = !!(sim && !sim.done);
+  const pending = parts.some((p) => p.t === "action" && !dc.answers[p.cid] && !p.initial);
+  return (
+    <div data-turn="assistant" data-id={turn.id}>
+      <AssistantHead turn={turn} live={live} />
+      <div className="pl-7">
+        {parts.map((p, i) => {
+          if (sim && !p.visible) return null;
+          if (p.t === "thinking") return <Thinking key={i} text={sim ? p.text.slice(0, p.shown) : p.text} live={sim ? p.live : false} secs={p.secs} />;
+          if (p.t === "tools") return <ToolGroup key={i} items={sim ? p.items.filter((x) => x.status !== "hidden") : p.items} total={p.items.length} folded={sim ? p.folded : true} live={!!sim} narrow />;
+          if (p.t === "text") return <SimText key={i} p={p} sim={!!sim} />;
+          if (p.t === "action") {
+            const ans = dc.answers[p.cid];
+            const st = ans ? ans.state : p.initial;
+            const after = p.after && st && (st === "denied" ? p.after.denied : st !== "timeout" && ans && ans.outcome && !ans.outcome.running ? p.after.allowed : null);
+            return <React.Fragment key={i}><ActionCard part={p} answer={ans} onAnswer={dc.answer} />{after && !p.initial && <div className="text-[14.5px] leading-relaxed text-fg"><Blocks blocks={after} /></div>}</React.Fragment>;
+          }
+          if (p.t === "open") return <OpenCard key={i} card={p.card} onOpen={dc.openCard} />;
+          if (p.t === "fill") return <FillCard key={i} card={p.card} onFill={dc.fill} />;
+          return null;
+        })}
+        {!live && !pending && turn.footer && <Footer f={turn.footer} />}
+      </div>
+    </div>);
+}
+/** The read-only banner (D6, §10 (4)): the kill-switch is off, so the drawer answers but offers no card. */
+function ReadOnlyBanner() {
+  return (
+    <div role="note" className="mx-4 mt-3 flex items-start gap-2 rounded-xl border border-l-4 border-border border-l-info bg-info-subtle px-3 py-2 text-[12.5px] text-fg" data-cx="ro-banner" data-kind="edge">
+      <span className="mt-0.5 text-info" data-cx="ro-icon" data-kind="icon"><Icon name="info" className="h-4 w-4" /></span>
+      <p className="min-w-0 flex-1" data-cx="ro-text">Copilot actions are off in <a href="#" onClick={(e) => e.preventDefault()} className="font-semibold text-info-on-subtle underline underline-offset-2" data-cx="ro-link">Settings → Copilot</a>; I can still answer.</p>
+    </div>);
+}
+/** A fresh chat (New chat): what the copilot can do here, in two lines, and three questions about this page. */
+const SUGGEST = {
+  schedules: ["Why are these failing?", "Which schedules run tonight?", "Move Nightly sync to 02:00"],
+  datamodel: ["Which tables join to AS_GSS_RATING?", "What's in the Vendor group?", "Find the path from VENDOR to AWARD"],
+  run: ["Summarise this run", "What did the design change?", "Start implementing GNS_000142"],
+};
+function EmptyState({ host, onPick, readOnly }) {
+  return (
+    <div className="flex flex-col items-center px-6 pt-10 text-center">
+      <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary-subtle text-primary-on-subtle"><Icon name="sparkles" className="h-5 w-5" /></span>
+      <p className="mt-3 text-[15px] font-semibold text-fg">Ask about this page, or ask Genesis to do something</p>
+      <p className="mt-1 max-w-[300px] text-[13px] text-fg-muted">{readOnly ? "I can see the page you're on and answer; actions are off." : "I can see the page you're on. Anything that changes Genesis asks you first."}</p>
+      <div className="mt-4 flex flex-col items-center gap-1.5">
+        {(SUGGEST[host] || []).map((s) => <button key={s} type="button" onClick={() => onPick(s)} className="rounded-full border border-border bg-surface-1 px-3 py-1 text-[12.5px] text-fg-muted hover:bg-surface-2 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]">{s}</button>)}
+      </div>
+    </div>);
+}
+
+// ── "Actions in this chat" (D14 (5); 61-02 §5.4): the chat's copilot_actions rows, from the ⋯ menu. New design. ─────
+const SCOPE_TEXT = { allowed_once: "Allowed once by you", allowed_chat: "Allowed for this chat by you", granted: "Allowed by this chat's grant", denied: "Denied by you", timeout: "No answer · denied", pending: "Waiting for you" };
+function auditRows(items, answers) {
+  const rows = [];
+  for (const it of items) if (it.kind === "assistant") for (const p of it.parts) if (p.t === "action") {
+    const a = answers[p.cid]; const state = a ? a.state : p.initial || "pending";
+    rows.push({ cid: p.cid, summary: p.card.summary, tier: p.card.tier, action_id: p.card.action_id, label: p.card.action_label, state, at: (a && a.at) || p.at || it.time, outcome: (a && a.outcome) || p.outcome });
+  }
+  return rows;
+}
+function AuditSheet({ open, rows, close }) {
+  const head = React.useRef(null);
+  React.useEffect(() => { if (open && head.current) head.current.focus(); }, [open]);
+  const grants = [...new Set(rows.filter((r) => r.state === "allowed_chat").map((r) => r.label))];
+  if (!open) return null;
+  return (
+    <section aria-labelledby="audit-t" data-esc-layer="" className="pop-in absolute inset-0 z-30 flex flex-col bg-surface-1">
+      <header className="flex items-center gap-2 border-b border-border px-3 py-2.5">
+        <IconBtn icon="left" label="Back to the chat (Esc)" onClick={close} />
+        <h3 id="audit-t" ref={head} tabIndex={-1} className="flex-1 text-[14px] font-semibold text-fg outline-none">Actions in this chat</h3>
+        <span className="text-[12px] text-fg-muted">{rows.length} {rows.length === 1 ? "action" : "actions"}</span>
+      </header>
+      <ol tabIndex={0} aria-label="Actions, newest last" className="scroll-quiet min-h-0 flex-1 divide-y divide-border overflow-y-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--focus)]">
+        {rows.length === 0 && <li className="px-4 py-6 text-center text-[13px] text-fg-muted">The copilot has not asked to change anything in this chat.</li>}
+        {rows.map((r) => {
+          const ok = r.state === "allowed_once" || r.state === "allowed_chat" || r.state === "granted";
+          const icon = ok ? "shield" : r.state === "denied" ? "denied" : r.state === "timeout" ? "timeroff" : "await";
+          const tone = ok ? "text-success" : r.state === "denied" || r.state === "pending" ? "text-warning" : "text-fg-subtle";
+          return (
+            <li key={r.cid} className="flex gap-2.5 px-4 py-2.5" data-cx="audit-row">
+              <span className={cn("mt-0.5", tone)} data-cx={"audit-icon-" + r.state} data-kind="icon"><Icon name={icon} className="h-4 w-4" /></span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[13px] leading-snug text-fg" data-cx="audit-summary">{r.summary}</p>
+                <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11.5px] text-fg-muted" data-cx="audit-meta">
+                  <span className="tabular">{r.at}</span><span aria-hidden>·</span>
+                  <Badge tone={r.tier === "confirm" ? "danger" : "neutral"}>{r.tier === "confirm" ? "Always asks" : "Edit"}</Badge>
+                  <span>{SCOPE_TEXT[r.state]}</span>
+                  {r.outcome && !r.outcome.running && <><span aria-hidden>·</span><span className={r.outcome.ok ? "" : "font-medium text-danger-on-subtle"}>{r.outcome.ok ? `Done · ${r.outcome.status}` : `Failed · ${r.outcome.status}`}</span></>}
+                </p>
+                <p className="mt-0.5 font-mono text-[11px] text-fg-muted">{r.action_id}</p>
+              </div>
+            </li>);
+        })}
+      </ol>
+      <footer className="border-t border-border px-4 py-2.5 text-[12px] text-fg-muted" data-cx="audit-foot">
+        {grants.length ? <>Allowed for this chat: <b className="font-medium text-fg">{grants.join(", ")}</b>. Ends when you start a new chat.</> : "Nothing is allowed for this chat; every change asks you."}
+        <span className="mt-1 block">Every request is kept: what was asked, your answer and what happened.</span>
+      </footer>
+    </section>);
+}
+
+// ── Mockup D's turn-limit picker and composer, as they are (no @ list or queue cards here; see mockup D for those) ──
+function LimitPicker({ onClose }) {
+  const [v, setV] = React.useState("global");
+  const ref = React.useRef(null);
+  useClickAway(ref, true, onClose);
+  useEscape(true, onClose);
+  const opts = [["global", "Use the global limit (4 h)"], ["30m", "30 minutes"], ["1h", "1 hour"], ["2h", "2 hours"], ["4h", "4 hours"], ["8h", "8 hours"], ["24h", "24 hours"]];
+  return (
+    <div ref={ref} role="dialog" aria-label="Turn time limit" data-esc-layer="" className="pop-in absolute right-0 top-full z-50 mt-1 w-72 rounded-xl border border-border bg-surface-1 p-3 shadow-e3">
+      <p className="text-[13px] font-semibold text-fg">Turn time limit for this chat</p>
+      <p className="mt-0.5 text-[12px] text-fg-muted">A turn that runs longer is stopped and leaves a card here. Progress checks still stop a turn that goes quiet.</p>
+      <div role="radiogroup" aria-label="Limit" className="mt-2 space-y-0.5">
+        {opts.map(([k, l]) => (
+          <button key={k} type="button" role="radio" aria-checked={v === k} onClick={() => setV(k)}
+            className={cn("flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px]", v === k ? "bg-primary-subtle font-medium text-primary-on-subtle" : "text-fg-muted hover:bg-surface-2")}>
+            <span className={cn("grid h-3.5 w-3.5 place-items-center rounded-full border", v === k ? "border-primary" : "border-border-strong")}>{v === k && <span className="h-1.5 w-1.5 rounded-full bg-primary" />}</span>{l}
+          </button>))}
+      </div>
+    </div>);
+}
+function WorkingStrip({ sim, waiting }) {
+  return (
+    <div className="mb-2 overflow-hidden rounded-xl border border-border bg-surface-1 shadow-e1" role="status" aria-label="Turn status" data-cx="working">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-1.5 text-[12.5px]">
+        <span className="inline-flex items-center gap-1.5 font-medium text-fg">
+          {waiting ? <span className="text-warning" data-kind="icon" data-cx="working-wait-icon"><Icon name="await" className="h-3.5 w-3.5" /></span> : <Icon name="loader" className="spin h-3.5 w-3.5 text-primary" />}
+          {waiting ? "Waiting for your answer" : "Working"}
+        </span>
+        {!waiting && sim && <><span className="tabular text-fg-muted">{fmt(sim.t)}</span><span className="tabular text-fg-muted">{sim.tools} tool calls</span></>}
+        <span className="ml-auto text-[11.5px] text-fg-muted">{waiting ? "on the card above" : "Keeps running if you close this"}</span>
+      </div>
+      {!waiting && <div className="h-0.5 bg-surface-2"><div className="sheen h-full" /></div>}
+    </div>);
+}
+function Composer({ busy, waiting, sim, desc, onSend, taRef, prefill, narrow }) {
+  const [text, setText] = React.useState("");
+  const [mode, setMode] = React.useState("queue");
+  React.useEffect(() => { if (prefill && prefill.text) { setText(prefill.text); taRef.current && taRef.current.focus(); } }, [prefill]);
+  const send = () => { if (!text.trim()) return; onSend(text.trim(), busy ? mode : null); setText(""); };
+  const onKey = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } };
+  return (
+    <div className="px-3 pb-3 pt-2" style={{ background: "linear-gradient(to top, var(--drawer-bg) 78%, transparent)" }}>
+      {(busy || waiting) && <WorkingStrip sim={sim} waiting={waiting && !busy} />}
+      <PageLine desc={desc} className="px-1 pb-1.5" />
+      <div className="relative rounded-2xl border border-border bg-surface-1 shadow-e2 focus-within:border-border-strong">
+        <textarea ref={taRef} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKey} rows={2} aria-label="Message the copilot"
+          placeholder={busy ? (mode === "queue" ? "Queue a message for after this turn…" : "Steer the running turn…") : "Ask about this page, or ask for a change…"}
+          className="block max-h-40 min-h-[48px] w-full resize-none bg-transparent px-3.5 pt-2.5 text-[14px] text-fg outline-none placeholder:text-fg-subtle" />
+        <div className="flex items-center gap-1 px-2 pb-2 pt-1">
+          <IconBtn icon="paperclip" label="Attach files (or drop or paste them)" />
+          <IconBtn icon="at" label="Mention a file (@)" />
+          {!busy && !narrow && <><span className="mx-1 h-4 w-px bg-border" aria-hidden /><button type="button" className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[12px] font-medium text-fg-muted hover:bg-surface-2 hover:text-fg">claude-sonnet-4.5<Icon name="chevdown" className="h-3 w-3" /></button></>}
+          {!busy && <span className="inline-flex items-center gap-1 px-1 text-[12px] text-fg-muted" title="Context used"><Icon name="gauge" className="h-3.5 w-3.5" /><span className="tabular">12%</span></span>}
+          <span className="ml-auto flex items-center gap-1.5">
+            {busy && <Segs label="While the turn runs" value={mode} onChange={setMode} options={[["steer", "Steer"], ["queue", "Queue"]]} />}
+            {busy && <Btn size="xs" icon="stop">Stop</Btn>}
+            <button type="button" onClick={send} aria-label={busy ? (mode === "queue" ? "Queue" : "Steer") : "Send"} disabled={!text.trim()}
+              className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-fg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] focus-visible:ring-offset-1 disabled:opacity-40">
+              <Icon name={busy && mode === "queue" ? "queue" : busy ? "steer" : "send"} className="h-4 w-4" />
+            </button>
+          </span>
+        </div>
+      </div>
+      <p className="mt-1.5 flex flex-wrap gap-x-3 px-1 text-[11px] text-fg-muted"><span><Kbd>↵</Kbd> send</span><span><Kbd>⇧↵</Kbd> new line</span><span><Kbd>⌘J</Kbd> close</span></p>
+    </div>);
+}
+
+// ── The drawer (D3, D5, D6, D14 (9)). New design: the frame, header, resize handle, page line, sheet. ──────────────────
+function ResizeHandle({ width, min, max, setWidth, setDragging }) {
+  const [drag, setDrag] = React.useState(false);
+  const start = React.useRef(null);
+  const clamp = (w) => Math.max(min, Math.min(max, Math.round(w)));
+  const down = (e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); start.current = { x: e.clientX, w: width }; setDrag(true); setDragging(true); };
+  const move = (e) => { if (!start.current) return; setWidth(clamp(start.current.w + (start.current.x - e.clientX))); };
+  const up = () => { start.current = null; setDrag(false); setDragging(false); };
+  const key = (e) => {
+    const st = e.shiftKey ? DRAWER.bigStep : DRAWER.step;
+    const map = { ArrowLeft: width + st, ArrowRight: width - st, Home: min, End: max, Enter: DRAWER.def };
+    if (e.key in map) { e.preventDefault(); setWidth(clamp(map[e.key])); }
+  };
+  return (
+    <div role="separator" aria-orientation="vertical" aria-label="Resize the copilot" aria-valuenow={width} aria-valuemin={min} aria-valuemax={max} aria-valuetext={`${width} pixels wide`}
+      tabIndex={0} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={key} onDoubleClick={() => setWidth(clamp(DRAWER.def))} data-dragging={drag}
+      title="Drag to resize · ←/→ with the keyboard · double-click for the default width"
+      className="rz group absolute bottom-0 left-0 top-0 z-40 flex w-2 justify-start" data-cx="rz">
+      <span className="rz-line h-full w-0.5" data-cx="rz-line" />
+      <span className="rz-grip absolute left-0.5 top-1/2 -translate-y-1/2 rounded-md border border-border bg-surface-1 py-1 text-fg-muted shadow-e2" aria-hidden><Icon name="gripv" className="h-4 w-3" /></span>
+    </div>);
+}
+function useFollowBottom(dep) {
+  const ref = React.useRef(null); const follow = React.useRef(true);
+  const onScroll = () => { const s = ref.current; follow.current = s.scrollHeight - s.scrollTop - s.clientHeight < 60; };
+  React.useLayoutEffect(() => { const s = ref.current; if (s && follow.current) s.scrollTop = s.scrollHeight; }, [dep]);
+  React.useEffect(() => { const s = ref.current; if (!s) return undefined; const ro = new ResizeObserver(() => { if (follow.current) s.scrollTop = s.scrollHeight; }); ro.observe(s.firstChild); return () => ro.disconnect(); }, []);
+  return [ref, onScroll];
+}
+function trapTab(e, root) {
+  if (e.key !== "Tab" || !root) return;
+  const f = [...root.querySelectorAll('button:not([disabled]), [href], textarea, input, [tabindex]:not([tabindex="-1"])')].filter((x) => x.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0]; const last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+const OUTCOME_TEXT = { "schedules.update": "Updated", "schedules.pause": "Paused", "features.delete": "Deleted", "workbench.implementation.start": "Started run r-5140" };
+const autoTitle = (t) => t.replace(/[?.!].*$/, "").split(/\s+/).slice(0, 5).join(" ");
+function Drawer({ mode, look, open, width, setWidth, minW, maxW, host, desc, actionsOn, stateKey, epoch, onClose, onNav, onChatPage, toast, onActivity, taRef }) {
+  const sc = SCENES[stateKey];
+  const [items, setItems] = React.useState(() => sceneItems(stateKey, actionsOn));
+  const [answers, setAnswers] = React.useState({});
+  const [title, setTitle] = React.useState(sc.title);
+  const [audit, setAudit] = React.useState(!!sc.audit);
+  const [limit, setLimit] = React.useState(false);
+  const [fill, setFill] = React.useState(null);
+  const [prefill, setPrefill] = React.useState(null);
+  const [dragging, setDragging] = React.useState(false);
+  const rootRef = React.useRef(null);
+  React.useEffect(() => { setItems(sceneItems(stateKey, actionsOn)); setAnswers({}); setTitle(SCENES[stateKey].title); setAudit(!!SCENES[stateKey].audit); setLimit(false); }, [stateKey, actionsOn, epoch]);
+  const liveItem = items.find((x) => x.live);
+  const t = useLive(!!liveItem, (liveItem ? liveItem.id : "") + epoch);
+  const sim = liveItem ? liveAt(liveItem.parts, t) : null;
+  React.useEffect(() => { if (sim && sim.done) { setItems((l) => l.map((x) => (x.live ? Object.assign({}, x, { live: false }) : x))); announce("The copilot finished a reply."); } }, [sim && sim.done]);
+  const rows = auditRows(items, answers);
+  const waiting = rows.some((r) => r.state === "pending");
+  React.useEffect(() => { onActivity({ running: !!liveItem, waiting }); }, [!!liveItem, waiting]);
+  React.useEffect(() => { if (open) setTimeout(() => taRef.current && taRef.current.focus(), 60); }, [open]);
+  React.useEffect(() => {
+    if (!open || mode !== "over") return undefined;
+    const k = (e) => { if (e.key === "Escape" && !escLayerOpen()) { e.preventDefault(); onClose(); } };
+    window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
+  }, [open, mode, onClose]);
+  const answer = (cid, state) => {
+    const ok = state.startsWith("allowed");
+    const card = rows.find((r) => r.cid === cid);
+    setAnswers((a) => Object.assign({}, a, { [cid]: { state, at: nowHM(), outcome: ok ? { running: true } : null } }));
+    announce(ok ? `Allowed: ${card.summary}` : `Denied: ${card.summary}. Nothing changed.`);
+    if (ok) setTimeout(() => setAnswers((a) => Object.assign({}, a, { [cid]: Object.assign({}, a[cid], { outcome: { ok: true, status: 200, text: OUTCOME_TEXT[card.action_id] || "Done" } }) })), 900);
+  };
+  const send = (text, busyMode) => {
+    if (busyMode) { toast({ title: busyMode === "queue" ? "Queued" : "Steered into the running turn", body: busyMode === "queue" ? "It sends when this turn ends, with the page you are on then." : "Kiro reads it at its next step." }); return; }
+    const id = "m" + Date.now();
+    setItems((l) => [...l, U("u" + id, nowHM(), text, desc), scriptedReply(host, actionsOn, "a" + id)]);
+    if (!title) setTitle(autoTitle(text));
+  };
+  const newChat = () => { setItems([]); setAnswers({}); setTitle(null); setAudit(false); toast({ title: "Started a new chat", body: "The last one is in the Chat page's list. “Allow for this chat” ended with it." }); setTimeout(() => taRef.current && taRef.current.focus(), 30); };
+  const dc = { answers, answer, openCard: (c) => onNav(c), fill: (card, el) => setFill({ card, el }) };
+  const [scRef, onScroll] = useFollowBottom(`${items.length}-${sim ? Math.floor(sim.t / 300) : 0}-${Object.keys(answers).length}`);
+  const menu = [
+    { label: "Turn time limit…", icon: "timer", hint: "4 h", run: () => setLimit(true) },
+    { label: "Actions in this chat", icon: "cliplist", hint: String(rows.length), run: () => setAudit(true) },
+  ];
+  useEscape(audit, () => setAudit(false));
+  const inset = look === "floating" || look === "glass" ? 16 : 0;
+  const body = (
+    <DCtx.Provider value={dc}>
+      <div className={cn("relative flex min-h-0 flex-col", look === "glass" ? "glass-panel m-2 overflow-hidden rounded-2xl" : "bg-[var(--drawer-bg)]", look === "floating" ? "m-2 overflow-hidden rounded-2xl border border-border shadow-e3" : look !== "glass" && mode === "dock" && (look === "page" ? "border-l border-border" : "border-l border-border-strong"))}
+        style={inset ? { width: mode === "dock" ? width : "calc(100% - 16px)", height: "calc(100% - 16px)" } : { width: mode === "dock" ? width : "100%", height: "100%" }} data-drawer-panel="" data-glass={look === "glass" ? "" : undefined}>
+        <header className="flex h-14 shrink-0 items-center gap-1.5 border-b border-border pl-4 pr-2" style={{ background: "var(--drawer-head)" }}>
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-primary-subtle text-primary-on-subtle" data-cx="hdr-tile" data-kind="icon"><Icon name="sparkles" className="h-4 w-4" /></span>
+          <div className="ml-1 min-w-0 flex-1">
+            <h2 id="copilot-title" className="truncate text-[14px] font-semibold leading-tight text-fg" data-cx="hdr-title">{title || "New chat"}</h2>
+            <p className="truncate text-[11.5px] leading-tight text-fg-muted" data-cx="hdr-sub">{actionsOn ? "Copilot · follows you across pages" : "Copilot · read-only"}</p>
+          </div>
+          <IconBtn icon="msgplus" label="New chat" onClick={newChat} />
+          <IconBtn icon="openchat" label="Open in Chat page" onClick={() => onChatPage(title)} />
+          <span className="relative">
+            <Menu label="Copilot menu" align="right" items={menu} button={({ open: o, setOpen }) => <IconBtn icon="more" label="More" aria-haspopup="menu" aria-expanded={o} onClick={() => setOpen(!o)} />} />
+            {limit && <LimitPicker onClose={() => setLimit(false)} />}
+          </span>
+          <IconBtn icon="x" label="Close copilot (⌘J)" onClick={onClose} />
+        </header>
+        {!actionsOn && <ReadOnlyBanner />}
+        <div className="relative min-h-0 flex-1">
+          <div ref={scRef} onScroll={onScroll} className="scroll-quiet h-full overflow-y-auto" data-drawer-scroll="">
+            <div className="space-y-5 px-4 pb-4 pt-4">
+              {items.length === 0 ? <EmptyState host={host} readOnly={!actionsOn} onPick={(s) => setPrefill({ text: s, n: Date.now() })} /> : items.map((it) => it.kind === "user"
+                ? <UserMessage key={it.id} turn={it} />
+                : <AssistantTurn key={it.id} turn={it} sim={it.live ? sim : null} />)}
+            </div>
+          </div>
+          <AuditSheet open={audit} rows={rows} close={() => setAudit(false)} />
+        </div>
+        <Composer busy={!!liveItem} waiting={waiting} sim={sim} desc={desc} onSend={send} taRef={taRef} prefill={prefill} narrow={width < 420} />
+      </div>
+      <FillDialog open={!!fill} card={fill ? fill.card : null} close={() => { const el = fill && fill.el; setFill(null); setTimeout(() => el && el.focus(), 30); }} />
+    </DCtx.Provider>);
+  if (mode === "dock") return (
+    <aside id="copilot-drawer" aria-label="Copilot" data-open={open} data-dragging={dragging} inert={open ? undefined : ""}
+      className={cn("drawer-dock relative h-full shrink-0 overflow-hidden bg-[var(--drawer-outer)]", (look === "raised" || look === "tinted") && "z-10")} style={{ width: open ? width + inset : 0 }} data-drawer="dock" data-look={look}>
+      {open && <ResizeHandle width={width} min={minW} max={maxW} setWidth={setWidth} setDragging={setDragging} />}
+      {body}
+    </aside>);
+  return (<>
+    {open && <div className="scrim-in absolute inset-0 z-40 bg-scrim" onMouseDown={onClose} aria-hidden data-scrim="" />}
+    <div id="copilot-drawer" ref={rootRef} role="dialog" aria-modal={open ? "true" : undefined} aria-label="Copilot" data-open={open} inert={open ? undefined : ""}
+      onKeyDown={(e) => trapTab(e, rootRef.current)} className={cn("drawer-over absolute bottom-0 right-0 top-0 z-50 bg-[var(--drawer-outer)]", inset ? "" : look === "page" ? "border-l border-border shadow-e3" : "border-l border-border-strong shadow-e3")} style={{ width: width + inset }} data-drawer="over" data-look={look}>
+      {body}
+    </div>
+  </>);
+}
+
+// ── The Phase 58 rail (as the shipped Rail.tsx), with the copilot launcher first in the pinned group (D5) ────────────
+const SECTIONS = [
+  { id: "home", label: "Home", icon: "home" }, { id: "work", label: "Boards", icon: "kanban" }, { id: "chat", label: "Chat", icon: "chat" },
+  { id: "runs", label: "Runs", icon: "rocket" }, { id: "schedules", label: "Schedules", icon: "calendar" }, { id: "knowledge", label: "Knowledge", icon: "layers" }, { id: "catalog", label: "Catalog", icon: "workflow" },
+];
+function RailButton({ s, active, onClick, badge, label }) {
+  return (
+    <button type="button" onClick={onClick} aria-current={active ? "page" : undefined} aria-label={label} className="rail-item flex w-full flex-col items-center gap-1 py-1.5">
+      <span className="rail-ico relative grid h-8 w-11 place-items-center rounded-lg"><Icon name={s.icon} className="h-[19px] w-[19px]" />{badge}</span>
+      <span className={cn("rail-label text-[10.5px] leading-none", active ? "font-semibold" : "font-medium")}>{s.label}</span>
+    </button>);
+}
+/** The launcher's activity marks (item 9): a spinning ring while a turn runs, Phase 60's chat-notice dot when it
+ *  finished unseen, a warning dot while a card waits for an answer. Each is in the button's name too (WCAG 1.4.1). */
+const LAUNCH_MARK = {
+  running: { el: <span className="spin absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-rail-on border-t-transparent" data-cx="dot-running" data-kind="edgecolor" />, sr: "a reply is running" },
+  done: { el: <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-rail-dot ring-2 ring-[var(--rail-bg)]" data-cx="dot-done" data-kind="fill" />, sr: "a new reply" },
+  waiting: { el: <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-warning ring-2 ring-[var(--rail-bg)]" data-cx="dot-wait" data-kind="fill" />, sr: "waiting for your answer" },
+};
+function Launcher({ open, onToggle, mark, btnRef }) {
+  const m = mark && LAUNCH_MARK[mark];
+  return (
+    <div className="relative w-full">
+      <button ref={btnRef} type="button" onClick={onToggle} aria-expanded={open} aria-controls="copilot-drawer" aria-keyshortcuts="Meta+J Control+J"
+        aria-label={m ? `Copilot, ${m.sr}` : "Copilot"} aria-describedby="launch-tip" className="rail-item flex w-full flex-col items-center gap-1 py-1.5" data-launcher="">
+        <span className="rail-ico relative grid h-8 w-11 place-items-center rounded-lg" data-cx="launcher-icon" data-kind="icon"><Icon name="sparkles" className="h-[19px] w-[19px]" />{m && m.el}</span>
+        <span className="rail-label text-[10.5px] font-medium leading-none" data-cx="launcher-label">Copilot</span>
+      </button>
+      <span id="launch-tip" role="tooltip" className="tip absolute left-full top-1/2 z-50 ml-2 -translate-y-1/2 whitespace-nowrap rounded-lg border border-border bg-surface-1 px-2.5 py-1.5 text-[12px] font-medium text-fg shadow-e2" data-cx="launch-tip">
+        {open ? "Close the copilot" : "Ask the copilot about this page"} <Kbd>⌘J</Kbd></span>
+    </div>);
+}
+function Rail({ section, launcher }) {
+  const [mock, setMock] = useMock();
+  return (
+    <nav aria-label="Sections" className="rail relative z-30 flex h-full shrink-0 flex-col items-center py-3" style={{ width: RAIL_W }}>
+      <span className="relative mb-4"><GenesisMark size={34} /><span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[var(--rail-bg)] bg-success" /></span>
+      <div className="rail-line mb-2 w-full border-b pb-2"><RailButton s={{ label: "Search", icon: "search" }} /></div>
+      <div className="w-full space-y-0.5">{SECTIONS.map((s) => <RailButton key={s.id} s={s} active={section === s.id} />)}</div>
+      <div className="mt-auto w-full space-y-1">
+        {launcher}
+        <RailButton s={{ label: "Settings", icon: "settings" }} />
+        <button type="button" onClick={() => setMock({ theme: mock.theme === "dark" ? "light" : "dark" })} aria-label={`Switch to ${mock.theme === "dark" ? "light" : "dark"} theme`} className="rail-item mx-auto grid w-full place-items-center">
+          <span className="rail-ico grid h-8 w-8 place-items-center rounded-lg"><Icon name={mock.theme === "dark" ? "sun" : "moon"} className="h-4 w-4" /></span>
+        </button>
+        <span className="rail-avatar relative mx-auto grid h-8 w-8 place-items-center rounded-full text-[11px] font-semibold">{USER.initials}</span>
+      </div>
+    </nav>);
+}
+
+// ── The corner bell and toasts (mockup D), moved left of the drawer so it never sits under it ────────────────────────
+const NOTIFS = [
+  { id: 1, icon: "chat", tone: "primary", label: "Chat", title: "Reply finished in “Why did the GSS sync skip 3 objects?”", body: "Chat · 4 min 12 s · 2.7 credits", ago: "2 min", unread: true },
+  { id: 2, icon: "shield", tone: "warning", label: "Needs you", title: "Escalation waiting: Technical design analysis", body: "r-5127 · AS GSS Full Application", ago: "12 min", unread: false },
+];
+function Bell({ right }) {
+  const [open, setOpen] = React.useState(false);
+  const ref = React.useRef(null);
+  useClickAway(ref, open, () => setOpen(false));
+  useEscape(open, () => setOpen(false));
+  const unread = NOTIFS.filter((x) => x.unread).length;
+  return (
+    <div ref={ref} className="slide-right absolute bottom-5 z-30" style={{ right }} data-corner-bell="" {...(open ? { "data-esc-layer": "" } : {})}>
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={`Notifications, ${unread} unread`}
+        className={cn("flex h-10 items-center gap-2 rounded-full px-3 text-[13px] font-medium", open ? "border border-border bg-surface-1 text-fg shadow-e2" : "float-light")}>
+        <Icon name="bell" className="h-[18px] w-[18px]" />{unread > 0 && <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-count px-1 text-[10px] font-bold tabular text-count-fg">{unread}</span>}
+      </button>
+      {open && (
+        <section aria-label="Notifications" className="pop-in absolute bottom-14 right-0 w-[360px] overflow-hidden rounded-2xl border border-border bg-surface-1 shadow-e3">
+          <header className="flex items-center px-4 pb-2 pt-3.5"><h2 className="flex-1 text-[15px] font-semibold text-fg">Notifications</h2><button type="button" className="text-xs font-medium text-primary-on-subtle hover:underline">Mark all read</button></header>
+          <ul className="pb-2">{NOTIFS.map((x) => (
+            <li key={x.id}><button type="button" className="flex w-full items-start gap-3 px-4 py-2.5 text-left hover:bg-surface-2">
+              <span className={cn("mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg", TONE_SUBTLE[x.tone], TONE_TEXT[x.tone])}><Icon name={x.icon} className="h-4 w-4" /></span>
+              <span className="min-w-0 flex-1"><span className={cn("block text-[13px] leading-snug", x.unread ? "font-semibold text-fg" : "text-fg-muted")}>{x.title}</span><span className="mt-0.5 block truncate text-xs text-fg-muted">{x.body} · {x.ago}</span></span>
+            </button></li>))}</ul>
+        </section>)}
+    </div>);
+}
+function Toasts({ list, dismiss, right }) {
+  return (
+    <div className="slide-right absolute bottom-20 z-[56] flex w-[340px] flex-col gap-2" style={{ right }} aria-live="polite">
+      {list.map((t) => <Toast key={t.id} t={t} dismiss={() => dismiss(t.id)} />)}
+    </div>);
+}
+function Toast({ t, dismiss }) {
+  React.useEffect(() => { const id = setTimeout(dismiss, 4200); return () => clearTimeout(id); }, []);
+  return (
+    <div role="status" className="toast-in flex items-start gap-3 rounded-xl border border-border-strong bg-surface-3 p-3 text-fg shadow-e3" data-cx="toast">
+      <div className="min-w-0 flex-1"><p className="text-[13px] font-semibold">{t.title}</p>{t.body && <p className="mt-0.5 text-[12.5px] text-fg-muted">{t.body}</p>}</div>
+      <IconBtn icon="x" label="Dismiss" onClick={dismiss} className="h-6 w-6" />
+    </div>);
+}
+
+// ── Host pages: simple stand-ins in the Phase 58 page parts (61-03 designs the real Data model tab) ─────────────────
+function PageHeader({ crumbs, title, desc, actions }) {
+  return (
+    <header className="px-8 pb-4 pt-7">
+      {crumbs && <p className="text-[12px] text-fg-muted">{crumbs.join(" / ")}</p>}
+      <div className="mt-0.5 flex flex-wrap items-end gap-3"><div className="min-w-0 flex-1"><h1 className="text-[22px] font-semibold tracking-tight text-fg">{title}</h1>{desc && <p className="mt-0.5 text-[13.5px] text-fg-muted">{desc}</p>}</div>{actions}</div>
+    </header>);
+}
+function Switch({ on, label }) {
+  const [v, setV] = React.useState(on);
+  return <button type="button" role="switch" aria-checked={v} aria-label={label} onClick={() => setV(!v)} className={cn("relative h-5 w-9 shrink-0 rounded-full transition-colors", v ? "bg-primary" : "bg-surface-3")}><span className={cn("absolute left-0 top-0.5 h-4 w-4 rounded-full bg-surface-1 shadow-e1 transition-transform", v ? "translate-x-[18px]" : "translate-x-0.5")} /></button>;
+}
+function SchedulesPage({ hs, setHs }) {
+  const shown = SCHEDULES.filter(SCHED_FILTERS[hs.filter]);
+  const count = (k) => SCHEDULES.filter(SCHED_FILTERS[k]).length;
+  return (
+    <div className="pb-24">
+      <PageHeader title="Schedules" desc="Jobs that run on their own: syncs, regression packs, agent prompts and Genesis's system jobs." actions={<Btn primary icon="plus">New schedule</Btn>} />
+      <div className="px-8">
+        <Segs size="md" label="Show" value={hs.filter} onChange={(v) => setHs({ filter: v })} options={[["all", `All ${count("all")}`], ["failing", `Failing ${count("failing")}`], ["paused", `Paused ${count("paused")}`], ["system", `System ${count("system")}`]]} />
+        <div className="mt-3 overflow-hidden rounded-xl border border-border bg-surface-1">
+          <table className="w-full text-left text-[13px]">
+            <thead><tr className="border-b border-border bg-surface-2">{["Name", "When", "Last run", "Next run", "On"].map((h) => <th key={h} className="px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">{h}</th>)}</tr></thead>
+            <tbody>{shown.map((s) => (
+              <tr key={s.id} className="border-b border-border last:border-0 hover:bg-surface-2">
+                <td className="px-4 py-2.5"><span className="font-medium text-fg">{s.name}</span>{s.system && <Badge tone="neutral" className="ml-2">System</Badge>}<span className="block text-[12px] text-fg-muted">{s.what}</span></td>
+                <td className="px-4 py-2.5 text-fg-muted">{s.when}</td>
+                <td className="px-4 py-2.5">{s.last === "failed" ? <span className="inline-flex items-center gap-1.5 text-danger-on-subtle"><Icon name="xcircle" className="h-3.5 w-3.5 text-danger" />{s.lastText}</span> : <span className="text-fg-muted">{s.lastText}</span>}</td>
+                <td className="px-4 py-2.5 text-fg-muted">{s.next}</td>
+                <td className="px-4 py-2.5"><Switch on={s.on} label={`${s.name} on`} /></td>
+              </tr>))}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>);
+}
+function DataModelPage({ hs, setHs }) {
+  const sel = hs.table;
+  return (
+    <div className="flex min-h-full flex-col">
+      <PageHeader crumbs={[APP.name, "Summary"]} title="Data model" desc="92 tables in 11 groups · built at sync 41 · a stand-in: mockup E (61-03) designs this tab." />
+      <div className="flex min-h-0 flex-1 gap-4 px-8 pb-24">
+        <div className="min-w-0 flex-1 rounded-xl border border-border bg-surface-2 p-4">
+          <div className="mb-3 flex flex-wrap items-center gap-2 text-[12px] text-fg-muted"><span>Group by</span><Badge tone="primary">Connection</Badge><span className="ml-3">Display</span><Badge tone="neutral">Keys only</Badge><span className="ml-auto">4 of 11 groups shown</span></div>
+          <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))" }}>
+            {DM_GROUPS.map((g) => (
+              <section key={g.name} aria-label={`${g.name} group`} className="rounded-xl border border-border p-2.5" style={{ background: `var(--tile-${g.hue}-bg)` }}>
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider" style={{ color: `var(--tile-${g.hue}-fg)` }}>{g.name} · {g.tables.length}</p>
+                <div className="flex flex-wrap gap-1.5">{g.tables.map((t) => (
+                  <button key={t} type="button" aria-pressed={sel === t} onClick={() => setHs({ table: sel === t ? null : t })}
+                    className={cn("rounded-md border bg-surface-1 px-2 py-1 text-left font-mono text-[11px] text-fg", sel === t ? "border-primary ring-2 ring-[var(--focus)]" : "border-border hover:border-border-strong")}>
+                    {t.replace("AS_GSS_", "")}<span className="ml-1 font-sans text-fg-muted">{COLS(t)}</span></button>))}</div>
+              </section>))}
+          </div>
+        </div>
+        {sel && (
+          <aside aria-label={`Table ${sel}`} className="w-[280px] shrink-0 rounded-xl border border-border bg-surface-1 p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-fg-muted">Table</p>
+            <h2 className="mt-0.5 break-all font-mono text-[14px] font-semibold text-fg">{sel}</h2>
+            <p className="mt-1 text-[12px] text-fg-muted">jdbc/GSS_DS · CDT and synced record type</p>
+            <ul className="mt-3 divide-y divide-border text-[12px]">{(sel === "AS_GSS_RATING" ? RATING_COLS : RATING_COLS.slice(0, 4)).map(([c, ty, k]) => <li key={c} className="flex gap-2 py-1.5"><span className="font-mono text-fg">{c}</span><span className="text-fg-muted">{ty}</span>{k && <span className="ml-auto text-right text-[11px] text-fg-muted">{k}</span>}</li>)}</ul>
+          </aside>)}
+      </div>
+    </div>);
+}
+function RunPage() {
+  return (
+    <div className="pb-24">
+      <PageHeader crumbs={["Runs", RUN.workflow, RUN.id]} title={RUN.workflow} desc={`${APP.name} · ${RUN.story}`} actions={<Badge tone="success"><Icon name="check" className="h-3 w-3" />Done</Badge>} />
+      <nav aria-label="Run views" className="flex gap-1 border-b border-border px-8">{["Flow", "Conversation", "Files"].map((s) => <span key={s} aria-current={s === "Flow" ? "page" : undefined} className={cn("border-b-2 px-2.5 pb-2 pt-1 text-[13px]", s === "Flow" ? "border-primary font-medium text-fg" : "border-transparent text-fg-muted")}>{s}</span>)}</nav>
+      <ol className="mx-8 mt-5 max-w-xl space-y-2">{RUN.nodes.map((n, i) => (
+        <li key={n} className="flex items-center gap-3 rounded-xl border border-border bg-surface-1 px-3 py-2.5 text-[13px]"><span className="text-success"><Icon name="check" className="h-4 w-4" /></span><span className="text-fg">{n}</span><span className="ml-auto tabular text-[12px] text-fg-muted">{[3, 18, 74, 9, 22, 41, 1][i]} s</span></li>))}</ol>
+    </div>);
+}
+/** The Chat page: the drawer's chats are ordinary copilot sessions in its list (D3); the launcher is hidden here (D5). */
+function ChatPage({ title }) {
+  const rows = [[title || "Nightly sync timing", true, true], ["Why did the GSS sync skip 3 objects?", false, false], ["Remove Vendor debriefs", true, false], ["Explain GSS_SubmitEvaluation", false, false]];
+  return (
+    <div className="flex h-full">
+      <aside aria-label="Chat panel" className="flex h-full w-[248px] shrink-0 flex-col border-r border-border bg-surface-1">
+        <div className="flex h-14 items-center px-4"><h2 className="text-[15px] font-semibold text-fg">Chat</h2></div>
+        <div className="px-3"><button type="button" className="flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-primary text-sm font-medium text-primary-fg"><Icon name="plus" className="h-4 w-4" />New chat</button></div>
+        <p className="px-4 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">Today</p>
+        {rows.map(([t, cop, act]) => (
+          <div key={t} className={cn("mx-2 flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm", act ? "bg-primary-subtle font-medium text-primary-on-subtle" : "text-fg-muted")}>
+            <span className="min-w-0 flex-1 truncate">{t}</span>{cop && <span title="A copilot chat" className={act ? "" : "text-fg-subtle"}><Icon name="sparkles" className="h-3.5 w-3.5" /></span>}</div>))}
+      </aside>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border bg-surface-1 px-5"><h1 className="truncate text-[15px] font-semibold text-fg">{title || "Nightly sync timing"}</h1><Badge tone="primary"><Icon name="sparkles" className="h-3 w-3" />Copilot</Badge></header>
+        <div className="mx-auto w-full max-w-2xl px-6 pt-8 text-[14px] text-fg-muted">
+          <p className="rounded-xl border border-border bg-surface-1 p-4">This is the drawer's chat, opened on the Chat page: the same messages, cards and page lines, with the Chat page's own actions (rewind, regenerate, fork). The Copilot button is hidden on this page and <Kbd>⌘J</Kbd> does nothing here.</p>
+        </div>
+      </div>
+    </div>);
+}
+function AppTreePanel() {
+  const Item = ({ label, active }) => <div className={cn("mx-2 flex items-center rounded-lg py-1.5 pl-2 pr-2 text-[13px]", active ? "bg-primary-subtle font-medium text-primary-on-subtle" : "text-fg-muted")}><span className="flex-1 truncate">{label}</span></div>;
+  const L = ({ children }) => <div className="px-4 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">{children}</div>;
+  return (
+    <aside aria-label="Application panel" className="flex h-full w-[248px] shrink-0 flex-col border-r border-border bg-surface-1">
+      <div className="flex h-14 items-center gap-2 px-4"><AppTile name={APP.name} size={24} /><h2 className="truncate text-[14px] font-semibold text-fg">{APP.name}</h2></div>
+      <L>Summary</L><Item label="Overview" /><Item label="Business Map" /><Item label="Data model" active /><Item label="Object Wiki" />
+      <L>Features</L><Item label="Vendor evaluation scoring" /><Item label="Vendor debriefs" />
+      <L>Quality</L><Item label="Library" /><Item label="Regression" />
+    </aside>);
+}
+function RunsPanel() {
+  const Row = ({ label, active }) => <div className={cn("mx-2 flex items-center rounded-lg px-2 py-1.5 text-sm", active ? "bg-primary-subtle font-medium text-primary-on-subtle" : "text-fg-muted")}>{label}</div>;
+  return (
+    <aside aria-label="Runs panel" className="flex h-full w-[248px] shrink-0 flex-col border-r border-border bg-surface-1">
+      <div className="flex h-14 items-center px-4"><h2 className="text-[15px] font-semibold text-fg">Runs</h2></div>
+      <Row label="Needs you" /><Row label="Running" /><Row label="All runs" active /><Row label="Failed" />
+    </aside>);
+}
+
+// ── Mockup controls (not part of the design) ───────────────────────────────────────────────────────────────────────
+const STATES_A = [["follow", "Follows you"], ["edit", "Edit card"], ["confirm", "Always asks"], ["impl", "Implementation"], ["timeout", "Timed out"]];
+const STATES_B = [["never", "Never"], ["openfill", "Open + Fill in"], ["background", "Background"], ["audit", "Audit"], ["empty", "New chat"]];
+const STATE_NOTE = {
+  follow: "Sent on Schedules. Now go to the Data model (Host page, or the button below) and send a message: it carries the new page; the first keeps “On: Schedules”. Open “What the copilot sees” under a message.",
+  edit: "The edit card: Allow once, Allow for this chat, Deny. Tab reaches each button; Enter answers; focus moves to the decision line.",
+  confirm: "Always asks: red accent, “This can't be undone.”, Allow / Deny only, and nothing is focused for you.",
+  impl: "The Implementation lane card keeps ADR-068's wording and links the rollback document.",
+  timeout: "A card nobody answered for 10 minutes: denied, nothing changed.",
+  never: "A “never” action is refused in words, with no card.",
+  openfill: "Open moves you only when you click it. Fill in opens the form with the key filled and the value empty.",
+  background: "A reply runs for about 20 s. Close the drawer (✕, ⌘J or Esc on 1024): the Copilot button shows a spinning ring, then a dot when the reply is done.",
+  audit: "⋯ → Actions in this chat: every request, its answer and what happened. Esc or ← goes back.",
+  empty: "New chat: what the copilot can do, and three questions about this page.",
+};
+function Ctl({ label, children }) { return <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"><span className="text-[11px] font-medium text-fg-muted">{label}</span>{children}</div>; }
+function Controls({ pickState, mode, width, onReplay, goDataModel, toggleDrawer, open }) {
+  const [m, setM] = useMock(); const [f, sf] = useF();
+  const [show, setShow] = React.useState(() => localStorage.getItem("gx-mock-f-controls") !== "closed");
+  React.useEffect(() => localStorage.setItem("gx-mock-f-controls", show ? "open" : "closed"), [show]);
+  return (
+    <div className="absolute bottom-4 z-[60]" style={{ left: RAIL_W + 16 }} data-controls="">
+      {show && (
+        <div className="pop-in mb-2 w-[360px] space-y-2.5 rounded-xl border border-border bg-surface-1 p-3 shadow-e3">
+          <div className="flex items-center justify-between"><span className="text-xs font-semibold text-fg">Mockup controls · F rev 4 · approved</span><a href="index.html" className="text-[11px] font-medium text-primary-on-subtle hover:underline">All mockups</a></div>
+          <Ctl label="Theme"><Segs label="Theme" value={m.theme} onChange={(v) => setM({ theme: v })} options={[["light", "Light"], ["dark", "Dark"]]} /></Ctl>
+          <Ctl label="Colours"><div role="group" aria-label="Colour theme" className="flex gap-1">
+            {PALETTES.map((p) => <button key={p.id} type="button" title={p.name} aria-label={p.name} aria-pressed={m.palette === p.id} onClick={() => setM({ palette: p.id })}
+              className={cn("h-6 w-6 rounded-full", m.palette === p.id && "ring-2 ring-[var(--focus)] ring-offset-1 ring-offset-[var(--surface-1)]")} style={{ background: `linear-gradient(135deg, ${p.rail} 50%, ${p.brand} 50%)` }} />)}</div></Ctl>
+          <Ctl label="Motion"><Segs label="Motion" value={f.motion} onChange={(v) => sf({ motion: v })} options={[["on", "On"], ["reduced", "Reduced"]]} /></Ctl>
+          <Ctl label="Drawer look"><Segs label="Drawer look" value={f.look || "floating"} onChange={(v) => sf({ look: v })} options={[["floating", "Floating (approved)"], ["glass", "Glass"], ["page", "Page"], ["raised", "Raised"], ["tinted", "Tinted"]]} /></Ctl>
+          <Ctl label="Host page"><Segs label="Host page" value={f.host} onChange={(v) => sf({ host: v })} options={[["schedules", "Schedules"], ["datamodel", "Data model"], ["run", "Run detail"], ["chat", "Chat page"]]} /></Ctl>
+          <Ctl label="Width"><Segs label="Width" value={f.width} onChange={(v) => sf({ width: v })} options={[["window", "Window"], ["1024", "1024"], ["1280", "1280"], ["1440", "1440"], ["1920", "1920"]]} /></Ctl>
+          <Ctl label="Copilot actions"><Segs label="Copilot actions (kill-switch)" value={f.actions} onChange={(v) => sf({ actions: v })} options={[["on", "On"], ["off", "Off (read-only)"]]} /></Ctl>
+          <Ctl label="State"><div className="flex flex-wrap justify-end gap-1"><Segs label="State" value={f.state} onChange={pickState} options={STATES_A} /><Segs label="State, more" value={f.state} onChange={pickState} options={STATES_B} /></div></Ctl>
+          <div className="flex flex-wrap gap-1.5 border-t border-border pt-2">
+            <Btn size="xs" icon="refresh" onClick={onReplay}>Replay state</Btn>
+            <Btn size="xs" icon="sparkles" onClick={toggleDrawer}>{open ? "Close drawer" : "Open drawer"}</Btn>
+            {f.state === "follow" && <Btn size="xs" icon="arrowright" onClick={goDataModel}>Go to the Data model</Btn>}
+          </div>
+          <p className="text-[11px] leading-relaxed text-fg-muted"><b className="font-medium text-fg">{mode === "dock" ? `Docked · ${width} px` : `Overlay · ${width} px`}</b> · {STATE_NOTE[f.state]}</p>
+        </div>)}
+      <button type="button" onClick={() => setShow(!show)} aria-expanded={show} className="flex items-center gap-1.5 rounded-full border border-border bg-surface-1 px-3 py-1.5 text-xs font-medium text-fg-muted shadow-e2 hover:text-fg"><Icon name="settings" className="h-3.5 w-3.5" />Mockup</button>
+    </div>);
+}
+
+// ── App: the frame (a chosen width or the window), the shell, the host page, the drawer ─────────────────────────────
+const HS_BASE = { schedules: { filter: "failing" }, datamodel: { table: "AS_GSS_RATING" }, run: {} };
+const initHs = (state) => Object.assign({}, HS_BASE, { [SCENES[state].host]: Object.assign({}, HS_BASE[SCENES[state].host], SCENES[state].hs) });
+function App() {
+  useMock(); const [f, sf] = useF();
+  const frameRef = React.useRef(null); const launchRef = React.useRef(null); const taRef = React.useRef(null);
+  const [frameW, setFrameW] = React.useState(window.innerWidth);
+  React.useEffect(() => { const ro = new ResizeObserver(() => frameRef.current && setFrameW(frameRef.current.offsetWidth)); ro.observe(frameRef.current); return () => ro.disconnect(); }, []);
+  const [hsAll, setHsAll] = React.useState(() => initHs(f.state));
+  const [open, setOpenRaw] = React.useState(() => localStorage.getItem(OKEY) !== "closed");
+  const [width, setWidthRaw] = React.useState(() => +localStorage.getItem(WKEY) || DRAWER.def);
+  const [epoch, setEpoch] = React.useState(0);
+  const [toasts, setToasts] = React.useState([]);
+  const [activity, setActivity] = React.useState({ running: false, waiting: false });
+  const [doneUnseen, setDoneUnseen] = React.useState(false);
+  const [chatTitle, setChatTitle] = React.useState(null);
+  const host = f.host; const onChatPage = host === "chat";
+  const panelInline = frameW >= PANEL_INLINE_FROM && (host === "datamodel" || host === "run");
+  const mode = frameW >= DRAWER.dockFrom ? "dock" : "over";
+  const inset = ["floating", "glass"].includes(f.look || "floating") ? 16 : 0;
+  const maxW = mode === "dock" ? Math.max(DRAWER.min, Math.min(DRAWER.max, frameW - RAIL_W - (panelInline ? PANEL_W : 0) - DRAWER.mainMin - inset)) : Math.max(DRAWER.min, Math.min(DRAWER.overlayMax, frameW - RAIL_W - 24 - inset));
+  const w = Math.max(DRAWER.min, Math.min(maxW, width));
+  const setWidth = (x) => { setWidthRaw(x); localStorage.setItem(WKEY, String(x)); };
+  const shown = open && !onChatPage;
+  const setOpen = (o) => { setOpenRaw(o); localStorage.setItem(OKEY, o ? "open" : "closed"); if (o) setDoneUnseen(false); };
+  const close = React.useCallback(() => { setOpen(false); setTimeout(() => launchRef.current && launchRef.current.focus(), 30); }, []);
+  const toggle = () => (shown ? close() : setOpen(true));
+  const toast = React.useCallback((t) => setToasts((l) => [...l.slice(-2), Object.assign({ id: Date.now() + Math.random() }, t)]), []);
+  const prevRunning = React.useRef(false);
+  React.useEffect(() => { if (prevRunning.current && !activity.running && !shown) setDoneUnseen(true); prevRunning.current = activity.running; }, [activity.running]);
+  React.useEffect(() => {
+    const k = (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "j") { if (fstate.host === "chat") return; e.preventDefault(); toggleRef.current(); } };
+    window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
+  }, []);
+  const toggleRef = React.useRef(toggle); toggleRef.current = toggle;
+  const setHs = (patch) => setHsAll((a) => Object.assign({}, a, { [host]: Object.assign({}, a[host], patch) }));
+  const pickState = (s) => { sf({ state: s, host: SCENES[s].host }); setHsAll(initHs(s)); setOpen(true); setDoneUnseen(false); setEpoch((n) => n + 1); };
+  const onNav = (card) => {
+    if (card.page_id === "app.data-model") { sf({ host: "datamodel" }); setHsAll((a) => Object.assign({}, a, { datamodel: { table: card.params.table } })); }
+    if (mode === "over") close();
+  };
+  const desc = onChatPage ? null : describe(host, hsAll[host]);
+  const mark = shown ? null : activity.waiting ? "waiting" : activity.running ? "running" : doneUnseen ? "done" : null;
+  const section = { schedules: "schedules", datamodel: "home", run: "runs", chat: "chat" }[host];
+  const page = host === "schedules" ? <SchedulesPage hs={hsAll.schedules} setHs={setHs} /> : host === "datamodel" ? <DataModelPage hs={hsAll.datamodel} setHs={setHs} /> : host === "run" ? <RunPage /> : <ChatPage title={chatTitle} />;
+  const right = shown ? w + inset + 20 : 20;
+  return (
+    <div className="h-full w-full overflow-auto">
+      <div ref={frameRef} className="relative mx-auto h-full overflow-hidden bg-bg text-fg" style={f.width === "window" ? { width: "100%", transform: "translateZ(0)" } : { width: +f.width, minWidth: +f.width, transform: "translateZ(0)" }} data-frame="">
+        <div className="flex h-full">
+          <Rail section={section} launcher={onChatPage ? null : <Launcher open={shown} onToggle={toggle} mark={mark} btnRef={launchRef} />} />
+          {panelInline && host === "datamodel" && <AppTreePanel />}
+          {panelInline && host === "run" && <RunsPanel />}
+          <main className="min-w-0 flex-1 overflow-y-auto bg-bg" data-main="">{page}</main>
+          <Drawer mode={mode} look={f.look || "floating"} open={shown} width={w} setWidth={setWidth} minW={DRAWER.min} maxW={maxW} host={host} desc={desc} actionsOn={f.actions === "on"}
+            stateKey={f.state} epoch={epoch} onClose={close} onNav={onNav} onChatPage={(t) => { setChatTitle(t); sf({ host: "chat" }); }} toast={toast} onActivity={setActivity} taRef={taRef} />
+        </div>
+        <Bell right={right} />
+        <Toasts list={toasts} dismiss={(id) => setToasts((l) => l.filter((t) => t.id !== id))} right={right} />
+        <Controls pickState={pickState} mode={mode} width={w} onReplay={() => { setHsAll(initHs(f.state)); setOpen(true); setEpoch((n) => n + 1); }}
+          goDataModel={() => { sf({ host: "datamodel" }); setHsAll((a) => Object.assign({}, a, { datamodel: { table: "AS_GSS_RATING" } })); }} toggleDrawer={toggle} open={shown} />
+      </div>
+    </div>);
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
